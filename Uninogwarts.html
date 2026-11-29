@@ -482,7 +482,8 @@ body.gp .tela-enredo .ctl-help{display:flex}
 #agradecimento .ag-assin{align-self:flex-end;margin-top:calc(var(--u)*1)}
 #agradecimento.so-carta{justify-content:center}#agradecimento.so-carta #ag-duelo{display:none}
 #agradecimento.so-duelo{justify-content:center;background:#07060b}#agradecimento.so-duelo .ag-carta{display:none}
-#agradecimento.so-duelo #ag-duelo{width:min(96%,calc(var(--u)*380));height:auto;aspect-ratio:384/80}
+#agradecimento.so-duelo #ag-duelo{width:min(96%,calc(var(--u)*380));height:auto;aspect-ratio:384/106}
+#agradecimento.so-duelo #btn-carta{display:none}
 #ag-duelo{display:block;width:calc(var(--u)*360);height:calc(var(--u)*75);image-rendering:pixelated;border:calc(var(--u)*.8) solid var(--line);box-shadow:0 0 calc(var(--u)*6) rgba(199,125,255,.35);flex:none}
 /* the theatre curtain that ends the game */
 #transFinal{position:absolute;inset:0;z-index:44;background:#0b0705;opacity:0;transition:opacity 2.6s ease;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*8);padding:0 calc(var(--u)*10)}
@@ -1120,7 +1121,8 @@ body:not(.kb) .caca-grid div.cur{outline:none}
           <div class="ag-texto"><p id="ag-p1"></p><p id="ag-p2"></p></div>
           <div class="ag-assin"><img class="ag-foto" id="ag-foto" alt="Foto do Prof. Dr. Aldair de França Neto"><div class="ag-nome">Com carinho,<b>Prof. Dr. Aldair de França Neto</b></div></div>
         </div>
-        <canvas id="ag-duelo" width="384" height="80" aria-label="Duelo de varinhas: professores Neto e Rosa contra os professores Kiko e Malvar"></canvas>
+        <button class="btn" id="btn-carta" hidden type="button">ENTER · CONTINUAR</button>
+        <canvas id="ag-duelo" width="384" height="106" aria-label="Duelo de varinhas: professores Neto e Rosa contra os professores Kiko e Malvar, com os cinco amigos na plateia"></canvas>
         <button class="btn" id="btn-ag" hidden type="button" data-gp="<span class=&quot;gpb a&quot;>A</span> · JOGAR DE NOVO">ENTER · JOGAR DE NOVO</button>
       </div>
       <div id="creditos" hidden aria-label="Créditos"><div class="cr-rolo" id="cr-rolo"></div></div>
@@ -1147,7 +1149,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 4.40 &middot; Última atualização: 22 de novembro de 2026</span>
+    <span class="site-footer-verso">Versão 4.49 &middot; Última atualização: 28 de novembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -11321,7 +11323,7 @@ function onKey(e){
   if(state==='boot')return;
   if(state==='inv'){e.preventDefault&&e.preventDefault();if(!e.repeat&&(e.code==='Escape'||e.code==='KeyI'||e.code==='Enter'||e.code==='NumpadEnter'))invFecha();return;} // (v4.37) the inventory
   if(e.code==='KeyI'&&!e.repeat&&(state==='play')){invAbre();return;}
-  if(state==='finale'){if((e.code==='Enter'||e.code==='NumpadEnter')&&!e.repeat&&agFase&&performance.now()-agFase.t0>5000){e.preventDefault&&e.preventDefault();agSegue();return;} // (v4.44) the letter: Enter goes on to the credits
+  if(state==='finale'){if((e.code==='Enter'||e.code==='NumpadEnter')&&!e.repeat&&agFase){e.preventDefault&&e.preventDefault();agSegue();return;} // the letter: Enter goes on to the credits, whenever the player wants
     if((e.code==='Enter'||e.code==='NumpadEnter')&&!e.repeat&&!$('btn-ag').hidden){e.preventDefault&&e.preventDefault();$('btn-ag').click();}return;} // opening screens own the keyboard (the name field needs W/A/S/D/M)
   if(e.code==='Escape'&&volPanel.classList.contains('on')){closeVol();return;}
   if(e.target.closest&&e.target.closest('#painelVolume'))return; // the volume sliders use the arrow keys
@@ -11544,7 +11546,7 @@ function padKey(code,repeat){
     if(state==='play'||state==='dialog')openPause();
     else if(state==='pause')closePause();
     else if(state==='intro'||state==='end')onEnter();
-    else if(state==='finale'){if(!$('btn-ag').hidden)$('btn-ag').click();}
+    else if(state==='finale'){if(!$('btn-carta').hidden)agSegue();else if(!$('btn-ag').hidden)$('btn-ag').click();}
     return;
   }
   onKey({code,key:code,repeat,target:document.body,preventDefault(){}});
@@ -12058,16 +12060,17 @@ function finaleSoft(lines){
   const T_=$('transFinal');T_.textContent='';T_.hidden=false;void T_.offsetWidth;T_.classList.add('on');
   const ps=(lines||[]).map(t=>{const p=document.createElement('p');p.textContent=t;T_.appendChild(p);return p;});
   ps.forEach((p,i)=>setTimeout(()=>p.classList.add('on'),3000+i*4000));
-  setTimeout(()=>{tdCut=false;finale();music.duck(1); // with words, the dark screen stays 30 s: time to read them calmly
+  setTimeout(()=>{tdCut=false;finale();music.duck(1); // a short bridge to the Great Hall
     ps.forEach(p=>p.classList.remove('on'));T_.classList.remove('on');setTimeout(()=>{T_.hidden=true;T_.textContent='';},2800);},
-    3000+(ps.length?30000:0));
+    3000+(ps.length?5000:0));
 }
 // 100% of the game (main mission passed and every side quest): the game ends with the author's thank-you
 /* The story ends the game, with no way back (the save ends in finale): passed and the Tadeo arc done. Arc last: the scene
    in the old lab runs on and the five walk out (saidaSaem). Hand-in last: right after the result the dark screen carries
    the time to the evening and the Liga meets in the old lab (saidaFinal), then the same walk out. It all runs on the main
    character's device and the friend watches it (tdCut); only the last dark screen comes to both, through 'saida'. */
-const SAIDA_TXT=['Naquela noite, havia um nome novo no livro da Liga de Metabolismo.']; // (v4.44) the professors' duel now comes after the credits
+const SAIDA_TXT=['Naquela noite, no Salão Principal...'];
+const NOME_NOVO_TXT='E, no Livro dos Convites, havia um nome novo.'; // after the duel, on the closed curtain
 var saidaOn=false;
 function saidaFinal(){ // the story ended away from the old lab (the arc came first, the hand-in after): the Liga meets at the end of the day
   if(saidaOn||flags.finale)return;
@@ -12106,9 +12109,15 @@ function saidaReuniao(){
     {who:LW,t:'Faltam três, professor. O senhor sabe quem levou.',run:()=>setMood('larissa','happy',8)},
     {who:MW_,t:'Sei. É por isso que ele vai passar o semestre repondo.'}],saidaSaem));
 }
-function saidaSaem(){ // the five walk out of the old lab, laughing: the last thing of the game
-  const O=tdOc,{L,G,B}=O;tdCut=true;
-  say([{t:'Vocês cinco saem juntos do laboratório antigo, rindo alto pelo corredor das velas. Atrás de vocês, a vela acesa ilumina o seu nome no livro.'}],()=>{
+function saidaSaem(){ // the five run out of the old lab to watch the professors' duel
+  const O=tdOc,{L,G,B}=O,M=O.M;tdCut=true;
+  if(M&&SCENES.salaOculta.includes(M)){O.M=null;state='tdcut';tdMove(M,[[300,190],[192,206],[192,250]],46,()=>{tdOff(M);saidaSaem();});return;} // Malvar leaves first (he is one of the duellists)
+  say([{who:GW_,t:'Esperem. Que dia é hoje?'},
+    {who:LW,t:'Noite do duelo dos professores. Neto e Rosa contra Kiko e Malvar.',run:()=>setMood('larissa','happy',8)},
+    {who:BW_,t:'Até o Malvar?',run:()=>setMood('bruno','surprised',5)},
+    {who:LW,t:'Principalmente o Malvar.'},
+    {who:GW_,t:'Então corram, que eu quero lugar na frente!',run:()=>setMood('gabriel','happy',8)},
+    {t:'Vocês cinco saem correndo do laboratório antigo, pelo corredor das velas. Atrás de vocês, a vela acesa ilumina o seu nome no livro.'}],()=>{
     state='tdcut';tdCut=true;
     for(const [o,d] of [[B,0],[L,.3],[G,.6],[player,.9]])tdLater(d,()=>tdMove(o,[[o.x,Math.max(o.y,200)],[192+(o===player?0:(o===L?-6:6)),206],[192,250]],34));
     tdLater(1.2,()=>{if(DUO.on)duoEmit('saida');finaleSoft(SAIDA_TXT);});});
@@ -12123,16 +12132,33 @@ function finale(){
     :(sem?'Você chegou ao fim da sua primeira semana na Uninogwarts: quatro dias de aulas, folhas perdidas, enigmas e mistérios.':'Você terminou a história deste dia na Uninogwarts.'))+' Fiquei muito feliz com a sua participação neste jogo e, mais ainda, com o seu esforço em querer aprender cada vez mais.';
   $('ag-p2').textContent=(tudo?'Cada sala, cada enigma e cada porta foram pensados para alunos como você.':'Alguns segredos ainda ficaram por descobrir: quem sabe em uma próxima visita?')+' Continue '+gen('curioso','curiosa')+': a Bioquímica ainda tem muitos caminhos esperando por você.';
   const foto=$('ag-foto'),src=document.querySelector('.creditos-loading .cl-foto');if(src&&!foto.src)foto.src=src.src;
-  const AG=$('agradecimento');AG.classList.remove('so-duelo');AG.classList.add('so-carta');AG.hidden=false;music.special('duel');
-  agFase={t0:performance.now()};agTimer=setTimeout(agSegue,AG_MS); // (v4.44) the letter alone; then the curtain and the credits (the duel comes after them)
+  const AG=$('agradecimento');AG.classList.remove('so-carta');AG.classList.add('so-duelo');AG.hidden=false;music.special('duel');
+  $('btn-carta').hidden=true;duelAbre(); // first the duel; then the letter, with no time limit
 }
-/* (v4.44) the end, in order: the author's letter -> curtain -> credits -> Tadeo in detention (if the arc got there) ->
-   the professors' duel -> curtain -> "Continua na próxima temporada..." and JOGAR DE NOVO */
-const AG_MS=35000;let agFase=null,agTimer=0;
-function agSegue(){if(!agFase)return;agFase=null;clearTimeout(agTimer);curtainClose();} // Enter (after 5 s) or the time
-function duelFinal(c){ // behind the closed curtain: the screen of the duel alone; the curtain opens on it
-  const AG=$('agradecimento');AG.classList.remove('so-carta');AG.classList.add('so-duelo');AG.hidden=false;
-  wdStart();setTimeout(()=>c.classList.remove('fecha'),400);
+/* the end, in order: the professors' duel (the five watching) -> curtain with NOME_NOVO_TXT -> the author's letter (the
+   player decides how long) -> curtain -> credits -> Tadeo in detention (if the arc got there) -> curtain with
+   "Continua na próxima temporada..." and JOGAR DE NOVO */
+const AG_MIN=3000;let agFase=null;
+const DUELO_TIT='O Duelo dos Professores';
+function duelAbre(){ // the theatre curtain closes over the dark screen, shows the title and opens on the stage and the audience
+  const c=$('cortina'),txt=c.querySelector('.ct-txt'),fim=txt.textContent,cv_=$('ag-duelo');
+  cv_.getContext('2d').clearRect(0,0,cv_.width,cv_.height);cv_.style.visibility='hidden';
+  c.classList.remove('fecha','texto');c.hidden=false;void c.offsetWidth;c.classList.add('fecha');[392,349,330,294,262].forEach((f,i)=>tone(f,.5,'triangle',.03,i*.35));
+  setTimeout(()=>{txt.textContent=DUELO_TIT;c.classList.add('texto');},2900);
+  setTimeout(()=>c.classList.remove('texto'),6600);
+  setTimeout(()=>{txt.textContent=fim;cv_.style.visibility='';wdStart();c.classList.remove('fecha');[262,330,392,523].forEach((f,i)=>tone(f,.3,'triangle',.035,i*.12));},8300);
+  setTimeout(()=>{c.hidden=true;},9900);
+}
+function agSegue(){if(!agFase||performance.now()-agFase.t0<AG_MIN)return;agFase=null;$('btn-carta').hidden=true;curtainClose();}
+function duelFim(){ // the duel is over: curtain, the new name, and the curtain opens on the letter
+  const c=$('cortina'),txt=c.querySelector('.ct-txt'),fim=txt.textContent;
+  c.hidden=false;void c.offsetWidth;c.classList.add('fecha');[392,349,330,294,262].forEach((f,i)=>tone(f,.5,'triangle',.03,i*.35));
+  setTimeout(()=>{const AG=$('agradecimento');AG.classList.remove('so-duelo');AG.classList.add('so-carta');
+    txt.textContent=NOME_NOVO_TXT;c.classList.add('texto');},2900);
+  setTimeout(()=>c.classList.remove('texto'),8400);
+  setTimeout(()=>{txt.textContent=fim;c.classList.remove('fecha');},10000);
+  setTimeout(()=>{c.hidden=true;agFase={t0:performance.now()};},11600);
+  setTimeout(()=>{if(agFase){const bt=$('btn-carta');bt.hidden=false;bt.innerHTML=keyLabel()+' · CONTINUAR';bt.focus({preventScroll:true});}},11600+AG_MIN);
 }
 /* ---------- the grand finale: a wizards' duel on the thank-you screen ----------
    Profa. Rosa and Prof. Malvar cast from two high balconies at the sides (they lock beams over the stage); Prof. Neto
@@ -12155,6 +12181,7 @@ function wdStart(){
             {who:'malvar',name:'MALVAR',x:352,y:WD_BALC[1].y,team:1,col:'#a55dff'}];
   W_.forEach((w,i)=>Object.assign(w,{cd:.8+i*.4,hit:0,cast:0,bob:i*1.3,say:null,shield:0,vx:0,vy:0,ground:true,flip:0,flipDir:1,air:0,hang:null,ai:1+i*.3}));
   wd={x,cv:cv_,t:0,last:performance.now(),W:W_,bolts:[],parts:[],beams:null,stars:Array.from({length:36},(_,i)=>[(i*97)%DW,(i*53)%40,i%3]),done:false,saberT:0,leap:-1};
+  cv_.height=DH+WD_PLATEIA;x.imageSmoothingEnabled=false;wd.plateia=wdPlateia();
   requestAnimationFrame(wdFrame);
 }
 const wdFoe=w=>wd.W.find(o=>o.team!==w.team&&!!o.acro===!!w.acro);
@@ -12263,6 +12290,24 @@ function wdUpdate(dt){
   if(t>=WD_LEN-.2&&!D.boom){D.boom=true;for(let i=0;i<6;i++)wdBurst(DW/2+(Math.random()-.5)*90,30+(Math.random()-.5)*24,WD_COLS[i],45,110);[262,330,392,523,659,784].forEach((f,i)=>tone(f,.4,'triangle',.04,i*.08));}
 }
 function wdKnot(a,b){const [ax,ay]=tipOf(wd.W[a]),[bx,by]=tipOf(wd.W[b]),s=.5+Math.sin((wd.t-wd.beams.start)*2.3)*.2;return [ax+(bx-ax)*s,ay+(by-ay)*s];}
+const WD_PLATEIA=26; // the strip under the stage where the five watch, seen from behind
+function wdPlateia(){ // Larissa, the player, the adventure friend, Gabriel and Bruno, backs to us: always the old paper drawings (never PixelLab)
+  const costas=(who,roupa)=>{try{return personSprite(who,roupa,'up',0,false).c;}catch(e){return null;}};
+  const meu=()=>flags.jaleco?'coat':'shirt';
+  const d_=drawAs;drawAs='eu';let eu=null;try{eu=costas('player',meu());}finally{drawAs=d_;}
+  let am=null;try{drawAs='eu';am=withLook(()=>costas('player',meu()));}finally{drawAs=d_;}
+  return [costas('larissa','coat'),eu,am,costas('gabriel','hoodie'),costas('bruno','hoodie')]
+    .map((c,i)=>({c,x:[128,160,192,224,256][i],fase:i*1.7})).filter(q=>q.c);
+}
+function wdPlateiaDraw(){
+  const D=wd,x=D.x,t=D.t,festa=wdIn(t,WD_SABER)>=0||t>=WD_LEN; // they jump at the blades of light and cheer the bows
+  x.fillStyle='#0d0912';x.fillRect(0,DH,DW,WD_PLATEIA);x.fillStyle='#3e372f';x.fillRect(0,DH,DW,1);
+  for(const q of D.plateia||[]){
+    const pulo=festa?Math.round(Math.abs(Math.sin(t*7+q.fase))*4):Math.round(Math.abs(Math.sin(t*1.5+q.fase))*.6);
+    x.drawImage(q.c,q.x-8-(q.c._ox||0),DH+3-pulo-(q.c._oy||0));
+    if(t>=WD_LEN&&Math.floor(t*6+q.fase)%2){x.fillStyle='#ffe680';x.fillRect(q.x-9,DH+8-pulo,1,1);x.fillRect(q.x+9,DH+6-pulo,1,1);} // applause
+  }
+}
 function wdDraw(){
   const D=wd,x=D.x,t=D.t,R=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(Math.round(a),Math.round(b),w,h);},saberOn=wdIn(t,WD_SABER)>=0;
   const gr=x.createLinearGradient(0,0,0,DH);gr.addColorStop(0,'#120a24');gr.addColorStop(1,'#2a1430');x.fillStyle=gr;x.fillRect(0,0,DW,DH);
@@ -12324,8 +12369,8 @@ function wdDraw(){
 function wdFrame(now){
   const D=wd;if(!D||D.done)return;
   const dt=Math.min(.05,(now-D.last)/1000);D.last=now;
-  wdUpdate(dt);wdDraw();
-  if(D.t>=WD_LEN+WD_BOW){D.done=true;fimCortina();return;} // (v4.44) the duel is the last scene: the curtain closes for good
+  wdUpdate(dt);wdDraw();wdPlateiaDraw();
+  if(D.t>=WD_LEN+WD_BOW){D.done=true;duelFim();return;} // then the letter
   requestAnimationFrame(wdFrame);
 }
 // the theatre curtain closes and opens again on the film credits ("to be continued" only comes after them, in creditsEnd)
@@ -12334,7 +12379,7 @@ function curtainClose(){
   [392,349,330,294,262].forEach((f,i)=>tone(f,.5,'triangle',.03,i*.35));
   setTimeout(()=>{$('agradecimento').hidden=true;creditsStart();},3600);
 }
-function fimCortina(){ // (v4.44) after the professors' duel: "Continua na próxima temporada..." and JOGAR DE NOVO
+function fimCortina(){ // the very end: "Continua na próxima temporada..." and JOGAR DE NOVO
   const c=$('cortina');c.classList.add('fecha');[392,349,330,294,262].forEach((f,i)=>tone(f,.5,'triangle',.03,i*.35));
   setTimeout(()=>{$('agradecimento').hidden=true;c.classList.add('texto');
     setTimeout(()=>{const b=$('btn-ag');b.hidden=false;c.appendChild(b);b.focus({preventScroll:true});},2700);},2900);
@@ -12429,7 +12474,7 @@ function creditsEnd(){ // the curtain closes for good
   if(!crRun||crRun.done)return;crRun.done=true;
   const c=$('cortina');c.classList.add('fecha');[392,349,330,294,262].forEach((f,i)=>tone(f,.5,'triangle',.03,i*.35));
   setTimeout(()=>{$('creditos').hidden=true;
-    posCreditos(c,()=>duelFinal(c));},2900); // (v4.44) Tadeo in detention, then the professors' duel
+    posCreditos(c,fimCortina);},2900); // Tadeo in detention, then the end
 }
 /* after the credits, before "Continua na próxima temporada...": Sala 204 at night, Tadeo in detention arranging
    Malvar's bottles; his hand stops at a label (CIANETO DE POTÁSSIO); the cat hisses at the door; the candle goes out */
@@ -12470,6 +12515,8 @@ function posCreditos(c,then){
     box.style.opacity='0';setTimeout(()=>{box.remove();then();},1200);
   })(t0);
 }
+$('btn-carta').addEventListener('click',e=>{e.stopPropagation();agSegue();});
+$('btn-carta').addEventListener('keydown',e=>{if(e.code==='Enter')e.preventDefault();});
 $('btn-ag').addEventListener('click',e=>{e.stopPropagation();if(!$('btn-ag').hidden)location.reload();});
 // for the opening screens (saved game screen)
 window.jogoSalvo=()=>{const d=saveRead();if(!d)return null;
