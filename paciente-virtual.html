@@ -349,6 +349,49 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .qz-f-ok{background:#fff;border:3px solid var(--ok);border-radius:16px;padding:20px 14px;text-align:center;font-weight:800;font-size:17px;line-height:1.45}
 .qz-f-ok .le{display:inline-flex;width:64px;height:64px;border-radius:14px;color:#fff;font-size:34px;font-weight:900;align-items:center;justify-content:center;margin:8px 0}
 .tema-quiz{background:#efeaf6}
+/* ---------- cartões "Isso é esperado da idade?" e placar por equipe ---------- */
+#quiz .ct-achado{font-size:36px;line-height:1.35;font-weight:800;text-align:center;margin:8px 40px 24px}
+#quiz .ct-opcoes{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:0 40px}
+#quiz .ct-op{border-radius:20px;padding:30px 20px;color:#fff;text-align:center;font-size:38px;font-weight:900;text-transform:uppercase;box-shadow:0 6px 0 #0004}
+#quiz .ct-op small{display:block;font-size:26px;font-weight:700;text-transform:none;font-style:italic;margin-top:6px}
+#quiz .ct-intro{font-size:31px;line-height:1.5;font-weight:700;text-align:center;margin:6px 60px 22px}
+#quiz .qz-bt.discreto{background:#efe9df;color:#5a4f62;box-shadow:none;border:2px solid #cfc4b1;font-size:18px;padding:8px 14px;margin-right:auto}
+#quiz .qz-graf.dois{gap:200px}#quiz .qz-legs.dois{gap:200px}#quiz .qz-legs.dois span{font-size:20px}
+#quiz .pl-ganho{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px}
+#quiz .pl-ganho .chip,#fim .pl-lista .chip{color:#fff;border-radius:999px;padding:6px 18px;font-weight:900}
+#quiz .pl-ganho .chip{font-size:23px}
+#fim .pl-lista{list-style:none;margin:10px auto 14px;padding:0;max-width:800px}
+#fim .pl-lista div{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:900;padding:7px 0;border-bottom:2px solid var(--borda)}
+#fim .pl-lista .pos{width:60px;text-align:right}
+#fim .pl-lista .pts{margin-left:auto}
+#fim .pl-bt.fechar{background:#8f3a31}
+#fim .pl-bt{font:inherit;font-size:20px;font-weight:900;color:#fff;background:var(--acento2);border:0;border-radius:12px;padding:8px 20px;cursor:pointer}
+.ct-f-achado{font-weight:800;font-size:17px;line-height:1.4;text-align:center;margin:0 0 14px}
+.ct-f-op{display:block;width:100%;border:0;border-radius:18px;color:#fff;font:inherit;font-weight:900;font-size:22px;text-transform:uppercase;padding:22px 10px;margin-bottom:12px;box-shadow:0 5px 0 #0004}
+.ct-f-op small{display:block;font-size:16px;font-weight:700;text-transform:none;font-style:italic}
+.ct-f-op.sel{outline:5px solid #2b2433;outline-offset:3px}
+.tem-sel .ct-f-op:not(.sel){opacity:.4}
+.ct-f-res{background:#fff;border:3px solid var(--borda);border-radius:16px;padding:20px 14px;text-align:center;font-weight:800;font-size:18px;line-height:1.6}
+.ct-f-res b{font-size:22px}
+/* ---------- missões secretas ---------- */
+.ms-faixa{display:flex;justify-content:space-between;gap:8px;background:#1f3a5f;color:#fff;font-weight:800;font-size:13px;padding:7px 12px;line-height:1.3}
+.ms-faixa span:last-child{flex:none;opacity:.85}
+.ms-cartao{background:#fff;border:3px solid #1f3a5f;border-radius:18px;padding:20px 14px;text-align:center;font-weight:700;font-size:16px;line-height:1.5}
+.ms-cartao h4{margin:0 0 12px;font-size:14px;letter-spacing:.5px;color:var(--acento)}
+.ms-cartao .ms-tit{font-size:24px;font-weight:900;margin-bottom:10px}
+.ms-marca{font:inherit;font-weight:900;font-size:14px;margin-top:8px;padding:7px 14px;border-radius:10px;border:2px solid #1f3a5f;background:#fff;color:#1f3a5f;cursor:pointer}
+.ms-marca.on{background:#1f3a5f;color:#fff}
+.ms-marca:disabled{opacity:.4}
+.ms-qt{margin-left:8px;font-size:12px;font-weight:800;color:#6b5f73}
+.ms-ponto{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e4572e;margin-left:5px}
+#fim .ms-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:12px;margin:8px 0 12px;max-height:520px;overflow-y:auto}
+#fim .ms-eq{background:#fff;border:3px solid var(--borda);border-radius:14px;padding:8px 14px;font-weight:700;font-size:17px;line-height:1.35}
+#fim .ms-eq h3{display:flex;justify-content:space-between;gap:10px;margin:0 0 4px;font-size:20px}
+#fim .ms-eq .chip{color:#fff;border-radius:999px;padding:1px 12px;font-size:16px}
+#fim .ms-eq .ok{color:var(--ok)}#fim .ms-eq .nao{color:#8a7f92}
+#fim .ms-nota{text-align:center;font-weight:800;font-size:19px;color:#6b5f73;margin:0 0 8px}
+#hud .hb.enc{font-size:14px;opacity:.75}
+#modal .linha-btns{display:flex;gap:14px;justify-content:center}
 /* ---------- tela de encerramento: resumo para debate ---------- */
 #fim{position:absolute;left:0;right:0;top:74px;bottom:0;z-index:7;display:flex;align-items:center;justify-content:center;padding:14px 40px 22px;
   background:radial-gradient(ellipse at 50% 30%,rgba(43,36,51,.88),rgba(13,12,16,.95));opacity:0;transition:opacity .8s}
@@ -456,7 +499,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
   <footer class="site-footer">
     <div class="site-footer-linha">
       <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-      <span class="site-footer-verso">Versão 0.29 &middot; Última atualização: 27 de novembro de 2026</span>
+      <span class="site-footer-verso">Versão 0.36 &middot; Última atualização: 28 de novembro de 2026</span>
     </div>
   </footer>
 </div>
@@ -487,23 +530,18 @@ const CATS = [
     { id: "a1", t: "Bom dia! Somos da equipe que vai atender a senhora hoje. Tudo bem?", f: [
       ["P", "Bom dia, meu bem. Tudo bem, graças a Deus… quer dizer, mais ou menos, senão eu não estaria aqui, não é?", "sorri"],
       ["N", "Ela sorri. O lado esquerdo da boca quase não acompanha o sorriso.", "sorriso"]] },
-    { id: "a2", req: ["a1"], t: "Qual é o nome da senhora?", f: [
-      ["P", "Maria de Lourdes Ferreira. Mas todo mundo me chama de Dona Lourdes."]] },
+    { id: "a2", req: ["a1"], t: "Qual é o nome da senhora e como prefere ser chamada?", f: [
+      ["P", "Maria de Lourdes Ferreira. Podem me chamar de Dona Lourdes. Ou de vó, que eu já estou acostumada!", "sorri"]] },
     { id: "a3", req: ["a1"], t: "Quantos anos a senhora tem?", f: [
       ["P", "Hã? Como?", "pensa"],
       ["A", "Mãe, querem saber a sua idade."],
       ["P", "Ah! Oitenta e um. Fiz em janeiro. Desculpe, meu bem, o meu ouvido já não é o mesmo.", "sorri"]] },
-    { id: "a4", req: ["a1"], t: "E a senhora, quem é? (para a acompanhante)", f: [
-      ["A", "Eu sou a Sônia, filha dela. Ela mora sozinha, mas eu moro na mesma rua e passo lá todo dia de manhã."]] },
-    { id: "a5", req: ["a2"], t: "Como a senhora prefere que nós a chamemos?", f: [
-      ["P", "Podem me chamar de Dona Lourdes. Ou de vó, que eu já estou acostumada!", "sorri"]] },
+    { id: "a4", req: ["a1"], t: "Quem veio com a senhora hoje? Podemos conversar na presença dela?", f: [
+      ["P", "É a Sônia, minha filha. Pode falar na frente dela, sim. Se eu não entender, ela me explica.", "sorri"],
+      ["A", "Muito prazer. A mãe mora sozinha, mas eu moro na mesma rua e passo lá todo dia de manhã."]] },
     { id: "a6", req: ["a1"], t: "A senhora está confortável? Quer um pouco de água?", f: [
       ["P", "Estou bem, obrigada. Água eu quase não bebo; não sinto sede. É coisa da idade."],
-      ["A", "Eu sempre lembro a ela de beber água, mas ela esquece."]] },
-    { id: "a7", req: ["a1"], t: "A senhora entendeu o motivo de estar aqui hoje?", f: [
-      ["P", "Entendi, mais ou menos. A Sônia disse que era melhor vir, por causa do braço e da boca.", "pensa"]] },
-    { id: "a8", req: ["a4"], t: "A senhora prefere que a gente converse só com a senhora ou que explique as coisas também para a Sônia?", f: [
-      ["P", "Pode falar comigo. Se eu não entender, a Sônia me explica.", "sorri"]] }
+      ["A", "Eu sempre lembro a ela de beber água, mas ela esquece."]] }
   ]},
   { id: "queixa", ic: "💬", nome: "História do episódio atual", qs: [
     { id: "q1", t: "O que trouxe a senhora aqui hoje?", f: [
@@ -517,8 +555,7 @@ const CATS = [
     { id: "q4", req: ["q1"], t: "O que a senhora estava fazendo na hora?", f: [
       ["P", "Tomando café com pão, sentada na cozinha, ouvindo o rádio. Nada de mais."]] },
     { id: "q5", req: ["q1"], t: "E agora, como a senhora está se sentindo?", f: [
-      ["P", "Melhor. A fala voltou quase toda. O braço ainda está fraco, mas já mexe."],
-      ["N", "Ela levanta o braço esquerdo devagar. Ele sobe pouco e treme.", "bracoE"]] },
+      ["P", "Melhor. A fala voltou quase toda. O braço esquerdo ainda está fraco: já mexe, mas sobe pouco e treme."]] },
     { id: "q6", req: ["q1"], t: "Isso já tinha acontecido antes?", f: [
       ["P", "Assim, não. Nunca tinha acontecido nada parecido.", "pensa"],
       ["A", "Foi a primeira vez. Por isso eu me assustei tanto."]] },
@@ -553,8 +590,7 @@ const CATS = [
       ["P", "Cansaço, sim. Subir a ladeira da igreja ficou difícil. Mas é a idade, não é?", "triste"],
       ["A", "Mãe, até o ano passado a senhora subia a ladeira sem parar. Acho bom contar isso."]] },
     { id: "s8", t: "A senhora consegue levantar os dois braços e apertar a minha mão com a mesma força?", f: [
-      ["P", "Consigo levantar os dois, mas o esquerdo sobe menos. E a mão esquerda aperta bem mais fraco que a direita."],
-      ["N", "Ela levanta os dois braços: o esquerdo sobe menos que o direito e treme um pouco.", "bracos"]] },
+      ["P", "Consigo levantar os dois, mas o esquerdo sobe menos e treme um pouco. E a mão esquerda aperta bem mais fraco que a direita."]] },
     { id: "s9", t: "A senhora consegue andar ou levantar-se sem ajuda?", f: [
       ["P", "Consigo andar devagar, mas estou com medo de cair.", "triste"],
       ["A", "Eu a ajudei a entrar e sair do carro."]] },
@@ -734,6 +770,13 @@ const QUIZ = [
       "Elevação contínua da complacência pulmonar com aumento da capacidade vital, impedindo o acúmulo de partículas inaladas nos bronquíolos.",
       "Aumento desproporcional do número de células caliciformes ciliadas, otimizando a remoção de muco denso e prevenindo qualquer infecção."],
     just: "O envelhecimento do sistema respiratório gera redução no batimento e na depuração ciliar, alteração no fluxo mucoso e queda na capacidade fagocítica dos macrófagos alveolares, o que torna o idoso biologicamente mais suscetível a bronquites e pneumonias." },
+  { id: "z11", gat: "v8", c: 2, tema: "Sistema digestório · Hábito intestinal",
+    en: "Dona Lourdes conta que o intestino é preso: às vezes fica três dias sem ir ao banheiro e toma chá de ameixa. Qual alteração fisiológica do envelhecimento gastrointestinal favorece essa queixa?",
+    certa: "Diminuição do peristaltismo colônico e hipotonia muscular da parede do cólon, associadas à menor resposta reflexa defecatória.",
+    erradas: ["Aumento acelerado do trânsito intestinal por hipersecreção de enzimas pancreáticas, associado à perda permanente de muco protetor retal.",
+      "Hipertrofia compensatória da camada muscular circular do cólon sigmoide, provocando diarreia osmótica contínua e evacuação involuntária.",
+      "Aumento desproporcional da sensibilidade dos mecanorreceptores retais ao estiramento, gerando o esvaziamento rápido de fezes líquidas."],
+    just: "Com a senescência, há atrofia relativa do plexo mioentérico, diminuição do peristaltismo do cólon e perda do tônus da musculatura lisa intestinal, e o reflexo defecatório torna-se menos sensível à distensão fecal. No caso de Dona Lourdes, somam-se a baixa ingestão de líquidos, o diurético e o verapamil, causa clássica de constipação: a queixa não deve ser atribuída apenas à idade." },
   { id: "z10", gat: "e3", c: 1, tema: "Gerontologia integrada · Senescência × senilidade",
     en: "No contexto da diferenciação entre senescência e senilidade (Fundamentos da Gerontologia), como a equipe deve classificar as queixas de presbiacusia e de lentificação leve em comparação com o déficit motor focal súbito e as palpitações?",
     certa: "As queixas cotidianas refletem a senescência (processo fisiológico e esperado), enquanto o déficit focal e a palpitação caracterizam senilidade.",
@@ -745,6 +788,40 @@ const QUIZ = [
 const LETRAS = ["A", "B", "C", "D"], FORMAS = ["▲", "◆", "●", "■"];
 QUIZ.forEach((z) => { z.alts = z.erradas.slice(); z.alts.splice(z.c, 0, z.certa); });
 const QZ = {}; QUIZ.forEach((z) => { QZ[z.id] = z; });
+
+/* CARTÕES "Isso é esperado da idade?": aparecem depois da resposta à pergunta `gat` e usam a mesma fila do quiz.
+   c: 0 = esperado da idade (senescência) · 1 = sinal de doença (senilidade) */
+const OPC = [{ t: "Esperado da idade", s: "senescência", cor: 0 }, { t: "Sinal de doença", s: "senilidade", cor: 2 }];
+const CARTOES = [
+  { id: "c1", gat: "a3", c: 0, achado: "Dona Lourdes não ouve bem a pergunta e diz que o ouvido já não é o mesmo.",
+    just: "A perda gradual da audição (presbiacusia) é comum no envelhecimento. Mesmo assim, merece avaliação, e a equipe deve falar de frente, devagar e com clareza." },
+  { id: "c2", gat: "a6", c: 0, achado: "Dona Lourdes não sente sede e quase não bebe água.",
+    just: "A percepção de sede diminui com o envelhecimento. Mas atenção: o risco de desidratação exige cuidado." },
+  { id: "c3", gat: "q1", c: 1, achado: "De repente, o braço esquerdo ficou fraco e a boca ficou torta.",
+    just: "Perda de força de início súbito nunca é própria da idade. Pode indicar um problema na circulação do cérebro e exige avaliação imediata." },
+  { id: "c4", gat: "s6", c: 1, achado: "Às vezes o coração bate fora do ritmo, e isso nunca foi investigado.",
+    just: "Batimento irregular não é esperado da idade: pode indicar arritmia e precisa ser investigado." },
+  { id: "c5", gat: "s7", c: 1, achado: "Ela já não consegue subir a ladeira como subia no ano anterior.",
+    just: "A perda de capacidade percebida em pouco tempo não deve ser atribuída à idade. Precisa ser investigada." },
+  { id: "c6", gat: "d1", c: 1, achado: "Tem pressão alta há mais de vinte anos, e às vezes ela chega a 18 por 10.",
+    just: "As artérias enrijecem com a idade, mas valores como esse indicam hipertensão sem controle, que é doença." },
+  { id: "c7", gat: "v4", c: 0, achado: "Esquece onde põe os objetos, mas cuida das contas da casa sem errar.",
+    just: "Esquecimentos leves, que não atrapalham as atividades do dia a dia, podem fazer parte do envelhecimento. A perda de autonomia seria um sinal de alerta." }
+];
+CARTOES.forEach((k) => { k.cartao = true; QZ[k.id] = k; });
+const nOpcoes = (id) => (QZ[id].cartao ? 2 : 4);
+
+/* MISSÕES SECRETAS: começam depois do acolhimento; cada aluno marca até MAX_MARCAS respostas como pista e
+   vale o que mais da metade da equipe marcar. `q` = perguntas cujas respostas são pistas daquela missão. */
+const MAX_MARCAS = 3, PONTOS_PISTA = 50, META_PISTAS = 2;
+const MISSOES = [
+  { t: "Ela corre risco de cair?", q: ["s9", "v6", "v10"] },
+  { t: "Ela usa os remédios com segurança?", q: ["d3", "d8", "d9"] },
+  { t: "Há algo errado com o coração?", q: ["s6", "s13", "s7"] },
+  { t: "Quem pode socorrê-la?", q: ["v1", "v12", "f6"] },
+  { t: "Ela enxerga e ouve bem?", q: ["s4", "v5", "v11"] },
+  { t: "Qual é o risco de um novo problema?", q: ["d1", "d6", "f1"] }
+];
 const CORES = ["#2f6fb3", "#3e9e5e", "#e0782e", "#b04a8a", "#7a52c7", "#1f9aa0", "#c0473a", "#8a7a1c", "#4b5a75", "#d0559a", "#2d8a3e", "#9a5a2a"];
 const cor = (seat) => CORES[((seat % CORES.length) + CORES.length) % CORES.length];
 
@@ -782,7 +859,13 @@ function estNovo(jogadores, seed) {
     falando: false,         /* há fala na tela (narração ou resposta) até o professor passar a última */
     vez: 0, cat: null, votos: {}, decisao: null, pend: null, feitas: {}, hist: [],
     quiz: null,             /* quiz aberto: { id, votos: {seat: índice}, fase: "aberto" | "gab" } */
-    quizFila: [], quizFeitos: []
+    quizFila: [], quizFeitos: [],
+    introVista: false,      /* a explicação senescência × senilidade já foi mostrada */
+    pontos: times.map(() => 0), ganho: null,
+    miss: null,             /* missões: null → "anuncio" → "andamento" → "revelada" */
+    entendeu: {}, marcas: {}, missRes: null,
+    enc: null,              /* proposta de encerramento: { t, votos: {seat: 0 encerrar | 1 continuar}, fase: "aberto" | "res" } */
+    encAprovado: false, encBloq: 0
   };
 }
 /* líder = primeiro aluno que entrou na equipe */
@@ -799,10 +882,16 @@ function timeDaVez() { return EST && EST.times.length ? EST.vez % EST.times.leng
 function nomeEq(t) { return (EST && EST.times[t]) || ("Equipe " + (t + 1)); }
 /* o acolhimento abre o atendimento: enquanto houver pergunta dele, só ele pode ser escolhido */
 function acolherRestante() { return CATS[0].qs.some((q) => EST.feitas[q.id] == null && !(EST.pend && EST.pend.q === q.id)); }
+/* depois de a turma recusar, o encerramento fica bloqueado até cada equipe fazer mais uma pergunta
+   (a não ser que já não reste pergunta em nenhuma outra categoria) */
+function encBloqueado() { return EST.vez < EST.encBloq && restamOutras(); }
+function restamOutras() { return CATS.some((c) => c.id !== "fim" && c.id !== "acolher" && c.qs.some(qDisponivel)); }
+const podeAntecipar = () => EST.aberta && !acolherRestante() && !EST.encAprovado && !conversaTerminou() && EST.feitas.e1 == null;
 /* o encerramento só abre depois de 12 respostas ou quando restarem só duas outras categorias */
 function fimLiberado() { return EST.hist.length >= 12 || CATS.filter((c) => c.id !== "fim" && !catEsgotada(c)).length <= 2; }
 function catTravada(catId) {
-  if (catId === "fim" && !fimLiberado()) return true;
+  if (EST.encAprovado) return catId !== "fim";      /* decidido o encerramento, só restam as perguntas finais */
+  if (catId === "fim" && (!fimLiberado() || encBloqueado())) return true;
   const c = CATS.find((x) => x.id === catId);
   if (c && !catEsgotada(c) && !c.qs.some(qDisponivel)) return true;   /* sobrou pergunta, mas todas dependem de outras */
   return catId !== "acolher" && acolherRestante();
@@ -839,11 +928,30 @@ function resolverVotacao() {
   const escolha = empatadas.length > 1 ? empatadas[sortear(empatadas.length)] : empatadas[0];
   EST.decisao = { etapa, escolha, empate: empatadas.length > 1, votos: max };
   EST.votos = {};
-  if (etapa === "cat") EST.cat = escolha;
+  if (etapa === "cat" && escolha === "fim" && !EST.encAprovado && restamOutras()) {   /* a turma toda decide */
+    EST.decisao = null; EST.enc = { t: timeDaVez(), votos: {}, fase: "aberto" };
+  }
+  else if (etapa === "cat") EST.cat = escolha;
   else EST.pend = { t: timeDaVez(), q: escolha };
 }
+const anunciando = () => EST.miss === "anuncio";
+function missaoDe(t) { return MISSOES[(t + EST.seed) % MISSOES.length]; }
+function marcasDe(seat) { return EST.marcas[seat] || []; }
+function marcasEquipe(t, q) { return EST.membros[t].filter((s) => marcasDe(s).includes(q)).length; }
+/* resultado: só as respostas marcadas por mais da metade da equipe (desconectado sem marcação não conta) */
+function revelarMissoes(fora) {
+  EST.missRes = EST.membros.map((m, t) => {
+    const contam = m.filter((s) => marcasDe(s).length || !fora.includes(s));
+    const marcadas = Object.keys(EST.feitas).filter((q) => marcasEquipe(t, q) * 2 > contam.length);
+    const itens = marcadas.map((q) => ({ q, certa: missaoDe(t).q.includes(q) }));
+    const pontos = PONTOS_PISTA * Math.min(META_PISTAS, itens.filter((i) => i.certa).length);
+    EST.pontos[t] += pontos;
+    return { itens, pontos };
+  });
+  EST.miss = "revelada";
+}
 function podeVotar(seat) {
-  return EST.aberta && !EST.falando && !EST.quiz && !EST.pend && !conversaTerminou() && EST.timeDe[seat] === timeDaVez();
+  return !anunciando() && !EST.enc && EST.aberta && !EST.falando && !EST.quiz && !EST.pend && !conversaTerminou() && EST.timeDe[seat] === timeDaVez();
 }
 
 /* aplica uma jogada; aoVivo = falso quando o aparelho está refazendo o registro */
@@ -864,14 +972,14 @@ function aplicar(j, aoVivo) {
     EST.votos[j.seat] = q.id;
     if (EST.membros[timeDaVez()].every((s) => EST.votos[s])) resolverVotacao();
   } else if (j.tipo === "fechar" && prof) {         /* o professor encerra a votação (alguém da equipe não votou) */
-    if (!EST.aberta || EST.falando || EST.quiz || EST.pend || conversaTerminou() || !Object.keys(EST.votos).length) return;
+    if (!EST.aberta || anunciando() || EST.falando || EST.quiz || EST.pend || conversaTerminou() || !Object.keys(EST.votos).length) return;
     resolverVotacao();
   } else if (j.tipo === "ouvir" && prof) {          /* só o professor, no projetor */
-    if (!EST.pend || EST.falando || EST.quiz) return;
+    if (!EST.pend || EST.falando || EST.quiz || anunciando()) return;
     const item = { t: EST.pend.t, q: EST.pend.q };
     EST.feitas[item.q] = item.t;
     EST.hist.push(item);
-    QUIZ.forEach((z) => { if (z.gat === item.q && !EST.quizFeitos.includes(z.id) && !EST.quizFila.includes(z.id)) EST.quizFila.push(z.id); });
+    CARTOES.concat(QUIZ).forEach((z) => { if (z.gat === item.q && !EST.quizFeitos.includes(z.id) && !EST.quizFila.includes(z.id)) EST.quizFila.push(z.id); });
     EST.pend = null; EST.cat = null; EST.votos = {}; EST.decisao = null;
     EST.vez++;
     EST.falando = true;
@@ -879,13 +987,47 @@ function aplicar(j, aoVivo) {
   } else if (j.tipo === "fimResp" && prof) {
     EST.falando = false;
     quizProximo();                                  /* a resposta tinha um quiz ligado a ela: abre para todos */
+  } else if (j.tipo === "venc") {                    /* voto de cada aluno: encerrar ou continuar */
+    if (!EST.enc || EST.enc.fase !== "aberto" || EST.timeDe[j.seat] == null || EST.enc.votos[j.seat] != null || (d.o !== 0 && d.o !== 1)) return;
+    EST.enc.votos[j.seat] = d.o;
+  } else if (j.tipo === "eapurar" && prof) {
+    if (EST.enc) EST.enc.fase = "res";
+  } else if (j.tipo === "eseguir" && prof) {        /* empate ou maioria por continuar: a mesma equipe escolhe outra categoria */
+    if (!EST.enc || EST.enc.fase !== "res") return;
+    const n = encContagem();
+    if (n[0] > n[1]) { EST.encAprovado = true; EST.cat = "fim"; }
+    else EST.encBloq = EST.vez + EST.times.length;
+    EST.enc = null;
+  } else if (j.tipo === "encerrar" && prof) {       /* o professor antecipa o encerramento */
+    if (!podeAntecipar()) return;
+    EST.encAprovado = true; EST.enc = null; EST.cat = null; EST.votos = {}; EST.decisao = null;
+  } else if (j.tipo === "entendi") {
+    if (!anunciando() || EST.timeDe[j.seat] == null) return;
+    EST.entendeu[j.seat] = true;
+  } else if (j.tipo === "mcomecar" && prof) {
+    if (!anunciando()) return;
+    EST.miss = "andamento";
+  } else if (j.tipo === "marca") {                  /* cada aluno marca (ou desmarca) uma resposta como pista */
+    const q = Q[d.q], m = marcasDe(j.seat);
+    if (EST.miss !== "andamento" || EST.timeDe[j.seat] == null || !q || q.cat === "acolher" || EST.feitas[q.id] == null) return;
+    if (EST.falando && EST.hist.length && EST.hist[EST.hist.length - 1].q === q.id) return;
+    if (!d.on) EST.marcas[j.seat] = m.filter((x) => x !== q.id);
+    else if (!m.includes(q.id) && m.length < MAX_MARCAS) EST.marcas[j.seat] = m.concat(q.id);
+  } else if (j.tipo === "mrevelar" && prof) {
+    if (EST.miss !== "andamento" || !conversaTerminou() || EST.falando || EST.quiz) return;
+    revelarMissoes(d.fora || []);
   } else if (j.tipo === "qvoto") {                  /* cada aluno confirma uma alternativa (não dá para trocar) */
     const z = EST.quiz, o = d.o | 0;
-    if (!z || z.fase !== "aberto" || j.seat < 0 || EST.timeDe[j.seat] == null || z.votos[j.seat] != null || o < 0 || o > 3) return;
+    if (!z || z.fase !== "aberto" || j.seat < 0 || EST.timeDe[j.seat] == null || z.votos[j.seat] != null || o < 0 || o >= nOpcoes(z.id)) return;
     z.votos[j.seat] = o;
   } else if (j.tipo === "qfechar" && prof) {        /* o professor encerra a votação e mostra o gabarito */
-    if (EST.quiz && EST.quiz.fase === "aberto") EST.quiz.fase = "gab";
+    if (EST.quiz && EST.quiz.fase === "aberto") { EST.quiz.fase = "gab"; pontuar(d.fora || []); }
+  } else if (j.tipo === "qpular" && prof) {         /* o professor pula um cartão: ninguém pontua */
+    if (!EST.quiz || !QZ[EST.quiz.id].cartao || EST.quiz.fase === "gab") return;
+    EST.quizFeitos.push(EST.quiz.id); EST.quiz = null;
+    quizProximo();
   } else if (j.tipo === "qseguir" && prof) {        /* volta ao atendimento (ou abre o próximo quiz da fila) */
+    if (EST.quiz && EST.quiz.fase === "intro") { EST.quiz.fase = "aberto"; EST.introVista = true; atualizarTudo(); return; }
     if (!EST.quiz || EST.quiz.fase !== "gab") return;
     EST.quizFeitos.push(EST.quiz.id); EST.quiz = null;
     quizProximo();
@@ -894,14 +1036,32 @@ function aplicar(j, aoVivo) {
 }
 
 function quizProximo() {
-  if (EST.quiz || EST.falando || !EST.quizFila.length) return;
-  EST.quiz = { id: EST.quizFila.shift(), votos: {}, fase: "aberto" };
+  if (EST.quiz || EST.falando) return;
+  if (!EST.quizFila.length) {                       /* sem cartão nem quiz pendente: fim do acolhimento abre as missões */
+    if (!EST.miss && !EST.pend && !acolherRestante() && !conversaTerminou()) EST.miss = "anuncio";
+    return;
+  }
+  const id = EST.quizFila.shift();
+  EST.quiz = { id, votos: {}, fase: QZ[id].cartao && !EST.introVista ? "intro" : "aberto" };
 }
-function quizContagem() { const n = [0, 0, 0, 0]; if (EST.quiz) Object.values(EST.quiz.votos).forEach((o) => { n[o]++; }); return n; }
+/* cada equipe ganha até 100 pontos, conforme a proporção de integrantes que acertam;
+   `fora` (enviado pelo projetor) = celulares desconectados, que só contam se já tinham votado */
+function pontuar(fora) {
+  const z = EST.quiz, certa = QZ[z.id].c;
+  EST.ganho = EST.membros.map((m) => {
+    const contam = m.filter((s) => z.votos[s] != null || !fora.includes(s));
+    return contam.length ? Math.round((100 * contam.filter((s) => z.votos[s] === certa).length) / contam.length) : 0;
+  });
+  EST.ganho.forEach((g, t) => { EST.pontos[t] += g; });
+}
+const desconectados = () => Object.keys(EST.timeDe).map(Number).filter((s) => !online(s));
+function fecharVotacao() { acao("qfechar", { fora: desconectados() }); }
+function encContagem() { const n = [0, 0]; if (EST.enc) Object.values(EST.enc.votos).forEach((o) => { n[o]++; }); return n; }
+function quizContagem() { const n = EST.quiz ? Array(nOpcoes(EST.quiz.id)).fill(0) : []; if (EST.quiz) Object.values(EST.quiz.votos).forEach((o) => { n[o]++; }); return n; }
 function totalAlunos() { return Object.keys(EST.timeDe).length; }
 
 /* ---------------- porta única das jogadas ---------------- */
-const TIPOS_PROF = ["abrir", "fechar", "ouvir", "fimResp", "qfechar", "qseguir"];
+const TIPOS_PROF = ["abrir", "fechar", "ouvir", "fimResp", "qfechar", "qseguir", "qpular", "mcomecar", "mrevelar", "eapurar", "eseguir", "encerrar"];
 function acao(tipo, dados) {
   if (APP.ensaio) {
     const seat = TIPOS_PROF.includes(tipo) ? -1 : dados && dados.seat != null ? dados.seat : EST.membros[timeDaVez()][0];
@@ -1078,7 +1238,7 @@ function desenharPapel() {
     h = `<div class="papel"><h2>🖥️ Professor</h2>
       <button class="btn forte" data-a="criar">🌐 Criar a sala online<small>Projeta a sala de atendimento; a turma entra pelo celular com o código</small></button>
       <button class="btn" data-a="ensaio">🧪 Ensaiar sem internet<small>Só neste computador, com duas equipes de mentira</small></button>
-      ${ehFone() ? "" : `<button class="btn" data-a="testequiz">📝 Testar só o quiz<small>Ensaio direto nas 10 questões do quiz, uma depois da outra</small></button><button class="btn" data-a="testefim">🏁 Ver a tela de encerramento<small>Simula uma conversa já terminada, com perguntas sorteadas</small></button>`}
+      ${ehFone() ? "" : `<button class="btn" data-a="testequiz">📝 Testar só o quiz<small>Ensaio direto nas ${QUIZ.length} questões do quiz, uma depois da outra</small></button><button class="btn" data-a="testecartoes">🧩 Testar só os cartões<small>Ensaio direto nos ${CARTOES.length} cartões, um depois do outro</small></button><button class="btn" data-a="testefim">🏁 Ver a tela de encerramento<small>Simula uma conversa já terminada, com perguntas sorteadas</small></button>`}
       <div class="msg">${esc(APP.msg)}</div>
       <button class="btn" data-a="inicio" style="text-align:center">← Voltar</button></div>`;
   } else if (APP.tela === "senha") {
@@ -1150,7 +1310,8 @@ $("telaPapel").addEventListener("click", (e) => {
     onlConectar(() => { if (ONL.sock.connected) onlRetomar(); });
   }
   else if (a === "ensaio") iniciarEnsaio();
-  else if (a === "testequiz") testeRapidoQuiz();
+  else if (a === "testequiz") testeRapidoQuiz(QUIZ);
+  else if (a === "testecartoes") testeRapidoQuiz(CARTOES);
   else if (a === "testefim") testeRapidoFim();
   else if (a === "iniciar") ONL.sock.emit("prof:iniciar", {}, (r) => { if (!r || !r.ok) msg((r && r.erro) || "Não consegui começar."); });
   else if (a === "remover") ONL.sock.emit("prof:remover", { seat: Number(b.dataset.seat) }, () => {});
@@ -1176,7 +1337,7 @@ function iniciarEnsaio() {
 /* =====================================================================
    CELULAR DE CADA ALUNO (também usado no painel do ensaio)
    ===================================================================== */
-const FONE = { aba: "perguntar", aviso: "" };
+const FONE = { aba: "perguntar", aviso: "", vistas: 0 };
 function avisoFone(t) { FONE.aviso = t; atualizarTudo(); setTimeout(() => { if (FONE.aviso === t) { FONE.aviso = ""; atualizarTudo(); } }, 3500); }
 /* a última resposta só aparece no celular quando terminar no projetor */
 function respostaVisivel(item) { return !(EST.falando && item === EST.hist[EST.hist.length - 1]); }
@@ -1195,8 +1356,24 @@ function foneHTML(meuSeat, ensaio) {
     corpo = `<div class="aviso espera-prof">⏳ Aguardem: o professor vai abrir a sala de atendimento.</div>`;
   } else {
     faixa = conversaTerminou() && !EST.falando ? "Conversa inicial encerrada" : minha ? "⭐ Vez de vocês" : "Vez de: " + esc(nomeEq(vez));
-    if (EST.quiz) { faixa = "📝 Quiz para todos"; corpo = quizFoneHTML(meuSeat); }
-    else if (FONE.aba === "historico") corpo = histHTML(false);
+    if (anunciando()) {
+      faixa = "🎯 Missão secreta";
+      corpo = `<div class="ms-cartao"><h4>🎯 MISSÃO SECRETA DA EQUIPE</h4><div class="ms-tit">${esc(missaoDe(meuTime).t)}</div>
+        Encontrem <b>${META_PISTAS} pistas</b> nas respostas.<br>Marquem em <b>“Já perguntadas”</b> (você tem ${MAX_MARCAS} marcações).<br>Vale o que a <b>maioria da equipe</b> marcar.</div><br>
+        ${EST.entendeu[meuSeat] ? `<div class="aviso">✅ Combinado! Aguardem o professor.</div>` : `<button class="grande verde" data-f="entendi">Entendi</button>`}`;
+    }
+    else if (EST.enc) {
+      const meu = EST.enc.votos[meuSeat], n = encContagem();
+      faixa = "🤝 Encerramento";
+      corpo = EST.enc.fase === "res"
+        ? `<div class="ct-f-res">${n[0] > n[1] ? "<b>A turma decidiu encerrar.</b>" : "<b>A conversa continua.</b>"}<br><small>Olhem para o projetor.</small></div>`
+        : meu != null ? `<div class="ct-f-res">✅ Voto enviado: <b>${meu ? "Continuar perguntando" : "Encerrar"}</b><br><small>Aguardem o professor.</small></div>`
+        : `<div class="qz-f-tit">A conversa pode ser encerrada?</div><p class="ct-f-achado">A equipe ${esc(nomeEq(EST.enc.t))} propõe encerrar.</p>
+          <div class="${FONE.encSel != null ? "tem-sel" : ""}">${["🤝 Encerrar", "💬 Continuar perguntando"].map((r, i) => `<button class="ct-f-op qz-cor${i} ${FONE.encSel === i ? "sel" : ""}" data-f="encsel" data-o="${i}">${r}</button>`).join("")}</div>
+          <button class="grande verde" data-f="encconf" ${FONE.encSel == null ? "disabled" : ""}>Confirmar</button>`;
+    }
+    else if (EST.quiz) { faixa = QZ[EST.quiz.id].cartao ? "🧩 Cartão para todos" : "📝 Quiz para todos"; corpo = quizFoneHTML(meuSeat); }
+    else if (FONE.aba === "historico") corpo = histHTML(false, meuSeat);
     else if (conversaTerminou() && !EST.falando) corpo = `<div class="aviso vez">🏁 A conversa inicial terminou. O professor vai conduzir o exame físico na próxima etapa.</div>`;
     else if (EST.falando) corpo = `<div class="aviso">🗣️ Olhem para o projetor: estão falando.${minha ? "<br><b>Quando a fala terminar, é a vez de vocês.</b>" : ""}</div>`;
     else if (EST.pend) {
@@ -1210,17 +1387,41 @@ function foneHTML(meuSeat, ensaio) {
     } else if (!minha) corpo = `<div class="aviso">Vez da equipe <b>${esc(nomeEq(vez))}</b>. Aguardem a vez de vocês.</div>`;
     else corpo = votacaoHTML(meuSeat);
   }
+  /* lembrete discreto da missão e resultado depois da revelação */
+  let lembrete = "";
+  if (!APP.fim && !EST.quiz && EST.miss === "andamento") {
+    const revisar = EST.feitas.e1 != null || EST.feitas.e2 != null;
+    lembrete = `<div class="ms-faixa"><span>🎯 ${revisar ? "Revisem as suas marcações" : esc(missaoDe(meuTime).t)}</span><span>Marcações: ${marcasDe(meuSeat).length} de ${MAX_MARCAS}</span></div>`;
+  } else if (!APP.fim && !EST.quiz && EST.miss === "revelada") {
+    lembrete = `<div class="ms-faixa"><span>🎯 ${esc(missaoDe(meuTime).t)}</span><span>Equipe: +${EST.missRes[meuTime].pontos}</span></div>`;
+  }
+  const visiveis = EST.hist.filter(respostaVisivel).length;
+  if (FONE.aba === "historico") FONE.vistas = visiveis;
+  const novidade = EST.miss === "andamento" && visiveis > FONE.vistas ? `<span class="ms-ponto"></span>` : "";
   const conectado = ensaio || (ONL.sock && ONL.sock.connected);
   const nomeAluno = EST.nomeDe[meuSeat];
   return `<div class="f-topo" style="background:${cor(meuTime)}"><span class="nome">${ensaio ? "" : "📱 "}${esc(nomeEq(meuTime))}${nomeAluno ? `<small> · ${esc(nomeAluno)}${meuSeat === lider(meuTime) ? " 👑 líder" : ""}</small>` : ""}</span>${conectado ? "" : "<span>⚠️ reconectando…</span>"}${ensaio ? "" : `<button class="sair" data-f="sair">Sair</button>`}</div>
     <div class="f-vez ${minha ? "minha" : ""}">${faixa}${FONE.aviso ? ` · <span style="color:var(--acento)">${esc(FONE.aviso)}</span>` : ""}</div>
-    ${APP.fim || !EST.aberta || EST.quiz ? "" : `<div class="f-abas"><button class="ab-perg ${FONE.aba === "perguntar" ? "on" : ""}" data-f="aba" data-v="perguntar">❓ Perguntar</button><button class="ab-conv ${FONE.aba === "historico" ? "on" : ""}" data-f="aba" data-v="historico">📋 Já perguntadas <span class="n">${EST.hist.length}</span></button></div>`}
+    ${lembrete}
+    ${APP.fim || !EST.aberta || EST.quiz || EST.enc || anunciando() ? "" : `<div class="f-abas"><button class="ab-perg ${FONE.aba === "perguntar" ? "on" : ""}" data-f="aba" data-v="perguntar">❓ Perguntar</button><button class="ab-conv ${FONE.aba === "historico" ? "on" : ""}" data-f="aba" data-v="historico">📋 Já perguntadas${novidade} <span class="n">${EST.hist.length}</span></button></div>`}
     <div class="f-corpo ${EST.quiz && !APP.fim ? "tema-quiz" : APP.fim || FONE.aba === "historico" ? "tema-conv" : "tema-perg"}">${corpo}</div>`;
 }
 /* quiz no celular: só as letras; o aluno marca e confirma (o enunciado está no projetor) */
 function quizFoneHTML(meuSeat) {
   const z = EST.quiz, meu = z.votos[meuSeat];
   if (z.id !== FONE.quizId) { FONE.quizId = z.id; FONE.quizSel = null; }
+  const dados = QZ[z.id], t = EST.timeDe[meuSeat];
+  if (z.fase === "intro") return `<div class="ct-f-res">🧩 Olhem para o projetor: o professor vai explicar os cartões.</div>`;
+  if (z.fase === "gab") {
+    return `<div class="ct-f-res">${meu == null ? "A votação foi encerrada." : meu === dados.c ? "<b>✔ Você acertou!</b>" : "<b>✘ Não foi desta vez.</b>"}<br>A sua equipe somou <b>+${EST.ganho[t]}</b> pontos.<br><small>Olhem para o projetor.</small></div>`;
+  }
+  if (dados.cartao) {
+    if (meu != null) return `<div class="ct-f-res">✅ Resposta enviada!<br><b>${OPC[meu].t}</b><br><small>Aguardem o professor encerrar a votação.</small></div>`;
+    const s = FONE.quizSel;
+    return `<div class="qz-f-tit">Isso é esperado da idade?</div><p class="ct-f-achado">${esc(dados.achado)}</p>
+      <div class="${s != null ? "tem-sel" : ""}">${OPC.map((o, i) => `<button class="ct-f-op qz-cor${o.cor} ${s === i ? "sel" : ""}" data-f="qsel" data-o="${i}">${o.t}<small>${o.s}</small></button>`).join("")}</div>
+      <button class="grande verde" data-f="qconf" ${s == null ? "disabled" : ""}>${s == null ? "Escolha uma opção" : "Confirmar"}</button>`;
+  }
   if (meu != null) {
     return `<div class="qz-f-ok">${z.fase === "gab" ? "🏁 A votação foi encerrada. Olhem para o projetor!" : "✅ Resposta enviada!"}<br>Você respondeu:<br><span class="le qz-cor${meu}">${LETRAS[meu]}</span><br><small>${z.fase === "gab" ? "" : "Aguardem o professor encerrar a votação."}</small></div>`;
   }
@@ -1255,14 +1456,19 @@ function votacaoHTML(meuSeat) {
       return `<button class="perg ${feita ? "feita" : ""} ${trava ? "trava" : ""} ${meu === q.id ? "sel" : ""}" data-q="${q.id}" ${feita || trava ? "disabled" : `data-f="vperg"`}>${esc(q.t)}${feita ? `<span class="tag">já perguntada</span>` : ""}${trava ? `<span class="tag">🔒 depois de outra pergunta</span>` : ""}${v ? `<span class="nv">${v} ${v === 1 ? "voto" : "votos"}</span>` : ""}</button>`;
     }).join("");
 }
-function histHTML(tudo) {
+function histHTML(tudo, meuSeat) {
   if (!EST.hist.length) return `<div class="vazio">Nenhuma pergunta ainda.</div>`;
   return EST.hist.slice().reverse().map((it) => {
     const q = Q[it.q];
     const vis = tudo || respostaVisivel(it);
     const r = vis ? q.f.map((f) => f[0] === "N" ? `<div class="r n">(${esc(f[1])})</div>` : `<div class="r"><b>${esc(NOMES[f[0]])}:</b> ${esc(f[1])}</div>`).join("")
       : `<div class="r n">A resposta está no projetor…</div>`;
-    return `<div class="hist-item" style="border-left-color:${cor(it.t)}"><div class="q"><small>${esc(nomeEq(it.t))} perguntou</small>${esc(q.t)}</div>${r}</div>`;
+    let marca = "";
+    if (meuSeat != null && EST.miss === "andamento" && vis && q.cat !== "acolher") {
+      const m = marcasDe(meuSeat), on = m.includes(q.id), t = EST.timeDe[meuSeat];
+      marca = `<button class="ms-marca ${on ? "on" : ""}" data-f="marca" data-q="${q.id}" ${!on && m.length >= MAX_MARCAS ? "disabled" : ""}>${on ? "✔ Marcada" : "🎯 É pista"}</button><span class="ms-qt">${marcasEquipe(t, q.id)} de ${EST.membros[t].length} da equipe</span>`;
+    }
+    return `<div class="hist-item" style="border-left-color:${cor(it.t)}"><div class="q"><small>${esc(nomeEq(it.t))} perguntou</small>${esc(q.t)}</div>${r}${marca}</div>`;
   }).join("");
 }
 function cliqueFone(e) {
@@ -1271,6 +1477,10 @@ function cliqueFone(e) {
   if (f === "aba") FONE.aba = b.dataset.v;
   else if (f === "vcat") acao("vcat", { c: b.dataset.c });
   else if (f === "vperg") acao("vperg", { q: b.dataset.q });
+  else if (f === "encsel") FONE.encSel = +b.dataset.o;
+  else if (f === "encconf" && FONE.encSel != null) { const o = FONE.encSel; FONE.encSel = null; acao("venc", { o, seat: APP.ensaio ? FONE.seatEnsaio : undefined }); }
+  else if (f === "entendi") acao("entendi", { seat: APP.ensaio ? FONE.seatEnsaio : undefined });
+  else if (f === "marca") acao("marca", { q: b.dataset.q, on: !b.classList.contains("on"), seat: APP.ensaio ? FONE.seatEnsaio : undefined });
   else if (f === "qsel") { FONE.quizSel = +b.dataset.o; if (!APP.ensaio) SONS.tocar(); }
   else if (f === "qconf" && FONE.quizSel != null) { if (!APP.ensaio) SONS.confirmar(); acao("qvoto", { o: FONE.quizSel, seat: APP.ensaio ? FONE.seatEnsaio : undefined }); FONE.quizSel = null; }
   else if (f === "sair") { if (APP.fim || confirm("Sair do atendimento? Você pode voltar com o mesmo código.")) onlSair(); return; }
@@ -1292,7 +1502,9 @@ function atualizarTudo() {
       const corpo = $("ensaioCorpo"), sc = corpo.scrollTop;
       /* no quiz, o celular simulado passa de aluno em aluno para dar para ensaiar o gráfico */
       const semVoto = EST.quiz && EST.quiz.fase === "aberto" ? Object.keys(EST.timeDe).map(Number).find((s) => EST.quiz.votos[s] == null) : undefined;
-      FONE.seatEnsaio = semVoto != null ? semVoto : EST.pend ? EST.membros[EST.pend.t][0] : EST.membros[timeDaVez()][0];
+      const semLer = anunciando() ? Object.keys(EST.timeDe).map(Number).find((s) => !EST.entendeu[s]) : undefined;
+      const semEnc = EST.enc && EST.enc.fase === "aberto" ? Object.keys(EST.timeDe).map(Number).find((s) => EST.enc.votos[s] == null) : undefined;
+      FONE.seatEnsaio = semEnc != null ? semEnc : semLer != null ? semLer : semVoto != null ? semVoto : EST.pend ? EST.membros[EST.pend.t][0] : EST.membros[timeDaVez()][0];
       corpo.innerHTML = foneHTML(FONE.seatEnsaio, true);
       corpo.scrollTop = sc;
     }
@@ -1315,7 +1527,8 @@ function desenharHUD() {
     ${EST.aberta && !conversaTerminou() ? `<span class="vez">Vez de <span class="chip" style="background:${cor(vez)}">${esc(nomeEq(vez))}</span></span>` : ""}
     ${on ? "" : `<span style="font-weight:800;color:#ffd27a">⚠️ reconectando…</span>`}
     <span class="esp"></span>
-    ${EST.quiz ? `<button class="hb graf ${QUIZ_UI.graf ? "on" : ""}" data-h="graf" title="Mostrar ou esconder o gráfico das respostas">📊</button>` : ""}
+    ${EST.quiz && EST.quiz.fase !== "intro" ? `<button class="hb graf ${QUIZ_UI.graf ? "on" : ""}" data-h="graf" title="Mostrar ou esconder o gráfico das respostas">📊</button>` : ""}
+    ${podeAntecipar() ? `<button class="hb enc" data-h="enc" title="Ir para o encerramento">🤝 Encerramento</button>` : ""}
     <button class="hb vol" data-h="vol" title="Volume da música e dos efeitos" aria-expanded="${$("painelVolume").classList.contains("on")}">${volIcone()}</button>
     <button class="hb" data-h="tela" title="Tela cheia">⛶</button>`;
   const contagem = {}; EST.hist.forEach((h) => { contagem[h.t] = (contagem[h.t] || 0) + 1; });
@@ -1325,11 +1538,34 @@ function desenharHUD() {
     return `<span class="chip ${EST.aberta && t === vez ? "vez" : ""} ${off ? "off" : ""}" style="background:${cor(t)}">${esc(n)} <span class="feitas">${EST.membros[t].length}👤 · ${contagem[t] || 0}</span></span>`;
   }).join("");
 }
+function confirmarFechar() {
+  const m = $("modal");
+  m.innerHTML = `<div class="papel"><h2>Fechar a sala?</h2><p>Os celulares serão avisados de que o atendimento terminou, e o placar sairá da tela.</p>
+    <div class="linha-btns"><button class="btn" data-m="nao">Cancelar</button><button class="btn azul" data-m="fechar">Fechar a sala</button></div></div>`;
+  m.classList.remove("oculto");
+}
+function fecharSala() {
+  if (APP.ensaio) { onlSair("O ensaio foi encerrado."); return; }
+  if (!ONL.sock || !ONL.sock.connected) { avisoFone("Sem conexão. Tentando reconectar…"); return; }
+  ONL.sock.emit("prof:fechar", {}, () => onlSair("A sala foi fechada."));
+}
+function confirmarEncerramento() {
+  const m = $("modal");
+  m.innerHTML = `<div class="papel"><h2>Ir para o encerramento?</h2><p>A partir de agora, só as perguntas finais poderão ser feitas.</p>
+    <div class="linha-btns"><button class="btn" data-m="nao">Cancelar</button><button class="btn azul" data-m="sim">Confirmar</button></div></div>`;
+  m.classList.remove("oculto");
+}
+$("modal").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-m]"); if (!b) return;
+  $("modal").classList.add("oculto");
+  if (b.dataset.m === "sim") acao("encerrar", {});
+  else if (b.dataset.m === "fechar") fecharSala();
+});
 /* painel da parte de baixo do projetor: votação em andamento ou pergunta decidida (sem mostrar o texto) */
 let PAINEL_CHAVE = "";
 function painelVez() {
   const b = $("balaoQ");
-  const livre = EST.aberta && !EST.falando && !EST.quiz && !conversaTerminou() && !CENA.ocupada && $("abertura").classList.contains("oculto");
+  const livre = EST.aberta && !anunciando() && !EST.enc && !EST.falando && !EST.quiz && !conversaTerminou() && !CENA.ocupada && $("abertura").classList.contains("oculto");
   let chave = "", html = "", dica = "";
   if (livre && EST.pend) {
     chave = "pend" + EST.pend.t + EST.pend.q;
@@ -1357,6 +1593,7 @@ $("hud").addEventListener("click", (e) => {
   const b = e.target.closest("[data-h]"); if (!b) return;
   if (b.dataset.h === "tela") telaCheia();
   else if (b.dataset.h === "vol") { e.stopPropagation(); vozContexto(); $("painelVolume").classList.toggle("on"); desenharHUD(); }
+  else if (b.dataset.h === "enc") confirmarEncerramento();
   else if (b.dataset.h === "graf") { QUIZ_UI.graf = !QUIZ_UI.graf; QUIZ_UI.chave = ""; atualizarTudo(); }
 });
 
@@ -1393,14 +1630,38 @@ const ACHADOS = {
     { q: ["f5"], t: "Nunca tomou a vacina da gripe", tp: "vacina" }
   ]
 };
-const FIM_UI = { chave: "" };
+const FIM_UI = { chave: "", tela: "resumo" };
 function fimMostravel() { return EST && EST.aberta && conversaTerminou() && !EST.falando && !EST.quiz && !CENA.ocupada; }
 function desenharFim() {
   const el = $("fim");
-  if (!fimMostravel()) { if (!el.classList.contains("oculto")) { el.classList.add("oculto"); el.classList.remove("on"); FIM_UI.chave = ""; } return; }
-  const chave = EST.hist.length + "|" + EST.quizFeitos.length;
+  if (!fimMostravel()) { if (!el.classList.contains("oculto")) { el.classList.add("oculto"); el.classList.remove("on"); FIM_UI.chave = ""; FIM_UI.tela = "resumo"; } return; }
+  const chave = EST.hist.length + "|" + EST.quizFeitos.length + "|" + FIM_UI.tela + "|" + EST.miss;
   if (chave === FIM_UI.chave) return;
   FIM_UI.chave = chave;
+  if (FIM_UI.tela === "missoes" && EST.missRes) {
+    el.innerHTML = `<div class="fz"><span class="fz-selo">MISSÕES SECRETAS</span><h2>O que cada equipe procurava</h2>
+      <p class="ms-nota">Cada equipe conta em uma frase o que descobriu.</p>
+      <div class="ms-grade">${EST.times.map((n, t) => {
+        const r = EST.missRes[t];
+        return `<div class="ms-eq"><h3><span><span class="chip" style="background:${cor(t)}">${esc(n)}</span> ${esc(missaoDe(t).t)}</span><span>+${r.pontos}</span></h3>${r.itens.length
+          ? r.itens.map((i) => `<div class="${i.certa ? "ok" : "nao"}">${i.certa ? "✔" : "✘"} ${esc(Q[i.q].t)}</div>`).join("")
+          : `<div class="nao">Nenhuma resposta marcada pela maioria.</div>`}</div>`;
+      }).join("")}</div>
+      <div class="fz-rod"><button class="pl-bt" data-fim="resumo">← Voltar ao resumo</button><button class="pl-bt" data-fim="placar">🏆 Ver o placar</button></div></div>`;
+    el.classList.remove("oculto");
+    requestAnimationFrame(() => el.classList.add("on"));
+    return;
+  }
+  if (FIM_UI.tela === "placar") {
+    /* empates ficam na mesma posição */
+    const ordem = EST.times.map((n, t) => ({ n, t, p: EST.pontos[t] })).sort((a, b) => b.p - a.p);
+    el.innerHTML = `<div class="fz"><span class="fz-selo">PLACAR DAS EQUIPES</span><h2>${EST.miss === "revelada" ? "Quiz, cartões e missões" : "Quiz e cartões"}</h2>
+      <div class="pl-lista">${ordem.map((e) => `<div><span class="pos">${1 + ordem.filter((o) => o.p > e.p).length}º</span><span class="chip" style="background:${cor(e.t)}">${esc(e.n)}</span><span class="pts">${e.p} pontos</span></div>`).join("")}</div>
+      <div class="fz-rod"><button class="pl-bt" data-fim="resumo">← Voltar ao resumo</button><button class="pl-bt fechar" data-fim="fechar">✕ Fechar a sala</button></div></div>`;
+    el.classList.remove("oculto");
+    requestAnimationFrame(() => el.classList.add("on"));
+    return;
+  }
   const feito = (a) => a.q.some((id) => EST.feitas[id] != null);
   const lista = (arr) => { const v = arr.filter(feito); return v.length ? v.map((a) => `<li>${esc(a.t)}</li>`).join("") : `<li class="vazio">Nada sobre isso apareceu na conversa.</li>`; };
   const falta = [...ACHADOS.sen, ...ACHADOS.ale].filter((a) => !feito(a)).map((a) => a.tp).filter((t, i, arr) => arr.indexOf(t) === i);
@@ -1411,7 +1672,7 @@ function desenharFim() {
       <div class="fz-col ale"><h3>Sinais de alerta<small>Senilidade e riscos: não são “coisa da idade”</small></h3><ul>${lista(ACHADOS.ale)}</ul></div>
     </div>
     <div class="fz-falta"><b>Ficou sem perguntar:</b> ${falta.length ? falta.map((t) => `<span class="tp">${esc(t)}</span>`).join("") : "nada! A turma investigou todos os temas. 👏"}</div>
-    <div class="fz-rod"><span>💬 ${EST.hist.length} de ${total} perguntas feitas · 📝 ${EST.quizFeitos.length} de ${QUIZ.length} quizzes</span><span>Próxima etapa: exame físico, conduzido pelo professor</span></div></div>`;
+    <div class="fz-rod"><span>💬 ${EST.hist.length} de ${total} perguntas feitas · 📝 ${EST.quizFeitos.filter((id) => !QZ[id].cartao).length} de ${QUIZ.length} quizzes</span>${EST.miss === "andamento" || EST.miss === "revelada" ? `<button class="pl-bt" data-fim="missoes">🎯 ${EST.miss === "revelada" ? "Ver" : "Revelar"} as missões</button>` : `<button class="pl-bt" data-fim="placar">🏆 Ver o placar</button>`}<span>Próxima etapa: exame físico, conduzido pelo professor</span></div></div>`;
   el.classList.remove("oculto");
   requestAnimationFrame(() => el.classList.add("on"));
   const itens = [...el.querySelectorAll("li")];
@@ -1419,6 +1680,14 @@ function desenharFim() {
   itens.forEach((li, i) => setTimeout(() => { li.classList.add("vis"); if (!ao && i < 24) nota(660 + (i % 6) * 110, 0, 0.12, 0.08, "sine"); }, 700 + i * 260));
   if (!ao) SONS.abrir();
 }
+
+$("fim").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-fim]"); if (!b) return;
+  if (b.dataset.fim === "fechar") { confirmarFechar(); return; }
+  FIM_UI.tela = b.dataset.fim;
+  if (FIM_UI.tela === "missoes" && EST.miss === "andamento") acao("mrevelar", { fora: desconectados() });
+  desenharFim();
+});
 
 /* ---------- música do quiz e volumes (como no Uninogwarts: música 15%, efeitos 100%) ----------
    "Clinical Reasoning" toca baixinho, em laço, enquanto há quiz na tela; entra e sai com fade. */
@@ -1538,12 +1807,33 @@ const QUIZ_UI = { graf: false, chave: "", id: null };
 function desenharQuiz() {
   sonsDoQuiz();
   const el = $("quiz"), z = EST.quiz;
+  if (!z && EST.enc) {
+    const n = encContagem(), tot = n[0] + n[1], res = EST.enc.fase === "res", ch = "enc|" + EST.enc.fase + "|" + n.join(",");
+    if (ch === QUIZ_UI.chave) return;
+    QUIZ_UI.chave = ch;
+    mostrarQuiz(el, `<div class="qz-topo"><span class="qz-selo">ENCERRAMENTO</span><span class="qz-tema">A turma decide</span><span class="qz-cont">🗳️ ${tot} de ${totalAlunos()} ${tot === 1 ? "votou" : "votaram"}</span></div>
+      <p class="ct-achado">A equipe <b style="color:${cor(EST.enc.t)}">${esc(nomeEq(EST.enc.t))}</b> propõe encerrar a conversa.</p>
+      <div class="ct-opcoes"><div class="ct-op qz-cor0">🤝 Encerrar${res ? `<small>${n[0]} ${n[0] === 1 ? "voto" : "votos"}</small>` : ""}</div><div class="ct-op qz-cor1">💬 Continuar perguntando${res ? `<small>${n[1]} ${n[1] === 1 ? "voto" : "votos"}</small>` : ""}</div></div>
+      ${res ? `<p class="ct-intro" style="margin-top:22px">${n[0] > n[1] ? "A turma decidiu encerrar." : "A conversa continua."}</p>` : ""}
+      <div class="qz-rodape">${res ? `<span>Enter ou</span><button class="qz-bt verde" data-qz="eseguir">Continuar o atendimento ▶</button>` : `<span>Os alunos votam no celular.</span><button class="qz-bt" data-qz="eapurar">Encerrar a votação</button>`}</div>`);
+    return;
+  }
+  if (!z && anunciando()) {
+    const lidos = Object.keys(EST.entendeu).length, ch = "missao|" + lidos;
+    if (ch === QUIZ_UI.chave) return;
+    QUIZ_UI.chave = ch;
+    mostrarQuiz(el, `<div class="qz-topo"><span class="qz-selo">MISSÕES</span><span class="qz-tema">Missões secretas</span><span class="qz-cont">👀 ${lidos} de ${totalAlunos()} já leram</span></div>
+      <p class="ct-achado">🎯 Cada equipe recebeu uma missão secreta.</p><p class="ct-intro">Leiam no celular.</p>
+      <div class="qz-rodape"><span>Enter ou</span><button class="qz-bt verde" data-qz="missao">Continuar o atendimento ▶</button></div>`);
+    return;
+  }
   if (!z) { if (!el.classList.contains("oculto")) { el.classList.remove("on"); el.classList.add("oculto"); QUIZ_UI.chave = ""; } return; }
   if (QUIZ_UI.id !== z.id) { QUIZ_UI.id = z.id; QUIZ_UI.graf = false; }
   const n = quizContagem(), tot = n.reduce((a, b) => a + b, 0), dados = QZ[z.id];
   const chave = [z.id, z.fase, QUIZ_UI.graf, n.join(",")].join("|");
   if (chave === QUIZ_UI.chave) return;
   QUIZ_UI.chave = chave;
+  if (dados.cartao) { desenharCartao(el, z, dados, n, tot); return; }
   const num = QUIZ.indexOf(dados) + 1;
   const topo = `<div class="qz-topo"><span class="qz-selo">QUIZ ${num}</span><span class="qz-tema">${esc(dados.tema)}</span><span class="qz-cont">🗳️ ${tot} ${tot === 1 ? "resposta" : "respostas"}</span></div>`;
   let meio, rodape;
@@ -1560,12 +1850,46 @@ function desenharQuiz() {
   rodape = z.fase === "aberto"
     ? `<span>Os alunos respondem no celular.</span><button class="qz-bt" data-qz="fechar">Encerrar a votação</button>`
     : `<span>Enter ou</span><button class="qz-bt verde" data-qz="seguir">Continuar o atendimento ▶</button>`;
-  el.innerHTML = `<div class="qz">${topo}<p class="qz-enun">${esc(dados.en)}</p>${meio}<div class="qz-rodape">${rodape}</div></div>`;
+  mostrarQuiz(el, `${topo}<p class="qz-enun">${esc(dados.en)}</p>${meio}${z.fase === "gab" ? ganhoHTML() : ""}<div class="qz-rodape">${rodape}</div>`);
+}
+function mostrarQuiz(el, html) {
+  el.innerHTML = `<div class="qz">${html}</div>`;
   if (el.classList.contains("oculto")) { el.classList.remove("oculto"); requestAnimationFrame(() => el.classList.add("on")); }
 }
+/* quanto cada equipe ganhou nesta rodada, na ordem de chegada (sem classificação) */
+function ganhoHTML() { return `<div class="pl-ganho">${EST.times.map((n, t) => `<span class="chip" style="background:${cor(t)}">${esc(n)} +${EST.ganho[t]}</span>`).join("")}</div>`; }
+function desenharCartao(el, z, dados, n, tot) {
+  const topo = `<div class="qz-topo"><span class="qz-selo">CARTÃO</span><span class="qz-tema">Isso é esperado da idade?</span>${z.fase === "intro" ? "" : `<span class="qz-cont">🗳️ ${tot} de ${totalAlunos()} ${tot === 1 ? "votou" : "votaram"}</span>`}</div>`;
+  const pular = `<button class="qz-bt discreto" data-qz="pular">Pular cartão</button>`;
+  if (z.fase === "intro") {
+    mostrarQuiz(el, `${topo}<p class="ct-intro">De vez em quando, depois de uma resposta, <b>todas as equipes</b> vão decidir no celular:</p>
+      <div class="ct-opcoes"><div class="ct-op qz-cor0">${OPC[0].t}<small>senescência: o envelhecimento natural</small></div><div class="ct-op qz-cor2">${OPC[1].t}<small>senilidade: o envelhecimento com doença</small></div></div>
+      <div class="qz-rodape">${pular}<span>Enter ou</span><button class="qz-bt verde" data-qz="seguir">Ver o primeiro cartão ▶</button></div>`);
+    return;
+  }
+  let meio;
+  if (QUIZ_UI.graf) {
+    const max = Math.max(1, ...n);
+    meio = `<div class="qz-graf dois">${n.map((v, i) => `<div class="qz-col ${z.fase === "gab" && i === dados.c ? "certa" : ""}"><div class="num">${v}<small>${tot ? Math.round((100 * v) / tot) : 0}%</small></div><div class="barra qz-cor${OPC[i].cor}" style="height:${Math.round((230 * v) / max)}px"></div></div>`).join("")}</div>
+      <div class="qz-legs dois">${OPC.map((o) => `<span>${o.t}</span>`).join("")}</div>`;
+  } else if (z.fase === "aberto") {
+    meio = `<div class="ct-opcoes">${OPC.map((o) => `<div class="ct-op qz-cor${o.cor}">${o.t}<small>${o.s}</small></div>`).join("")}</div>`;
+  } else {
+    meio = `<div class="qz-certa"><span class="le qz-cor${OPC[dados.c].cor}">✔</span><span><span class="qz-rot">Resposta correta</span>${OPC[dados.c].t} (${OPC[dados.c].s})</span></div>
+      <div class="qz-just">${esc(dados.just)}</div>`;
+  }
+  const rodape = z.fase === "aberto"
+    ? `${pular}<span>Os alunos respondem no celular.</span><button class="qz-bt" data-qz="fechar">Encerrar a votação</button>`
+    : `<span>Enter ou</span><button class="qz-bt verde" data-qz="seguir">Continuar o atendimento ▶</button>`;
+  mostrarQuiz(el, `${topo}<p class="ct-achado">“${esc(dados.achado)}”</p>${meio}${z.fase === "gab" ? ganhoHTML() : ""}<div class="qz-rodape">${rodape}</div>`);
+}
 $("quiz").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-qz]"); if (!b || !EST || !EST.quiz) return;
-  if (b.dataset.qz === "fechar") acao("qfechar", {});
+  const b = e.target.closest("[data-qz]"); if (!b || !EST) return;
+  if (b.dataset.qz === "eapurar" || b.dataset.qz === "eseguir") { acao(b.dataset.qz, {}); return; }
+  if (b.dataset.qz === "missao") { acao("mcomecar", {}); return; }
+  if (!EST.quiz) return;
+  if (b.dataset.qz === "fechar") fecharVotacao();
+  else if (b.dataset.qz === "pular") acao("qpular", {});
   else if (b.dataset.qz === "seguir") acao("qseguir", {});
 });
 
@@ -1660,7 +1984,9 @@ document.addEventListener("keydown", (e) => {
   if (e.key !== "Enter" || $("proj").classList.contains("oculto")) return;
   if (!$("modal").classList.contains("oculto") || !$("abertura").classList.contains("oculto")) return;
   e.preventDefault();
-  if (EST && EST.quiz) { if (EST.quiz.fase === "gab") acao("qseguir", {}); return; }   /* Enter não encerra a votação, só continua depois do gabarito */
+  if (EST && EST.enc) { if (EST.enc.fase === "res") acao("eseguir", {}); return; }
+  if (EST && anunciando()) { acao("mcomecar", {}); return; }
+  if (EST && EST.quiz) { if (EST.quiz.fase !== "aberto") acao("qseguir", {}); return; }   /* Enter não encerra a votação, só continua depois do gabarito */
   if (CENA.avancar) avancarFala();
   else if ($("balaoQ").classList.contains("on") && EST && EST.pend && !EST.falando) ouvirPeloProfessor();   /* Enter também faz a paciente responder */
 });
@@ -2713,17 +3039,17 @@ function testeRapidoFim() {
   QUIZ.forEach((z) => { if (EST.feitas[z.gat] != null) EST.quizFeitos.push(z.id); });
   atualizarTudo();
 }
-/* atalho de teste (paciente-virtual.html#quiz): ensaio direto nos 10 quizzes, em sequência; depois segue o atendimento normal */
-function testeRapidoQuiz() {
+/* atalho de teste (paciente-virtual.html#quiz): ensaio direto em todos os quizzes, em sequência; depois segue o atendimento normal */
+function testeRapidoQuiz(lista) {
   iniciarEnsaio();
   acao("abrir", {});
-  EST.quizFila = QUIZ.map((z) => z.id);
+  EST.quizFila = (lista || QUIZ).map((z) => z.id);
   acao("fimResp", {});
 }
 (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, espera(1500)]) : Promise.resolve()).then(() => {});
 $("rxImg").src = RX_SRC;
 /* ganchos para teste automático */
-window.__T = { EST: () => EST, ONL, APP, CENA, acao, aplicar, Q, CATS, QUIZ, iniciarEnsaio, avancarFala };
+window.__T = { catsDisponiveis, catAtual, podeAntecipar, MISSOES, missaoDe, CARTOES, fecharVotacao, FIM_UI, EST: () => EST, ONL, APP, CENA, acao, aplicar, Q, CATS, QUIZ, iniciarEnsaio, avancarFala };
 </script>
 </body>
 </html>
