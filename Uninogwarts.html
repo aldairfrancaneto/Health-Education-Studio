@@ -699,6 +699,12 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 .mbtn.kb::before{content:"▶ "}
 #dz-txt{margin:10px 0 8px}#dz-txt b{display:block;font-family:var(--f-display);font-weight:400;font-size:10px;letter-spacing:.06em;color:#7a2e3e;margin:8px 0 3px}
 #dz-list .sg-row>span{flex:1 1 100%}
+/* (v4.59) ACELERAR/FREAR A VIA: the molecules of one niche, chosen in a list (full names) */
+#regl-txt{margin:10px 0 8px}#regl-txt b{display:block;font-family:var(--f-display);font-weight:400;font-size:10px;letter-spacing:.06em;color:#7a2e3e;margin:8px 0 3px}
+#regl-txt small{display:block;font-size:.85em;color:#7a522f;margin-top:4px}
+#regl-list .sg-row>span{flex:1 1 100%}
+#regl-ok.kb{outline:3px solid #2a1c16;outline-offset:2px}
+#regl-msg{flex:1 1 260px;font-family:var(--f-display);font-size:10px;line-height:1.7;color:#7a522f}#regl-msg.err{color:#b3261e}
 #dz-list .ctx{display:block;font-size:.8em;color:#7a522f}
 .sg-row button.m.on{background:#2a1c16;color:#f3ead2;border-color:#2a1c16}
 .sg-row button.cur{outline:2px solid #2d6fb5;outline-offset:1px}
@@ -725,11 +731,10 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 /* Fullscreen and volume buttons: icon-only, top-right corner of the page, same pattern as the other games.
    They never cover the game: fit() reserves a strip above it (#app.strip) when the side margins are too narrow. */
 #app.strip{padding-top:44px}
-#btnTelaCheia,#btnMusica,#btnPausa,#btnTroca,#btnInv{position:absolute;top:8px;z-index:60;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;font-size:15px;line-height:1;color:rgba(217,164,65,.8);background:transparent;border:1px solid rgba(217,164,65,.3);border-radius:6px;cursor:pointer;transition:color .15s ease,border-color .15s ease,background .15s ease}
+#btnTelaCheia,#btnMusica,#btnPausa,#btnInv{position:absolute;top:8px;z-index:60;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;font-size:15px;line-height:1;color:rgba(217,164,65,.8);background:transparent;border:1px solid rgba(217,164,65,.3);border-radius:6px;cursor:pointer;transition:color .15s ease,border-color .15s ease,background .15s ease}
 #btnTelaCheia{right:10px}
 #btnMusica{right:46px}
 #btnPausa{right:10px}
-#btnTroca{right:82px;font-size:16px}
 #btnInv{right:46px}#btnInv svg{width:16px;height:16px;shape-rendering:crispEdges}#btnInv.novo::after{content:'';position:absolute;right:3px;top:3px;width:7px;height:7px;border-radius:50%;background:#e8bf3f;box-shadow:0 0 0 1.5px #2a1a10}
 .hud .inv{display:none} /* (v4.37) the objects live in the inventory screen (the bag button), not along the bottom */
 #invTela{position:fixed;inset:0;z-index:2147480000;display:flex;align-items:center;justify-content:center;background:rgba(12,9,7,.62)}
@@ -746,9 +751,8 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 .inv-dica{color:#8f7f63;text-align:center;font-size:11px;margin:12px 0 0}
 /* (v3.56) fullscreen and volume only in the Options menu (it clicks these hidden buttons) */
 #btnTelaCheia,#btnMusica{display:none!important}
-#btnTroca.off{opacity:.35}
 #btnPausa svg{width:12px;height:12px;display:block}
-#btnInv:hover,#btnInv:focus-visible,#btnTroca:hover,#btnTroca:focus-visible,#btnTelaCheia:hover,#btnTelaCheia:focus-visible,#btnPausa:hover,#btnPausa:focus-visible,#btnPausa[aria-pressed="true"],#btnMusica:hover,#btnMusica:focus-visible,#btnMusica[aria-expanded="true"]{color:var(--accent);border-color:#a8862a;background:rgba(13,8,6,.6);outline:none}
+#btnInv:hover,#btnInv:focus-visible,#btnTelaCheia:hover,#btnTelaCheia:focus-visible,#btnPausa:hover,#btnPausa:focus-visible,#btnPausa[aria-pressed="true"],#btnMusica:hover,#btnMusica:focus-visible,#btnMusica[aria-expanded="true"]{color:var(--accent);border-color:#a8862a;background:rgba(13,8,6,.6);outline:none}
 #painelVolume{position:absolute;top:44px;right:10px;z-index:61;display:none;flex-direction:column;gap:11px;align-items:stretch;width:212px;padding:9px 11px 11px;box-sizing:border-box;background:rgba(22,16,13,.97);border:1px solid #a8862a;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.55)}
 #painelVolume.on{display:flex}
 #painelVolume .pv-bloco{display:flex;flex-direction:column;gap:6px}
@@ -1148,7 +1152,6 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 </div></div>
 <button id="btnTelaCheia" type="button" title="Tela cheia" aria-label="Entrar em tela cheia"><span class="btn-tc-ico" aria-hidden="true">&#9974;</span></button>
 <button id="btnPausa" type="button" title="Diário (pausa o jogo)" aria-label="Abrir o diário e pausar o jogo" aria-pressed="false" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="10" rx=".8" fill="currentColor"/><rect x="3" y="1" width="1" height="10" fill="#0d0806" opacity=".45"/><rect x="5" y="3" width="4" height="1" fill="#0d0806" opacity=".55"/><rect x="5" y="5" width="3" height="1" fill="#0d0806" opacity=".55"/><rect x="9" y="7" width="2" height="3" fill="currentColor"/></svg></button>
-<button id="btnTroca" type="button" title="Trocar de personagem" aria-label="Trocar de personagem" hidden>&#8644;</button>
 <button id="btnInv" type="button" title="Inventário (I)" aria-label="Abrir o inventário" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="4" y="1" width="4" height="1" fill="currentColor"/><rect x="3" y="2" width="1" height="2" fill="currentColor"/><rect x="8" y="2" width="1" height="2" fill="currentColor"/><rect x="2" y="4" width="8" height="7" fill="currentColor"/><rect x="3" y="6" width="6" height="1" fill="#2a1a10"/><rect x="5" y="6" width="2" height="2" fill="#2a1a10"/></svg></button>
 <div id="invTela" hidden role="dialog" aria-label="Inventário"><div class="inv-painel"><p class="inv-tit">INVENTÁRIO</p><div class="inv-grade" id="invGrade"></div><p class="inv-dica">I ou ESC para fechar</p></div></div>
 <button id="btnMusica" type="button" title="Volume da música e dos efeitos" aria-label="Volume da música e dos efeitos" aria-haspopup="true" aria-expanded="false">&#128266;</button>
@@ -1292,7 +1295,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
   <p class="tc-info" id="tcInfo"></p>
   <div class="tc-btns">
     <button class="tn-btn on" id="btnContinuar" type="button">▶ Continuar de onde parei</button>
-    <button class="tn-btn alt" id="btnContDupla" type="button">🌐 Continuar em dupla online</button>
+    <button class="tn-btn alt" id="btnContDupla" type="button" hidden>🌐 Continuar em dupla online</button>
     <button class="tn-btn alt" id="btnNovoJogo" type="button">Reiniciar com novo personagem</button>
   </div>
   <p class="tc-aviso">Reiniciar apaga o jogo salvo neste navegador.</p>
@@ -1506,6 +1509,23 @@ body:not(.kb) .caca-grid div.cur{outline:none}
       <div class="sh-foot">
         <span id="dz-msg" aria-live="polite"></span>
         <span class="sh-btns"><button class="mbtn" id="dz-close" type="button">SAIR</button><button class="mbtn primary" id="dz-ok" type="button">LANÇAR A GLICOSE</button></span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="regl" hidden role="dialog" aria-label="Moléculas do sítio alostérico">
+  <div class="modal-bar">
+    <span class="mt">SIMULADOR · SÍTIO ALOSTÉRICO</span>
+    <span class="mh"><span data-gp="<span class=&quot;gpb d&quot;><i>✚</i></span> escolher"><kbd>W</kbd><kbd>S</kbd><kbd>A</kbd><kbd>D</kbd> escolher</span><span data-gp="<span class=&quot;gpb a&quot;>A</span> marcar ou desmarcar"><kbd>ENTER</kbd> marcar ou desmarcar</span><span data-gp="<span class=&quot;gpb x&quot;>X</span> pronto"><kbd>ESC</kbd> pronto</span></span>
+  </div>
+  <div class="quiz-body" id="regl-body">
+    <div class="sheet sg-sheet">
+      <div class="sh-head"><span id="regl-head"></span><span id="regl-aluno"></span></div>
+      <div id="regl-txt"></div>
+      <div id="regl-list"></div>
+      <div class="sh-foot">
+        <span id="regl-msg" aria-live="polite"></span>
+        <span class="sh-btns"><button class="mbtn primary" id="regl-ok" type="button">PRONTO</button></span>
       </div>
     </div>
   </div>
@@ -1910,7 +1930,7 @@ function reset(){
   inspected=new Set();provas={};if(typeof caca!=='undefined')caca=null; // provas: answered exam sheets, {reaction:{sel,ok}}
   player={x:44,y:118,dir:'right',moving:false,anim:0};
   if(typeof SCENES!=='undefined'&&SCENES.terreo){scene='terreo';objects=SCENES.terreo;fade=null;banner=null;}
-  dialog=null;if($('laudo-mini'))$('laudo-mini').hidden=true;labOpen=false;startTime=0;rideSt=null;simPage='main';dz=null;if($('dz'))$('dz').hidden=true;if($('emp'))$('emp').hidden=true;emp=null;endTime=0;gameMin=0;
+  dialog=null;if($('laudo-mini'))$('laudo-mini').hidden=true;labOpen=false;startTime=0;rideSt=null;simPage='main';dz=null;if($('dz'))$('dz').hidden=true;if($('regl'))$('regl').hidden=true;try{regl=null;}catch(_){}if($('emp'))$('emp').hidden=true;emp=null;endTime=0;gameMin=0;
   ['jaleco','cracha','folhas','caderno','adesivo','trofeu','bolsas','enigma','convite','distintivo','chapeu','ligafolhas','chave'].forEach(k=>$('slot-'+k).classList.remove('got'));$('folhas-cnt').textContent='';$('ligafolhas-cnt').textContent='';
   if(typeof pedro!=='undefined')resetPedro();
   if(typeof jan!=='undefined')janReset();
@@ -4949,10 +4969,10 @@ add({id:'vidrarias',name:'Armário de vidrarias',cx:146,top:20,base:66,solid:{x:
 add({id:'lavaolhos',name:'Chuveiro de emergência',cx:345,top:14,base:66,solid:{x:336,y:62,w:28,h:4},zone:{x:330,y:62,w:40,h:24},
   draw:()=>{g.save();g.translate(-72,-146);drawEyewash();g.restore();},
   act:()=>say([{t:'Chuveiro e lava-olhos de emergência.'},{t:'Em caso de respingo de reagente, lave por pelo menos 15 minutos.'}])});
-add({id:'quadroLab',name:'Quadro branco',wall:true,cx:207,top:14,zone:{x:178,y:64,w:60,h:22},
-  draw:()=>{r(178,14,58,36,'#9aa2a9');r(180,16,54,32,'#f4f6f4');pxText('AULA PRÁTICA',207,19,'#1f4a33','center');
-    r(184,28,46,1,'#b9c2c8');pxText('FERMENTAÇÃO',207,31,'#2d6fb5','center');r(186,40,12,1,'#d0352b');r(202,40,20,1,'#2d6fb5');r(180,48,54,2,'#7b8186');},
-  act:()=>say([{who:'QUADRO',t:'AULA PRÁTICA: FERMENTAÇÃO. Glicose → 2 piruvato → 2 etanol + 2 CO2.'},{who:'QUADRO',t:'Sem oxigênio, a levedura regenera o NAD+ produzindo etanol.'}])});
+// (v4.56) the board shows Caio's crossroads (the same one as in "A encruzilhada"), with Seu Apagador sitting on the
+// frame; before the quest is accepted (and after it), a press on the board is a chat with him, not the exercise
+add({id:'quadroLab',name:'Quadro branco',wall:true,cx:208,top:12,zone:{x:172,y:64,w:72,h:22},
+  draw:()=>drawQuadroLab(),act:()=>apagadorConversa()});
 // steel side table in the free corner left of the door: Camila's word search (optional review activity)
 function drawCacaTable(){
   const x=54,w=52;
@@ -5948,7 +5968,7 @@ function giveItem(k){
 const START_MIN=7*60+30,CLASS_MIN=7*60+50,WARN_MIN=11*60,END_MIN=11*60+30,PASS=7;
 const DELIVER_MIN=9*60+30; // the professors spend the morning answering questions: they only take the sheets from 9h30 on
 const canDeliver=()=>(!!flags&&!flags.diaAntigo)||(gameMinutes()>=DELIVER_MIN&&diaMin(4)); // (the four days: v3.00, any time, a few sheets at a time; an old save: from 9h30)
-const SECONDS_PER_GAME_MINUTE=10; // outside the sheets: 07h30 -> 7h50 takes 3 min 20 s, a whole day (07h30 -> 18h00) about 1 h 45 min (it was 15 s before the four days)
+const SECONDS_PER_GAME_MINUTE=20; // (v4.64) outside the sheets: 07h30 -> 7h50 takes 6 min 40 s, a whole day (07h30 -> 18h00) about 3 h 30 min (it was 10 s; 15 s before the four days)
 const SECONDS_PER_READING_MINUTE=60; // reading and thinking over an unanswered sheet (the 10 sheets or the bonus): real time, 1 minute = 60 s
 // advances the clock (called every frame; it stands still in the pause menu, before the start and after the end)
 function tickClock(dt){
@@ -6078,7 +6098,7 @@ function simAsk(next,pass){
       {who:'PROFA. ROSA',t:'Que iniciativa bonita! Estudar além do que pedimos é coisa de quem vai longe. Parabéns, '+nome1()+'!',run:()=>setMood('heloisa','happy',4)},
       {who:'PROF. NETO',t:'Fazer as 10 reações uma a uma, sem pular nenhuma, é o melhor treino para a prova. Continue assim.'},next])},
     {t:'Não, não cheguei a usar',fn:()=>say([
-      {who:'PROF. NETO',t:'Não? Pois vale a pena: fica no laboratório, no térreo. Escolha "Percorrer a via" e responda a pergunta de cada reação.'},next])}]};
+      {who:'PROF. NETO',t:'Não? Pois vale a pena: fica no laboratório, no térreo. Escolha "Percorrer a via": na fase 1, responda a pergunta de cada reação; na fase 2, puxe a glicose pela via.'},next])}]};
 }
 function grade(){
   const blank=QUIZ_N-answered(),a=[1,2,3,4,5].filter(n=>provas[n]&&provas[n].ok).length,b=sheetsRight()-a,base=a+b,bon=provas.b;
@@ -6097,7 +6117,7 @@ function grade(){
     bon?{who:'PROF. NETO',t:'Questão bônus: '+(!bon.ok?'errada, não valeu o ponto extra.':base>=QUIZ_N?'certa, mas você já tinha a nota máxima.':base>=PASS?'certa! Você nem precisava, mas o ponto extra entra na nota.':'certa! O ponto extra entra na sua nota.')}
        :{who:'PROFA. ROSA',t:'Sem a questão bônus, ficamos só com as '+QUIZ_N+' folhas.'},
     {who:'PROF. NETO',t:'Sua nota na lição: '+total+' de '+QUIZ_N+'. '+(pass?'Muito bem! Você está '+gen('pronto','pronta')+' para a prova de amanhã.':'Eram necessários '+PASS+' acertos. Revise a glicólise com calma antes da prova.')},
-    flags.viaOk?simAsk(duv,pass):duv
+    viaCompleta()?simAsk(duv,pass):duv
   ]);
 }
 /* ---------- commented correction ----------
@@ -6615,10 +6635,10 @@ function sideNeeds(o){
   }
   if(o.id==='malvar')return flags.alost===6&&(!!flags.dzDone||!flags.diaAntigo)&&!flags.fundador; // the revelation: only in his room, after the Liga challenge
   if(o.id==='bruno')return flags.alost===6&&(!flags.dzOn||(!!flags.dzDone&&!flags.dzReward));
-  if(o.id==='simulador')return (!!flags.dzOn&&!flags.dzDone)||(!!flags.viaTip&&!flags.viaOk);
+  if(o.id==='simulador')return (!!flags.dzOn&&!flags.dzDone)||(!!flags.viaTip&&!viaCompleta())||(!!flags.regTip&&!regCompleta());
   if(sideMarker(o))return true; // next step of Tiago's notebook
   if(o.id==='mesaCaca')return !!flags.cacaDica&&!flags.caca;
-  if(viaEntrega()&&o.id==='aldair')return true; // (v4.10) the pathway is always told to Prof. Neto
+  if((viaEntrega()||regOferta()||regEntrega())&&o.id==='aldair')return true; // (v4.10) the pathway is always told to Prof. Neto; (v4.63) the regulation too: offer and telling
   if(o.id==='tiago')return !flags.tiagoQ&&diaMin(2); // he still has a request (also after a "not now")
   if(o.id==='camila')return (!flags.cacaTold&&(!!flags.saiu101||!!flags.cacaDica))||(!!flags.caca&&!flags.cacaThanks);
   if(o.id==='gabriel')return !flags.duelWin&&(!!flags.duelOn||(diaMin(3)&&flags.tiagoQ===6)); // (v4.35) only after Tiago's notebook
@@ -6634,12 +6654,13 @@ function sideNeeds(o){
    arc (they come one after the other, so the end of the arc says it all). The other missions only count for the 100%.
    The "!": gold, a new mission of the story; blue, a new side quest; green, anything already under way. */
 const storyDone=()=>!!flags&&!!flags.graded&&!!flags.pass&&(flags.td||0)>=7&&obrigOk(); // (the four days: Tiago, the bags, the pathway and the duel too)
-const storyKey=k=>/^(alost|dz|fundador|recado|td|nome)/.test(k)||(!!flags&&!flags.diaAntigo&&/^(tiago|bolsa|via|duel|dia)/.test(k)); // the diary lines of the story (the four days: the four missions and the day's notes too)
+const storyKey=k=>/^(alost|dz|fundador|recado|td|nome)/.test(k)||(!!flags&&!flags.diaAntigo&&/^(tiago|bolsa|via|reg|duel|dia)/.test(k)); // the diary lines of the story (the four days: the four missions and the day's notes too)
 const MARK={nova:'#d9a441',extra:'#5fb4f0',vai:'#5fc46a'};
 function markKind(o){
   const main=needsMarker(o);
   if(!main&&!sideNeeds(o))return null;
   if((o.id==='marina'&&!flags.marina)||(o.id==='bruno'&&flags.alost===6&&!flags.dzOn))return 'nova';
+  if(o.id==='aldair'&&regOferta()&&!viaEntrega())return 'nova'; // (v4.63) a new mandatory task: the gold "!"
   if(!flags.diaAntigo&&((o.id==='tiago'&&!flags.tiagoQ&&diaMin(2))||(o.id==='kido'&&!(flags.bolsaQ||0)&&kikoPronto()&&diaMin(2))||(o.id==='gabriel'&&!flags.duelOn&&diaMin(3)&&flags.tiagoQ===6&&!sideMarker(o)&&tdNeeds(o)!==true)))return 'nova'; // (the four days: story now; v2.99: only when the mark is really that offer, not another quest's step on the same person)
   if(miniOferta(o))return 'extra';
   if(miniAlvo(miniAluno(o)||o.id))return 'vai';
@@ -6649,7 +6670,9 @@ function markKind(o){
     ||(o.id==='malvar'&&!!flags.malvarQ&&!flags.lgG&&diaMin(3)&&!(flags.alost===6&&(flags.dzDone||!flags.diaAntigo)&&!flags.fundador)))return 'extra';
   return 'vai';
 }
-const viaEntrega=()=>!!flags.viaTip&&!!flags.viaOk&&!flags.viaEnt; // the pathway ridden: tell whoever gave the tip
+const viaEntrega=()=>!!flags.viaTip&&viaCompleta()&&!flags.viaEnt;
+const regOferta=()=>!!flags&&!flags.diaAntigo&&!!flags.viaEnt&&!flags.regTip; // (v4.63) Prof. Neto has the next task: "Regular a via"
+const regEntrega=()=>!!flags.regTip&&regCompleta()&&!flags.regEnt; // the pathway ridden: tell whoever gave the tip
 const TIAGO_STEP=['',
   'pergunte ao Gabriel (3º ano), no 2º andar',
   'fale com a Dona Lúcia, a bibliotecária, no 2º andar',
@@ -6664,8 +6687,11 @@ const tiagoSub=()=>flags.tiagoS==null?2:flags.tiagoS;
 function sideActive(){ // accepted and not finished yet: {k: key (a new key = a new note in the diary), t: text}
   const L=[],q=flags.tiagoQ||0,add_=(k,t)=>L.push({k,t});
   if(q>=1&&q<=5)add_('tiago'+q+(q===2?'_'+tiagoSub():''),'Caderno do Tiago: '+(q===2?TIAGO_SUB[tiagoSub()]:TIAGO_STEP[q]));
-  if(flags.viaTip&&!flags.viaOk)add_('via','Simulador do laboratório (térreo): escolha "Percorrer a via" e complete as 10 reações');
+  if(flags.viaTip&&!viaCompleta())add_('via','Simulador do laboratório (térreo): escolha "Percorrer a via" e complete as fases 1 e 2'+(flags.viaOk?' (falta a fase 2)':''));
   if(flags.cacaDica&&!flags.caca)add_('caca','Caça-palavras na mesinha do laboratório ('+cacaCount()+' de '+CACA_WORDS.length+')');
+  if(flags.regTip&&!regCompleta())add_('reg','Simulador do laboratório (térreo): escolha "Regular a via" e complete as fases 1 e 2 (acelerar e frear a via)'+(flags.regOk&&flags.regOk.acel?' (falta a fase 2)':flags.regOk&&flags.regOk.frear?' (falta a fase 1)':''));
+  if(regOferta())add_('regOf','Conte ao Prof. Neto, '+netoOnde()+', que você percorreu a via: ele tem mais uma tarefa para você');
+  if(regEntrega())add_('regEnt','Simulador do laboratório: conte ao Prof. Neto, '+netoOnde()+', que você acelerou e freou a via');
   if(viaEntrega())add_('viaEnt','Simulador do laboratório: conte '+'ao Prof. Neto, '+netoOnde()+', que você percorreu a via inteira');
   if(flags.caca&&!flags.cacaThanks)add_('camila','Conte à Camila, no 1º andar, que achou todas as palavras');
   const a=flags.alost;
@@ -6712,7 +6738,8 @@ function sideActive(){ // accepted and not finished yet: {k: key (a new key = a 
 function sideDone(){ // finished side quests, greyed out at the end of the diary
   const L=[];
   if(flags.tiagoQ===6)L.push({k:'tiago',t:'Caderno do Tiago devolvido: o Tiago agora é seu '+gen('amigo','amiga')});
-  if(flags.viaTip&&flags.viaOk&&flags.viaEnt)L.push({k:'via',t:'Simulador do laboratório: via da glicólise percorrida (pedido do Prof. Neto)'});
+  if(flags.regTip&&regCompleta()&&flags.regEnt)L.push({k:'reg',t:'Simulador do laboratório: via acelerada e freada (pedido do Prof. Neto)'});
+  if(flags.viaTip&&viaCompleta()&&flags.viaEnt)L.push({k:'via',t:'Simulador do laboratório: via da glicólise percorrida (pedido do Prof. Neto)'});
   if(flags.caca&&flags.cacaThanks)L.push({k:'caca',t:'Caça-palavras completo: '+CACA_WORDS.length+' de '+CACA_WORDS.length+' palavras (e a Camila ficou sabendo)'});
   if(flags.alost===6)L.push({k:'alost',t:'A sala que não está lá: convite da Liga de Metabolismo recebido'});
   if(flags.fundador)L.push({k:'fundador',t:'O fundador da Liga: o "Prof. E. M." é o Prof. Edmundo Malvar, de Poções'});
@@ -6862,7 +6889,8 @@ const SCORE_RULES=[
   {k:'aprov',pts:50,t:'Atividade aprovada',ok:()=>flags.graded&&flags.pass},
   {k:'caca',pts:40,side:1,ok:()=>flags.caca&&flags.cacaThanks},
   {k:'tiago',pts:40,side:1,ok:()=>flags.tiagoQ===6},
-  {k:'via',pts:40,side:1,ok:()=>flags.viaTip&&flags.viaOk&&flags.viaEnt},
+  {k:'via',pts:40,side:1,ok:()=>flags.viaTip&&viaCompleta()&&flags.viaEnt},
+  {k:'reg',pts:40,side:1,ok:()=>!!flags.regTip&&regCompleta()&&!!flags.regEnt}, // (v4.63)
   {k:'alost',pts:60,side:1,ok:()=>flags.alost===6},
   {k:'liga',pts:50,side:1,ok:()=>flags.dzReward},
   {k:'fundador',pts:40,side:1,ok:()=>!!flags.fundador},
@@ -8240,14 +8268,22 @@ function drawRide(t){
 var rideSt=null,simPage='main',dz=null;
 const ENZ_NAME={hk:'HEXOCINASE',gk:'GLICOCINASE',pfk:'FOSFOFRUTOCINASE-1',pk:'PIRUVATO-CINASE'};
 const ENZ_TXT={hk:'hexocinase',gk:'glicocinase',pfk:'fosfofrutocinase-1',pk:'piruvato-cinase'};
-const MOL_CHIP={ATP:'ATP',AMP:'AMP',CITRATO:'CITRATO',G6P:'GLICOSE-\n6-FOSFATO',F26BP:'FRUTOSE-\n2,6-BISFOSFATO',F16BP:'FRUTOSE-\n1,6-BISFOSFATO',ALANINA:'ALANINA',FOSFATO:'FOSFATO',GKRP:'PROTEÍNA\nREGULADORA'};
-const MOL_TXT={ATP:'ATP',AMP:'AMP',CITRATO:'citrato',G6P:'glicose-6-fosfato',F26BP:'frutose-2,6-bisfosfato',F16BP:'frutose-1,6-bisfosfato',ALANINA:'alanina',FOSFATO:'fosfato'};
-const MOL_BTN={ATP:'ATP',AMP:'AMP',CITRATO:'CITRATO',G6P:'GLICOSE-6-FOSFATO',F26BP:'FRUTOSE-2,6-BISFOSFATO',F16BP:'FRUTOSE-1,6-BISFOSFATO',ALANINA:'ALANINA'};
+const MOL_CHIP={ATP:'ATP',ADP:'ADP',AMP:'AMP',CITRATO:'CITRATO',G6P:'GLICOSE-\n6-FOSFATO',F26BP:'FRUTOSE-\n2,6-BISFOSFATO',F16BP:'FRUTOSE-\n1,6-BISFOSFATO',ACCOA:'ACETIL-\nCOENZIMA A',AGCL:'ÁCIDOS GRAXOS\nDE CADEIA\nLONGA',ALANINA:'ALANINA',FOSFATO:'FOSFATO',GKRP:'PROTEÍNA\nREGULADORA'};
+const MOL_TXT={ATP:'ATP',ADP:'ADP',AMP:'AMP',CITRATO:'citrato',G6P:'glicose-6-fosfato',F26BP:'frutose-2,6-bisfosfato',F16BP:'frutose-1,6-bisfosfato',ACCOA:'acetil-coenzima A',AGCL:'ácidos graxos de cadeia longa',ALANINA:'alanina',FOSFATO:'fosfato'};
+const MOL_PL={AGCL:1}; // (v4.59) plural names: the verbs agree ("inibem", "não regulam")
+const molV=(m,sg,pl)=>MOL_PL[m]?pl:sg;
+const molCap=m=>MOL_TXT[m].charAt(0).toUpperCase()+MOL_TXT[m].slice(1);
+const MOL_BTN={ATP:'ATP',ADP:'ADP',AMP:'AMP',CITRATO:'CITRATO',G6P:'GLICOSE-6-FOSFATO',F26BP:'FRUTOSE-2,6-BISFOSFATO',F16BP:'FRUTOSE-1,6-BISFOSFATO',ACCOA:'ACETIL-COENZIMA A',AGCL:'ÁCIDOS GRAXOS DE CADEIA LONGA',ALANINA:'ALANINA'};
 const pct=o=>Math.round(o*100);
 const rideFlux=()=>Math.min(rideSt.tun[1].open,rideSt.tun[3].open,rideSt.tun[10].open);
 /* the first scenario: the whole pathway with broken rail, no regulation. The 4 cell states (allosteric
    regulation) are open from the start too; only the Liga challenge waits for Bruno (flags.dzOn). */
 const VIA_SC={nome:'PERCORRER A VIA'};
+function regCompleta(){return !!(flags&&flags.regOk&&flags.regOk.acel&&flags.regOk.frear);} // (v4.63) "Regular a via": accelerate (phase 1) and brake (phase 2)
+function regAberto(){return !!(flags&&(flags.regTip||flags.diaAntigo||(flags.regOk&&(flags.regOk.acel||flags.regOk.frear))));} // opens only after Prof. Neto gives it
+function regFaseAberta(sc){ // (v4.65) phase 2 (brake) opens only after phase 1 (accelerate)
+  return regAberto()&&(sc.k!=='frear'||!!flags.diaAntigo||!!(flags.regOk&&(flags.regOk.acel||flags.regOk.frear)));}
+function viaCompleta(){return !!(flags&&flags.viaOk&&flags.via2Ok);} // (v4.62) "Percorrer a via" counts only with phases 1 and 2
 const viaFeitas=()=>{let k=0;for(let n=1;n<=10;n++)if(flags.glicOk&&flags.glicOk[n])k++;return k;};
 function startVia(){
   if(flags.viaOk){flags.glicOk={};flags.glicVistos={};} // replaying: the rail breaks again
@@ -8346,10 +8382,11 @@ function rideTick(){
     if(player.x>=G_.x0-6&&player.x<=G_.x1+2)k=n;}
   if(k&&k!==rideSt.inT)rideSt.toast={t:rideSt.tun[k].note,until:performance.now()/1000+7};
   rideSt.inT=k;
+  if(rideSt.mode==='desafio')regTick(now); // (v4.58) a wrong fitting: the car falls, as in ACELERAR/FREAR A VIA
 }
 function tunCol(o){return o>1.05?'#5aa865':o>=.9?'#f2c94c':'#ef6a5c';}
-const NICHE_TXT={F26BP:'FRUTOSE-2,6-\nBISFOSFATO',F16BP:'FRUTOSE-1,6-\nBISFOSFATO'}; // narrower chips: they must fit the niche
-const ENZ_SHORT={hk:'HEXOCINASE',gk:'GLICOCINASE',pfk:'PFK-1',pk:'PIRUVATO-CINASE'};
+const NICHE_TXT={F26BP:'FRUTOSE-2,6-\nBISFOSFATO',F16BP:'FRUTOSE-1,6-\nBISFOSFATO',AGCL:'ÁCIDOS GRAXOS\nDE CADEIA LONGA'}; // narrower chips: they must fit the niche
+const ENZ_SHORT={hk:'HEXOCINASE',gk:'GLICOCINASE',pfk:'FOSFOFRUTOCINASE-1',pk:'PIRUVATO-CINASE'}; // (v4.59) no abbreviation
 // top edge of the massif at column x (u: 0..1 across it): a rounded dome with steep cliffs at both portals
 function mtnTop(u,x){const d=Math.min(1,Math.abs(2*u-1)),s_=Math.pow(1-Math.pow(d,2.4),1/2.4);return Math.round(179-115*s_+Math.sin(x*.7)*1.2+Math.sin(x*1.9+1)*.8);}
 const MTN={};
@@ -8434,7 +8471,7 @@ function drawTunnels(front){
       return {m:m[0],L,c:hide||m[1]==='n'?'#2b4a6f':m[1]==='+'?'#3f8a4c':m[1]==='-'?'#a12a22':'#4a5055',w:Math.max(...L.map(pxW))+4,h:L.length*6+1};});
     const nw=Math.max(30,...chips.map(c_=>c_.w))+6,nh=chips.length?chips.reduce((a_,c_)=>a_+c_.h+1,0)+5:11,nx=cx-Math.round(nw/2),ny=93;
     const glow=since>=0&&since<1.4&&Math.floor(since*8)%2===0;
-    const rg=rideSt.mode==='reg',sel=rg&&rideSt.fase==='monta'&&rideSt.en===n,bad=rg&&!!rideSt.crash&&rideSt.bad===n; // (v3.07)
+    const rg=rideSt.mode==='reg',sel=rg&&rideSt.fase==='monta'&&rideSt.en===n,bad=(rg||rideSt.mode==='desafio')&&!!rideSt.crash&&rideSt.bad===n; // (v3.07) (v4.58: the Liga too)
     if(sel){const c=Math.floor(t*3)%2?'#f2c94c':'#fff27a';r(nx-3,ny-3,nw+6,nh+6,c);r(nx-2,ny-2,nw+4,nh+4,'#1d1612');}
     r(nx-1,ny-1,nw+2,nh+2,bad&&Math.floor(t*8)%2?'#ef6a5c':glow?'#fff27a':'#1d1612');r(nx,ny,nw,nh,'#0b0806');r(nx,ny,nw,1,'#2c3236');r(nx,ny,1,nh,'#2c3236');
     let cy=ny+3;
@@ -8464,7 +8501,7 @@ function drawRideHud(){
     const L=pxWrap(ts.t.toUpperCase(),W-24).slice(0,3),w=Math.max(...L.map(pxW))+10,x=camX+Math.round((W-w)/2),y=rideSt.mode==='reg'||rideSt.mode==='emp'?26:180;
     r(x,y,w,L.length*8+3,'#0b0806');r(x,y,w,1,'#f2c94c');L.forEach((l,i)=>pxText(l,x+5,y+3+i*8,'#efe3c8'));
   }
-  const s2=rideSt.mode==='reg'&&rideSt.fase==='monta'?(padOn?'✚ ESCOLHER E TROCAR A ENZIMA · A ENCAIXAR · X SAIR':'← → FICHA · ↑ ↓ ENZIMA · ENTER ENCAIXAR OU TIRAR · ESC SAIR')
+  const s2=rideSt.mode==='reg'&&rideSt.fase==='monta'?(padOn?'✚ ESCOLHER A ENZIMA · A ESCOLHER AS MOLÉCULAS · X SAIR':'← → ENZIMA · ENTER ESCOLHER AS MOLÉCULAS · ESC SAIR')
     :rideSt.mode==='desafio'||rideSt.mode==='reg'?(padOn?'A GLICOSE CORRE SOZINHA · X DESISTIR':'A GLICOSE CORRE SOZINHA · ESC DESISTIR')
     :(padOn?'← → MOVER · X SAIR':'← → MOVER · ESC SAIR');
   pxText(s2,camX+W/2,215,'#efe3c8','center');
@@ -8475,9 +8512,9 @@ function rideEnd(){
   if(rideSt&&rideSt.mode==='reg')return regResult(); // (v3.07)
   if(rideSt&&rideSt.mode==='emp')return empResult(); // (v3.13)
   if(rideSt&&rideSt.mode==='trilho'){const first=!flags.viaOk;flags.viaOk=true;updatePauseExtra();
-    return say([{who:'SIMULADOR',t:'Via completa! A glicose virou 2 piruvatos: a fase preparatória gastou 2 ATP e a de pagamento formou 4 ATP e 2 NADH. Saldo: 2 ATP e 2 NADH.'}]
-      .concat(first?[{who:'SIMULADOR',t:'Agora, aprenda a acelerar e a frear a via: as reações 1, 3 e 10 viram túneis.'}]:[]),
-      ()=>{simPage='estado';simSel=first?2:0;goScene('salaSim',192,182,'up','SIMULADOR');});}
+    return say([{who:'SIMULADOR',t:'Fase 1 completa! A glicose virou 2 piruvatos: a fase preparatória gastou 2 ATP e a de pagamento formou 4 ATP e 2 NADH. Saldo: 2 ATP e 2 NADH.'}]
+      .concat(first?[{who:'SIMULADOR',t:flags.via2Ok?'As fases 1 e 2 estão completas!'+(regAberto()?'':' Conte ao Prof. Neto: ele tem mais uma tarefa para você.'):'Fase 2 liberada! Agora, puxe a glicose pela via, reação por reação.'}]:[]),
+      ()=>{simPage='estado';simSel=first?(flags.via2Ok?(regAberto()?2:0):1):0;goScene('salaSim',192,182,'up','SIMULADOR');});}
 }
 /* the simulator room is a screen, not a place to walk: no avatar, just a menu.
    Arrows / W-A-S-D / d-pad move the selection, ENTER (A) confirms, ESC (X) leaves or goes back; mouse and touch work too. */
@@ -8500,12 +8537,15 @@ function simSelect(){
   const it=simItems()[simSel];if(!it)return;sfx.blip();
   if(it.id==='iniciar'){simPage='estado';simSel=0;}
   else if(it.id==='via')startVia();
-  else if(it.id==='emp')startEmp(); // (v3.16) free: phase 1 or phase 2 first, as the player likes
-  else if(it.id==='reg')startReg(it.sc);
-  else if(it.id==='desafio')openDz();
+  else if(it.id==='emp'){if(flags.viaOk)startEmp(); // (v4.62) phase 2 opens only after phase 1
+    else{sfx.bump();say([{who:'SIMULADOR',t:'A fase 2 está bloqueada. Complete primeiro a fase 1: responda à pergunta de cada uma das 10 reações.'}]);}}
+  else if(it.id==='reg'){if(regFaseAberta(it.sc))startReg(it.sc); // (v4.63) only after Prof. Neto gives the task; (v4.65) phase 2 after phase 1
+    else if(regAberto()){sfx.bump();say([{who:'SIMULADOR',t:'A fase 2 está bloqueada. Complete primeiro a fase 1: acelere a via.'}]);}
+    else{sfx.bump();say([{who:'SIMULADOR',t:viaCompleta()?'"Regular a via" está bloqueado. Fale com o Prof. Neto: é ele quem libera esta atividade.':'"Regular a via" está bloqueado. Complete primeiro o "Percorrer a via", fases 1 e 2, e depois fale com o Prof. Neto.'}]);}}
+  else if(it.id==='desafio')startLiga((flags.dzFase||1)-1); // (v4.60) on the track, like ACELERAR A VIA
   else simExit();
 }
-function simBack(){keys.clear();if(rideSt&&rideSt.mode==='desafio'){simPage='main';simSel=1;}else{simPage='estado';simSel=rideSt&&rideSt.mode==='reg'?2+REG_SC.indexOf(rideSt.sc):rideSt&&rideSt.mode==='emp'?1:0;}goScene('salaSim',192,182,'up','SIMULADOR');}
+function simBack(){keys.clear();if(rideSt&&(rideSt.mode==='desafio'||rideSt.liga!=null)){simPage='main';simSel=1;}else{simPage='estado';simSel=rideSt&&rideSt.mode==='reg'?2+REG_SC.indexOf(rideSt.sc):rideSt&&rideSt.mode==='emp'?1:0;}goScene('salaSim',192,182,'up','SIMULADOR');}
 function simHit(e){ // screen position -> menu item (or -1)
   const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W,y=(e.clientY-b.top)/b.height*H;
   return simItems().findIndex(it=>x>=it.rc.x&&x<=it.rc.x+it.rc.w&&y>=it.rc.y&&y<=it.rc.y+it.rc.h);
@@ -8529,21 +8569,23 @@ function drawSimMenu(t){
         pxText('PERCORRER A VIA',cx,rc.y+5,'#f2c94c','center');
         ['FASE 1: RESPONDA AOS','CARTAZES'].forEach((l,i)=>pxText(l,cx,rc.y+14+i*8,'#efe3c8','center'));
         const k=viaFeitas();
-        pxText(flags.viaOk?'VIA COMPLETA':k?'REAÇÕES: '+k+' DE 10':'COMECE POR AQUI',cx,rc.y+32,flags.viaOk?'#5aa865':'#f2c94c','center');
+        pxText(flags.viaOk?'CONCLUÍDA':k?'REAÇÕES: '+k+' DE 10':'COMECE POR AQUI',cx,rc.y+32,flags.viaOk?'#5aa865':'#f2c94c','center');
         return;}
-      if(it.id==='emp'){const ok=true; // (v3.13; v3.16: always open)
+      if(it.id==='emp'){const ok=!!flags.viaOk; // (v3.13; v4.62: locked until phase 1 is complete)
         r(rc.x,rc.y,rc.w,rc.h,'#1d1612');r(rc.x+1,rc.y+1,rc.w-2,rc.h-2,ok?'#1f4a33':'#3a3a3a');r(rc.x+1,rc.y+1,rc.w-2,1,ok?'#5aa865':'#5d646a');
         pxText('PERCORRER A VIA',cx,rc.y+5,ok?'#f2c94c':'#9aa2a9','center');
         ['FASE 2: PUXE A','GLICOSE'].forEach((l,i)=>pxText(l,cx,rc.y+14+i*8,ok?'#efe3c8':'#9aa2a9','center'));
-        pxText(flags.via2Ok?'CONCLUÍDA':'NOVA!',cx,rc.y+32,!ok?'#9aa2a9':flags.via2Ok?'#5aa865':'#f2c94c','center');
+        if(!ok){r(cx-3,rc.y+27,7,5,'#9aa2a9');r(cx-2,rc.y+24,5,4,'#9aa2a9');r(cx-1,rc.y+25,3,3,'#3a3a3a');} // a padlock
+        if(ok)pxText(flags.via2Ok?'CONCLUÍDA':'NOVA!',cx,rc.y+32,!ok?'#9aa2a9':flags.via2Ok?'#5aa865':'#f2c94c','center');
         return;}
-      if(it.id!=='reg')return;const sc=it.sc,ac=sc.k==='acel';
+      if(it.id!=='reg')return;const sc=it.sc,ac=sc.k==='acel',ab=regFaseAberta(sc); // (v4.63) gray with a padlock until Prof. Neto gives it; (v4.65) phase 2 until phase 1
       r(rc.x,rc.y,rc.w,rc.h,'#1d1612');
-      r(rc.x+1,rc.y+1,rc.w-2,rc.h-2,ac?'#2b4a6f':'#5a2230');r(rc.x+1,rc.y+1,rc.w-2,1,ac?'#5b8dba':'#a12a22');
-      pxText(sc.nome,cx,rc.y+6,'#f2c94c','center');
-      pxText(sc.q,cx,rc.y+17,'#efe3c8','center');
+      r(rc.x+1,rc.y+1,rc.w-2,rc.h-2,!ab?'#3a3a3a':ac?'#2b4a6f':'#5a2230');r(rc.x+1,rc.y+1,rc.w-2,1,!ab?'#5d646a':ac?'#5b8dba':'#a12a22');
+      pxText((ac?'FASE 1 · ':'FASE 2 · ')+sc.nome,cx,rc.y+6,ab?'#f2c94c':'#9aa2a9','center');
+      pxText(sc.q,cx,rc.y+17,ab?'#efe3c8':'#9aa2a9','center');
       const ok=!!(flags.regOk&&flags.regOk[sc.k]);
-      pxText(ok?'CONCLUÍDO':'AINDA NÃO CONCLUÍDO',cx,rc.y+30,ok?'#5aa865':'#9aa2a9','center');});
+      if(!ab){r(cx-3,rc.y+31,7,5,'#9aa2a9');r(cx-2,rc.y+28,5,4,'#9aa2a9');r(cx-1,rc.y+29,3,3,'#3a3a3a');}
+      else pxText(ok?'CONCLUÍDO':'AINDA NÃO CONCLUÍDO',cx,rc.y+30,ok?'#5aa865':'#9aa2a9','center');});
     pxText(padOn?'✚ ESCOLHER · A COMEÇAR · X VOLTAR':'SETAS ESCOLHER · ENTER COMEÇAR · ESC VOLTAR',x+w/2,y+h-8,'#2a1a10','center');
   }else{
     const x=112,y=76,w=160,h=72;simWindow(x,y,w,h,'SIMULADOR DE GLICÓLISE');
@@ -8568,32 +8610,51 @@ function drawSimMenu(t){
    Three phases. The player places up to two molecules on the allosteric site of each control enzyme, then the
    glucose runs alone through the pathway. flags.dzOn accepted, flags.dzFase next phase (1-3), flags.dzDone all
    three won, flags.dzReward badge received from Bruno. */
-const DZ_MOLS=['ATP','AMP','CITRATO','G6P','F26BP','F16BP','ALANINA'];
-const DZ_EFF={hk:{G6P:-.6},gk:{},pfk:{ATP:-.35,CITRATO:-.35,AMP:.5,F26BP:.85},pk:{F16BP:.5,ATP:-.35,ALANINA:-.35}};
+/* (v4.59) THE regulators of reactions 1, 3 and 10, from the course text: the only source for ACELERAR/FREAR A VIA
+   and for the Liga challenge (who binds where, in which direction, why). Ribulose-5-phosphate is left out on purpose
+   (it activates PFK-1 only indirectly). Glucokinase has no allosteric regulator. */
+const REG_TAB={
+  hk:{ativ:{},inib:{G6P:'a glicose-6-fosfato inibe as hexocinases I, II e III (tecidos periféricos e músculo) quando o produto se acumula'}},
+  gk:{ativ:{},inib:{}},
+  pfk:{ativ:{AMP:'o AMP sinaliza baixo estado energético da célula e desinibe a enzima',
+             ADP:'o ADP sinaliza baixo estado energético da célula e desinibe a enzima',
+             F26BP:'a frutose-2,6-bisfosfato é o ativador mais potente: aumenta a afinidade pela frutose-6-fosfato e reduz a inibição pelo ATP e pelo citrato'},
+       inib:{ATP:'o ATP sinaliza alta carga energética e reduz a afinidade da enzima pelo substrato',
+             CITRATO:'o citrato sinaliza abundância de precursores e potencializa a inibição pelo ATP'}},
+  pk:{ativ:{F16BP:'a frutose-1,6-bisfosfato ativa por proação: liga o aumento da atividade da fosfofrutocinase-1 à ativação da piruvato-cinase'},
+      inib:{ATP:'o ATP sinaliza suficiência energética',
+            ACCOA:'a acetil-coenzima A sinaliza combustível abundante para o ciclo do ácido cítrico',
+            AGCL:'os ácidos graxos de cadeia longa sinalizam combustível alternativo disponível',
+            ALANINA:'a alanina, feita do piruvato numa única transaminação, sinaliza blocos construtores de sobra'}}};
+const GK_NOTA='A glicocinase não é inibida pela glicose-6-fosfato: ela é regulada pelo sequestro no núcleo pela proteína reguladora da glicocinase, promovido pela frutose-6-fosfato e revertido por glicose alta.';
+const REG_FORCA={G6P:-.6,F26BP:.85}; // the strength of each chip in the tunnels (activators +.5, inhibitors -.35 otherwise)
+const DZ_MOLS=['ATP','ADP','AMP','CITRATO','G6P','F26BP','F16BP','ACCOA','AGCL','ALANINA'];
+const DZ_EFF={};for(const k in REG_TAB){DZ_EFF[k]={};for(const m in REG_TAB[k].ativ)DZ_EFF[k][m]=REG_FORCA[m]||.5;for(const m in REG_TAB[k].inib)DZ_EFF[k][m]=REG_FORCA[m]||-.35;}
+const regPorque=(key,m)=>REG_TAB[key].ativ[m]||REG_TAB[key].inib[m]||''; // the reason a molecule regulates that enzyme
 const DZ_FASES=[
   {tit:'OS 400 METROS',e1:'hk',base:{1:1,3:.5,10:.5},fixo:{},tray:DZ_MOLS,meta:'min',alvo:.9,metaHud:'FLUXO MÍNIMO 90%',
    txt:'Um atleta acaba de largar nos 400 metros rasos. O músculo precisa de ATP rápido.',
-   mt:'Deixe o fluxo da via em pelo menos 90%: as três enzimas precisam terminar ativas.',
+   mt:'Acelere a via: em cada enzima de controle, encaixe só o que faz sentido no músculo em pleno sprint.',
    ctx:{1:'Músculo: a reação 1 é feita pela hexocinase.',3:'',10:''},
    dica:'No sprint, o ATP do músculo cai e o AMP sobe. E a reação 3 manda um aviso para a reação 10.',
-   ok:'No sprint, o AMP alto ativa a fosfofrutocinase-1, e a frutose-1,6-bisfosfato formada na reação 3 ativa a piruvato-cinase por antecipação.'},
-  {tit:'DEPOIS DO ALMOÇO',e1:'gk',base:{1:1,3:.5,10:.5},fixo:{3:[['ATP','-']]},tray:DZ_MOLS.filter(m=>m!=='AMP'),meta:'min',alvo:.9,metaHud:'FLUXO MÍNIMO 90%',
+   ok:'No sprint, o AMP e o ADP altos sinalizam baixo estado energético e ativam a fosfofrutocinase-1; a frutose-1,6-bisfosfato formada na reação 3 ativa a piruvato-cinase por proação.'},
+  {tit:'DEPOIS DO ALMOÇO',e1:'gk',base:{1:1,3:.5,10:.5},fixo:{3:[['ATP','-']]},tray:DZ_MOLS.filter(m=>m!=='AMP'&&m!=='ADP'),meta:'min',alvo:.9,metaHud:'FLUXO MÍNIMO 90%',
    txt:'Uma hora depois do almoço. A insulina está alta e o fígado tem energia de sobra: o ATP alto já está inibindo a fosfofrutocinase-1.',
-   mt:'Mesmo assim, leve o fluxo da via a pelo menos 90%. Depois da refeição o AMP está baixo, então não há ficha de AMP.',
+   mt:'Mesmo assim, acelere a via. Depois da refeição, o AMP e o ADP estão baixos: não há fichas deles.',
    ctx:{1:'Fígado: a reação 1 é feita pela glicocinase.',3:'Já na célula: ATP alto (inibe).',10:''},
-   dica:'Qual molécula aumenta com a insulina e é o ativador mais potente da fosfofrutocinase-1? Ela vence a inibição pelo ATP.',
-   ok:'A frutose-2,6-bisfosfato, que sobe com a insulina, ativa a fosfofrutocinase-1 mesmo com ATP alto. Assim o fígado transforma o excesso de glicose em reserva.'},
+   dica:'Qual é o ativador mais potente da fosfofrutocinase-1? Ele reduz a inibição causada pelo ATP.',
+   ok:'A frutose-2,6-bisfosfato é o ativador mais potente da fosfofrutocinase-1: aumenta a afinidade pela frutose-6-fosfato e reduz a inibição pelo ATP. A via anda mesmo com ATP alto.'},
   {tit:'PROTEJA O CÉREBRO',e1:'gk',base:{1:.45,3:.5,10:.5},fixo:{},tray:DZ_MOLS,meta:'max',alvo:.3,metaHud:'REAÇÕES 3 E 10 NO MÁXIMO 30%',
    txt:'Jejum da noite inteira. O glucagon está alto, e o cérebro depende da glicose que o fígado manda para o sangue. Aqui, a glicólise do fígado precisa andar devagar.',
-   mt:'Freie a via: a fosfofrutocinase-1 e a piruvato-cinase precisam terminar em no máximo 30%.',
-   ctx:{1:'Glicocinase presa no núcleo pela sua proteína reguladora (não é regulação alostérica).',3:'',10:''},
-   dica:'Em jejum quase não há frutose-2,6-bisfosfato. Pense em qual molécula sinaliza energia sobrando para a fosfofrutocinase-1, e em qual aminoácido inibe a piruvato-cinase do fígado.',
-   ok:'ATP e citrato inibem a fosfofrutocinase-1; ATP e alanina inibem a piruvato-cinase hepática. No fígado real, o glucagon ainda fosforila a piruvato-cinase (regulação covalente). Com a glicólise freada, a glicose vai para o sangue e chega ao cérebro.'}];
+   mt:'Freie a via: a fosfofrutocinase-1 e a piruvato-cinase precisam ser inibidas.',
+   ctx:{1:'Glicocinase presa no núcleo pela proteína reguladora da glicocinase (não é regulação alostérica).',3:'',10:''},
+   dica:'Pense nas moléculas que sinalizam energia e precursores de sobra para a fosfofrutocinase-1, e nas que sinalizam combustível abundante para a piruvato-cinase.',
+   ok:'ATP e citrato inibem a fosfofrutocinase-1; ATP, acetil-coenzima A, ácidos graxos de cadeia longa e alanina inibem a piruvato-cinase. Com a glicólise freada, a glicose vai para o sangue e chega ao cérebro.'}];
 const dzEl=$('dz');
 function dzRows(F){return [[1,F.e1],[3,'pfk'],[10,'pk']];}
 function openDz(){
   const f=Math.max(1,Math.min(3,flags.dzFase||1))-1;
-  dz={f,pick:{1:[],3:[],10:[]},row:0,col:0,msg:'',err:false};
+  dz={f,pick:dzPrev&&dzPrev.f===f?JSON.parse(JSON.stringify(dzPrev.pick)):{1:[],3:[],10:[]},row:0,col:0,msg:'',err:false}; // (v4.58) the chips of the last try stay
   $('dz-aluno').textContent=gen('ALUNO: ','ALUNA: ')+(jogHist()||'—');
   keys.clear();state='dz';dzEl.hidden=false;renderDz();fitDz();tone(523,.08,'square',.04);
 }
@@ -8667,28 +8728,34 @@ function dzCompute(F,pick){
     for(const [m,sg_] of (F.fixo[n]||[])){o+=DZ_EFF[key][m]||0;mols.push([m,sg_,1]);}
     for(const m of pick[n]){const e=DZ_EFF[key][m]||0;o+=e;mols.push([m,e>0?'+':e<0?'-':'x']);}
     o=Math.max(.15,Math.min(1.8,o));
-    const parts=mols.map(m=>MOL_TXT[m[0]]+(m[1]==='+'?' ativa':m[1]==='-'?' inibe':' não se liga a esta enzima'));
+    const parts=mols.map(m=>MOL_TXT[m[0]]+(m[1]==='+'?molV(m[0],' ativa',' ativam'):m[1]==='-'?molV(m[0],' inibe',' inibem'):molV(m[0],' não se liga',' não se ligam')+' a esta enzima'));
     T[n]={key,name:ENZ_NAME[key],open:o,mols,
       note:ENZ_NAME[key].charAt(0)+ENZ_TXT[key].slice(1)+': '+(parts.length?parts.join('; ')+'.':'nada no sítio alostérico.')+(F.ctx[n]&&n===1?' '+F.ctx[n]:'')};
   }
   return T;
 }
+// (v4.58) the wrong fittings of a phase: a molecule that does not bind that enzyme, or works against the goal
+function dzErrados(F,T){const E=[];
+  for(const [n] of dzRows(F))for(const m of T[n].mols){if(m[2])continue;
+    if(m[1]==='x'||(F.meta==='min'&&m[1]==='-')||(F.meta==='max'&&(n===1||m[1]==='+')))E.push([n,m]);}
+  return E;}
+let dzPrev=null; // (v4.58) the last try ({f, pick}): "Tentar de novo" (and the next visit to the bench) keeps the chips
 function dzLaunch(){
   const F=DZ_FASES[dz.f],f=dz.f,T=dzCompute(F,dz.pick);
+  dzPrev={f,pick:JSON.parse(JSON.stringify(dz.pick))};
+  const er=dzErrados(F,T),bad=er.length?er[0][0]:0; // the first tunnel with a wrong fitting: the car falls there
   dzEl.hidden=true;dz=null;state='play';keys.clear();
-  rideSt={mode:'desafio',fase:f,tun:T,inT:0,toast:null};glicPosters(false);
+  rideSt={mode:'desafio',fase:f,tun:T,inT:0,toast:null,bad,fase2:'corre'};glicPosters(false);
   rideDone=false;goScene('simGlic',24,RIDE_Y,'right','DESAFIO · FASE '+(f+1));
 }
 function dzResult(){
   const R=rideSt,F=DZ_FASES[R.fase],T=R.tun,o=n=>T[n].open,flux=pct(rideFlux());
   // (v4.14) any wrong fitting loses the phase, even next to a right one: a molecule that works against the goal or does not bind that enzyme
-  const errados=[];
-  for(const [n] of dzRows(F))for(const m of T[n].mols){if(m[2])continue;
-    if(m[1]==='x'||(F.meta==='min'&&m[1]==='-')||(F.meta==='max'&&(n===1||m[1]==='+')))errados.push([n,m]);}
+  const errados=dzErrados(F,T);
   const ok=!errados.length&&(F.meta==='min'?Math.min(o(1),o(3),o(10))>=F.alvo:(o(3)<=F.alvo&&o(10)<=F.alvo));
   const L=[{who:'SIMULADOR',t:'Fim da corrida. Fluxo da via: '+flux+'%.'}];
   const tries=flags.dzTries||(flags.dzTries=[0,0,0]);
-  if(ok){
+  if(ok){dzPrev=null;
     L.push({who:'SIMULADOR',t:'Meta cumprida! '+F.ok});
     if(R.fase<2){flags.dzFase=R.fase+2;if(!flags.dzDone)L.push({who:'SIMULADOR',t:'Fase '+(R.fase+2)+' liberada.'});}
     else{flags.dzFase=1;if(!flags.dzDone){flags.dzDone=true;L.push({who:'SIMULADOR',t:'Você venceu as três fases do Desafio da Liga! Vá contar ao Bruno.'});}}
@@ -8697,11 +8764,11 @@ function dzResult(){
     tries[R.fase]++;
     const P=[];
     for(const [n] of dzRows(F)){const t=T[n],en=ENZ_TXT[t.key];
-      for(const m of t.mols)if(m[1]==='x')P.push(MOL_TXT[m[0]].charAt(0).toUpperCase()+MOL_TXT[m[0]].slice(1)+' não regula a '+en+'.');
-      if(F.meta==='min'&&t.open<F.alvo){const inh=t.mols.filter(m=>m[1]==='-').map(m=>MOL_TXT[m[0]]);
-        P.push('A '+en+' ficou em '+pct(t.open)+'%'+(inh.length?': '+inh.join(' e ')+(inh.length>1?' inibem':' inibe')+' esta enzima.':', sem nenhum ativador.'));}
-      if(F.meta==='max'&&n!==1&&t.open>F.alvo){const act=t.mols.filter(m=>m[1]==='+').map(m=>MOL_TXT[m[0]]);
-        P.push('A '+en+' ainda está em '+pct(t.open)+'%'+(act.length?': '+act.join(' e ')+(act.length>1?' ativam':' ativa')+' esta enzima, o contrário do que o fígado precisa agora.':': falta um inibidor.'));}
+      for(const m of t.mols)if(m[1]==='x')P.push(t.key==='gk'&&m[0]==='G6P'?GK_NOTA:molCap(m[0])+molV(m[0],' não regula',' não regulam')+' a '+en+'.'); // (v4.59) the glucokinase note
+      if(F.meta==='min'&&t.open<F.alvo){const inh=t.mols.filter(m=>m[1]==='-');
+        P.push('A '+en+' ficou em '+pct(t.open)+'%'+(inh.length?': '+inh.map(m=>MOL_TXT[m[0]]).join(' e ')+(inh.length>1||MOL_PL[inh[0][0]]?' inibem':' inibe')+' esta enzima.':', sem nenhum ativador.'));}
+      if(F.meta==='max'&&n!==1&&t.open>F.alvo){const act=t.mols.filter(m=>m[1]==='+');
+        P.push('A '+en+' ainda está em '+pct(t.open)+'%'+(act.length?': '+act.map(m=>MOL_TXT[m[0]]).join(' e ')+(act.length>1||MOL_PL[act[0][0]]?' ativam':' ativa')+' esta enzima, o contrário do que o fígado precisa agora.':': falta um inibidor.'));}
     }
     if(errados.length){const E=errados.map(([n,m])=>MOL_TXT[m[0]]+' na '+ENZ_TXT[T[n].key]);
       P.length=0;P.push('Encaixe errado: '+E.join('; ')+'. '+(F.meta==='min'?'Para acelerar a via, só valem os ativadores.':'Para frear a via, só valem os inibidores das reações 3 e 10.'));}
@@ -8719,15 +8786,14 @@ function dzResult(){
    hexokinase when accelerating). A wrong niche: the car loses control inside that enzyme's bore and falls off the
    track; the friend makes fun of the driving, and the player tries again (no explanation) or leaves. */
 const REG_SC=[
-  {k:'acel',nome:'ACELERAR A VIA',q:'COMO ACELERAMOS ESTA VIA?',certo:{1:[],3:['AMP','F26BP'],10:['F16BP']},
-   ok:['Via acelerada! A glicose chegou ao piruvato a toda a velocidade.',
-     'O AMP e a frutose-2,6-bisfosfato ativam a fosfofrutocinase-1; a frutose-1,6-bisfosfato ativa a piruvato-cinase.',
-     'A hexocinase não tem ativador alostérico: ela fica livre quando a glicose-6-fosfato é consumida.']},
-  {k:'frear',nome:'FREAR A VIA',q:'COMO FREAMOS ESTA VIA?',certo:{1:['G6P'],3:['ATP','CITRATO'],10:['ATP','ALANINA']},
-   ok:['Via freada! A glicose atravessou devagar as três enzimas de controle.',
-     'A glicose-6-fosfato inibe a hexocinase; o ATP e o citrato inibem a fosfofrutocinase-1.',
-     'O ATP e a alanina inibem a piruvato-cinase.']}];
+  {k:'acel',nome:'ACELERAR A VIA',q:'COMO ACELERAMOS ESTA VIA?',dir:'ativ',ok:'Via acelerada! A glicose chegou ao piruvato a toda a velocidade.'},
+  {k:'frear',nome:'FREAR A VIA',q:'COMO FREAMOS ESTA VIA?',dir:'inib',ok:'Via freada! A glicose atravessou devagar as três enzimas de controle.'}];
+// (v4.59) a niche is right when every chip in it regulates that enzyme in the asked direction and, if the enzyme has
+// such a regulator, at least one is there (the hexokinase has no activator: empty is right when accelerating)
+const regNichoOk=(sc,n,P)=>{const V=Object.keys(REG_TAB[rgK(n)][sc.dir]);return P.every(m=>V.includes(m))&&(V.length?P.length>0:!P.length);};
 const REG_EN=[1,3,10],REG_KEY={1:'hk',3:'pfk',10:'pk'};
+const rgK=n=>n===1&&rideSt&&rideSt.e1?rideSt.e1:REG_KEY[n]; // (v4.60) the Liga: glucokinase in phases 2 and 3
+const rgTray=()=>rideSt&&rideSt.tray||DZ_MOLS; // (v4.60) the Liga's phase 2 has no AMP nor ADP
 const regOn=()=>scene==='simGlic'&&!!rideSt&&rideSt.mode==='reg';
 const regMonta=()=>regOn()&&rideSt.fase==='monta'&&state==='play';
 // the friend's jokes about the driving, one pair for each personality (never in the online duo)
@@ -8740,14 +8806,26 @@ const REG_PIADA={
   p:['Espere só até a escola inteira saber dessa barbeiragem!','Que pilotagem linda! Vou contar para todo mundo, com detalhes.']};
 function regTun(){ // the tunnels from the niches: basal 100%, each molecule adds its effect
   const T={};
-  for(const n of REG_EN){const key=REG_KEY[n];let o=1;
-    const mols=rideSt.pick[n].map(m=>{const e=DZ_EFF[key][m]||0;o+=e;return [m,e>0?'+':e<0?'-':'n'];});
+  for(const n of REG_EN){const key=rgK(n);let o=rideSt.base?rideSt.base[n]:1;
+    const fx=(rideSt.fixo&&rideSt.fixo[n]||[]).map(([m])=>{o+=DZ_EFF[key][m]||0;return [m,'n',1];}); // (v4.60) the Liga: a molecule already in the cell
+    const mols=fx.concat(rideSt.pick[n].map(m=>{const e=DZ_EFF[key][m]||0;o+=e;return [m,e>0?'+':e<0?'-':'n'];}));
     T[n]={key,name:ENZ_NAME[key],open:Math.max(.15,Math.min(1.8,o)),mols,note:''};}
   return T;
 }
 function regSync(n){ // a niche changed: its bore moves from where it is to the new size (the massif shakes)
   const now=performance.now()/1000,v=tunVis(n),from=tunShown(n,now);
   rideSt.tun=regTun();v.from=from;v.t0=now-TUN_GLOW;
+}
+/* (v4.60) the Liga challenge with the same mechanics as ACELERAR/FREAR A VIA: the chips are fitted on the track
+   (enzyme bar + list), LARGAR, a wrong niche throws the car off the track; a niche is right by the same rule
+   (regNichoOk). The phase gives the scenario, the enzyme of reaction 1, the tray and the molecules already there. */
+function startLiga(f){
+  f=Math.max(0,Math.min(2,f|0));const F=DZ_FASES[f];
+  const sc={k:'liga',nome:'DESAFIO DA LIGA',q:'FASE '+(f+1)+': '+F.tit,dir:F.meta==='min'?'ativ':'inib',ok:'Meta cumprida! '+F.ok};
+  rideSt={mode:'reg',sc,liga:f,e1:F.e1,tray:F.tray,base:F.base,fixo:F.fixo,fase:'monta',pick:{1:[],3:[],10:[]},en:1,ti:0,tun:null,inT:0,toast:null,cam:null};
+  rideSt.tun=regTun();glicPosters(false);flags.regTut=true;
+  say([{who:'SIMULADOR',t:'Desafio da Liga, fase '+(f+1)+' de 3: '+F.tit.toLowerCase()+'. '+F.txt},{who:'SIMULADOR',t:F.mt}],
+    ()=>{rideDone=false;goScene('simGlic',24,RIDE_Y,'right','DESAFIO · FASE '+(f+1));});
 }
 function startReg(sc){
   rideSt={mode:'reg',sc,fase:'monta',pick:{1:[],3:[],10:[]},en:1,ti:0,tun:null,inT:0,toast:null,cam:null};
@@ -8756,31 +8834,24 @@ function startReg(sc){
   const go=()=>{rideDone=false;goScene('simGlic',24,RIDE_Y,'right',sc.nome);};
   if(!first)return go();
   say([{who:'SIMULADOR',t:'As reações 1, 3 e 10 são os pontos de controle da via. Cada montanha é uma dessas enzimas.'},
-    {who:'SIMULADOR',t:'Escolha uma ficha na bandeja e encaixe-a no nicho da enzima. Cada nicho aceita até 2 fichas.'},
+    {who:'SIMULADOR',t:'Escolha uma enzima na barra de baixo e aperte ENTER: abre a lista de moléculas. Cada nicho aceita até 2.'},
     {who:'SIMULADOR',t:'O túnel muda na hora: maior, a enzima foi ativada; menor, foi inibida.'},
     {who:'SIMULADOR',t:'Depois, aperte LARGAR. Se algum encaixe estiver errado, o carrinho sai da pista!'}],go);
 }
-function regTray(){ // the tray at the bottom of the screen (screen coordinates): the 7 chips and LARGAR
+function regTray(){ // (v4.59) the bar at the bottom (screen coordinates): the three enzymes and LARGAR
   if(rideSt.trayRc)return rideSt.trayRc;
-  const L=DZ_MOLS.map(m=>{const t_=(NICHE_TXT[m]||MOL_CHIP[m]).split('\n');return {m,L:t_,w:Math.max(...t_.map(pxW))+6,h:t_.length*6+4};});
-  L.push({m:'LARGAR',L:['LARGAR'],w:pxW('LARGAR')+12,h:16});
-  const gap=5,tot=L.reduce((a_,c_)=>a_+c_.w,0)+gap*(L.length-1);let x=Math.round((W-tot)/2);
-  for(const c_ of L){c_.x=x;c_.y=206-c_.h;x+=c_.w+gap;}
+  const L=REG_EN.map(n=>{const nm=ENZ_NAME[rgK(n)];return {m:'EN',n,L:[nm],w:Math.max(pxW(nm),pxW('NICHO: 0 DE 2'))+10,h:17};});
+  L.push({m:'LARGAR',L:['LARGAR'],w:pxW('LARGAR')+14,h:17});
+  const gap=6,tot=L.reduce((a_,c_)=>a_+c_.w,0)+gap*(L.length-1);let x=Math.round((W-tot)/2);
+  for(const c_ of L){c_.x=x;c_.y=205-c_.h;x+=c_.w+gap;}
   return rideSt.trayRc=L;
 }
-function regEn(d){const R=rideSt,i=REG_EN.indexOf(R.en);R.en=REG_EN[(i+d+3)%3];sfx.blip();}
-function regToggle(n,m){
-  const R=rideSt,P=R.pick[n],i=P.indexOf(m);
-  if(i>=0){P.splice(i,1);sfx.blip();}
-  else if(P.length>=2){R.toast={t:'Cada nicho aceita no máximo 2 fichas.',until:performance.now()/1000+3};sfx.bump();return;}
-  else{P.push(m);tone(660,.05,'square',.04);}
-  regSync(n);
-}
-function regUse(i){const c_=regTray()[i];if(!c_)return;if(c_.m==='LARGAR')return regLargar();regToggle(rideSt.en,c_.m);}
+function regEn(d){const R=rideSt,i=REG_EN.indexOf(R.en);R.en=REG_EN[(i+d+3)%3];R.ti=REG_EN.indexOf(R.en);sfx.blip();}
+function regUse(i){const c_=regTray()[i];if(!c_)return;if(c_.m==='LARGAR')return regLargar();rideSt.en=c_.n;reglAbre(c_.n);}
 function regKey(c,rep){
   const R=rideSt,n=regTray().length;
-  if(c==='KeyA'||c==='ArrowLeft'){R.ti=(R.ti+n-1)%n;sfx.blip();}
-  else if(c==='KeyD'||c==='ArrowRight'){R.ti=(R.ti+1)%n;sfx.blip();}
+  if(c==='KeyA'||c==='ArrowLeft'){R.ti=(R.ti+n-1)%n;if(R.ti<3)R.en=REG_EN[R.ti];sfx.blip();}
+  else if(c==='KeyD'||c==='ArrowRight'){R.ti=(R.ti+1)%n;if(R.ti<3)R.en=REG_EN[R.ti];sfx.blip();}
   else if(c==='KeyW'||c==='ArrowUp')regEn(-1);
   else if(c==='KeyS'||c==='ArrowDown')regEn(1);
   else if(!rep)regUse(R.ti);
@@ -8791,13 +8862,67 @@ function regClick(e){
   const L=regTray(),i=L.findIndex(c_=>x>=c_.x-2&&x<=c_.x+c_.w+2&&y>=c_.y-2&&y<=c_.y+c_.h+2);
   if(i>=0){R.ti=i;return regUse(i);}
   const wx=x+camX;
-  for(const n of REG_EN){
-    for(const c_ of (R.nRc&&R.nRc[n])||[])if(wx>=c_.x&&wx<=c_.x+c_.w&&y>=c_.y&&y<=c_.y+c_.h){R.en=n;return regToggle(n,c_.m);}
-    const G_=tunGeo(n,1);if(wx>=G_.x0-4&&wx<=G_.x1+4&&y>=56&&y<=184){if(R.en!==n){R.en=n;sfx.blip();}return;}}
+  for(const n of REG_EN){ // the niche or the mountain: the first tap chooses the enzyme, the next one opens its list
+    const G_=tunGeo(n,1),inN=(R.nRc&&R.nRc[n]||[]).some(c_=>wx>=c_.x&&wx<=c_.x+c_.w&&y>=c_.y&&y<=c_.y+c_.h);
+    if(inN||(wx>=G_.x0-4&&wx<=G_.x1+4&&y>=56&&y<=184)){if(R.en!==n){R.en=n;R.ti=REG_EN.indexOf(n);sfx.blip();}else reglAbre(n);return;}}
 }
+/* (v4.59) the list of one niche: the 10 molecules by their full names, up to 2 marked; PRONTO (or ESC) closes it and
+   the tunnel moves to its new size */
+const reglEl=$('regl');let regl=null;
+function reglAbre(n){
+  const R=rideSt;if(!R||R.fase!=='monta')return;
+  regl={n,P:[...R.pick[n]],cur:0,msg:'',err:false};
+  $('regl-aluno').textContent=gen('ALUNO: ','ALUNA: ')+(jogHist()||'—');
+  keys.clear();state='regl';reglEl.hidden=false;reglRender();reglFit();tone(523,.08,'square',.04);
+}
+function reglRender(){
+  const R=rideSt,n=regl.n,key=rgK(n);
+  $('regl-head').textContent=R.sc.nome+' · REAÇÃO '+n+': '+ENZ_NAME[key];
+  const tx=$('regl-txt');tx.textContent='';
+  const h=document.createElement('b');h.textContent='SÍTIO ALOSTÉRICO DA '+ENZ_NAME[key];tx.appendChild(h);
+  const p=document.createElement('span');p.textContent=R.sc.dir==='ativ'?'Para acelerar a via, escolha até 2 moléculas para o sítio alostérico desta enzima. Se nenhuma servir, deixe o sítio vazio.':'Para frear a via, escolha até 2 moléculas para o sítio alostérico desta enzima. Se nenhuma servir, deixe o sítio vazio.';tx.appendChild(p);
+  if(R.liga!=null){const F=DZ_FASES[R.liga],c=document.createElement('small');c.textContent='Fase '+(R.liga+1)+', '+F.tit.toLowerCase()+': '+F.txt+(F.ctx[n]?' '+F.ctx[n]:'');tx.appendChild(c);}
+  else if(key==='hk'){const c=document.createElement('small');c.textContent='Aqui, a reação 1 é feita pelas hexocinases I, II e III (tecidos periféricos e músculo).';tx.appendChild(c);}
+  const list=$('regl-list');list.textContent='';
+  const d=document.createElement('div');d.className='sg-row sel';
+  const sp=document.createElement('span');sp.textContent='Moléculas no sítio: '+regl.P.length+' de 2';d.appendChild(sp);
+  rgTray().forEach((mol,ci)=>{const b=document.createElement('button');b.type='button';
+    b.className='m'+(regl.P.includes(mol)?' on':'')+(ci===regl.cur?' cur':'');b.textContent=MOL_BTN[mol];
+    b.addEventListener('click',e=>{e.stopPropagation();regl.cur=ci;reglToggle();});d.appendChild(b);});
+  list.appendChild(d);
+  const msg=$('regl-msg');msg.className=regl.err?'err':'';msg.textContent=regl.msg;
+  $('regl-ok').classList.toggle('kb',regl.cur===rgTray().length);
+}
+function reglFit(){
+  if(reglEl.hidden)return;
+  const sh=reglEl.querySelector('.sheet'),room=$('regl-body').clientHeight-10;
+  sh.style.fontSize='';let fs=parseFloat(getComputedStyle(sh).fontSize);
+  while(fs>12&&sh.offsetHeight>room){fs-=1;sh.style.fontSize=fs+'px';}
+}
+addEventListener('resize',reglFit);
+function reglToggle(){
+  const mol=rgTray()[regl.cur],L=regl.P,i=L.indexOf(mol);regl.err=false;regl.msg='';
+  if(i>=0){L.splice(i,1);sfx.blip();}
+  else if(L.length>=2){regl.err=true;regl.msg='O sítio alostérico aceita no máximo 2 moléculas.';sfx.bump();}
+  else{L.push(mol);tone(660,.05,'square',.04);}
+  reglRender();
+}
+function reglMove(dr,dc){
+  const B=[...$('regl-list').querySelectorAll('button.m'),$('regl-ok')];
+  regl.cur=navEspacial(B.map(b=>b.getBoundingClientRect()),regl.cur,dc,dr);sfx.blip();reglRender();
+}
+function reglEnter(){if(regl.cur===rgTray().length)return reglFecha();reglToggle();}
+function reglFecha(){
+  if(state!=='regl')return;
+  const R=rideSt,n=regl.n,P=R.pick[n],mudou=P.length!==regl.P.length||P.some(m=>!regl.P.includes(m));
+  R.pick[n]=regl.P;reglEl.hidden=true;regl=null;state='play';keys.clear();
+  if(mudou){regSync(n);tone(440,.06,'square',.04);}
+}
+$('regl-ok').addEventListener('click',e=>{e.stopPropagation();reglFecha();});
+reglEl.addEventListener('click',e=>e.stopPropagation());
 function regLargar(){
   const R=rideSt;
-  R.bad=REG_EN.find(n=>{const C=R.sc.certo[n],P=R.pick[n];return C.length!==P.length||C.some(m=>!P.includes(m));})||0;
+  R.bad=REG_EN.find(n=>!regNichoOk(R.sc,n,R.pick[n]))||0;
   R.fase='corre';R.toast=null;keys.clear();tone(523,.07,'square',.04);setTimeout(()=>tone(784,.09,'square',.04),90);
 }
 // the camera: on the chosen enzyme while the player fits the chips, then back on the car
@@ -8811,10 +8936,11 @@ function regCam(){
 }
 function regTick(now){
   const R=rideSt;
-  if(R.fase==='corre'&&R.bad){const G_=tunGeo(R.bad,1);
-    if(player.x>=G_.x0+G_.w*.4){R.fase='crash';R.crash={t0:now,x0:player.x,x1:G_.x1};
+  const dzM=R.mode==='desafio',corre=dzM?R.fase2==='corre':R.fase==='corre'; // (v4.58) in the Liga R.fase is the phase
+  if(corre&&R.bad){const G_=tunGeo(R.bad,1);
+    if(player.x>=G_.x0+G_.w*.4){if(dzM)R.fase2='crash';else R.fase='crash';R.crash={t0:now,x0:player.x,x1:G_.x1};
       tone(880,.25,'sawtooth',.03);tone(660,.25,'sawtooth',.03,.15);tone(440,.3,'sawtooth',.03,.3);}}
-  if(R.fase!=='crash')return;
+  if(!R.crash)return;
   const C=R.crash,s_=now-C.t0;
   player.x=s_<.6?C.x0+s_*25:C.x0+15+(s_-.6)*110;
   if(!C.exitT&&player.x>C.x1+4){C.exitT=now;tone(220,.12,'square',.05);}
@@ -8822,22 +8948,55 @@ function regTick(now){
   if(s_>2.6&&!C.done){C.done=1;regCrashTalk();}
 }
 function regCrashTalk(){
+  if(rideSt&&rideSt.mode==='desafio')return dzCrashTalk(); // (v4.58)
   const R=rideSt,n=R.bad,L=[];
   if(!amigoX&&!duoHist){const J=REG_PIADA[amigoAv]||REG_PIADA.f,k=flags.regPiada=(flags.regPiada||0)+1;
     L.push({who:String(amigoNome()).toUpperCase(),t:J[k%J.length]});}
   // (v3.08) no explanation: the player finds the mistake by trying again; the answer comes only with the win (regResult)
+  if(R.liga!=null){const tries=flags.dzTries||(flags.dzTries=[0,0,0]);tries[R.liga]++;if(tries[R.liga]>=2)L.push({who:'SIMULADOR',t:'Dica: '+DZ_FASES[R.liga].dica});} // (v4.60)
   L.push({who:'SIMULADOR',t:'O carrinho saiu da pista. Algum encaixe está errado.',choices:[
     {t:'Tentar de novo',fn:()=>{R.fase='monta';R.crash=null;R.en=n;player.x=24;player.dir='right';rideDone=false;keys.clear();}},
     {t:'Sair da simulação',fn:()=>simBack()}]});
   say(L);
 }
+/* (v4.58) the Liga after a fall: the friend's joke (the same as in ACELERAR/FREAR A VIA), then the Liga's own
+   explanation of the wrong fitting, the hint from the 2nd miss on, and Tentar de novo (the bench again, chips kept) or Sair */
+function dzCrashTalk(){
+  const R=rideSt,F=DZ_FASES[R.fase],T=R.tun,L=[];
+  if(!amigoX&&!duoHist){const J=REG_PIADA[amigoAv]||REG_PIADA.f,k=flags.regPiada=(flags.regPiada||0)+1;
+    L.push({who:String(amigoNome()).toUpperCase(),t:J[k%J.length]});}
+  const tries=flags.dzTries||(flags.dzTries=[0,0,0]);tries[R.fase]++;
+  const E=dzErrados(F,T).map(([n,m])=>MOL_TXT[m[0]]+' na '+ENZ_TXT[T[n].key]);
+  L.push({who:'SIMULADOR',t:'O carrinho saiu da pista. Encaixe errado: '+E.join('; ')+'. '+(F.meta==='min'?'Para acelerar a via, só valem os ativadores.':'Para frear a via, só valem os inibidores das reações 3 e 10.')});
+  if(dzErrados(F,T).some(([n,m])=>T[n].key==='gk'&&m[0]==='G6P'))L.push({who:'SIMULADOR',t:GK_NOTA}); // (v4.59)
+  if(tries[R.fase]>=2)L.push({who:'SIMULADOR',t:'Dica: '+F.dica});
+  L.push({who:'SIMULADOR',t:'Monte a célula de novo e tente outra vez.',choices:[
+    {t:'Tentar de novo',fn:()=>{simBack();const t0=Date.now(),iv=setInterval(()=>{ // back in the simulator room, the bench opens again
+      if(scene==='salaSim'&&state==='play'){clearInterval(iv);openDz();}else if(Date.now()-t0>4000)clearInterval(iv);},60);}},
+    {t:'Sair da simulação',fn:()=>simBack()}]});
+  say(L);
+}
 function regResult(){
+  if(rideSt&&rideSt.liga!=null)return ligaResult(); // (v4.60)
   const R=rideSt,sc=R.sc;(flags.regOk||(flags.regOk={}))[sc.k]=true;updatePauseExtra();
-  say(sc.ok.map(t_=>({who:'SIMULADOR',t:t_})),()=>{simPage='estado';simSel=2+REG_SC.indexOf(sc);goScene('salaSim',192,182,'up','SIMULADOR');});
+  const L=[{who:'SIMULADOR',t:sc.ok}];
+  for(const n of REG_EN){const key=REG_KEY[n],P=R.pick[n],nm=ENZ_TXT[key].charAt(0).toUpperCase()+ENZ_TXT[key].slice(1);
+    if(P.length)L.push({who:'SIMULADOR',t:nm+': '+P.map(m=>regPorque(key,m)).join('; ')+'.'});
+    else L.push({who:'SIMULADOR',t:nm+': não tem ativador alostérico; ela fica livre quando a glicose-6-fosfato é consumida.'});}
+  if(sc.k==='acel'&&!(flags.regOk&&flags.regOk.frear)&&!flags.regF2Dito){flags.regF2Dito=true;L.push({who:'SIMULADOR',t:'Fase 2 liberada! Agora, freie a via.'});} // (v4.65)
+  if(regCompleta()&&!flags.regFimDito&&flags.regTip){flags.regFimDito=true;L.push({who:'SIMULADOR',t:'Desafio "Regular a via" completo: fases 1 e 2! Conte ao Prof. Neto.'});} // (v4.63)
+  say(L,()=>{simPage='estado';simSel=2+(sc.k==='acel'&&!regCompleta()?1:REG_SC.indexOf(sc));goScene('salaSim',192,182,'up','SIMULADOR');}); // (v4.65) after phase 1, phase 2 is selected
+}
+function ligaResult(){ // (v4.60) the phase won: the explanation of the scenario, then the next phase (or the whole challenge)
+  const R=rideSt,f=R.liga,L=[{who:'SIMULADOR',t:R.sc.ok}];
+  if(f<2){flags.dzFase=f+2;if(!flags.dzDone)L.push({who:'SIMULADOR',t:'Fase '+(f+2)+' liberada.'});}
+  else{flags.dzFase=1;if(!flags.dzDone){flags.dzDone=true;L.push({who:'SIMULADOR',t:'Você venceu as três fases do Desafio da Liga! Vá contar ao Bruno.'});}}
+  updatePauseExtra();
+  say(L,()=>{simPage='main';simSel=1;goScene('salaSim',192,182,'up','SIMULADOR');});
 }
 // the crash: the car shakes inside the bore, is thrown out of the exit portal, tumbles and falls off the track
 {const dr0=drawRide;drawRide=function(t){
-  const R=rideSt,C=R&&R.mode==='reg'&&R.crash;
+  const R=rideSt,C=R&&(R.mode==='reg'||R.mode==='desafio')&&R.crash; // (v4.58) also the Liga
   if(!C)return dr0(t);
   const now=performance.now()/1000,s_=now-C.t0,te=C.exitT?now-C.exitT:0;
   const dy=C.exitT?Math.round(260*te*te-45*te):0,rot=C.exitT?te*5:(s_<.6?Math.sin(s_*45)*.12:.15);
@@ -8850,12 +9009,13 @@ function regResult(){
   if(C.boom){const a_=now-C.boom;if(a_<1.2)for(let k=0;k<5;k++)pxEllipse(Math.round(X-14+k*7),Math.round(206-a_*10-(k%2)*3),Math.round(3+a_*5),Math.round(2+a_*3),'rgba(150,150,150,'+Math.max(0,.6-a_*.5).toFixed(2)+')');}
 };}
 {const dr1=drawRide;drawRide=function(t){if(empOn())return drawEmp(t);return dr1(t);};} // (v3.13) pushing: the molecule, no car
-function drawRegTray(t){
-  const R=rideSt,L=regTray(),P=R.pick[R.en],bl=Math.floor(t*3)%2;
+function drawRegTray(t){ // (v4.59) the three enzymes (with how full each niche is) and LARGAR
+  const R=rideSt,L=regTray(),bl=Math.floor(t*3)%2;
   r(camX,184,W,26,'#0b0806');r(camX,184,W,1,'#f2c94c');
   L.forEach((c_,i)=>{const x=camX+c_.x,y=c_.y;
-    if(c_.m==='LARGAR'){r(x,y,c_.w,c_.h,'#1d1612');r(x+1,y+1,c_.w-2,c_.h-2,'#3f8a4c');r(x+1,y+1,c_.w-2,1,'#5aa865');pxText('LARGAR',x+Math.round(c_.w/2),y+5,'#ffffff','center');}
-    else{const on=P.includes(c_.m);r(x,y,c_.w,c_.h,on?'#5b8dba':'#2b4a6f');r(x,y,c_.w,1,'#ffffff33');c_.L.forEach((l,k)=>pxText(l,x+3,y+2+k*6,'#ffffff'));}
+    if(c_.m==='LARGAR'){r(x,y,c_.w,c_.h,'#1d1612');r(x+1,y+1,c_.w-2,c_.h-2,'#3f8a4c');r(x+1,y+1,c_.w-2,1,'#5aa865');pxText('LARGAR',x+Math.round(c_.w/2),y+6,'#ffffff','center');}
+    else{const on=R.en===c_.n;r(x,y,c_.w,c_.h,on?'#5b8dba':'#2b4a6f');r(x,y,c_.w,1,'#ffffff33');
+      pxText(c_.L[0],x+Math.round(c_.w/2),y+3,'#ffffff','center');pxText('NICHO: '+R.pick[c_.n].length+' DE 2',x+Math.round(c_.w/2),y+10,'#c9d8e8','center');}
     if(i===R.ti){const c=bl?'#f2c94c':'#fff27a';r(x-2,y-2,c_.w+4,1,c);r(x-2,y+c_.h+1,c_.w+4,1,c);r(x-2,y-2,1,c_.h+4,c);r(x+c_.w+1,y-2,1,c_.h+4,c);}
   });
 }
@@ -8863,7 +9023,7 @@ function drawRegHud(t){
   const R=rideSt;
   hudRow(R.sc.nome+' · '+R.sc.q,1,'#0b1220','#5fb4f0','#efe3c8');
   if(R.fase!=='monta'){hudRow('FLUXO DA VIA '+pct(rideFlux())+'%',12,'#0b1220','#5fb4f0','#efe3c8');R.arRc=null;return;}
-  const n=R.en,s_='REAÇÃO '+n+': '+ENZ_NAME[REG_KEY[n]]+' · NICHO: '+R.pick[n].length+' DE 2';
+  const n=R.en,s_='REAÇÃO '+n+': '+ENZ_NAME[rgK(n)]+' · NICHO: '+R.pick[n].length+' DE 2';
   hudRow(s_,12,'#2a1a10','#f2c94c','#efe3c8');
   const w=pxW(s_)+10,x0=Math.round((W-w)/2);R.arRc=[{x:x0-21,y:10,w:18,h:14,d:-1},{x:x0+w+3,y:10,w:18,h:14,d:1}];
   const pis=Math.floor(t*2.5)%2; // (v3.38) bigger orange buttons that pulse, with a white arrow: easy to notice
@@ -9055,10 +9215,11 @@ const EMP_CRITICA={
 $('emp-close').addEventListener('click',e=>{e.stopPropagation();closeEmp(true);});
 $('emp-ok').addEventListener('click',e=>{e.stopPropagation();empConfirm();});
 function empResult(){
-  flags.via2Ok=true;updatePauseExtra();
-  say([{who:'SIMULADOR',t:'Via completa! Você levou uma glicose até ela virar 2 piruvatos.'},
-    {who:'SIMULADOR',t:'Na fase preparatória, a célula gastou 2 ATP; na de pagamento, formou 4 ATP e 2 NADH.'}],
-    ()=>{simPage='estado';simSel=1;goScene('salaSim',192,182,'up','SIMULADOR');});
+  const first=!flags.via2Ok;flags.via2Ok=true;updatePauseExtra();
+  say([{who:'SIMULADOR',t:'Fase 2 completa! Você levou uma glicose até ela virar 2 piruvatos.'},
+    {who:'SIMULADOR',t:'Na fase preparatória, a célula gastou 2 ATP; na de pagamento, formou 4 ATP e 2 NADH.'}]
+    .concat(first?[{who:'SIMULADOR',t:'Desafio "Percorrer a via" completo: fases 1 e 2!'+(regAberto()?'':' Conte ao Prof. Neto: ele tem mais uma tarefa para você.')}]:[]),
+    ()=>{simPage='estado';simSel=first&&regAberto()?2:1;goScene('salaSim',192,182,'up','SIMULADOR');});
 }
 // the enzymes' name plates (all ten: no mountains in this phase), behind the player
 function drawEmpPlates(){
@@ -10299,6 +10460,7 @@ const LINHA={
   erro:{N:{A:'ATP? Esta célula precisa construir ou se proteger, não correr!',R:'Ribose-5-fosfato serve para fazer DNA. Esta célula não está se dividindo.'},
     R:{A:'ATP para a medula óssea? Ela quer construir DNA, não correr maratona!',N:'Quase! NADPH também sai da via das pentoses, mas, para se dividir, falta o açúcar do DNA.'},
     A:{N:'Músculo em plena corrida não quer construir nada: quer energia!',R:'Músculo em plena corrida não quer construir nada: quer energia!'}},
+  abre2:['Hmpf, você de novo. Então o Caio pediu ajuda, é? Pois bem: leve cada ímã para a estrada certa. O que essa célula precisa fabricar agora?','ok'],
   fim:['Pronto, quadro completo. E agora? Ah, sim: agora eu posso apagar tudo. Brincadeira! Vá mostrar ao Caio.','feliz']};
 
 /* ---------- layout (in the 320 x 200 picture) ---------- */
@@ -10462,7 +10624,7 @@ function fala(t,mood){fa.mood=mood||'ok';clearInterval(falaT);let n=0;const el=$
   falaT=setInterval(()=>{n++;vis.textContent=t.slice(0,n);esc.textContent=t.slice(n);if(n%3===0&&/\S/.test(t[n-1]))tone(150+Math.random()*70,.05,'square',.035);if(n>=t.length)clearInterval(falaT);},30);}
 /* the balloon's height is fixed at the height of the longest line (in cqw, so it follows the board's size) */
 function alturaBalao(){const b=$q('qb-bal'),el=$q('qb-balT'),antes=el.innerHTML;b.style.height='';let m=0;
-  for(const t of [LINHA.abre[0],...Object.values(LINHA.certo),...Object.values(LINHA.erro).flatMap(o=>Object.values(o)),LINHA.fim[0]]){el.textContent=t;m=Math.max(m,b.offsetHeight);}
+  for(const t of [LINHA.abre[0],...(LINHA.abre2?[LINHA.abre2[0]]:[]),...Object.values(LINHA.certo),...Object.values(LINHA.erro).flatMap(o=>Object.values(o)),LINHA.fim[0]]){el.textContent=t;m=Math.max(m,b.offsetHeight);}
   el.innerHTML=antes;const w=$q('qb-qd').getBoundingClientRect().width;b.style.height=(m/w*100)+'cqw';}
 addEventListener('resize',()=>{if(st&&!root.hidden)alturaBalao();});
 $q('qb-bal').addEventListener('click',()=>{clearInterval(falaT);const el=$q('qb-balT');if(el.childNodes.length===2){el.firstChild.textContent+=el.lastChild.textContent;el.lastChild.textContent='';}});
@@ -10492,7 +10654,8 @@ function abre(){
   $q('qb-balT').textContent='';
   keys.clear();state='quadro';root.hidden=false;ui();alturaBalao();
   cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
-  later(400,()=>{if(st)fala(...LINHA.abre);});}
+  const ab=flags&&flags.apag?LINHA.abre2:LINHA.abre;if(flags)flags.apag=1; // (v4.56) he may already know the player
+  later(400,()=>{if(st)fala(...ab);});}
 function some(){st=null;root.hidden=true;cancelAnimationFrame(raf);clearInterval(falaT);timers.forEach(clearTimeout);timers=[];}
 function fecha(){
   if(state!=='quadro')return;
@@ -10502,6 +10665,62 @@ for(const id of ['qb-bSai','qb-bOk']){$q(id).tabIndex=-1;$q(id).addEventListener
 root.addEventListener('click',e=>e.stopPropagation());
 return {abre,fecha,key,some,aberto:()=>!!st};
 })();
+
+/* (v4.56) the lab's whiteboard on the wall: a small copy of "A encruzilhada" (the five cell magnets on the left, the
+   NADPH box on top, the glucose-6-phosphate sign in the middle, ribose-5-phosphate and ATP below), with Seu Apagador
+   sitting on the top of the frame. Once the player has solved it (Caio's quest at step 2 or more) the magnets sit in
+   their boxes, as the player left them. */
+const QL_CEL=[['#c9373a','#7a1e22'],['#f6dc7a','#a8862a'],['#e0902a','#8a4a10'],['#a99ae8','#5a4aa0'],['#b8342c','#6a1a16']]; // hemácia, adipócito, adrenal, medula, músculo
+// three characters joined by short 2-pixel dashes: the 3 x 5 font's '-' is too wide for these little boxes
+function qlSigla(L,cx,y,c){const w=L.reduce((a,ch)=>a+pxW(ch),0)+(L.length-1)*4;let x=Math.round(cx-w/2);
+  L.forEach((ch,i)=>{pxText(ch,x,y,c);x+=pxW(ch);if(i<L.length-1){r(x+1,y+2,2,1,c);x+=4;}});}
+function drawQuadroLab(){
+  const feito=mq('cai')>=2,K='#2a2a35',cxb=(x,y,w,h,c)=>{r(x+1,y,w-2,1,c);r(x+1,y+h-1,w-2,1,c);r(x,y+1,1,h-2,c);r(x+w-1,y+1,1,h-2,c);};
+  // frame, surface, tray with three markers
+  r(172,12,72,38,'#9aa2a9');r(172,12,72,1,'#c4cad0');r(174,14,68,34,'#f4f6f4');r(175,15,20,1,'#ffffff');
+  r(173,48,70,2,'#7b8186');for(const [x,c] of [[214,'#1d5fb8'],[219,'#1f7a43'],[224,'#b3261e']]){r(x,47,4,1,'#ffffff');r(x+3,47,1,1,c);}
+  // the destinations (marker boxes) and the sign
+  cxb(189,15,52,9,'#1d5fb8');pxText('NADPH',211,17,'#1d5fb8','center');
+  cxb(201,27,28,9,K);qlSigla(['G','6','P'],215,29,K);
+  cxb(189,38,24,9,'#1f7a43');qlSigla(['R','5','P'],201,40,'#1f7a43');
+  cxb(217,38,24,9,'#b3261e');pxText('ATP',227,40,'#b3261e','center');
+  // the roads: up to NADPH, down-left to ribose-5-P, down-right to ATP
+  r(215,25,1,2,'#1d5fb8');px(214,25,'#1d5fb8');px(216,25,'#1d5fb8');
+  px(206,36,'#1f7a43');px(205,37,'#1f7a43');px(206,37,'#1f7a43');
+  px(224,36,'#b3261e');px(225,37,'#b3261e');px(224,37,'#b3261e');
+  const ima=(x,y,i)=>{r(x,y,4,3,QL_CEL[i][0]);r(x,y+2,4,1,QL_CEL[i][1]);px(x,y,'#ffffff');};
+  if(!feito){ // the five magnets waiting on the left, each with its (unreadable) label
+    r(176,16,10,1,'#9aa1a8');
+    for(let i=0;i<5;i++){ima(176,18+i*6,i);r(181,19+i*6,5,1,'#b9c2c8');}
+  }else{ // where the player put them: three in NADPH, the marrow in ribose-5-P, the muscle in ATP
+    ima(225,17,0);ima(230,17,1);ima(235,17,2);ima(191,36,3);ima(219,36,4);}
+  // Seu Apagador on the top of the frame: blue body, felt underneath, white eyes (he blinks), grey moustache
+  const t=performance.now()/1000,pisca=t%4.2<.14,ax=177,ay=6;
+  r(ax,ay,10,6,K);r(ax+1,ay+1,8,4,'#4a6fb0');r(ax+1,ay+1,8,1,'#6f93cf');r(ax,ay+5,10,1,'#55555f');
+  if(!pisca){px(ax+2,ay+2,'#ffffff');px(ax+7,ay+2,'#ffffff');px(ax+3,ay+2,K);px(ax+6,ay+2,K);}
+  else{r(ax+2,ay+2,2,1,'#2f4f8a');r(ax+6,ay+2,2,1,'#2f4f8a');}
+  r(ax+3,ay+4,4,1,'#d4d4d4');px(ax+2,ay+4,'#b0b0b0');px(ax+7,ay+4,'#b0b0b0');
+}
+/* (v4.56) a press on the board when the exercise is not the player's to do: Seu Apagador chats (first meeting, then
+   one remark per visit, in turn). The exercise itself opens only once the quest was accepted with Caio. */
+function apagadorConversa(){
+  const W_='SEU APAGADOR',c=mq('cai');
+  if(!flags.apag){flags.apag=1;
+    return say([{who:W_,t:'Hmpf. Nunca viu um apagador falar? Sou o Seu Apagador, o guardião deste quadro.',ap:'brava'},
+      {who:W_,t:'Este exercício é do Caio. Ele começou a encruzilhada da glicose-6-fosfato e largou tudo pela metade.'},
+      {who:W_,t:c>=2?'Pelo visto, você já fechou o quadro. Hmpf. Ficou bom, confesso.':'Pode olhar à vontade, mas não mexa nos meus ímãs sem a autorização do dono.'}]);}
+  let L;
+  if(c===2)L=[['Quadro completo. Só não apaguei porque o Caio ainda precisa ver. Vá mostrar a ele, na Sala 101.','ok']];
+  else if(c>=3)L=[['Deixei os ímãs onde você os colocou. Ficou bonito, confesso. Mas não conte a ninguém.','feliz'],
+    ['Agora, todo aluno que passa aqui aprende a encruzilhada. Hmpf. Virei professor.','ok'],
+    ['NADPH para proteger e construir, ribose para o DNA, ATP para correr. Decorei de tanto olhar.','feliz']];
+  else{L=[['Ainda aqui? Os ímãs não saem do lugar sem um pedido do Caio.','brava'],
+    ['Glicose-6-fosfato no meio da encruzilhada... Se ninguém resolver, eu apago tudo no fim do semestre.','ok'],
+    ['Hmpf. Um quadro limpo é um quadro feliz. Este aqui está uma bagunça.','brava']];
+    if(miniPronto()&&miniDia('cai')&&(!MINI.cai.precisa||MINI.cai.precisa()))L.push(['O Caio anda procurando alguém para fechar este quadro. Fale com ele.','ok']);}
+  const i=(flags.apagN|0)%L.length;flags.apagN=(flags.apagN|0)+1;
+  say([{who:W_,t:L[i][0],ap:L[i][1]}]);
+}
 
 
 /* (v4.14) the iron doors: the adventure friend gives an opinion, once per door (single player), like the help on the
@@ -10698,8 +10917,11 @@ function alostReset(){
 }
 
 /* ---------- side quest: "O Nome Embaralhado" (Tadeo, the villain of season 1) ----------
-   Tadeo Corniel (3rd year, monitor of the 2nd floor) was told in his 1st year by Malvar that his name is in the
-   Liga's Livro dos Convites with "ainda não" beside it. The wall lets in only who carries the seal of the three
+   Tadeo Corniel (3rd year, monitor of the 2nd floor) TELLS the player that Malvar wrote "ainda não" beside his name
+   in the Liga's Livro dos Convites; (v4.66) a lie: at the confrontation he confesses envy of Gabriel (his class, in
+   the Liga since the 1st year) and Larissa (younger, invited in her 1st year); (v4.67) revenge and power: with his name
+   in the book he would be the poison inside the Liga (cyanide stops the cell from within); the book reads intentions
+   and refuses him (Malvar says so at the punishment); the name LORDE CIANETO still appears only in his notebook. The wall lets in only who carries the seal of the three
    padlocks (the 10 cards in order, or the invitation); its charm turns away the EYES of whoever is not in the Liga,
    not reflections: Tadeo watches it through a shard of mirror from a niche behind the tapestry near the stairs.
    flags.td, one step at a time:
@@ -11046,7 +11268,7 @@ function tatiLista(){
 }
 function tdPlano(){
   say([{who:LW,t:'Cinco pistas, e todas levam ao Tadeo. Mas não dá para denunciar o roubo de um livro que estava numa sala que não existe. E ele negaria tudo.'},
-    {who:LW,t:'Só que a tinta do livro só obedece lá dentro. Aposto que ele tentou escrever o nome aqui fora e as letras sumiram. Ele vai ter que voltar.'},
+    {who:LW,t:'Só que ele acha que a tinta do livro só obedece lá dentro. Aposto que ele tentou escrever o nome aqui fora e as letras sumiram. Ele vai ter que voltar.'},
     {who:LW,t:'E a cópia de cera derrete na parede morna: para entrar de novo, ele vai precisar do seu selo outra vez.'},
     {who:LW,t:'Deixe-o copiar. Eu e o Gabriel entramos antes e nos escondemos no laboratório antigo. Quando ele aparecer, saia '+gen('sozinho','sozinha')+' primeiro. Faça ele falar. Precisamos ouvir da boca dele.'},
     {who:me(),t:'E o Bruno?'},
@@ -11198,9 +11420,16 @@ const TD_Q=[
     'O resto foi cera morna na palma da mão e um minuto com o seu convite. A cópia derrete depois de um uso. Por isso precisei de você duas vezes.',
     'E as portas de ferro? Você mesmo as deixou abertas. Eu só precisei andar.']},
   {k:'bruno',q:'Por que o Bruno?',a:['Toda via precisa de um culpado. Esperei a Larissa e o Gabriel descerem e o Bruno subir sozinho. Ele era o substrato perfeito.']},
-  {k:'livro',q:'Como você sabia do livro?',a:['O Malvar me contou, no 1º ano. "Ainda não." Três anos esperando uma palavra virar outra.']},
-  {k:'porta',q:'E aquela conversa no corredor, sobre os três anos?',a:['Tudo o que eu te contei era verdade. Os três anos, a parede morna, tudo. Eu só não te contei o resto.']},
-  {k:'quer',q:'O que você quer com o livro?',a:['Estar nele. E, se ele não me aceitar... que ninguém mais esteja.']},
+  {k:'livro',q:'Como você sabia do livro?',a:['Ninguém me contou. No ano passado, eu ouvi a Larissa e o Gabriel cochichando sobre ele na biblioteca.','Eles nunca baixam a voz perto de quem não importa.']}, // (v4.66) the truth: nobody ever told him anything
+  {k:'porta',q:'E aquela conversa no corredor, sobre os três anos?',a:['Mentira. Tudo.','O Malvar nunca me chamou, e ninguém nunca escreveu "ainda não" ao lado do meu nome. A parede morna, eu ouvi o Gabriel descrever.','Você precisava ter pena de mim para me emprestar o convite. E emprestou.']},
+  {k:'inveja',q:'Por que você fez tudo isso?',a:[ // (v4.66) mandatory: the real motive, envy of Gabriel and Larissa
+    'Quer a verdade? O Gabriel entrou na Liga no 1º ano. Na minha turma, na minha frente.',
+    'Três anos vendo ele atravessar aquela parede como se fosse o dono do corredor. E eu, do lado de fora, fingindo que não ligava.',
+    'Aí, no ano passado, uma caloura de jaleco recebeu o convite na segunda semana de aula. A Larissa. Mais nova do que eu, e já era a queridinha do Malvar.',
+    'Naquela noite eu entendi: quem é recusado não ganha nada esperando do lado de fora. Tem que entrar.',
+    'Você sabe como o cianeto mata? Ele não ataca de fora. Entra na célula e trava a respiração por dentro. Ela continua inteira... e não consegue mais viver.', // (v4.67) the poison from inside: why he needs his name in the book
+    'Era isso que eu ia ser na Liga deles. Com o meu nome no livro, eu estaria lá dentro. E ia parar tudo: o Malvar, o Gabriel, a Larissa.']},
+  {k:'quer',q:'O que você quer com o livro?',a:['Estar nele. Não pela Liga: um nome naquele livro é uma chave. Quem está lá dentro vota, convida, decide.','E quem está lá dentro pode envenenar tudo sem que ninguém perceba. Até ser tarde demais.']},
   {k:'bilhetes',q:'E os bilhetes assinados T.?',novo:true,ok:()=>!!flags.trBil&&Object.keys(flags.trBil).length>0,a:[ // (v3.05)
     'Meus. Lápis número 2, a mesma letra do meu caderno.',
     'Eu queria que você soubesse que alguém estava olhando. E queria ver se você ia desconfiar de mim.',
@@ -11214,7 +11443,7 @@ const TD_Q=[
     'Mas toda manhã faltava mais uma. E ela aparecia numa lixeira, num banheiro, num cesto... sempre com uma letra prateada no verso.',
     'Achei que era você. Mas você nunca subia lá de noite. Eu sei: eu fiquei vigiando.',
     'A 10 eu nunca larguei. Hoje cedo empurrei por baixo da porta da 101. Não para ser gentil. Para não ter que olhar mais para ela.',
-    'Eu só queria que, uma vez na vida, você perdesse a hora em alguma coisa. Como eu perdi três anos.']}];
+    'Você era a próxima favorita deles. Eu só queria que, uma vez na vida, alguém escolhido por eles perdesse a hora em alguma coisa.']}];
 // while the player asks, Tadeo never stands still: where he walks to, where he looks, what the hidden two do
 const TD_MV={
   como:{p:[[244,140]],d:'left',react:()=>{const L=tdOc.L;setMood('larissa','worried',5);tdPeek(L,'L',4);}},
@@ -11227,7 +11456,10 @@ const TD_MV={
     {who:TW_,t:'...Ratos. Este lugar está cheio deles.',run:()=>{T.dir='left';setMood('tadeo','smug',30);}}];}},
   livro:{p:[[274,136]],d:'up',pre:[{t:'Ele volta até a mesa e passa os dedos pela capa do livro, devagar.'}],
     react:()=>{setMood('gabriel','worried',5);tdPeek(tdOc.G,'G',4);}},
-  porta:{p:[[262,132]],d:'up',pre:[{t:'O Tadeo vira de costas para você.'}]},
+  porta:{p:[[262,132]],d:'up',pre:[{t:'O Tadeo vira de costas para você.'}],react:()=>setMood('tadeo','smug',10)},
+  inveja:{p:[[238,138]],d:'left',pre:[{t:'O Tadeo ri baixinho, sem nenhuma graça.'}],
+    react:()=>{setMood('tadeo','angry',12);setMood('gabriel','angry',8);setMood('larissa','worried',8);tdPeek(tdOc.G,'G',4);tdPeek(tdOc.L,'L',4);},
+    after:()=>[{t:'Atrás da estante, a Larissa aperta os lábios. O Gabriel fecha os olhos, como quem sempre soube.'}]},
   folhas:{p:[[230,128]],d:'left',pre:[{t:'O Tadeo para. Pela primeira vez, ele desvia o olhar.'}],
     react:()=>{setMood('tadeo','worried',8);setMood('player','angry',6);},
     after:()=>[{who:me(),t:'Você me fez procurar as minhas próprias folhas pela faculdade inteira.'},{who:TW_,t:(answered()>=QUIZ_N||flags.graded?'E você achou todas.':'E mesmo assim você não desistiu.')+' É por isso que eu te odeio um pouco, '+nome1()+'.',run:()=>setMood('tadeo','smug',20)}]
@@ -11264,7 +11496,7 @@ function tdFantasmas(){
     {who:'TIBÚRCIO',t:'A gente viu você na sexta, monitor. Com a mochila aberta e as mãos cheias de folhas.'},
     {who:'ZECA',t:'Fantasma não conta segredo de ninguém. Mas ninguém nunca disse nada sobre escrever.',run:()=>{const L=tdOc.L;if(L)tdPeek(L,'L',3);setMood('player','happy',5);}},
     {t:'O Tadeo fica branco. Pela primeira vez, ele recua um passo.',run:()=>{setMood('tadeo','worried',12);tdMove(T,[[T.x+10,T.y]],20,()=>{T.dir='left';});}},
-    {who:TW_,t:'...Fantasmas. Três anos de plano, e eu perdi para dois lençóis.'},
+    {who:TW_,t:'...Fantasmas. Um ano engolindo a Larissa, e eu perdi para dois lençóis.'},
     {t:'Os dois fantasminhas acenam para você e somem pela parede, do mesmo jeito que vieram.',run:()=>{if(Z)tdGhostOut(Z);if(B)tdGhostOut(B);}},
     {who:TW_,t:'...Isso não muda nada.',run:()=>setMood('tadeo','angry',20)}];
 }
@@ -11275,7 +11507,7 @@ function tdAsk(){
       const mv=TD_MV[q.k],T=tdOc.T;
       tdMove(T,mv.p,14,()=>{T.dir=mv.d;});
       say([{who:me(),t:q.q}].concat(mv.pre||[],q.a.map((t,i)=>({who:TW_,t,run:i===0&&mv.react?mv.react:undefined})),mv.after?mv.after():[]),tdAsk);}}))
-    .concat(tdOc.asked.has('folhas')||flags.diaAntigo?[{t:'Chega.',fn:tdProposta}]:[])}]); // (the four days: not before the confession)
+    .concat((tdOc.asked.has('folhas')||flags.diaAntigo)&&tdOc.asked.has('inveja')?[{t:'Chega.',fn:tdProposta}]:[])}]); // (the four days: not before the confession; v4.66: nor before the real motive)
 }
 function tdProposta(){
   const T=tdOc.T,L=tdOc.L,G=tdOc.G;
@@ -11291,7 +11523,8 @@ function tdProposta(){
             tdMove(L,[[300,162],[TD_DS.L[0]+8,TD_DS.L[1]]],60);tdMove(G,[[350,192],[TD_DS.G[0]+8,TD_DS.G[1]]],60,()=>{L.dir='left';G.dir='left';T.dir='right';
               say([{who:LW,t:'Ouvimos tudo, Tadeo.'},{who:GW_,t:'Larga a vela. Você sabe que é dois contra um.'},
                 {who:TW_,t:'E '+gen('o calouro','a caloura')+' sem varinha conta como o quê? Plateia?'}],tdDuelPrep);});});});});});});
-  say([{who:TW_,t:'Escuta. Eles escolhem pelas razões erradas. Eu e você entendemos onde a via se decide. Imagina uma Liga nossa, sem velhos decidindo quem merece.',
+  say([{who:TW_,t:'Escuta. O livro me recusou, mas aceitou você. Você entra onde eu não entro.'}, // (v4.67) "be my poison": the player is already in the book
+    {who:TW_,t:'Por dentro, nós dois paramos a Liga deles. Ninguém desconfia de '+gen('um calouro','uma caloura')+'. Seja o meu veneno.',
     choices:[{t:'Não.',fn:()=>say([{who:me(),t:'Não.',run:recua}],fim)},
       {t:'...',fn:()=>say([{t:'Você não responde. O Tadeo espera, perto o bastante para você ouvir a respiração dele.'},
         {t:'A tinta do diário esfria e escurece.'},{who:me(),t:'...Não.',run:recua}],fim)}]}]);
@@ -11482,6 +11715,7 @@ function tdVitoria(){
         tdMove(M,[[192,206],[176,172],[132,140]],19,()=>{M.dir='left';T.dir='right';setMood('malvar','angry',40);setMood('tadeo','worried',40);
           say([{who:MW_,t:'Corniel.'},
             {who:LW,t:'Ele confessou, professor. Nós dois ouvimos tudo. O Bruno não fez nada.'},
+            {who:MW_,t:'O livro não recusa nomes, Corniel. Recusa intenções. Você podia ter tentado cem vezes, em qualquer sala.'}, // (v4.67) the ink reads who writes
             {who:MW_,t:'O broche, Corniel. Você usou o crachá de monitor para entrar na minha sala. Oficialmente, é por isso. Detenção na 204, o semestre inteiro.'},
             {t:'O Tadeo se levanta e vai até o professor. Tira o broche de monitor do colete, devagar, e o deixa na mão do Malvar.',
               run:()=>tdMove(T,[[100,138],[114,140]],22,()=>{T.dir='right';O.broche='M';tone(1568,.07,'triangle',.03);tone(1175,.1,'triangle',.025,.08);})},
@@ -11610,9 +11844,9 @@ function abordTick(dt){
 const AM_REC=[
   {k:'lab',hist:1,ok:()=>!(flags.alost||0)&&!!flags.cracha&&(diaN()>=2||(trilhaOn()?trilhaDiaOk(1):answered()===QUIZ_N)),
    L:()=>['Ei, ouvi uns veteranos conversando no corredor. Disseram que no laboratório do térreo sempre acontece alguma coisa estranha.','Vamos dar uma olhada?']},
-  {k:'via',hist:1,ok:()=>viaDia1()&&!flags.viaTip&&!flags.viaOk, // (v4.09) mandatory on day 1: after the Biochemistry class
+  {k:'via',hist:1,ok:()=>viaDia1()&&!flags.viaTip&&!viaCompleta(), // (v4.09) mandatory on day 1: after the Biochemistry class
    obrig:true, // (v4.36) mandatory: the friend tells, no choice
-   L:()=>['O Prof. Neto pediu para eu te avisar: a turma toda precisa fazer o "Percorrer a via, fase 1", no simulador do laboratório do térreo, ainda hoje.','É a revisão das 10 reações antes da prova, e tem que ir de jaleco. Vamos?'],
+   L:()=>['O Prof. Neto pediu para eu te avisar: a turma toda precisa fazer o "Percorrer a via", fases 1 e 2, no simulador do laboratório do térreo, ainda hoje.','É a revisão das 10 reações antes da prova, e tem que ir de jaleco. Vamos?'],
    sim:()=>{flags.viaTip=true;flags.viaNeto=true;updatePauseExtra();}}
   ]; // (v4.43) the friend no longer brings the Liga challenge (the Liga is secret: Bruno meets the player at the wall) nor "something on the 2nd floor"
 let amRecT=0;
@@ -11630,7 +11864,7 @@ function amRecTick(dt){
   const W=String(amigoNome()).toUpperCase(),T=r.L();
   try{tone(660,.06,'triangle',.03);}catch(_){}
   if(r.obrig)return say([{who:W,t:T[0]},{who:W,t:T[1]},{who:me(),t:'Vamos!',run:()=>{R[r.k]=1;if(r.sim)r.sim();updateObjective();updatePauseExtra();}}],
-    ()=>{banner={text:'MISSÃO: PERCORRER A VIA, FASE 1',t:2.6};}); // (v4.38) a mandatory step: the player accepts in the talk itself (no choice)
+    ()=>{banner={text:'MISSÃO: PERCORRER A VIA, FASES 1 E 2',t:2.6};}); // (v4.38) a mandatory step: the player accepts in the talk itself (no choice)
   say([{who:W,t:T[0]},{who:W,t:T[1],choices:[
     {t:'Vamos!',oferta:1,fn:()=>{R[r.k]=1;if(r.sim)r.sim();updateObjective();updatePauseExtra();say([{who:W,t:'Boa! Eu vou junto.'}]);}},
     {t:'Agora não',fn:()=>{N[r.k]=tdClock+120;say([{who:W,t:'Tudo bem. Depois a gente vê.'}]);}}]}]);
@@ -11907,7 +12141,7 @@ SCENES.salaOculta.push(Object.defineProperty({id:'livroConvites',name:'Livro dos
     const N=(jogHist()||'SEU NOME').toUpperCase();
     say([{t:'Um livro grosso de capa vinho, sem título na lombada. Na primeira página, em letra caprichada: LIVRO DOS CONVITES.'},
       {t:'As páginas brilham devagar, como a tinta do seu diário. Entre centenas de nomes, você acha o seu: "'+N+'. Entende antes de decorar." E. M.'}]
-      .concat((flags.td||0)>=7?[{t:'Logo abaixo, na letra do Bruno: "'+gen('ACEITO','ACEITA')+'". E, numa página colada de volta: "TADEO CORNIEL. Ainda não."'}]:[]));
+      .concat((flags.td||0)>=7?[{t:'Logo abaixo, na letra do Bruno: "'+gen('ACEITO','ACEITA')+'". Numa página mais adiante, quase invisível, o contorno de um nome que a tinta não quis guardar: TADEO CORNIEL.'}]:[]));
   }},'zone',{get:()=>tdBookHere()?Z:OFF}));}
 tdReady=true;
 
@@ -12443,8 +12677,6 @@ const HAT_SEGREDO=[
   {ok:()=>flags.alost>=6,t:['Existe uma sala neste prédio mais escondida do que o laboratório antigo. Nem o Malvar entrou nela.','A entrada fica bem embaixo do nariz de todo mundo. Atrás do...'],
    m:[{t:'As costuras da boca do chapéu se fecham sozinhas, ponto por ponto, como se uma agulha invisível as costurasse.'},
      {t:'Um instante depois, elas se abrem de novo.'},{who:HW_,t:'Ugh. Certas coisas nem um chapéu pode contar. Ainda não.'}]},
-  {ok:()=>(flags.td||0)>=7,t:['O Corniel, do 3º ano... O nome dele esconde mais do que um anagrama.','Aquilo que ele procura nesta faculdade não é o livro da Liga. Ele quer encontrar o...'],
-   m:[{t:'As luzes piscam. Por um segundo, o chapéu fica frio e duro como pedra.'},{who:HW_,t:'...Brrr. Alguém não quer que eu fale dele. E esse alguém não é o Malvar.'}]},
   {t:['Sabe por que é "Liga de Metabolismo" e não "Liga de Glicólise"?','Porque no dia em que ela foi fundada, alguém descobriu que a glicólise era só a porta de entrada de um segredo muito maior. O segredo é...'],
    m:[{t:'PUF! Uma nuvem de pó dourado sai de dentro do chapéu e faz você espirrar.'},{who:HW_,t:'...Atchim! Pronto. Esqueci. Que conveniente.'}]}];
 function hatSpeak(){
@@ -12739,6 +12971,16 @@ function onKey(e){
     else if(e.code==='KeyD'||e.code==='ArrowRight'||e.code==='KeyS'||e.code==='ArrowDown')empMove(1);
     return;
   }
+  if(state==='regl'){ // (v4.59)
+    e.preventDefault&&e.preventDefault();
+    if(e.code==='Enter'||e.code==='NumpadEnter'){if(!e.repeat)reglEnter();}
+    else if(e.code==='Escape'){if(!e.repeat)reglFecha();}
+    else if(e.code==='KeyW'||e.code==='ArrowUp')reglMove(-1,0);
+    else if(e.code==='KeyS'||e.code==='ArrowDown')reglMove(1,0);
+    else if(e.code==='KeyA'||e.code==='ArrowLeft')reglMove(0,-1);
+    else if(e.code==='KeyD'||e.code==='ArrowRight')reglMove(0,1);
+    return;
+  }
   if(state==='dz'){
     e.preventDefault&&e.preventDefault();
     if(e.code==='Enter'||e.code==='NumpadEnter'){if(!e.repeat)dzEnter();}
@@ -12934,7 +13176,7 @@ function padKey(code,repeat){
     return;
   }
   if(code==='KeyX'&&state==='play'&&(scene==='salaSim'||scene==='simGlic'))code='Escape';
-  if(code==='KeyX'&&['quiz','review','caca','poster','laudo','pause','duelo','segredo','gulosa','traca','byte','prancheta','quadro','dz','emp'].includes(state))code='Escape'; // X: leave the sheet, back, close
+  if(code==='KeyX'&&['quiz','review','caca','poster','laudo','pause','duelo','segredo','gulosa','traca','byte','prancheta','quadro','dz','emp','regl'].includes(state))code='Escape'; // X: leave the sheet, back, close
   if(code==='Menu'){
     if(state==='play'||state==='dialog')openPause();
     else if(state==='pause')closePause();
@@ -12986,7 +13228,7 @@ const CTL_HELP='<svg viewBox="0 0 120 80" aria-hidden="true">'
   +'<li><span class="gpb d"><i>✚</i></span>Analógico ou direcional: andar e escolher</li>'
   +'<li><span class="gpb a">A</span>Falar, examinar, confirmar</li>'
   +'<li><span class="gpb x">X</span>Sair da folha, voltar, fechar</li>'
-  +'<li><span class="gpb y">Y</span>Ampliar o cartaz; no jogo, trocar de personagem</li>'
+  +'<li><span class="gpb y">Y</span>Ampliar o cartaz</li>'
   +'<li><span class="gpb m"><i>≡</i></span>Pausa: diário de missões</li></ul>';
 $('intro-ctl').innerHTML=CTL_HELP;
 
@@ -13399,7 +13641,7 @@ function saveGame(){
 function loadGame(d,opt){ // opt.quiet: a new day or the bench (the world rebuilt, no "welcome back")
   reset();
   jogador=String(d.jogador||'').slice(0,32);avatar=AVATARS.includes(d.avatar)?d.avatar:'m';genero=avGirl(avatar)?'f':'m';if(d.pele!=null)pele=d.pele;
-  window.registrarAmigo(d.amigo);amigoX=d.amigoX||null;lead=d.lead==='a'?'a':'p'; // (older saves: a friend of the other gender)
+  window.registrarAmigo(d.amigo);amigoX=d.amigoX||null;lead='p'; // (v4.57: always the player's avatar in front, even in saves made with the friend in front) (older saves: a friend of the other gender)
   $('te-dono').textContent=jogador?'Diário de '+jogador.split(/\s+/)[0]:'Meu diário';
   flags=d.flags;inspected=new Set(d.inspected||[]);provas=d.provas||{};gameMin=d.gameMin||0;
   const semDia=flags.dia==null;if(semDia){flags.dia=4;flags.diaAntigo=true;} // a save from before the four days goes on as day 4: the old single day, exactly as it was
@@ -15364,8 +15606,19 @@ function lunchReset(){ // a new or loaded game: everybody back where the game st
   for(const [o,sc] of [[heloisa,'terreo'],[aldair,'salaAud']]){const L=SCENES[sc],i=L?L.indexOf(o):-1;if(i>=0)L.splice(i,1);}
 }
 function netoVia(fim){ // (v4.40) telling Prof. Neto about the pathway: on its own or chosen from his menu
-  say([{who:me(),t:'Professor, percorri a via inteira no simulador! Acertei a pergunta de cada reação.'},
-    {who:'PROF. NETO',t:'As 10 reações, uma a uma? Esse é o melhor treino para a prova. Muito bem, '+nome1()+'!',run:()=>{flags.viaEnt=true;updatePauseExtra();}}],fim);
+  say([{who:me(),t:'Professor, percorri a via inteira no simulador! Acertei a pergunta de cada reação e ainda puxei a glicose até o piruvato.'},
+    {who:'PROF. NETO',t:'As 10 reações, uma a uma, e as duas fases? Esse é o melhor treino para a prova. Muito bem, '+nome1()+'!',run:()=>{flags.viaEnt=true;updatePauseExtra();}}],()=>netoRegOferta(fim));
+}
+function netoRegOferta(fim){ // (v4.63) mandatory on day 1, after "Percorrer a via": the player accepts in the talk itself
+  if(!regOferta())return fim&&fim();
+  say([{who:'PROF. NETO',t:'Agora que você conhece a via, aprenda a controlá-la. No simulador, escolha "Regular a via".'},
+    {who:'PROF. NETO',t:'Na fase 1, acelere a via; na fase 2, freie a via. Também é para hoje. Depois, venha me contar como foi.'},
+    {who:me(),t:'Combinado, professor!',run:()=>{flags.regTip=true;updateObjective();updatePauseExtra();}}],
+    ()=>{banner={text:'MISSÃO: REGULAR A VIA, FASES 1 E 2',t:2.6};if(fim)fim();});
+}
+function netoReg(fim){ // (v4.63) telling Prof. Neto about the regulation
+  say([{who:me(),t:'Professor, acelerei e freei a via no simulador! Encaixei os reguladores das reações 1, 3 e 10.'},
+    {who:'PROF. NETO',t:'Hexocinase, fosfofrutocinase-1 e piruvato-cinase: as três enzimas que controlam a via. Agora, sim, você está '+gen('pronto','pronta')+' para a prova, '+nome1()+'!',run:()=>{flags.regEnt=true;updatePauseExtra();}}],fim);
 }
 { // during lunch they talk about it (the missions go first)
   const h1=heloisa.act,a1=aldair.act;
@@ -15374,6 +15627,7 @@ function netoVia(fim){ // (v4.40) telling Prof. Neto about the pathway: on its o
     return h1.call(this);};
   aldair.act=function(){
     if(viaEntrega()&&(!flags.seated||flags.graded)){if(!this.sat)this.dir=faceTo(this,player);return netoVia();}
+    if((regOferta()||regEntrega())&&(!flags.seated||flags.graded)){if(!this.sat)this.dir=faceTo(this,player);return regOferta()?netoRegOferta():netoReg();} // (v4.63)
     if(lunchOn&&flags.lgG!==3){this.dir=faceTo(this,player);return say([{who:'PROF. NETO',t:'Estou ajudando a organizar o Simpósio de Metabolismo. O almoço fica para depois! Às 13h30 volto para '+(profSalaOn()||diaN()===1?'a sala dos professores':'a Sala 101')+'.'}]);}
     return a1.call(this);};
 }
@@ -16250,8 +16504,8 @@ ghPlace(ghZ,'andar1');ghPlace(ghT,'andar2');ghSync(ghZ);ghSync(ghT);
 /* ---------- the adventure friend (amigo de aventura) ----------
    Chosen on the opening screens right after the player's own avatar: one of the other five avatars, each with a
    fixed name, skin and personality (after the film characters the avatars are based on). The friend walks behind
-   the player everywhere (on the trail of the player's steps); the discreet ⇄ button at the top (or Q, or Y on the
-   controller) swaps who walks in front. Only the looks swap: the story still talks to the player (the typed name).
+   the player everywhere (on the trail of the player's steps). (v4.57: the swap of who walks in front, the ⇄ button,
+   was removed; `lead` stays 'p'.)
    Whoever follows goes into a restroom only of their own gender; otherwise they wait outside by the door. Whatever
    invites the player invites the friend too. Now and then the friend comments in a balloon, in their own way. */
 const AMIGOS={
@@ -16364,27 +16618,8 @@ function amSay(kind,delay=0,text=null,force=false){ // a balloon over the friend
   if(lead==='a')return; // (v4.35) the player is controlling the friend: no balloons of their own
   amCool=20;ghSay(amigoAnchor(),l,delay);
 }
-function amigoTrocar(){
-  if(DUO.on||state!=='play'||!amigoVis()||buddy.wait||inSim()){sfx.bump();return;}
-  if(blocked(buddy.x,buddy.y)){sfx.bump();return;}
-  const p_={x:player.x,y:player.y,dir:player.dir};
-  player.x=buddy.x;player.y=buddy.y;player.dir=buddy.dir;buddy.x=p_.x;buddy.y=p_.y;buddy.dir=p_.dir;
-  lead=lead==='p'?'a':'p';buddy.trail=[];tGo=null;keys.clear();
-  tone(523,.06,'square',.025);tone(784,.08,'square',.025,.06);
-  if(lead==='a')amSay('troca',.1,null,true);
-  syncTroca();
-}
-// the discreet button at the top, beside the diary and the volume
-const trocaBtn=$('btnTroca');
-function syncTroca(){
-  const off=state==='boot'||state==='intro'||DUO.on;if(trocaBtn.hidden!==off)trocaBtn.hidden=off;
-  const ok=state==='play'&&amigoVis()&&!buddy.wait&&!inSim();trocaBtn.classList.toggle('off',!ok);
-  const t='Trocar para '+(lead==='p'?amigoNome():(nome1()||'você'));if(trocaBtn.title!==t){trocaBtn.title=t;trocaBtn.setAttribute('aria-label',t);}
-}
-trocaBtn.addEventListener('click',e=>{e.stopPropagation();unlockAudio();amigoTrocar();trocaBtn.blur();});
-addEventListener('keydown',e=>{if(e.code==='KeyQ'&&!e.repeat&&state==='play'){e.preventDefault();amigoTrocar();}});
-{const pk0=padKey;padKey=function(code,rep){if(code==='KeyZ'&&state==='play'&&!rep){amigoTrocar();return;}return pk0(code,rep);};} // Y on the controller
-{const u0=update;update=function(dt){u0(dt);amigoTick(dt);syncTroca();};}
+// (v4.57) the swap (the ⇄ button, Q, Y on the controller) was removed: the player never controls the friend
+{const u0=update;update=function(dt){u0(dt);amigoTick(dt);};}
 {const r0=reset;reset=function(){r0();lead='p';buddy.wait=null;buddy.sc=null;amLast.sc=null;};}
 /* (v3.55) the opening scene of day 1: right after the screen of the day, the adventure friend comes down the stairs,
    walks up to the player, says good morning like best friends do and waits for the class; the player answers that,
@@ -17149,7 +17384,7 @@ function diaTer(){const d=diaN();return d===3?'ontem':d>=4?'na terça':null;}
    on their offer, a line in the diary's main list, and the credits wait for them (obrigOk). A mission not done on its
    day goes on in the next ones. The diary also gets the step that has no line of its own yet (the lab, locker 42, the
    Liga challenge, the 2nd floor, each mission's offer) and, with nothing more for today, "Por hoje é só". */
-function obrigOk(){return !flags||!!flags.diaAntigo||((flags.tiagoQ||0)===6&&(flags.bolsaQ||0)===7&&!!flags.viaOk&&!!flags.duelWin);}
+function obrigOk(){return !flags||!!flags.diaAntigo||((flags.tiagoQ||0)===6&&(flags.bolsaQ||0)===7&&viaCompleta()&&regCompleta()&&!!flags.duelWin);}
 function duoLigado(){try{return !!DUO.on;}catch(_){return false;}} // (v3.89) safe even before DUO exists (the diary is built while the page loads)
 function diaActive(add_,L){
   if(!flags||flags.diaAntigo)return;
@@ -17162,7 +17397,7 @@ function diaActive(add_,L){
   // (v3.89) Tiago, Prof. Kiko and Gabriel come to the player with their offers; the simulator comes from the friend
   if(on_&&d>=2&&!flags.tiagoQ)add_('tiago0','Fale com o Tiago, no 1º andar, na porta da Sala 102: ele parece preocupado');
   if(on_&&d>=2&&!(flags.bolsaQ||0))add_('bolsa0','O Prof. Kiko, no corredor do 1º andar, procura alguém para ajudar na aula prática');
-  if(on_&&viaDia1()&&!flags.viaTip&&!flags.viaOk)add_('via','Simulador do laboratório (térreo): escolha "Percorrer a via" e complete as 10 reações');
+  if(on_&&viaDia1()&&!flags.viaTip&&!viaCompleta())add_('via','Simulador do laboratório (térreo): escolha "Percorrer a via" e complete as fases 1 e 2');
   if(on_&&d>=3&&!flags.duelOn&&!flags.duelWin)add_('duel0','Duelo Relâmpago: o Gabriel, no 2º andar, quer desafiar você');
   if(d>=4||!flags.cracha||(trilhaOn()?!trilhaDiaOk(d):answered()<QUIZ_N))return; // (v2.99: the trail: only the sheets of today and before)
   const depois=k=>(k==='alost2'&&!diaMin(2))||(k==='alost5'&&!diaMin(3)&&!(flags.portas||0));
@@ -17495,10 +17730,13 @@ const diaSecPend=()=>sideActive().filter(e=>!storyKey(e.k));
 function viaDia1(){return diaN()>=2||(typeof adFeita==='function'&&adFeita(1));} // (a declaration: the diary may ask while the page loads)
 let viaAviso=0;
 function viaSegura(hora){
-  if(!flags||flags.diaAntigo||diaN()!==1||flags.viaOk)return false;
+  if(!flags||flags.diaAntigo||diaN()!==1||(viaCompleta()&&regCompleta()))return false;
   if(viaAviso!==diaN()&&diaPode()){viaAviso=diaN();
+    const falta=!viaCompleta()?'No laboratório do térreo, no simulador, escolha "Percorrer a via" e complete as fases 1 e 2.'
+      :!flags.regTip?'Conte ao Prof. Neto, '+netoOnde()+', que você percorreu a via: ele tem mais uma tarefa para você.'
+      :'No laboratório do térreo, no simulador, escolha "Regular a via" e complete as fases 1 e 2 (acelerar e frear a via).';
     say([{t:(hora?'São '+horaFecha()+'. A faculdade já está fechando, mas você':'As tarefas de hoje terminaram, mas você')+' ainda precisa fazer a tarefa obrigatória do dia.'},
-      {t:'No laboratório do térreo, no simulador, escolha "Percorrer a via" e complete as 10 reações. Só depois disso o dia termina.'}]);}
+      {t:falta+' Só depois disso o dia termina.'}]);}
   return true;
 }
 function diaSecSegura(hora){
@@ -17535,7 +17773,7 @@ function hePend(){ // what is still open: accepted and not finished (not the ste
   const d=diaN();
   return sideActive().filter(e=>!/^diaFim/.test(e.k)&&!(e.k==='alost2'&&!diaMin(2))&&!(e.k==='alost5'&&!diaMin(3)&&!(flags.portas||0)));
 }
-function heSegura(){if(!heOn())return false;if(flags.heOk===diaN())return false;return flags.he===diaN()||(diaN()===1&&!flags.viaOk)||hePend().length>0;}
+function heSegura(){if(!heOn())return false;if(flags.heOk===diaN())return false;return flags.he===diaN()||(diaN()===1&&!(viaCompleta()&&regCompleta()))||hePend().length>0;}
 // steps whose place has no "!" of its own: where the player has to go [scene, object id]
 const HE_SEM_MARCA={diaLab:['terreo','lab'],diaTd:['andar2',null]};
 function heAlvos(){ // the green "!" of the open steps, wherever they are (people and things first, then doors)
@@ -17594,7 +17832,7 @@ function heFecha(){
 function heTick(dt){
   if(!heOn()||flags.heOk===diaN()||diaVirando||dia18||diaTelaOn)return;
   if(!diaPode())return;
-  if(diaN()===1&&!flags.viaOk&&!flags.viaTip){flags.viaTip=true;flags.viaNeto=true;updatePauseExtra();} // (the pathway of day 1: the friend brings it now)
+  if(diaN()===1&&!viaCompleta()&&!flags.viaTip){flags.viaTip=true;flags.viaNeto=true;updatePauseExtra();} // (the pathway of day 1: the friend brings it now)
   const P=hePend();
   if(flags.he!==diaN()){if(!P.length)return;flags.he=diaN();heSem=0;return heAbre(P);}
   if(!P.length)return heFecha();
@@ -17689,7 +17927,8 @@ const DIA_FEITOS=[
   ['dz',()=>!!flags.dzReward,'venci o Desafio da Liga'],
   ['tiago',()=>(flags.tiagoQ||0)===6,'devolvi o caderno do Tiago'],
   ['bolsas',()=>(flags.bolsaQ||0)===7,'desvendei o mistério das bolsas de sangue'],
-  ['via',()=>!!flags.viaOk,'percorri a via inteira no simulador'],
+  ['via',()=>viaCompleta(),'percorri a via inteira no simulador, nas fases 1 e 2'],
+  ['reg',()=>regCompleta(),'acelerei e freei a via no simulador'],
   ['duelo',()=>!!flags.duelWin,'venci o Gabriel no Duelo Relâmpago'],
   ['galactose',()=>(flags.lgG||0)===5,'terminei o desafio da galactose do Prof. Malvar'],
   ['frutose',()=>(flags.lgF||0)===5,'terminei o desafio da frutose do Prof. Malvar'],
@@ -18177,10 +18416,11 @@ for(const [o,W] of [[aldair,'PROF. NETO'],[heloisa,'PROFA. ROSA']]){const a0=o.a
       this.wait=Math.max(this.wait||0,4);if(!this.sat)this.dir=faceTo(this,player);
       // (v4.40) Prof. Neto with the pathway still to be told: the player picks what comes first; the other one stays
       // open (his "!" stays on, and the next talk offers what is left)
-      const via=o===aldair&&viaEntrega();
+      const via=o===aldair&&viaEntrega(),reg=o===aldair&&!via&&regEntrega(); // (v4.63)
       return say([{who:W,t:'Pois não, '+nome1()+'?',choices:[
         {t:k===1?'Entregar a folha que já respondi':'Entregar as '+k+' folhas que já respondi',fn:()=>entregaParcial(W)}].concat(via?[
-        {t:'Contar que percorri a via no simulador',fn:()=>netoVia()}]:[
+        {t:'Contar que percorri a via no simulador',fn:()=>netoVia()}]:reg?[
+        {t:'Contar que acelerei e freei a via',fn:()=>netoReg()}]:[
         {t:'Só conversar',fn:()=>a0.call(this)}])}]);}
     return a0.apply(this,arguments);};}
 
@@ -19071,6 +19311,15 @@ function n1Pe(who,dir,f,blink,casa,talk){ // standing or walking, in the robe (t
   const L=dialog&&dialog.lines[dialog.i],fala=!!L&&dialog.shown<L.t.length&&Math.floor(performance.now()/120)%2===0;
   let c=null;try{c=n1Desenho(a.asLook,()=>n1Pe(a.who,'down',0,false,a.casa,fala));}catch(_){return rd0();}
   const x=cv_.getContext('2d');x.clearRect(0,0,23,23);x.imageSmoothingEnabled=false;x.drawImage(c,0,0,21,21,1,2,21,21);};}
+{const rq0=retratoQuem,rd0=retratoDesenha; // (v4.56) Seu Apagador's face in the dialog (his PixelLab picture, not a paper figure)
+  const IM={};for(const k in APAGADOR_IMG){IM[k]=new Image();IM[k].src=APAGADOR_IMG[k];}
+  retratoQuem=function(tag){return tag==='SEU APAGADOR'?{apag:true}:rq0(tag);};
+  retratoDesenha=function(){const cv_=$('dlg-face');if(!cv_)return;
+    if(!(retrato&&retrato.apag)){if(cv_.width!==23){cv_.width=23;cv_.height=23;}return rd0();}
+    if(cv_.width!==64){cv_.width=64;cv_.height=64;}
+    const L=dialog&&dialog.lines[dialog.i],md=(L&&L.ap)||'ok',fala=!!L&&dialog.shown<L.t.length&&Math.floor(performance.now()/140)%2===0;
+    const im=IM[md==='ok'?(fala?'fala':'apagador-base'):md]||IM['apagador-base'];
+    const x=cv_.getContext('2d');x.clearRect(0,0,64,64);x.imageSmoothingEnabled=false;if(im.complete)x.drawImage(im,0,0);};}
 // what a seated student is doing now: eating (reach for the plate, fork to the mouth, chew) once dinner is served
 function n1Pose(a,t){
   const fala=state==='dialog'&&dialog&&dialog.lines[dialog.i]&&dialog.lines[dialog.i].who===a.tag&&dialog.shown<dialog.lines[dialog.i].t.length;
@@ -19757,6 +20006,166 @@ try{trEnvInstala();}catch(_){} // (v4.14)
   setInterval(()=>{if(!on||!box)return;const dt=(performance.now()-t0)/1000;
     box.textContent='FPS '+(n/dt).toFixed(0)+' · quadro '+(ms/Math.max(1,n)).toFixed(1)+' ms (pior '+pior.toFixed(0)+')\ncamadas '+HI_LAYERS.length+' · telas criadas '+(window.__mkN||0)+' · tela '+cv.width+'×'+cv.height+(NOITE?' · noite':'');
     n=0;ms=0;pior=0;t0=performance.now();},1000);}
+const FAGO_IMG={"base": "data:image/png;base64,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", "fala": "data:image/png;base64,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", "ri": "data:image/png;base64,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", "pane": "data:image/png;base64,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"}; // (v4.61) the Fago, PixelLab: normal, talking, laughing, crashed
+/* (v4.61) O FAGO: vírus de computador com corpo de bacteriófago, examinador do Desafio da Liga programado pelo
+   Prof. Malvar. Só no simulador. Receita do Seu Apagador:
+   1. na queda, salta e POUSA na montanha da enzima errada, "injeta" o glitch e volta rindo;
+   2. comenta cada molécula marcada na lista (o que ela é, nunca se está certa);
+   3. a explicação do acerto e a dica (2ª queda) saem na voz dele, com o retrato na caixa de diálogo;
+   4. balão de tamanho fixo (a fala mais longa), clique no balão completa o texto, voz de modem, chiado na queda;
+   5. no menu do simulador, fica empoleirado no botão vermelho do Desafio da Liga e se apresenta ali.
+   Nunca entrega a resposta. */
+const FAGO=(()=>{
+  const el=document.createElement('div');el.id='fago';el.hidden=true;
+  el.innerHTML='<div class="fg-bal vazio"><b>FAGO</b><span class="fg-t"></span></div><img class="fg-img" alt="">';
+  document.body.appendChild(el);
+  const st=document.createElement('style');st.textContent=`
+#fago{position:fixed;left:0;top:0;z-index:30;pointer-events:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;transition:left .32s ease-in-out,top .32s cubic-bezier(.3,-0.7,.6,1)}
+#fago.parado{transition:none}
+#fago.menu{align-items:flex-start}
+#fago[hidden]{display:none}
+#fago .fg-img{image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45));animation:fgFlut 2.4s ease-in-out infinite}
+#fago.pane .fg-img{animation:fgTreme .12s steps(2) infinite}
+#fago.injeta .fg-img{animation:fgInjeta .18s steps(2) 5}
+#fago .fg-bal{position:relative;pointer-events:auto;cursor:pointer;background:#0b1a12;border:2px solid #5fe08a;color:#c9f7d6;font:400 12px/1.5 "Press Start 2P",monospace;padding:8px 10px 10px;box-shadow:0 0 0 2px #0b1a12,0 0 14px rgba(95,224,138,.35);box-sizing:border-box}
+#fago .fg-bal b{display:block;font-weight:400;font-size:.75em;color:#5fe08a;letter-spacing:.1em;margin-bottom:4px}
+#fago .fg-bal::after{content:'';position:absolute;right:12%;bottom:-9px;border:8px solid transparent;border-top-color:#5fe08a;border-bottom:0}
+#fago.menu .fg-bal::after{right:auto;left:10%}
+#fago .fg-bal.vazio{visibility:hidden}
+#fago.menu .fg-img{pointer-events:auto;cursor:pointer}
+@keyframes fgFlut{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes fgTreme{0%{transform:translate(-2px,1px)}100%{transform:translate(2px,-1px)}}
+@keyframes fgInjeta{0%{transform:scaleY(.8) translateY(10%)}100%{transform:scaleY(1.08)}}
+.fg-glitch{animation:fgGlitch .5s steps(5)}
+@keyframes fgGlitch{0%{filter:none;transform:none}20%{filter:hue-rotate(90deg) saturate(3);transform:translate(-6px,2px)}40%{filter:invert(1);transform:translate(5px,-3px)}60%{filter:hue-rotate(-120deg) contrast(2);transform:translate(-3px,0)}80%{filter:none;transform:translate(2px,1px)}100%{filter:none;transform:none}}`;
+  document.head.appendChild(st);
+  const img=el.querySelector('.fg-img'),bal=el.querySelector('.fg-bal'),tx=el.querySelector('.fg-t');
+  const um=L=>L[(Math.random()*L.length)|0];
+  /* ---------- the lines ---------- */
+  const APRES='Bzzt! Sou o Fago. O Prof. Malvar me programou para barrar quem não merece a Liga.';
+  const FASE=['Músculo em plena corrida... Quero ver se você sabe o que ele pede.',
+    'Fígado depois do almoço, ATP lá em cima. Acelerar isso? Boa sorte. Bzzt!',
+    'Jejum, e o cérebro está com fome. Eu adoro ver carrinho caindo nesta fase.'];
+  const LISTA=['Escolha com cuidado. Ou não. Eu adoro uma queda.','Hmm... essa enzima tem cara de armadilha.',
+    'Duas fichas no máximo. Nem pense em trapacear.','Pensando muito? Meu processador já teria terminado.'];
+  const LARGA=['Lá vai! Bzzt!','Segure firme. Ou não.','Vamos ver até onde esse carrinho chega...'];
+  const RISO=['HA-HA-HA! Saiu da pista! Bzzt-bzzt!','Que queda linda! Vou gravar e mostrar ao Malvar!','Bzzt-ha-ha! Algum encaixe aí está podre!'];
+  const MOL={ // what the molecule is, never whether it is right (2)
+    ATP:'ATP... a moeda de energia, cheia de fosfatos. Bzzt.',
+    ADP:'ADP: um ATP que já gastou um fosfato. Cansadinho.',
+    AMP:'AMP: sobrou um fosfato só. Que miséria energética!',
+    CITRATO:'Citrato, direto do ciclo do ácido cítrico. Veio fazer o que aqui?',
+    G6P:'Glicose-6-fosfato: o produto da reação 1. Escolha curiosa...',
+    F26BP:'Frutose-2,6-bisfosfato. Nome comprido... e o efeito eu não conto.',
+    F16BP:'Frutose-1,6-bisfosfato, fresquinha da reação 3.',
+    ACCOA:'Acetil-coenzima A: combustível do ciclo do ácido cítrico. Hmm.',
+    AGCL:'Ácidos graxos de cadeia longa? Que combustível pesado você escolheu.',
+    ALANINA:'Alanina: um aminoácido feito do piruvato numa transaminação. Hmm.'};
+  const CHEIO='Duas! Eu disse duas! Bzzt!';
+  const GANHA=['Bzzt... erro... erro...','Pane... no... sistema...'];
+  const MENU_ON=f=>um(['Bzzt. Fase '+f+' de 3. Ainda acha que passa?','Estou de olho em você. Fase '+f+', não é?','O carrinho está esperando. E eu também. Bzzt.']);
+  const MENU_FIM='Sistema... em quarentena. Não me olhe assim.';
+  const TODAS=[APRES,...FASE,...LISTA,...LARGA,...RISO,...Object.values(MOL),CHEIO,...GANHA,MENU_FIM,
+    'Bzzt. Fase 3 de 3. Ainda acha que passa?','O carrinho está esperando. E eu também. Bzzt.'];
+  /* ---------- where it is ---------- */
+  let mood='base',ate=0,tipo=null,esconde=null,pouso=null,larg=0,altMenu=-1;
+  const naLiga=()=>scene==='simGlic'&&rideSt&&rideSt.liga!=null;
+  const noMenu=()=>scene==='salaSim'&&simPage==='main'&&flags&&flags.dzOn&&(state==='play'||state==='dialog');
+  function fixaBalao(w,fs){ // (4) the balloon gets the height of the longest line, once per size
+    const k=w+'|'+fs;if(larg===k)return;larg=k;bal.style.minHeight='';
+    const antes=tx.textContent,v=bal.classList.contains('vazio');bal.classList.remove('vazio');let m=0;
+    for(const t of TODAS){tx.textContent=t;m=Math.max(m,bal.offsetHeight);}
+    tx.textContent=antes;if(v)bal.classList.add('vazio');bal.style.minHeight=m+'px';}
+  function lugar(){
+    const c=$('game');if(!c)return;const b=c.getBoundingClientRect(),u=b.height/H,sx=x=>b.left+x*u,sy=y=>b.top+y*u;
+    const menu=noMenu();el.classList.toggle('menu',menu);
+    const iw=Math.round(u*22);img.style.width=img.style.height=iw+'px';
+    const fs=Math.max(9,Math.round(u*(menu?3.4:4.2))),w=Math.round(menu?u*104:Math.min(b.width*.36,u*150));
+    bal.style.width=w+'px';bal.style.fontSize=fs+'px';fixaBalao(w,fs);
+    let L,T;
+    if(menu){ // (5) perched on the right end of the red Liga bar of the menu
+      L=sx(278);T=sy(170)-el.offsetHeight;} // right of the simulator window (x 112..272), never over the menu
+    else if(pouso){ // (1) on the plate of the wrong enzyme's mountain
+      let o=1;try{o=tunShown(pouso.n,performance.now()/1000);}catch(_){}
+      const G_=tunGeo(pouso.n,o),cx=(G_.x0+G_.x1)/2-camX;L=sx(cx)-(el.offsetWidth-iw/2);T=sy(G_.top+3)-el.offsetHeight;}
+    else{const sh=state==='regl'&&document.querySelector('#regl .sheet');
+      if(sh){const q=sh.getBoundingClientRect();L=q.right-el.offsetWidth;T=q.bottom+10;} // below the list, never over the molecules
+      else{L=b.right-u*6-el.offsetWidth;T=b.top+u*26;}}
+    el.style.left=Math.round(L)+'px';el.style.top=Math.round(T)+'px';}
+  function cara(){const falando=performance.now()<ate&&Math.floor(performance.now()/140)%2===0;
+    const k=mood==='base'&&falando?'fala':mood;const src=FAGO_IMG[k]||FAGO_IMG.base;if(img.getAttribute('src')!==src)img.setAttribute('src',src);}
+  /* ---------- (4) the voice: modem chirps while typing; a digital crackle at the fall ---------- */
+  const somOk=()=>typeof ac!=='undefined'&&ac&&!muted&&fxVol>0;
+  function voz(){if(!somOk())return;try{tone(700+Math.random()*700,.03,'square',.02);tone(1400+Math.random()*500,.02,'square',.015,.03);}catch(_){}}
+  function chiado(){if(!somOk())return;try{for(let i=0;i<9;i++)tone(120+Math.random()*1800,.05,i%2?'sawtooth':'square',.035,i*.045);}catch(_){}}
+  function riso(){if(!somOk())return;try{[620,560,620,560,680].forEach((f,i)=>tone(f,.07,'square',.03,.6+i*.11));}catch(_){}}
+  function diz(t,m,seg){ // the balloon types the line; the face talks while typing; hides after seg seconds (0 = stays)
+    mood=m||'base';el.classList.toggle('pane',mood==='pane');bal.classList.remove('vazio');clearInterval(tipo);clearTimeout(esconde);
+    let n=0;tx.textContent='';ate=performance.now()+t.length*28+150;bal.dataset.t=t;
+    tipo=setInterval(()=>{n++;tx.textContent=t.slice(0,n);if(n%3===0)voz();if(n>=t.length)clearInterval(tipo);},28);
+    // the time to read: after typing, at least seg s or 3 s + ~11 characters per second, whichever is longer
+    if(seg)esconde=setTimeout(()=>{bal.classList.add('vazio');if(mood!=='base'){mood='base';el.classList.remove('pane');}},t.length*28+Math.max(seg*1000,3000+t.length*90));}
+  bal.addEventListener('click',e=>{e.stopPropagation();clearInterval(tipo);tx.textContent=bal.dataset.t||tx.textContent;ate=0;}); // (4) a click completes the line
+  bal.addEventListener('mousedown',e=>e.preventDefault());
+  /* ---------- the watcher: shows/hides it, follows the screen, the menu lines ---------- */
+  // in the menu: the introduction every time until the player starts phase 1 (flags.fagoJogou); then the taunts
+  function menuFala(){if(!flags.fagoJogou){flags.fago=1;diz(APRES,'base',9);}
+    else diz(flags.dzDone?MENU_FIM:MENU_ON(flags.dzFase||1),flags.dzDone?'pane':'base',7);}
+  img.addEventListener('click',e=>{e.stopPropagation();if(noMenu())diz(APRES,'base',9);}); // a click on the Fago in the menu: he introduces himself again
+  img.addEventListener('mousedown',e=>e.preventDefault());
+  let eraMenu=false,selAnt=-1;
+  setInterval(()=>{const menu=noMenu(),on=naLiga()||menu;
+    if(el.hidden===on)el.hidden=!on;
+    if(menu&&!eraMenu){el.classList.add('parado');selAnt=-1;bal.classList.add('vazio');setTimeout(()=>el.classList.remove('parado'),60);
+      setTimeout(()=>{if(noMenu())menuFala();},700);}
+    if(!menu&&eraMenu){el.classList.add('parado');bal.classList.add('vazio');setTimeout(()=>el.classList.remove('parado'),60);}
+    if(menu&&simSel!==selAnt){if(simSel===1&&selAnt!==-1)menuFala();selAnt=simSel;}
+    eraMenu=menu;
+    if(on){lugar();cara();}},80);
+  addEventListener('resize',()=>{larg=0;lugar();});
+  return {
+    entra(f){bal.classList.add('vazio');setTimeout(()=>{
+      if(!flags.fago){flags.fago=1;diz(APRES,'base',0);setTimeout(()=>{if(naLiga())diz(FASE[f],'base',9);},APRES.length*118+3000);}
+      else diz(FASE[f],'base',9);},900);},
+    lista(){diz(um(LISTA),'base',6);},
+    molecula(m){diz(MOL[m]||um(LISTA),'base',6);},
+    cheio(){diz(CHEIO,'base',4);},
+    larga(){diz(um(LARGA),'base',4);},
+    queda(n){ // (1) jumps onto the wrong enzyme, injects the glitch, comes back laughing
+      clearInterval(tipo);bal.classList.add('vazio');pouso={n};
+      setTimeout(()=>{el.classList.add('injeta');chiado();const g=$('game');g.classList.remove('fg-glitch');void g.offsetWidth;g.classList.add('fg-glitch');},380);
+      setTimeout(()=>{el.classList.remove('injeta');pouso=null;riso();diz(um(RISO),'ri',0);},1500);},
+    ganha(){diz(um(GANHA),'pane',0);},
+    img:FAGO_IMG};
+})();
+{const s0=startLiga;startLiga=function(f){s0(f);flags.fagoJogou=1;const t0=Date.now(),iv=setInterval(()=>{if(scene==='simGlic'&&rideSt&&rideSt.liga!=null&&state==='play'){clearInterval(iv);FAGO.entra(rideSt.liga);}else if(Date.now()-t0>15000)clearInterval(iv);},120);};}
+{const a0=reglAbre;reglAbre=function(n){a0(n);if(rideSt&&rideSt.liga!=null&&state==='regl')FAGO.lista();};}
+{const g0=reglToggle;reglToggle=function(){ // (2) a comment on each molecule marked (or on the full niche)
+  const liga=rideSt&&rideSt.liga!=null,mol=rgTray()[regl.cur],tinha=regl.P.includes(mol),cheio=regl.P.length>=2;g0();
+  if(!liga||tinha)return;if(cheio)FAGO.cheio();else if(regl.P.includes(mol))FAGO.molecula(mol);};}
+{const l0=regLargar;regLargar=function(){l0();if(rideSt&&rideSt.liga!=null)FAGO.larga();};}
+{const t0=regTick;regTick=function(now){const R=rideSt,antes=R&&R.crash;t0(now);if(R&&R.liga!=null&&!antes&&R.crash)FAGO.queda(R.bad);};}
+/* (3) the win and the hint in the Fago's voice, with his face in the dialog box */
+ligaResult=function(){
+  const R=rideSt,f=R.liga,F=DZ_FASES[f];FAGO.ganha();
+  const L=[{who:'FAGO',t:'Bzzt... está bem... você acertou. '+F.ok,ap:'pane'}];
+  if(f<2){flags.dzFase=f+2;if(!flags.dzDone)L.push({who:'SIMULADOR',t:'Fase '+(f+2)+' liberada.'});}
+  else{flags.dzFase=1;if(!flags.dzDone){flags.dzDone=true;L.push({who:'FAGO',t:'Sistema... rendido. Está bem: você merece a Liga. Bzzt.',ap:'pane'},{who:'SIMULADOR',t:'Você venceu as três fases do Desafio da Liga! Vá contar ao Bruno.'});}}
+  updatePauseExtra();
+  setTimeout(()=>say(L,()=>{simPage='main';simSel=1;goScene('salaSim',192,182,'up','SIMULADOR');}),1400);
+};
+{const sy0=say;say=function(L,cb){ // the hint after the 2nd fall: the Fago lets it slip
+  if(rideSt&&rideSt.liga!=null&&Array.isArray(L))L=L.map(l=>l&&l.who==='SIMULADOR'&&/^Dica: /.test(l.t)?{who:'FAGO',t:'Eu não devia dizer, mas... bzzt... '+l.t.slice(6),ap:'base'}:l);
+  return sy0(L,cb);};}
+{const rq0=retratoQuem,rd0=retratoDesenha;const IM={};for(const k in FAGO_IMG){IM[k]=new Image();IM[k].src=FAGO_IMG[k];}
+  retratoQuem=function(tag){return tag==='FAGO'?{fago:true}:rq0(tag);};
+  retratoDesenha=function(){const cv_=$('dlg-face');if(!cv_)return;
+    if(!(retrato&&retrato.fago))return rd0();
+    if(cv_.width!==64){cv_.width=64;cv_.height=64;}
+    const L=dialog&&dialog.lines[dialog.i],md=(L&&L.ap)||'base',fala=!!L&&dialog.shown<L.t.length&&Math.floor(performance.now()/140)%2===0;
+    const im=IM[md==='base'?(fala?'fala':'base'):md]||IM.base;
+    const x=cv_.getContext('2d');x.clearRect(0,0,64,64);x.imageSmoothingEnabled=false;if(im.complete)x.drawImage(im,0,0);};}
+
 requestAnimationFrame(loop);
 })();
 </script>
@@ -19868,7 +20277,7 @@ requestAnimationFrame(loop);
   /* how to play: alone (the computer's adventure friend) or as an online duo */
   var telaModo = document.getElementById('telaModo'), modoCartas = Array.prototype.slice.call(telaModo.querySelectorAll('.tp-carta')), modoEsc = 0;
   function modoMarcar(i){ modoEsc = i; modoCartas.forEach(function(c, k){ c.classList.toggle('on', k === i); c.setAttribute('aria-checked', k === i ? 'true' : 'false'); }); try{ modoCartas[i].focus({preventScroll: true}); }catch(e){} }
-  function pedirModo(){ carregando.style.display = 'none'; telaModo.style.display = ''; modoMarcar(0); }
+  function pedirModo(){ carregando.style.display = 'none'; pedirPersonagem(); } // (v4.57) no duo any more: no "how to play" screen
   function confirmarModo(){
     if (telaModo.style.display === 'none') return;
     bipLoad(660, 0, .08, 'square', .05); bipLoad(990, .07, .14, 'square', .05);
@@ -20142,8 +20551,8 @@ requestAnimationFrame(loop);
   function entrar(){ if (!pronto) return; pronto = false; titulo.style.display = 'none'; pedirMenu(); }
   /* saved game in this browser: continue it, or start over (new character, the save is erased) */
   var telaContinuar = document.getElementById('telaContinuar'), btnCont = document.getElementById('btnContinuar'), btnNovo = document.getElementById('btnNovoJogo'), btnContD = document.getElementById('btnContDupla'), contSel = 0;
-  var contBtns = [btnCont, btnContD, btnNovo];
-  function marcarCont(i){ contSel = (i + 3) % 3; contBtns.forEach(function(b, k){ b.classList.toggle('on', k === contSel); }); try{ contBtns[contSel].focus({preventScroll: true}); }catch(e){} }
+  var contBtns = [btnCont, btnNovo]; // (v4.57) the duo button is hidden
+  function marcarCont(i){ contSel = (i + 2) % 2; contBtns.forEach(function(b, k){ b.classList.toggle('on', k === contSel); }); try{ contBtns[contSel].focus({preventScroll: true}); }catch(e){} }
   function pedirContinuar(){
     var d = window.jogoSalvo();
     carregando.style.display = 'none';
@@ -20162,12 +20571,10 @@ requestAnimationFrame(loop);
     bipLoad(660, 0, .08, 'square', .05); bipLoad(990, .07, .14, 'square', .05);
     telaContinuar.style.display = 'none';
     if (i === 0) window.continuarJogo();
-    else if (i === 1) pedirDupla(true); // the saved game, now with a friend
     else { window.apagarJogoSalvo(); pedirModo(); }
   }
   btnCont.addEventListener('click', function(){ escolherCont(0); });
-  btnContD.addEventListener('click', function(){ escolherCont(1); });
-  btnNovo.addEventListener('click', function(){ escolherCont(2); });
+  btnNovo.addEventListener('click', function(){ escolherCont(1); });
   document.addEventListener('keydown', function(e){
     if (telaContinuar.style.display === 'none') return;
     var k = e.key.toLowerCase();
@@ -20183,7 +20590,7 @@ requestAnimationFrame(loop);
     return true;
   };
 
-  /* main menu, right after Press Start: Continuar · Novo jogo · Dupla online · Opções, always all on screen (Continuar
+  /* main menu, right after Press Start: Continuar · Novo jogo · Opções (v4.57: no Dupla online), always all on screen (Continuar
      greyed out when there is no saved game). A blinking ▶ marks the item; the panel on the right shows what it does
      (the saved game with its character, the options' help); some items open a short list of their own (confirm,
      duo with a saved game, options), ESC / X goes back. */
@@ -20209,8 +20616,7 @@ requestAnimationFrame(loop);
         fn: function(){ tmFechar(); window.continuarJogo(); }},
       {t: 'Novo jogo', ico: '🎒', pt: 'Novo jogo', pd: 'Sozinho, com um amigo de aventura do jogo. Começa às 7h30, na entrada da faculdade.', ps: d ? 'O jogo salvo neste navegador será apagado.' : '',
         fn: function(){ if (d) tmAbrir(tmConfirmaNovo(d)); else { tmFechar(); pedirPersonagem(); } }},
-      {t: 'Dupla online', ico: '🌐', pt: 'Dupla online', pd: 'O amigo de aventura é outro aluno, em outro aparelho: um cria a sala e passa o código, o outro entra com ele.',
-        fn: function(){ if (d) tmAbrir(tmDuplaSalvo(d)); else { tmFechar(); pedirDupla(false); } }},
+      // (v4.57) "Dupla online" removed from the menu: the single player game changed too much for the duo (its code stays, never reached)
       {t: 'Opções', ico: '⚙️', pt: 'Opções', pd: 'Volume da música e dos efeitos, tela cheia e os controles.',
         fn: function(){ tmAbrir(tmOpcoes()); }}]};
   }
