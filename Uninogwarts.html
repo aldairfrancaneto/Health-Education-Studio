@@ -52,6 +52,9 @@ input,textarea{-webkit-user-select:text;user-select:text}
 
 /* Stage */
 #stage{position:relative;min-height:0;min-width:0;display:grid;place-items:center}
+#contEscuro{position:absolute;inset:0;background:#000;z-index:20;opacity:1;transition:opacity .5s;pointer-events:all}
+#contEscuro[hidden]{display:none}
+#contEscuro.sai{opacity:0}
 #frame{position:relative;--u:3px;box-shadow:0 0 0 3px var(--line),0 0 0 6px #0d0806,0 12px 40px rgba(0,0,0,.5)}
 canvas{display:block;width:100%;height:100%;image-rendering:auto}
 
@@ -140,7 +143,7 @@ body.gp .tela-nome,body.xbox .tela-nome{gap:14px;padding-block:20px}
 .ctl-help .gpb{font-size:.4em;flex:none}
 /* Pause menu (Menu button on the controller, P on the keyboard) */
 /* the pause menu in the colored-pencil look of the main menu: the list on the left, a diary page on the right; nothing here ever scrolls (long lists turn pages, see pzPaginar) */
-#pausa{padding:0;--f-lapis:"Patrick Hand","Comic Sans MS",cursive}
+#pausa{z-index:25;padding:0;--f-lapis:"Patrick Hand","Comic Sans MS",cursive}
 .tela-menu.pz-tela{grid-template-rows:minmax(0,1fr);overflow:hidden}
 .pz-tela .tm-corpo{grid-template-columns:minmax(0,36fr) minmax(0,64fr);grid-template-rows:minmax(0,1fr);gap:clamp(20px,3vw,44px);height:100%;min-height:0}
 .pz-tela .tm-quadro{min-height:0}
@@ -613,6 +616,8 @@ body.gp .tela-enredo .ctl-help{display:flex}
 .qopt:disabled{cursor:default}
 .qopt.off{opacity:.55}
 .qopt.elim{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.qopt.lupa-elim{opacity:.3;text-decoration:line-through;cursor:not-allowed;background-image:linear-gradient(90deg,rgba(242,201,76,.25),rgba(242,201,76,0))} /* (v4.68) ruled out by the crystal magnifier */
+#quiz-lupa-btn{font-size:9px;margin-top:4px;background:#fff6d6;border-color:#a8862a}#quiz-lupa-btn.kb{outline:3px solid #2a1c16}
 .qopt.palp{border-color:#7a5ca8;box-shadow:inset 0 0 0 2px #b79be0}
 .qopt.palp::after{content:attr(data-tag);margin-left:auto;align-self:center;font-family:var(--f-display);font-size:8px;color:#5b3f8a;white-space:nowrap;padding-left:8px}
 .sh-amigo{margin:2px 0 8px}
@@ -643,13 +648,19 @@ body.gp .tela-enredo .ctl-help{display:flex}
 .caca-grid div.an{background:#d9a441!important;color:#1a1606}
 .caca-grid div.cur{outline:3px solid #2d6fb5;outline-offset:-3px}
 body:not(.kb) .caca-grid div.cur{outline:none}
-.caca-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;min-width:min(260px,40vw);max-width:330px}
-.caca-list li{line-height:1;padding:3px 6px;border-left:6px solid #c9b994}
-.caca-list li b{font-family:var(--f-display);font-weight:400;font-size:clamp(9px,1.05vw,12px);letter-spacing:.06em}
-.caca-list li small{display:block;margin-top:3px;font-size:.82em;color:#5a3d24}
-.caca-list li:not(.ok) small{display:none}
-.caca-list li.ok b{text-decoration:line-through;text-decoration-thickness:2px}
-@media (max-aspect-ratio:1/1){.caca-wrap{flex-direction:column;align-items:center}.caca-sheet{--cs:clamp(16px,min(calc((100vw - 70px) / 10),calc((100dvh - 380px) / 10)),40px)}.caca-list{max-width:none;width:100%}}
+.caca-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;min-width:min(300px,40vw);max-width:440px}
+/* (v4.68) every word has its place from the start: the tip's room is kept (hidden) until the word is found, so nothing moves */
+.caca-list{height:calc(var(--cs) * 10 + 4px);justify-content:space-between;gap:calc(var(--cs) * .1)}
+.caca-list li{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;line-height:1;padding:0 calc(var(--cs) * .75) 0 calc(var(--cs) * .22);border-left:6px solid #c9b994;border-radius:0 6px 6px 0;background:rgba(201,185,148,.14);position:relative;transition:background .25s}
+.caca-list li b{font-family:var(--f-display);font-weight:400;font-size:clamp(9px,calc(var(--cs) * .3),13px);letter-spacing:.06em}
+.caca-list li small{display:block;margin-top:calc(var(--cs) * .07);font-size:clamp(13px,calc(var(--cs) * .36),17px);line-height:1.12;color:#3a2614}
+.caca-list li:not(.ok) small{visibility:hidden}
+.caca-list li.ok b{color:#1a1206}
+.caca-list li.ok::after{content:'✓';position:absolute;right:calc(var(--cs) * .14);top:50%;transform:translateY(-50%);width:calc(var(--cs) * .4);height:calc(var(--cs) * .4);border-radius:50%;background:#2f7a3a;color:#fff;font-size:calc(var(--cs) * .27);display:flex;align-items:center;justify-content:center;font-weight:700}
+.caca-list li.novo{animation:caca-novo .9s ease-out}
+@keyframes caca-novo{0%{transform:scale(1.06);box-shadow:0 0 0 4px rgba(242,201,76,.9)}100%{transform:none;box-shadow:0 0 0 0 rgba(242,201,76,0)}}
+@media (prefers-reduced-motion:reduce){.caca-list li.novo{animation:none}}
+@media (max-aspect-ratio:1/1){.caca-wrap{flex-direction:column;align-items:center}.caca-sheet{--cs:clamp(16px,min(calc((100vw - 70px) / 10),calc((100dvh - 380px) / 10)),40px)}.caca-list{max-width:none;width:100%;height:auto}.caca-list li{flex:none;padding-block:4px}}
 /* Side quests: optional inventory items only show while held; the cereal bar stops the clock (green clock) */
 .slot.opt:not(.got){display:none}
 /* Gabriel's lightning duel (optional extra): 5 questions, one shared 20-second bar */
@@ -749,6 +760,13 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 .inv-nome{font-size:11px;line-height:1.15;color:#c9b994;text-align:center;max-width:72px;overflow-wrap:anywhere}
 .inv-vazio{color:#c9b994;text-align:center;font-size:14px;margin:6px 0 2px}
 .inv-dica{color:#8f7f63;text-align:center;font-size:11px;margin:12px 0 0}
+.inv-item.clica{cursor:pointer}.inv-item.clica .inv-ic{border-color:#f2d27a;box-shadow:0 0 0 2px rgba(242,210,122,.25)}.inv-item.clica:hover .inv-ic,.inv-item.clica.sel .inv-ic{background:#4d3826}
+.inv-folhas{display:flex;flex-direction:column;gap:6px}
+.inv-fl{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:7px 10px;border:2px solid #5a4430;border-radius:6px;background:#3a2a1f;color:#efe3c8;font-size:14px;line-height:1.2;text-align:left;font-family:inherit;cursor:pointer}
+.inv-fl.sel,.inv-fl:hover{border-color:#e8bf3f;background:#4d3826}.inv-fl[disabled]{cursor:default}
+.inv-fl small{display:block;color:#c9b994;font-size:12px}.inv-fl .lt{font-family:var(--f-display);font-size:12px;color:#e8bf3f}
+.inv-fl .st{font-size:12px;min-width:74px;text-align:right}.inv-fl .st.ok{color:#8fd694}.inv-fl .st.err{color:#ff8a80}.inv-fl .st.nc{color:#8f7f63}
+.inv-volta{margin:10px auto 0;display:block;font-family:var(--f-display);font-size:11px;padding:7px 12px;border:2px solid #d9a441;border-radius:6px;background:#2a1f18;color:#e8bf3f;cursor:pointer}
 /* (v3.56) fullscreen and volume only in the Options menu (it clicks these hidden buttons) */
 #btnTelaCheia,#btnMusica{display:none!important}
 #btnPausa svg{width:12px;height:12px;display:block}
@@ -934,6 +952,76 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 #traca .tr-btn.tr-pri{background:#d9a441;border-color:#8a5d14;box-shadow:0 3px 0 #8a5d14}
 #traca .tr-btn.tr-kb{outline:4px solid #ffd56a;outline-offset:3px}
 #traca .tr-btn.tr-kb::before{content:'▶';position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:#d9a441;font-size:12px}
+#manual{--f-book:"LivroNum","IM Fell English",Georgia,serif;padding:8px 10px}
+#manual .tr-palco{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#manual .tr-bal{position:absolute;left:54%;width:32.3%;bottom:11.5%;max-height:16.5cqw;background:#fffaf0;border:2px solid #5a4a3a;border-radius:10px;color:#2a1c16;padding:.6cqw .9cqw .7cqw;font-family:var(--f-book);font-size:1.7cqw;line-height:1.1;cursor:pointer}
+#manual .tr-bal b{display:block;font-family:var(--f-display);font-size:.62cqw;font-weight:400;color:#6e2436;margin-bottom:.35cqw}
+#manual .tr-bal::after{content:"";position:absolute;right:-11px;bottom:2.4cqw;border:7px solid transparent;border-left-color:#5a4a3a;border-right:0}
+#manual .tr-bal::before{content:"";position:absolute;right:-8px;bottom:calc(2.4cqw + 2px);border:5px solid transparent;border-left-color:#fffaf0;border-right:0;z-index:1}
+#manual .tr-livro{container-type:inline-size;position:relative;aspect-ratio:320/200;width:min(98vw,calc((100vh - 76px)*1.6))}
+#manual .tr-livro canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(0 1.2cqw 1.4cqw rgba(0,0,0,.75))}
+#manual #mn-img{position:absolute;left:88.3%;top:76.9%;width:6.6667%;image-rendering:pixelated;pointer-events:none}
+#manual .tr-pg{position:absolute;top:9%;bottom:13%;color:#2a1c16;display:flex;flex-direction:column;font-family:var(--f-book)}
+#manual .tr-pg.tr-esq{left:5.6%;width:42%}
+#manual .tr-pg.tr-dir{left:52.4%;width:42.6%;bottom:33%}
+#manual .tr-pg h4{margin:0 0 .5em;font-family:var(--f-book);font-weight:400;font-style:normal;letter-spacing:.06em;font-size:1.75cqw;color:#6e2436;text-align:center}
+#manual .tr-pg h4::after{content:"~ ❦ ~";display:block;font-style:normal;font-size:.7em;color:#a8946c;margin-top:1px}
+#manual .tr-dg{flex:1;display:grid;grid-template-columns:1fr 1fr;align-content:space-evenly;justify-items:center;text-align:center;row-gap:1px}
+#manual .tr-dg .tr-full{grid-column:1/3}
+#manual .tr-mol{font-size:1.6cqw;line-height:1.05;color:#2a1c16}
+#manual .tr-mol.tr-oc{color:transparent;position:relative}
+#manual .tr-mol.tr-oc small,#manual .tr-mol.tr-oc .tr-volta{color:transparent}
+#manual .tr-mol.tr-oc::after{content:'· · ·';position:absolute;left:0;right:0;top:0;color:#b8a47a;letter-spacing:3px}
+#manual .tr-mol.tr-ini,#manual .tr-mol.tr-fim{font-weight:700}
+#manual .tr-mol small{display:block;font-style:italic;font-size:.8em;color:#7a6a50}
+#manual .tr-ramo{line-height:0}
+#manual .tr-passo{display:flex;align-items:center;gap:.5cqw;font-size:1.35cqw;color:#7a6a50;line-height:1}
+#manual .tr-passo .tr-num{display:inline-flex;align-items:center;justify-content:center;width:1.35em;height:1.35em;border:1px solid #7a6a50;border-radius:50%;font-size:.85em}
+#manual .tr-slot{min-width:9cqw;text-align:center;border-bottom:2px dotted #a8946c;color:transparent;padding:0 .3cqw .1cqw;font-size:1.4cqw;line-height:1.1}
+#manual .tr-slot.tr-prox{border-bottom-color:#c98410;animation:trpisca 1s steps(2) infinite}
+@keyframes trpisca{50%{border-bottom-color:#a8946c}}
+#manual .tr-slot.tr-got{border-bottom:2px solid #a12a22;color:#a12a22}
+#manual .tr-slot.tr-got.tr-novo{animation:trtinta .6s}
+@keyframes trtinta{from{opacity:0;filter:blur(2px)}to{opacity:1;filter:none}}
+#manual .tr-slot small{font-style:normal;font-size:.8em;opacity:.8}
+#manual .tr-slot:not(.tr-got) small{color:transparent}
+#manual .tr-seta svg{display:block;width:1.5cqw;height:2.6cqw;overflow:visible}
+#manual .tr-seta path,#manual .tr-ramo path{fill:none;stroke:#4a3a2a;stroke-width:2.2;stroke-linecap:round}
+#manual .tr-seta polygon,#manual .tr-ramo polygon{fill:#4a3a2a}
+#manual .tr-ramo svg{display:block;width:21cqw;height:3.1cqw;overflow:visible}
+#manual .tr-volta{color:#a12a22}
+#manual .tr-cartas{flex:1;min-height:0;display:grid;grid-template-rows:repeat(4,1fr);row-gap:.3cqw}
+#manual .tr-carta{position:relative;display:flex;flex-direction:column;justify-content:center;text-align:left;cursor:pointer;border:0;border-bottom:1px dashed #c9b48a;background:transparent;color:#2a1c16;padding:.2cqw .3cqw .3cqw 1.9cqw;font-family:var(--f-book);overflow:hidden}
+#manual .tr-carta .tr-l{line-height:1.1}
+#manual .tr-carta b{font-size:1.55cqw;font-weight:700;line-height:1.1}
+#manual .tr-carta i{font-style:normal;font-family:var(--f-book);font-variant:small-caps;font-size:1.45cqw;letter-spacing:.08em;color:#6e2436;margin-left:.5cqw}
+#manual .tr-carta span{display:block;font-style:normal;font-size:1.22cqw;line-height:1.15;color:#4a3a2a;margin-top:.15cqw}
+#manual .tr-carta.tr-sel{background:linear-gradient(transparent 6%,rgba(255,213,106,.55) 6%,rgba(255,213,106,.55) 94%,transparent 94%)}
+#manual .tr-carta.tr-sel::before{content:'☛';position:absolute;left:.3cqw;top:50%;transform:translateY(-50%);color:#a12a22;font-size:1.5cqw}
+#manual .tr-carta.tr-usada{cursor:default}
+#manual .tr-carta.tr-usada b,#manual .tr-carta.tr-usada span,#manual .tr-carta.tr-usada i{color:#8a7a62}
+#manual .tr-carta.tr-usada::before{content:'✔';position:absolute;left:.4cqw;top:50%;transform:translateY(-50%);color:#1f7a43;font-size:1.4cqw;font-weight:700}
+#manual .tr-carta.tr-treme{animation:trtreme .3s 2}
+@keyframes trtreme{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+#manual .tr-cartas[hidden],#manual .tr-fb[hidden]{display:none!important}
+#manual .tr-fb{flex:1;overflow:auto;font-family:var(--f-book);font-size:2.15cqw;line-height:1.28;color:#2a1c16;text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;word-spacing:-.02em;padding:.4cqw .6cqw}
+#manual .tr-fb::first-letter{font-size:2.4em;float:left;line-height:.85;margin:.05em .08em 0 0;color:#6e2436}
+#manual .tr-rodape{display:flex;align-items:center;justify-content:center;gap:14px}
+#manual .tr-btn{font-family:var(--f-display);font-size:9px;padding:9px 12px;border:2px solid #2a1c16;background:#f3ead2;color:#2a1c16;cursor:pointer;box-shadow:0 3px 0 #2a1c16;position:relative}
+#manual .tr-btn.tr-pri{background:#d9a441;border-color:#8a5d14;box-shadow:0 3px 0 #8a5d14}
+#manual .tr-btn.tr-kb{outline:4px solid #ffd56a;outline-offset:3px}
+#manual .tr-btn.tr-kb::before{content:'▶';position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:#d9a441;font-size:12px}
+/* (v4.68) the Manual de Hemoterapia: the same book, with text pages and the questions for its moth */
+#manual .mn-txt{flex:1;min-height:0;overflow:hidden;font-size:1.85cqw;line-height:1.3;color:#2a1c16;text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
+#manual .mn-txt p{margin:0 0 .55em}
+#manual .mn-txt p:first-child::first-letter{font-size:2.3em;float:left;line-height:.85;margin:.05em .08em 0 0;color:#6e2436}
+#manual .mn-txt b{color:#a12a22}
+#manual .mn-pgn{text-align:center;font-size:1.2cqw;color:#8a7a62;margin-top:.3cqw}
+#manual .tr-cartas{grid-template-rows:repeat(3,1fr)}
+#manual .tr-carta b{font-weight:400;font-size:1.5cqw}
+#manual .tr-carta.mn-lida b{color:#6e5a38}
+#manual .tr-carta.mn-lida::after{content:'✔';position:absolute;right:.4cqw;top:50%;transform:translateY(-50%);color:#1f7a43;font-size:1.3cqw}
+#manual #mn-img{filter:sepia(.9) saturate(3) hue-rotate(-25deg) brightness(.95)}
 /* (v4.53) "A catarata da avó": the library computer, Seu Byte */
 #byte{padding:8px 10px}
 #byte .by-palco{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
@@ -1045,14 +1133,14 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 #quadro .dest.pode{box-shadow:0 0 0 .35cqw rgba(255,213,106,.55)}
 #quadro .dest.kb{box-shadow:0 0 0 .5cqw #ffd56a;animation:qbbrilha .8s steps(2) infinite}
 @keyframes qbbrilha{50%{box-shadow:0 0 0 .5cqw rgba(255,213,106,.35)}}
-#quadro .ima{position:absolute;display:flex;align-items:center;gap:.8cqw;text-align:left;cursor:pointer;border:.25cqw solid #3a3a48;border-radius:1cqw;background:#fffdf6;color:#2a2a35;font-family:var(--f-body);font-size:2.15cqw;line-height:1;padding:0 .6cqw;box-shadow:.25cqw .3cqw 0 rgba(0,0,0,.18)}
+#quadro .ima{box-sizing:border-box;position:absolute;display:flex;align-items:center;gap:.8cqw;text-align:left;cursor:pointer;border:.25cqw solid #3a3a48;border-radius:1cqw;background:#fffdf6;color:#2a2a35;font-family:var(--f-body);font-size:2.15cqw;line-height:1;padding:0 .6cqw;box-shadow:.25cqw .3cqw 0 rgba(0,0,0,.18)}
 #quadro .ima img,#quadro .badge img{image-rendering:pixelated;width:4.2cqw;height:4.2cqw;flex:none}
 #quadro .ima.sel{background:#fff1b0;border-color:#c98410}
 #quadro .ima.sel::before{content:'▶';position:absolute;left:-1.8cqw;color:#c98410;font-size:1.3cqw}
 #quadro .ima.usada{opacity:.35;cursor:default;box-shadow:none}
 #quadro .ima.treme{animation:qbtreme .3s 2}
 @keyframes qbtreme{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-#quadro .badge{position:absolute;display:flex;align-items:center;gap:.5cqw;border-radius:.9cqw;border:.25cqw solid;background:#fffdf6;color:#2a2a35;font-size:1.95cqw;line-height:1;padding:0 .5cqw;visibility:hidden}
+#quadro .badge{box-sizing:border-box;overflow:hidden;white-space:nowrap;position:absolute;display:flex;align-items:center;gap:.5cqw;border-radius:.9cqw;border:.25cqw solid;background:#fffdf6;color:#2a2a35;font-size:1.95cqw;line-height:1;padding:0 .5cqw;visibility:hidden}
 #quadro .badge img{width:3.4cqw;height:3.4cqw}
 #quadro .badge.on{visibility:visible;animation:qbgruda .35s}
 @keyframes qbgruda{from{transform:scale(1.25)}to{transform:none}}
@@ -1153,7 +1241,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 <button id="btnTelaCheia" type="button" title="Tela cheia" aria-label="Entrar em tela cheia"><span class="btn-tc-ico" aria-hidden="true">&#9974;</span></button>
 <button id="btnPausa" type="button" title="Diário (pausa o jogo)" aria-label="Abrir o diário e pausar o jogo" aria-pressed="false" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="10" rx=".8" fill="currentColor"/><rect x="3" y="1" width="1" height="10" fill="#0d0806" opacity=".45"/><rect x="5" y="3" width="4" height="1" fill="#0d0806" opacity=".55"/><rect x="5" y="5" width="3" height="1" fill="#0d0806" opacity=".55"/><rect x="9" y="7" width="2" height="3" fill="currentColor"/></svg></button>
 <button id="btnInv" type="button" title="Inventário (I)" aria-label="Abrir o inventário" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="4" y="1" width="4" height="1" fill="currentColor"/><rect x="3" y="2" width="1" height="2" fill="currentColor"/><rect x="8" y="2" width="1" height="2" fill="currentColor"/><rect x="2" y="4" width="8" height="7" fill="currentColor"/><rect x="3" y="6" width="6" height="1" fill="#2a1a10"/><rect x="5" y="6" width="2" height="2" fill="#2a1a10"/></svg></button>
-<div id="invTela" hidden role="dialog" aria-label="Inventário"><div class="inv-painel"><p class="inv-tit">INVENTÁRIO</p><div class="inv-grade" id="invGrade"></div><p class="inv-dica">I ou ESC para fechar</p></div></div>
+<div id="invTela" hidden role="dialog" aria-label="Inventário"><div class="inv-painel"><p class="inv-tit" id="invTit">INVENTÁRIO</p><div class="inv-grade" id="invGrade"></div><p class="inv-dica">I ou ESC para fechar</p></div></div>
 <button id="btnMusica" type="button" title="Volume da música e dos efeitos" aria-label="Volume da música e dos efeitos" aria-haspopup="true" aria-expanded="false">&#128266;</button>
 <div id="painelVolume" role="group" aria-label="Volume da música e dos efeitos">
   <div class="pv-bloco">
@@ -1317,6 +1405,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
   <main id="stage">
     <div id="frame">
       <canvas id="game" aria-label="Corredor da faculdade de medicina"></canvas>
+      <div id="contEscuro" hidden aria-hidden="true"></div>
       <div class="hud">
         <span class="pts" aria-label="Dia, relógio e folhas respondidas"><span id="hud-dia" hidden></span><b id="hud-clock">07h30</b> · <span id="pts-label">FOLHAS</span> <b id="pts-k">0/10</b></span>
     <div class="inv" aria-label="Inventário">
@@ -1324,6 +1413,9 @@ body:not(.kb) .caca-grid div.cur{outline:none}
       <div class="slot" id="slot-folhas" title="Folhas da atividade"><div class="box"><svg viewBox="0 0 12 12"><rect x="3" y="1" width="7" height="9" fill="#d8dee2"/><rect x="2" y="2" width="7" height="9" fill="#f4f6f4"/><rect x="3" y="4" width="5" height="1" fill="#9aa2a9"/><rect x="3" y="6" width="5" height="1" fill="#9aa2a9"/><rect x="3" y="8" width="3" height="1" fill="#9aa2a9"/><rect x="3" y="2" width="5" height="1" fill="#2d6fb5"/></svg><b class="cnt" id="folhas-cnt"></b></div></div>
       <div class="slot opt" id="slot-caderno" title="Caderno do Tiago"><div class="box"><svg viewBox="0 0 12 12"><rect x="2" y="1" width="8" height="10" fill="#e8853a"/><rect x="2" y="1" width="1" height="10" fill="#a8541a"/><rect x="4" y="5" width="5" height="1" fill="#f4f6f4"/><rect x="6" y="2" width="2" height="2" fill="#3fa682"/><rect x="7" y="8" width="2" height="2" fill="#d0352b"/><rect x="4" y="8" width="1" height="1" fill="#e8bf3f"/></svg></div></div>
       <div class="slot opt" id="slot-adesivo" title="Adesivo Glicose de Ouro (presente do Tiago)"><div class="box"><svg viewBox="0 0 12 12"><rect x="4" y="1" width="4" height="1" fill="#a8862a"/><rect x="3" y="2" width="6" height="1" fill="#f2c94c"/><rect x="2" y="3" width="8" height="6" fill="#f2c94c"/><rect x="1" y="4" width="10" height="4" fill="#f2c94c"/><rect x="3" y="9" width="6" height="1" fill="#d9a441"/><rect x="4" y="10" width="4" height="1" fill="#a8862a"/><rect x="3" y="3" width="2" height="1" fill="#fff27a"/><rect x="4" y="5" width="1" height="1" fill="#2a1a10"/><rect x="7" y="5" width="1" height="1" fill="#2a1a10"/><rect x="4" y="7" width="4" height="1" fill="#2a1a10"/><rect x="3" y="6" width="1" height="1" fill="#2a1a10"/><rect x="8" y="6" width="1" height="1" fill="#2a1a10"/></svg></div></div>
+      <div class="slot opt" id="slot-prata" title="Adesivo Glicose de Prata (prêmio do Prof. Neto)"><div class="box"><svg viewBox="0 0 12 12"><rect x="4" y="1" width="4" height="1" fill="#7d8790"/><rect x="3" y="2" width="6" height="1" fill="#cdd5dc"/><rect x="2" y="3" width="8" height="6" fill="#cdd5dc"/><rect x="1" y="4" width="10" height="4" fill="#cdd5dc"/><rect x="3" y="9" width="6" height="1" fill="#a3adb6"/><rect x="4" y="10" width="4" height="1" fill="#7d8790"/><rect x="3" y="3" width="2" height="1" fill="#ffffff"/><rect x="4" y="5" width="1" height="1" fill="#2a1a10"/><rect x="7" y="5" width="1" height="1" fill="#2a1a10"/><rect x="4" y="7" width="4" height="1" fill="#2a1a10"/><rect x="3" y="6" width="1" height="1" fill="#2a1a10"/><rect x="8" y="6" width="1" height="1" fill="#2a1a10"/></svg></div></div>
+      <div class="slot opt" id="slot-bronze" title="Adesivo Glicose de Bronze (prêmio do Prof. Kiko)"><div class="box"><svg viewBox="0 0 12 12"><rect x="4" y="1" width="4" height="1" fill="#7a4a22"/><rect x="3" y="2" width="6" height="1" fill="#c98a4b"/><rect x="2" y="3" width="8" height="6" fill="#c98a4b"/><rect x="1" y="4" width="10" height="4" fill="#c98a4b"/><rect x="3" y="9" width="6" height="1" fill="#a8693a"/><rect x="4" y="10" width="4" height="1" fill="#7a4a22"/><rect x="3" y="3" width="2" height="1" fill="#f0c08a"/><rect x="4" y="5" width="1" height="1" fill="#2a1a10"/><rect x="7" y="5" width="1" height="1" fill="#2a1a10"/><rect x="4" y="7" width="4" height="1" fill="#2a1a10"/><rect x="3" y="6" width="1" height="1" fill="#2a1a10"/><rect x="8" y="6" width="1" height="1" fill="#2a1a10"/></svg></div></div>
+      <div class="slot opt" id="slot-lupa" title="Lupa de Cristal (presente da diretora Ana Carolina)"><div class="box"><svg viewBox="0 0 12 12"><rect x="3" y="0" width="5" height="1" fill="#8a6a1e"/><rect x="2" y="1" width="1" height="1" fill="#8a6a1e"/><rect x="8" y="1" width="1" height="1" fill="#8a6a1e"/><rect x="1" y="2" width="1" height="4" fill="#c99a2e"/><rect x="9" y="2" width="1" height="4" fill="#c99a2e"/><rect x="2" y="6" width="1" height="1" fill="#8a6a1e"/><rect x="8" y="6" width="1" height="1" fill="#8a6a1e"/><rect x="3" y="7" width="5" height="1" fill="#8a6a1e"/><rect x="2" y="2" width="7" height="4" fill="#bfe8ff"/><rect x="3" y="1" width="5" height="6" fill="#bfe8ff"/><rect x="3" y="2" width="2" height="1" fill="#ffffff"/><rect x="3" y="3" width="1" height="1" fill="#ffffff"/><rect x="5" y="3" width="1" height="1" fill="#7fb8d8"/><rect x="4" y="4" width="3" height="1" fill="#7fb8d8"/><rect x="5" y="5" width="1" height="1" fill="#7fb8d8"/><rect x="8" y="8" width="1" height="1" fill="#5e3f24"/><rect x="9" y="9" width="1" height="1" fill="#5e3f24"/><rect x="10" y="10" width="1" height="1" fill="#5e3f24"/><rect x="9" y="8" width="1" height="1" fill="#8a5a34"/><rect x="10" y="9" width="1" height="1" fill="#8a5a34"/><rect x="11" y="10" width="1" height="1" fill="#8a5a34"/></svg></div></div>
       <div class="slot opt" id="slot-trofeu" title="Troféu de papel do Duelo Relâmpago"><div class="box"><svg viewBox="0 0 12 12"><rect x="3" y="1" width="6" height="4" fill="#f4f6f4"/><rect x="2" y="2" width="1" height="2" fill="#f4f6f4"/><rect x="9" y="2" width="1" height="2" fill="#f4f6f4"/><rect x="5" y="2" width="2" height="1" fill="#d9a441"/><rect x="5" y="5" width="2" height="3" fill="#d8dee2"/><rect x="3" y="8" width="6" height="2" fill="#f4f6f4"/><rect x="3" y="10" width="6" height="1" fill="#9aa2a9"/></svg></div></div>
       <div class="slot opt" id="slot-enigma" title="Fichas do bilhete anônimo"><div class="box"><svg viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="9" fill="#e8d9a8"/><rect x="3" y="1" width="8" height="9" fill="#f3e6bd"/><rect x="4" y="3" width="5" height="1" fill="#a8862a"/><rect x="4" y="5" width="4" height="1" fill="#a8862a"/><rect x="7" y="7" width="3" height="2" fill="#a12a22"/><rect x="8" y="6" width="1" height="1" fill="#a12a22"/></svg><b class="cnt" id="enigma-cnt"></b></div></div>
       <div class="slot opt" id="slot-bolsas" title="Bolsas de sangue e laudo do hemocentro (do Prof. Kiko)"><div class="box"><svg viewBox="0 0 12 12"><rect x="5" y="0" width="2" height="2" fill="#c9cfd3"/><rect x="2" y="2" width="8" height="9" fill="#efe3c8"/><rect x="3" y="4" width="6" height="6" fill="#a12a22"/><rect x="3" y="4" width="6" height="1" fill="#d0352b"/><rect x="4" y="6" width="4" height="1" fill="#efe3c8"/><rect x="5" y="11" width="2" height="1" fill="#c9cfd3"/></svg></div></div>
@@ -1388,7 +1480,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 4.49 &middot; Última atualização: 28 de novembro de 2026</span>
+    <span class="site-footer-verso">Versão 4.69 &middot; Última atualização: 8 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -1406,7 +1498,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 <div class="modal" id="poster" hidden role="dialog" aria-label="Cartaz da glicólise">
   <div class="modal-bar">
     <span class="mt" id="poster-title">CARTAZ · GLICÓLISE: AS 10 REAÇÕES</span>
-    <span class="mh"><span data-gp="<span class=&quot;gpb d&quot;><i>✚</i></span> rolar"><kbd>W</kbd><kbd>S</kbd> rolar</span><span id="poster-zhint" data-gp="<span class=&quot;gpb y&quot;>Y</span> ampliar"><kbd>Z</kbd> ampliar</span><span data-gp="<span class=&quot;gpb a&quot;>A</span> fechar"><kbd>ENTER</kbd> fechar</span></span>
+    <span class="mh" id="poster-mh"><span data-gp="<span class=&quot;gpb d&quot;><i>✚</i></span> rolar"><kbd>W</kbd><kbd>S</kbd> rolar</span><span id="poster-zhint" data-gp="<span class=&quot;gpb y&quot;>Y</span> ampliar"><kbd>Z</kbd> ampliar</span><span data-gp="<span class=&quot;gpb a&quot;>A</span> fechar"><kbd>ENTER</kbd> fechar</span></span>
     <button class="mbtn" id="poster-zoom" type="button">AMPLIAR</button>
     <button class="mbtn primary" id="poster-close" type="button">FECHAR</button>
   </div>
@@ -1418,7 +1510,6 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 <div class="modal" id="review" hidden role="dialog" aria-label="Correção comentada">
   <div class="modal-bar">
     <span class="mt">CORREÇÃO COMENTADA</span>
-    <span class="mh"><span data-gp="<span class=&quot;gpb d&quot;><i>✚</i></span> escolher"><kbd>W</kbd><kbd>S</kbd><kbd>A</kbd><kbd>D</kbd> escolher</span><span data-gp="<span class=&quot;gpb a&quot;>A</span> abrir"><kbd>ENTER</kbd> abrir</span><span data-gp="<span class=&quot;gpb x&quot;>X</span> encerrar"><kbd>ESC</kbd> encerrar</span></span>
   </div>
   <div class="quiz-body">
     <div class="sheet">
@@ -1462,7 +1553,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
       <div class="sh-sub" id="quiz-sub"></div>
       <p id="quiz-q"></p>
       <div id="quiz-opts"></div>
-      <div class="sh-amigo" id="quiz-amigo" hidden><button class="mbtn" id="quiz-amigo-btn" type="button"></button><div id="quiz-amigo-fala" hidden><b id="quiz-amigo-who"></b><span id="quiz-amigo-t"></span></div></div>
+      <div class="sh-amigo" id="quiz-amigo" hidden><button class="mbtn" id="quiz-amigo-btn" type="button"></button><button class="mbtn" id="quiz-lupa-btn" type="button" hidden></button><div id="quiz-amigo-fala" hidden><b id="quiz-amigo-who"></b><span id="quiz-amigo-t"></span></div></div>
       <div class="sh-fb" id="quiz-fb" hidden><b id="quiz-fb-who"></b><span id="quiz-fb-t"></span></div>
       <div class="sh-foot">
         <span id="quiz-msg" aria-live="polite"></span>
@@ -1516,7 +1607,6 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 <div class="modal" id="regl" hidden role="dialog" aria-label="Moléculas do sítio alostérico">
   <div class="modal-bar">
     <span class="mt">SIMULADOR · SÍTIO ALOSTÉRICO</span>
-    <span class="mh"><span data-gp="<span class=&quot;gpb d&quot;><i>✚</i></span> escolher"><kbd>W</kbd><kbd>S</kbd><kbd>A</kbd><kbd>D</kbd> escolher</span><span data-gp="<span class=&quot;gpb a&quot;>A</span> marcar ou desmarcar"><kbd>ENTER</kbd> marcar ou desmarcar</span><span data-gp="<span class=&quot;gpb x&quot;>X</span> pronto"><kbd>ESC</kbd> pronto</span></span>
   </div>
   <div class="quiz-body" id="regl-body">
     <div class="sheet sg-sheet">
@@ -1626,6 +1716,28 @@ body:not(.kb) .caca-grid div.cur{outline:none}
       <div class="gl-msg" id="gl-msg" aria-live="polite"></div>
       <div class="gl-fb" id="gl-fb" hidden><b>O QUE VOCÊ APRENDEU</b>O mel e o suco de fruta têm frutose livre. O açúcar comum é sacarose: glicose mais frutose. E o sorbitol vira frutose no fígado. Sem aldolase B, tudo isso acumula frutose-1-fosfato.</div>
       <div class="gl-foot"><button class="gl-btn" id="gl-bSai" type="button">DEIXAR PARA DEPOIS</button><button class="gl-btn pri" id="gl-bOk" type="button" disabled>CONFERIR</button></div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="manual" hidden role="dialog" aria-label="Manual de Hemoterapia">
+  <div class="tr-palco">
+    <div class="tr-livro">
+      <canvas id="mn-cv" width="320" height="200"></canvas>
+      <img id="mn-img" alt="Dona Rubra"><div class="tr-bal" id="mn-bal" aria-live="polite"><b>DONA RUBRA</b><span id="mn-balT"></span></div>
+      <div class="tr-pg tr-esq">
+        <h4 id="mn-tit"></h4>
+        <div class="mn-txt" id="mn-txt" lang="pt-BR"></div>
+        <div class="mn-pgn" id="mn-pgn"></div>
+      </div>
+      <div class="tr-pg tr-dir">
+        <h4>PERGUNTE À DONA RUBRA</h4>
+        <div class="tr-cartas" id="mn-perg"></div>
+      </div>
+    </div>
+    <div class="tr-rodape">
+      <button class="tr-btn" id="mn-bAnt" type="button">◀ PÁGINA ANTERIOR</button>
+      <button class="tr-btn" id="mn-bSai" type="button">FECHAR O MANUAL</button>
+      <button class="tr-btn tr-pri" id="mn-bProx" type="button">PRÓXIMA PÁGINA ▶</button>
     </div>
   </div>
 </div>
@@ -1931,7 +2043,7 @@ function reset(){
   player={x:44,y:118,dir:'right',moving:false,anim:0};
   if(typeof SCENES!=='undefined'&&SCENES.terreo){scene='terreo';objects=SCENES.terreo;fade=null;banner=null;}
   dialog=null;if($('laudo-mini'))$('laudo-mini').hidden=true;labOpen=false;startTime=0;rideSt=null;simPage='main';dz=null;if($('dz'))$('dz').hidden=true;if($('regl'))$('regl').hidden=true;try{regl=null;}catch(_){}if($('emp'))$('emp').hidden=true;emp=null;endTime=0;gameMin=0;
-  ['jaleco','cracha','folhas','caderno','adesivo','trofeu','bolsas','enigma','convite','distintivo','chapeu','ligafolhas','chave'].forEach(k=>$('slot-'+k).classList.remove('got'));$('folhas-cnt').textContent='';$('ligafolhas-cnt').textContent='';
+  ['jaleco','cracha','folhas','caderno','adesivo','prata','bronze','lupa','trofeu','bolsas','enigma','convite','distintivo','chapeu','ligafolhas','chave'].forEach(k=>$('slot-'+k).classList.remove('got'));$('folhas-cnt').textContent='';$('ligafolhas-cnt').textContent='';
   if(typeof pedro!=='undefined')resetPedro();
   if(typeof jan!=='undefined')janReset();
   if(typeof cat!=='undefined')catReset();
@@ -2056,6 +2168,7 @@ function drawLocker(x,num,mine){
   if(num===myLocker()&&!flags.jalecoPego){r(x+3,36,7,7,'#f2c94c');r(x+4,38,5,1,'#a8862a');r(x+4,40,4,1,'#a8862a');}
   const dono=lockerOwner(num);if(dono)drawNameTag(x,18,dono,num);
 }
+let lkPula=false; // (v4.68) the locker's selector: skip the envelopes and the crumpled sheet
 let myLocker=()=>42,lockerOwner=n=>n===42?jogador:null; // (online, the friend has locker 41: see the duo block)
 // the player's locker: a paper name tag, a little crooked, its top-right corner peeling off
 const nameTags={}; // locker -> where the tag's paper is; its letters are written over the finished frame (drawNameTagText)
@@ -2645,6 +2758,7 @@ function paperGrid(sp,view,f,blink,mood,talk){
   const slv=coat?P('W'):TOP==='overalls'||TOP==='vest'?L.inner:TOP==='varsity'?L.alt:L.c;
   const cuff=coat?P('w'):TOP==='overalls'||TOP==='vest'?(L.innerD||'#d8dee2'):TOP==='varsity'?L.altD:L.cd;
   const arms=side?[]:[[0,1],[14,15]]; // side view: one arm over the body that swings with the step (drawn after the clothes' details)
+  const semDiario=paperPose==='espanto'; // (v4.68) the duel with Tadeo: the diary has flown out of the hand
   for(const [a,b] of arms){
     for(let y=15;y<=17;y++)for(let x=a;x<=b;x++)put(x,y,TOP==='flannel'?plaid(x,y):slv);
     rect(a,18,b,18,cuff);rect(a,19,b,19,S);
@@ -2730,7 +2844,7 @@ function paperGrid(sp,view,f,blink,mood,talk){
   }
   // the living-ink diary held in hand (with the lab coat): a big tome, 6x8 with an ink frame, brown cover with
   // a darker spine, gold corners, a green glint of ink in the middle and the cream page edge at the foot
-  if(sp.diary){
+  if(sp.diary&&!semDiario){ // (v4.68: not while it floats in front of the player)
     const sw=side?(f%4===1?-1:f%4===3?1:0):0;
     const [bx,by]=side?(sw===0?[5,15]:sw>0?[10,14]:[0,14]):back?[0,14]:[10,14],bw=6,bh=8;
     rect(bx,by,bx+bw-1,by+bh-1,INK);
@@ -2850,7 +2964,8 @@ const hexRGB={};
 const rgbOf=c=>hexRGB[c]||(hexRGB[c]=[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]);
 // grid -> canvas with the dark cut-out outline and a faint construction-card grain
 function paperCanvas(G,mirror,hop){
-  const oy=hop?POY-1:POY,M=Array.from({length:PH},()=>new Array(PW).fill(0)),C=Array.from({length:PH},()=>new Array(PW).fill(null));
+  const TL=G.tall||0,PH=30+TL; // (v4.68) a pose that reaches over the head gets a taller canvas
+  const oy=(hop?POY-1:POY)+TL,M=Array.from({length:PH},()=>new Array(PW).fill(0)),C=Array.from({length:PH},()=>new Array(PW).fill(null));
   for(let y=0;y<24;y++)for(let x=0;x<16;x++){const c=G[y][mirror?15-x:x];if(c){M[y+oy][x+POX]=1;C[y+oy][x+POX]=c;}}
   if(G.ext)for(const [x,y,c] of G.ext){const X=(mirror?15-x:x)+POX,Y=y+oy;if(X>=1&&X<PW-1&&Y>=1&&Y<PH){M[Y][X]=1;C[Y][X]=c;}} // hair beyond the 16x24 grid
   const at=(x,y)=>x>=0&&y>=0&&x<PW&&y<PH?M[y][x]:0;
@@ -2862,11 +2977,12 @@ function paperCanvas(G,mirror,hop){
     const col=v===1?C[y][x]:SPRITE_INK,[R,G_,B]=rgbOf(col),i=(y*PW+x)*4;
     D[i]=R;D[i+1]=G_;D[i+2]=B;D[i+3]=255;
   }
-  cx.putImageData(img,0,0);c._ox=POX;c._oy=POY;
+  cx.putImageData(img,0,0);c._ox=POX;c._oy=POY+TL;
   return {c,w:16,h:24};
 }
+var paperPose=null; // (v4.68) 'espanto': the duel with Tadeo, the diary out of the hand
 function paperBuild(sp,view,f,blink,mirror,mood,talk){
-  const key='sp|'+sp.key+'|'+view+f+(blink?'b':'')+(mirror?'m':'')+mood+(talk?'t':'');
+  const key='sp|'+sp.key+'|'+view+f+(blink?'b':'')+(mirror?'m':'')+mood+(talk?'t':'')+(paperPose?'|'+paperPose:'');
   let s=sprCache.get(key);
   if(!s){s=paperCanvas(paperGrid(sp,view,f,blink,mood,talk),mirror,f%2===1);sprCache.set(key,s);}
   return s;
@@ -2879,8 +2995,10 @@ function setMood(who,m,sec){moodNow[who]={m,until:performance.now()/1000+sec};}
    Each person at most once every PF_CD seconds, so it stays a surprise. Not during the classes (everyone is on paper there). */
 const PFLASH={},PF_ULT={},PF_DUR=.9,PF_CD=10; // PF_ULT: when each one last flashed (the cooldown)
 function pfNow(){return performance.now()/1000;}
-function pfGo(who){const n=pfNow();if(PF_ULT[who]!=null&&n-PF_ULT[who]<PF_CD)return;PF_ULT[who]=n;PFLASH[who]={t0:n,x:null,y:null,s1:false,s2:false};}
-function pfOn(who){const f=PFLASH[who];return !!f&&pfNow()-f.t0<PF_DUR&&!(typeof aulaPapelOn==='function'&&aulaPapelOn());}
+function pfGo(who){if(typeof NOITE!=='undefined'&&NOITE&&NOITE.n===2&&(who==='malvar'||who==='kido'))return; // (v4.68) at the dinner the two professors keep their PixelLab figures
+  const n=pfNow();if(PF_ULT[who]!=null&&n-PF_ULT[who]<PF_CD)return;PF_ULT[who]=n;PFLASH[who]={t0:n,x:null,y:null,s1:false,s2:false};}
+function pfOn(who){if(tdErgueOn()&&who===tdErgueQuem())return true; // (v4.68) the diary raised in the duel
+  const f=PFLASH[who];return !!f&&pfNow()-f.t0<PF_DUR&&!(typeof aulaPapelOn==='function'&&aulaPapelOn());}
 function pfPos(who,x,y){const f=PFLASH[who];if(f){f.x=x;f.y=y;}}
 function pfDraw(){ // on the top layer, after the people: the pops where each flash swaps
   const n=pfNow();
@@ -2895,6 +3013,20 @@ function pfDraw(){ // on the top layer, after the people: the pops where each fl
     fctx.restore();}
 }
 {const s0=setMood;setMood=function(who,m,sec){s0(who,m,sec);if(m==='surprised'||m==='angry')pfGo(who);};}
+/* (v4.68) MOMENTS OF EACH PERSONALITY: each of the six characters (as the player's avatar or as the adventure friend)
+   has moments of their own in which they turn into the paper drawing, with the face of their way of being. */
+const PF_PERS={
+  m:{tadeo:'angry',segredo:'happy'},            // Miguel, brave and loyal: anger at the villain, joy at the hidden door
+  f:{segredo:'surprised',camErro:'worried'},    // Helena, the know-it-all: the riddle that beat her, a wrong sheet
+  r:{almoco:'happy',fantasma:'surprised'},      // Rafael, funny and always hungry: lunch, and a fright with the ghosts
+  g:{adesivo:'happy',camErro:'angry'},          // Giovana, bold and competitive: a prize won, a mistake not accepted
+  d:{fantasma:'surprised',adesivo:'smug'},      // Diego, snobbish but loyal: scared of a ghost, proud of a prize
+  p:{tadeo:'surprised',fantasma:'happy'}};      // Pietra, gossip and sarcastic: the villain's secret, the ghosts who know everything
+function pfMomento(ev){
+  try{if(typeof DUO!=='undefined'&&DUO.on)return;
+    const quem=[['player',avatar]];if(typeof amigoVis==='function'&&amigoVis())quem.push(['amigo',amigoAv]);
+    quem.forEach(([w,k],i)=>{const m=(PF_PERS[k]||{})[ev];if(!m)return;
+      setTimeout(()=>{moodNow[w]={m,until:performance.now()/1000+3};pfGo(w);},i*350);});}catch(_){}}
 function moodOf(who){
   const o=moodNow[who];if(o&&o.until>performance.now()/1000)return o.m;
   const q=flags.tiagoQ||0;
@@ -2973,9 +3105,17 @@ function talking(who){
   const L=dialog.lines[dialog.i];
   return !!L&&!!L.who&&dialog.shown<L.t.length&&talkKeys(L).has(who);
 }
+function tdErgueOn(){return typeof tdDuel!=='undefined'&&!!tdDuel&&(tdDuel.erg||0)>0;} // (v4.68) the diary answers Tadeo's attack: the old drawing, startled
+function tdErgueQuem(){const eu=typeof diaryAtPlayer!=='function'||diaryAtPlayer();return eu?'player':'amigo';} // the avatar that carries the diary
 function personSprite(who,outfit,dir,f,blink,crop){
+  const ergP=who==='player'&&!crop&&tdErgueOn()&&((typeof drawAs!=='undefined'&&drawAs==='amigo')===(tdErgueQuem()==='amigo')); // (v4.68)
+  if(ergP){paperPose='espanto';try{return personSprite0('player',outfit,'down',0,blink,crop);}finally{paperPose=null;}}
+  return personSprite0(who,outfit,dir,f,blink,crop);
+}
+function personSprite0(who,outfit,dir,f,blink,crop){
   const sp=paperSpec(who,outfit,crop),view=dir==='up'?'back':dir==='down'?'front':'side';
-  const live=view!=='back',mood=live?moodOf(who):'normal',talk=live&&(retratoFala!=null?retratoFala:talking(who))&&Math.floor(performance.now()/120)%2===0; // (v4.01) the portrait says itself whether it is talking
+  const mw=who==='player'&&typeof drawAs!=='undefined'&&drawAs==='amigo'&&moodNow.amigo&&moodNow.amigo.until>performance.now()/1000?'amigo':who; // (v4.68) the friend has a mood of their own
+  const live=view!=='back',mood=live?moodOf(mw):'normal',talk=live&&(retratoFala!=null?retratoFala:talking(who))&&Math.floor(performance.now()/120)%2===0; // (v4.01) the portrait says itself whether it is talking
   const r_=paperBuild(sp,view,f%4,!!blink&&live&&!talk,dir==='left',mood,talk);
   psCalls++;lastPS={who,outfit,dir,f:f|0,blink:!!blink&&live&&!talk,crop,mood,talk,c:r_.c};
   return r_;
@@ -5021,7 +5161,11 @@ add({id:'geladeira',name:'Geladeira de amostras',cx:250,top:166,base:210,solid:{
 add({id:'simulador',name:'Simulador',cx:320,top:166,base:210,solid:{x:300,y:198,w:40,h:12},zone:{x:274,y:164,w:78,h:48},
   draw:drawSimConsole,
   fx:t=>{const on=Math.floor(t*2)%2;px(332,183,on?'#5aa865':'#1f4a33');px(310+Math.floor((t*6)%18),177,'#f2c94c');}, // (v3.31) power light; a dot runs along the track on the screen
-  act:()=>{tone(880,.06,'square',.04);tone(1320,.08,'square',.04,.07);simSel=0;goScene('salaSim',192,182,'up','SIMULADOR');}});
+  act:()=>{
+    if(!simLiberado())return say([{t:'A tela do simulador acende só um aviso: "ACESSO RESTRITO. AGUARDE A LIBERAÇÃO DO PROFESSOR."'},{t:'Por enquanto, ninguém pediu que você usasse o simulador.'}]); // (v4.68) only after the player accepts its first mission
+    tone(880,.06,'square',.04);tone(1320,.08,'square',.04,.07);simSel=0;goScene('salaSim',192,182,'up','SIMULADOR');}});
+// (v4.68) the simulator opens only once the player accepted its first mission ("Percorrer a via", brought by the friend for Prof. Neto)
+function simLiberado(){return !!(flags&&(flags.viaTip||flags.viaOk||flags.via2Ok||flags.regTip||flags.dzOn||flags.diaAntigo));}
 objects.forEach(o=>{if(o.deco)o.zone={x:-99,y:-99,w:0,h:0};else if(!o.wall&&!o.zone)o.zone=expand(o.solid,10);});
 objects=SCENES.terreo;
 // benches that sit right next to a study table are taken out (too crowded)
@@ -5081,7 +5225,7 @@ function stopChat(o){const p=o.meet;o.meet=null;o.chat=0;o.tx=null;o.cool=8+Math
 const BAL_DUR=4;
 function balao(o,t,delay=0,sc=scene,rede=true){
   if(!delay)for(let i=ghBub.length-1;i>=0;i--)if(ghBub[i].o===o)ghBub.splice(i,1);
-  ghSay(o,t,delay,BAL_DUR,sc);ghBub[ghBub.length-1].viva=true;
+  const n0=ghBub.length;ghSay(o,t,delay,BAL_DUR,sc);if(ghBub.length>n0)ghBub[ghBub.length-1].viva=true; // (v4.68: ghSay may stay silent)
   if(rede&&DUO.on)duoEmit('bal',{id:o.id,s:sc,t,de:delay}); // online: the same balloon on both screens
 }
 const falaN=k=>(flags.fala||{})[k]|0;
@@ -5952,7 +6096,7 @@ function advance(){
   sfx.blip();startLine();
 }
 function giveItem(k){
-  flags[k]=true;setMood('player','happy',2.5);
+  flags[k]=true;setMood('player','happy',2.5);if(k==='adesivo'||k==='prata'||k==='bronze')setTimeout(()=>pfMomento('adesivo'),400); // (v4.68)
   const s=$('slot-'+k);s.classList.add('got','pop');setTimeout(()=>s.classList.remove('pop'),600);
   updateObjective();
 }
@@ -6235,7 +6379,7 @@ function openPoster(which){
   }
   img.alt=d.alt;$('poster-title').textContent=d.title;
   posterEl.classList.toggle('fixed',!!which);
-  $('poster-zoom').hidden=!!which;$('poster-zhint').hidden=!!which;
+  $('poster-zoom').hidden=!!which;$('poster-zhint').hidden=!!which;$('poster-mh').hidden=scene==='simGlic'; // (v4.68) no key hints on the simulator posters
   if(!which)flags.poster=true;
   keys.clear();state='poster';
   posterEl.classList.remove('zoom');$('poster-zoom').textContent='AMPLIAR';
@@ -6338,6 +6482,8 @@ function renderQuiz(){
     :a?'Resposta registrada. Os professores corrigem quando você entregar as folhas.'
     :isBonus(quiz.n)?'Questão bônus: vale um ponto extra na atividade. Só pode ser respondida uma vez.'
     :'Atenção: esta folha só pode ser respondida uma vez.';
+  if(quiz.inv&&!shown&&!lg&&a){const cv_=flags.camVisto||{};msg.className=cv_[quiz.n]?(a.ok?'ok':'err'):'';
+    msg.textContent=cv_[quiz.n]?(a.ok?'A monitora Camila conferiu: resposta certa.':'A monitora Camila conferiu: resposta errada.'):((flags.entregue||[]).includes(quiz.n)?'Folha já entregue aos professores. ':'')+'Ninguém conferiu esta resposta ainda.';} // (v4.68)
   $('quiz-fb').hidden=!shown;
   $('quiz-back').classList.toggle('kb',quiz.sel===4&&!a&&!rev);
   if(shown){$('quiz-fb-who').textContent='COMENTÁRIO · '+(lg?'PROF. MALVAR':q.who);$('quiz-fb-t').textContent=lg?(a&&a.ok?q.ok:q.bad):q.fb;}
@@ -6472,7 +6618,7 @@ function openCaca(){
   caca.grid.forEach((row,r0)=>row.forEach((ch,c0)=>{const d=document.createElement('div');d.textContent=ch;d.dataset.r=r0;d.dataset.c=c0;cacaGridEl.appendChild(d);}));
   caca.anchor=null;
   $('caca-msg').textContent=flags.caca?'Você já achou todas as palavras. Bom estudo!':'Monitoria: atividade opcional, não vale nota. Boa revisão!';
-  keys.clear();state='caca';cacaEl.hidden=false;renderCaca();fitCaca();tone(660,.06,'square',.03);
+  caca.novo=null;keys.clear();state='caca';cacaEl.hidden=false;renderCaca();fitCaca();cacaEl.querySelector('.quiz-body').scrollTop=0;tone(660,.06,'square',.03);
 }
 // the letter cells shrink until the whole sheet fits the screen (no scrollbar)
 function fitCaca(){
@@ -6492,8 +6638,8 @@ function renderCaca(){
   }
   const list=$('caca-list');list.textContent='';
   CACA_WORDS.forEach(([w,tip],i)=>{const li=document.createElement('li');li.className=caca.found[w]?'ok':'';
-    if(caca.found[w])li.style.borderLeftColor=CACA_COLORS[i];
-    li.innerHTML='<b></b><small></small>';li.firstChild.textContent=w;li.lastChild.textContent=tip;list.appendChild(li);});
+    if(caca.found[w]){li.style.borderLeftColor=CACA_COLORS[i];li.style.background=CACA_COLORS[i]+'b3';if(w===caca.novo)li.classList.add('novo');}
+    li.innerHTML='<b></b><small></small>';li.firstChild.textContent=w;li.lastChild.textContent=tip;list.appendChild(li);});caca.novo=null;
   // every word found: no cursor on the letters any more, the selection goes to FECHAR (ENTER / A closes)
   const cl=$('caca-close');if(flags.caca)cl.innerHTML=keyLabel()+' · FECHAR';else cl.textContent='DEIXAR PARA DEPOIS';cl.classList.toggle('kb',!!flags.caca||!!caca.out);$('caca-mh').classList.toggle('fim',!!flags.caca);
 }
@@ -6505,7 +6651,7 @@ function cacaTry(a,b){
   const hit=CACA_WORDS.find(([w])=>w===str||w===rev);
   const msg=$('caca-msg');
   if(hit&&!caca.found[hit[0]]){
-    caca.found[hit[0]]=L;sfx.item();
+    caca.found[hit[0]]=L;caca.novo=hit[0];sfx.item();
     if(cacaCount()===CACA_WORDS.length){flags.caca=true;msg.textContent='Parabéns! Você achou as '+CACA_WORDS.length+' palavras da glicólise!';tone(1046,.3,'triangle',.05,.5);}
     else msg.textContent=hit[0]+'! Faltam '+(CACA_WORDS.length-cacaCount())+'.';
   }else if(hit){msg.textContent='Você já tinha achado '+hit[0]+'.';sfx.blip();}
@@ -6600,6 +6746,8 @@ $('caca-close').addEventListener('click',closeCaca);
     const R=camRespostas(),L=[{who:CW,t:'Claro! Deixa eu ver as suas folhas.'},
       {who:CW,t:'Eu não posso mudar nada do que você marcou: só digo o que está certo e o que está errado. A resposta certa você descobre estudando!'}];
     const ok=a=>a.filter(x=>x[1]).map(x=>x[0]),err=a=>a.filter(x=>!x[1]).map(x=>x[0]);
+    const cv_=flags.camVisto||(flags.camVisto={});R.G.forEach(x=>{cv_[x[0]]=true;});if(R.B)cv_.b=true; // (v4.68) the inventory shows right/wrong only for what she checked
+    if(R.G.some(x=>!x[1])||R.B&&!R.B.ok)setTimeout(()=>pfMomento('camErro'),300); // (v4.68)
     if(R.G.length)L.push({who:CW,t:linha('Glicólise',ok(R.G),err(R.G),'reação','reações')});
     if(R.B)L.push({who:CW,t:'Questão bônus: '+(R.B.ok?'certa.':'errada.')});
     if(R.F.length)L.push({who:CW,t:linha('Desafio da frutose',ok(R.F),err(R.F),'folha','folhas')});
@@ -7073,6 +7221,7 @@ const TIAGO_FALA={
       {who:BRW,t:'Levei! Mas rodei o 1º andar inteiro e não achei o Tiago. Depois fiquei sabendo que ele tinha ido embora mais cedo.'},
       {who:BRW,t:'Aí subi de novo e deixei o caderno no balcão da biblioteca, com a Dona Lúcia. Ela guarda tudo o que esquecem por lá.'}]);
   };
+  bru._tiagoAct=bru.act; // (v4.68) for her menu
 }
 
 /* ---------- side quest: the blood bags of the practical class ----------
@@ -7149,7 +7298,10 @@ function bolsaKiko(o,jokeLines){
     {who:KW,t:'Sensacional! Agora eu entendo o que vejo no microscópio: na bolsa velha, as hemácias perdem a forma de disco e ficam arredondadas e cheias de espículas.'},
     {who:KW,t:'Sem ATP, a membrana não se mantém. É Histologia e Bioquímica juntas! Vou contar essa história na aula de hoje à tarde.'},
     {who:KW,t:'E a bolsa C... Ih, lembrei! Ontem deixei a C na bancada para mostrar à turma da tarde e não a guardei.'},{who:KW,t:'A culpa foi minha, não do Seu Antônio.'},
-    {who:KW,t:'Ainda bem que ele guardou hoje cedo. Pode deixar as bolsas comigo. Muito obrigado, '+nome1()+'!',run:()=>{bolsaUpd(7);sfx.item();}}]);
+    {who:KW,t:'Ainda bem que ele guardou hoje cedo. Pode deixar as bolsas comigo. Muito obrigado, '+nome1()+'!',run:()=>{bolsaUpd(7);sfx.item();}},
+    {who:KW,t:'Espera! Quem resolve um mistério desses merece uma lembrança. Tome: é da minha coleção.',run:()=>setMood('kido','happy',4)}, // (v4.68) the bronze glucose
+    {t:'Você ganhou: ADESIVO GLICOSE DE BRONZE',item:'bronze'},
+    {t:'Você cola o adesivo no seu crachá. O bronze tem um brilho quente.'}]);
   return null;
 }
 function bolsaFridge(){
@@ -7494,6 +7646,15 @@ function alostScene(from,to){
   if(to==='salaOculta'&&flags.alost===5)onArrive=ocReveal; // first time past the tenth door
   if(from==='salaOculta')larissaOut();
 }
+// (v4.68) the floor in front of the blank wall: two faint worn lines where each pass starts and ends (y 86 and 142),
+// and a trail of scuffs along the wall between them, as if many feet had walked there. Only while the door is a secret.
+function paredeChao(){
+  if(scene!=='andar2'||!flags||!(flags.alost>=4)||flags.secretOpen)return;g=fctx;
+  g.globalAlpha=.32;
+  for(const y of [85,143])for(let x=652;x<=690;x+=4){r(x,y,2,1,'#e8d9a8');if((x/4)%3===0)px(x+1,y+1,'#2a1a10');}
+  for(let y=91;y<=137;y+=7){r(687,y,2,1,'#e8d9a8');px(688,y+3,'#e8d9a8');}
+  g.globalAlpha=1;
+}
 // three passes along the blank wall (from one end to the other) open the hidden door
 function alostTick(dt){
   if(secretAnim>=0&&secretAnim<SECRET_DUR)secretAnim+=dt;
@@ -7509,7 +7670,7 @@ function alostTick(dt){
   if(wallPass.n===1){tone(196,.5,'sine',.04);say([{t:'Ao passar rente à parede, você sente o ar esfriar. A pedra parece... morna.'}]);}
   else if(wallPass.n===2){tone(147,.6,'sine',.05);say([{t:'Um estalo seco, como pedra se acomodando. Uma linha fina de luz desenha um contorno na parede.'}]);}
   else{
-    say([{t:'Na terceira passagem, o corredor parece ficar em silêncio.',run:()=>{flags.secretOpen=true;secretAnim=0;[98,131,165,196].forEach((f,i)=>tone(f,.5,'triangle',.05,i*.45));}},
+    say([{t:'Na terceira passagem, o corredor parece ficar em silêncio.',run:()=>{flags.secretOpen=true;secretAnim=0;setTimeout(()=>pfMomento('segredo'),1200);/* (v4.68) */[98,131,165,196].forEach((f,i)=>tone(f,.5,'triangle',.05,i*.45));}},
       {t:'Os tijolos começam a se mover, um a um, sem fazer barulho.'},
       {t:'Onde antes havia só pedra, agora há uma porta de madeira escura, com tachas de ferro.'}]);
   }
@@ -7610,8 +7771,13 @@ function buildBgOculta(){
 }
 objects=SCENES.salaOculta;
 add({id:'velas',name:'Velas',deco:true,wall:true,cx:-99,top:0,draw:()=>{},fx(t){
-  const fl=(x,y,ph)=>{const f=Math.floor(t*7+ph*3)%3;r(x,y-f%2,2,3,'#e8913a');px(x+(f===1?1:0),y-2,'#f2c94c');px(x,y-3+(f===2?1:0),'#fff27a');};
-  OC_CANDLES.forEach(([x,y],i)=>fl(x,y,i*.7));fl(139,80,.3);if(!(tdOc&&tdOc.vela&&tdOc.vela.st!=='volta'))fl(205,80,1.4);}}); // (Tadeo takes that candle; Larissa puts it back)
+  const du=typeof tdDuel!=='undefined'&&!!tdDuel,ap=du&&tdOc&&tdOc.apag||{}; // (v4.68) in the duel: the flames shake; the spells' wind puts some out for a while
+  const fl=(x,y,ph,i)=>{if(i!=null&&ap[i]>0){const s=Math.floor(t*6+i)%3;px(x+(s===1?1:0),y-2,'#6b6258');px(x+(s===2?1:0),y-4,'#4a4239');px(x,y,'#2a1a10');return;} // a thread of smoke
+    const f=Math.floor(t*(du?16:7)+ph*3)%3,w=du?Math.round(Math.sin(t*23+ph*5)):0;r(x,y-f%2,2,3,'#e8913a');px(x+w+(f===1?1:0),y-2,'#f2c94c');px(x+w,y-3+(f===2?1:0),'#fff27a');};
+  OC_CANDLES.forEach(([x,y],i)=>fl(x,y,i*.7,i));fl(139,80,.3);if(!(tdOc&&tdOc.vela&&tdOc.vela.st!=='volta'))fl(205,80,1.4);}}); // (Tadeo takes that candle; Larissa puts it back)
+add({id:'marcasDuelo',name:'',deco:true,wall:true,cx:-99,top:0,draw:()=>{},fx(t){ // (v4.68) where the spells hit the floor
+  if(!tdOc||!tdOc.marcas)return;for(const m of tdOc.marcas){const a=Math.min(1,m.u/.3);fctx.globalAlpha=.55*a;pxEllipse(m.x,m.y,m.r,Math.max(1,Math.round(m.r*.45)),'#1d1612');
+    fctx.globalAlpha=.35*a;pxEllipse(m.x,m.y,Math.max(1,m.r-2),Math.max(1,Math.round(m.r*.3)),m.c);fctx.globalAlpha=1;}}});
 [[140,1],[206,2]].forEach(([x,i])=>add({id:'candelabro'+i,name:'Candelabro',cx:x,top:78,base:104,solid:{x:x-4,y:100,w:8,h:4},
   draw:()=>{r(x-1,84,2,18,'#5d646a');r(x-4,101,8,3,'#2c3236');r(x-4,86,8,1,'#5d646a');r(x-1,82,3,4,'#efe3c8');r(x-4,84,1,2,'#5d646a');r(x+3,84,1,2,'#5d646a');},
   act:()=>say([{t:'Um candelabro de ferro. As velas são novas: alguém esteve aqui há pouco tempo.'}])}));
@@ -7954,9 +8120,12 @@ function topCanvas(dir,st){
   cx.putImageData(img,0,0);topCache.set(key,cv_);return cv_;
 }
 function drawTopPlayer(x,y,dir,anim,moving){
-  const st=moving?[0,2,0,-2][Math.floor(anim)%4]:0,c=topCanvas(dir,st),X=Math.round(x)-13,Y=Math.round(y)-8-13;
-  pxEllipse(Math.round(x)+1,Math.round(y)-6,11,9,'rgba(12,7,4,.4)');
-  fctx.drawImage(c,X,Y);
+  const st=moving?[0,2,0,-2][Math.floor(anim)%4]:0,c=topCanvas(dir,st);
+  pxEllipse(Math.round(x)+1,Math.round(y)-6,9,7,'rgba(12,7,4,.4)'); // (v4.68) a little smaller, as in the classes (N1_ESCALA), drawn sharp on the screen
+  const cx_=Math.round(x),cy_=Math.round(y)-8;
+  splitHere(q=>{const k=cv.width/W,s=k*N1_ESCALA,sm=q.imageSmoothingEnabled;q.imageSmoothingEnabled=false;
+    q.drawImage(c,Math.round((cx_-camX)*k-c.width*s/2),Math.round((cy_-camY)*k-c.height*s/2),Math.round(c.width*s),Math.round(c.height*s));q.imageSmoothingEnabled=sm;});
+  g=fctx;
   if(flags.chapeu&&amDrawing!==diarioEu)drawTopHat(x,y,dir); // only on the main character's avatar (the one with the diary), never on the friend's
 }
 // a door leaf seen from above, turning on its hinge (x,y): a=0 across the doorway, a=pi/2 along the corridor;
@@ -8141,7 +8310,7 @@ function buildBgSim(){
    10 reaction posters (the same ones from Salas 101, 103 and 201); ENTER in front of one opens it. At the far
    end the ride ends and the player is back at the computer screen. */
 const RIDE_Y=172,GLIC_W=1440,RIDE_END=GLIC_W-32,POSTER_DY=106; // posters drawn 106 px lower: at the player's height
-const [bgGlic,bgGlicctx]=mk(GLIC_W,H),[bgCito,bgCitoctx]=mk(GLIC_W,212);
+const [bgGlic,bgGlicctx]=mk(GLIC_W,H),[bgCito,bgCitoctx]=mk(GLIC_W,212),[bgRail,bgRailctx]=mk(GLIC_W,H);
 // (v3.09) the ride's background: "Panorama do Citoplasma em Corte Transversal.png", scaled to the ride's height
 // (212 px) and scrolled slower than the track, so the whole picture passes once from the start to the finish
 const GLIC_PANO={c:null};
@@ -8208,16 +8377,35 @@ function buildBgGlic(){
     if(i<10)pxText('→',cx,150,'#f2c94c','center'); // (v3.12) brighter colours over the panorama
   });
   for(let n=1;n<=10;n++)pxText('REAÇÃO '+n,glicX(n)+14,POSTER_DY+3,'#ffffff','center');
-  // the rail: two rails, sleepers and supports down to the floor
-  const ry=RIDE_Y+3;
-  for(let x=0;x<GLIC_W;x+=48){r(x+20,ry+5,3,212-ry-5,'#2c3236');pxLine(x+21,ry+8,x+45,210,'#2c3236');pxLine(x+21,210,x+45,ry+8,'#2c3236');}
-  for(let x=0;x<GLIC_W;x+=8)r(x,ry+2,6,2,'#3a3a3a');
-  r(0,ry,GLIC_W,2,'#b9c2c8');r(0,ry+1,GLIC_W,1,'#7b8186');r(0,ry+4,GLIC_W,1,'#5d646a');
-  // start platform and finish gate
-  r(0,ry-1,30,3,'#c99a3c');pxText('INÍCIO',16,ry+8,'#f2c94c','center');
-  r(GLIC_W-14,ry-46,3,46,'#c99a3c');r(GLIC_W-34,ry-46,3,46,'#c99a3c');
-  for(let i=0;i<5;i++)for(let k=0;k<2;k++)r(GLIC_W-31+i*4,ry-46+k*4,4,4,(i+k)%2?'#1d1612':'#ffffff');
-  pxText('FIM',GLIC_W-22,ry-34,'#f2c94c','center');
+  // the rail: two rails, sleepers and supports down to the floor (v4.68: on a layer of its own, hidden in the submarine phase)
+  const ry=RIDE_Y+3;g=bgRailctx;
+  // (v4.68) a classic railway: a riveted steel girder on trestle legs, wooden sleepers, a shiny steel rail
+  for(let x=0;x<GLIC_W;x+=48){ // the trestle legs, crossed, down to the floor
+    r(x+20,ry+12,3,212-ry-12,'#2c3236');r(x+20,ry+12,1,212-ry-12,'#4a5258');
+    pxLine(x+21,ry+14,x+45,210,'#2c3236');pxLine(x+21,210,x+45,ry+14,'#2c3236');}
+  r(0,ry+6,GLIC_W,6,'#3d454b');r(0,ry+6,GLIC_W,1,'#5d676e');r(0,ry+11,GLIC_W,1,'#262b2f'); // the girder
+  for(let x=3;x<GLIC_W;x+=6)px(x,ry+9,'#7b868d'); // rivets
+  for(let x=0;x<GLIC_W;x+=8){r(x,ry+3,6,3,'#6b4a2a');r(x,ry+3,6,1,'#8a6238');r(x,ry+5,6,1,'#4a3018');} // sleepers
+  r(0,ry,GLIC_W,1,'#eef3f6');r(0,ry+1,GLIC_W,1,'#b9c2c8');r(0,ry+2,GLIC_W,1,'#6d757b'); // the rail: head, web
+  for(let x=0;x<GLIC_W;x+=8){r(x+2,ry+2,2,1,'#3a3f43');px(x+1,ry+2,'#9aa2a9');px(x+4,ry+2,'#9aa2a9');} // tie plates and spikes
+  for(let x=0;x<GLIC_W;x+=24)px(x+((x/24)%5)*3+1,ry,'#ffffff'); // glints
+  // the start: a wooden station platform, a signal post (green) and the chequered flag
+  r(0,ry-2,38,4,'#8a6238');r(0,ry-2,38,1,'#b8874e');r(0,ry+1,38,1,'#4a3018');
+  for(let x=2;x<38;x+=6)r(x,ry+2,1,10,'#4a3018');
+  pxText('LARGADA',19,ry+16,'#f2c94c','center');
+  r(34,ry-40,2,38,'#2c3236');r(31,ry-48,8,13,'#1d1612');r(32,ry-47,6,11,'#2c3236');
+  r(33,ry-46,4,4,'#5a1a1a');r(33,ry-41,4,4,'#3ddc6e');px(34,ry-40,'#c8ffd8'); // red off, green on
+  r(5,ry-34,1,32,'#c9cfd3');
+  for(let i=0;i<4;i++)for(let k=0;k<3;k++)r(6+i*3,ry-34+k*3,3,3,(i+k)%2?'#1d1612':'#ffffff');
+  // the finish: a gantry over the track with a chequered beam and the CHEGADA banner
+  g=bgGlicctx;
+  const F0=GLIC_W-40,F1=GLIC_W-6;
+  for(const x of [F0,F1]){r(x,ry-50,3,52,'#c99a3c');r(x,ry-50,1,52,'#f2c94c');r(x-1,ry,5,2,'#6b4a2a');}
+  r(F0-2,ry-54,F1-F0+7,4,'#8a5d14');
+  for(let i=0;i<(F1-F0+7)/3;i++)for(let k=0;k<2;k++)r(F0-2+i*3,ry-54+k*2,3,2,(i+k)%2?'#1d1612':'#ffffff');
+  r(F0+4,ry-48,F1-F0-5,11,'#a12a22');r(F0+4,ry-48,F1-F0-5,1,'#d0453a');r(F0+4,ry-38,F1-F0-5,1,'#5a1a1a');
+  pxText('CHEGADA',(F0+F1+3)/2,ry-46,'#ffffff','center');
+  for(let i=0;i<4;i++){px(F0+6+i*7,ry-36,'#a12a22');px(F0+7+i*7,ry-35,'#a12a22');} // the banner's fringe
   r(0,212,GLIC_W,12,'#0e0e0e');r(0,212,GLIC_W,1,'#3a3a3a');
   g=fctx;
 }
@@ -8239,22 +8427,51 @@ function drawRide(t){
   let need=0;if(rideSt&&rideSt.tun){const now=performance.now()/1000;for(const n of [1,3,10]){const G_=tunGeo(n,tunShown(n,now));
     if(X+12>G_.x0&&X-12<G_.x1)need=Math.max(need,G_.ti+1-(Y-27-bob));}}
   const du=rideSt?(rideSt.duck=(rideSt.duck||0)+(Math.min(12,need)-(rideSt.duck||0))*.25):0;
-  g.save();g.beginPath();g.rect(X-20,0,40,Y-4-bob);g.clip();
   // both ride: the friend (or the other player, online) sits behind; the Liga's hat only on the main character's avatar
+  // (v4.68) the old paper drawings at the size they have in the classes (82%), scaled about the seat, on the screen canvas
   const look=lead==='a'?'amigo':'eu',other=look==='amigo'?'eu':'amigo',two=typeof amigoAv!=='undefined'&&!!amigoAv;
+  const K=N1_ESCALA,seat=Y-10-bob+du,riders=[];
   const rider=(as,x)=>{const d_=drawAs;drawAs=as;
     try{const c=personSprite('player',lookCoat(as)?'coat':'shirt',face,0,blinkAt(t,as===look?0:1.7),17);
-      blit({c:c.c,x:x-8,y:Math.round(Y-27-bob+du)});
-      if(flags.chapeu&&(as==='amigo')!==diarioEu)drawHat(x,Math.round(Y-27-bob+du),face);}finally{drawAs=d_;}};
+      riders.push({spr:{c:c.c,x:x-8,y:seat-17},x,hat:flags.chapeu&&(as==='amigo')!==diarioEu&&!(rideSt&&rideSt.mode==='trilho')});}finally{drawAs=d_;}};
   if(two)rider(other,X-7*d);
   rider(look,two?X+5*d:X);
-  g.restore();
+  const clipB=Y-4-bob;
+  const amarelo=!!rideSt&&rideSt.mode==='trilho',DR=17.5,DH=26,topC=Y-12-bob; // (v4.68) the glass capsule: tall, with nearly straight sides
+  const domeH=dx=>Math.round(DH*Math.pow(Math.max(0,1-Math.pow(Math.abs(dx)/DR,4)),.25));
+  // (v4.68 fix) while the car tumbles (crash, fall) g is rotated: no new layer there (it left the rotation stuck on the
+  // scene's layer: the whole scene spun and froze). The riders go on the same canvas, scaled about the feet.
+  const tr_=g.getTransform();
+  if(tr_.b!==0||tr_.c!==0||tr_.a!==1||tr_.d!==1){
+    g.save();g.beginPath();g.rect(X-20,-999,40,clipB+999);g.clip();g.imageSmoothingEnabled=false;
+    for(const q of riders){const cv_=q.spr.c,ox=cv_._ox||0,oy=cv_._oy||0,Yf=seat-1;
+      g.drawImage(cv_,q.x+(q.spr.x-ox-q.x)*K,(Yf+1)+(q.spr.y-oy-(Yf+1))*K,cv_.width*K,cv_.height*K);}
+    g.restore();
+  }else splitHere(c=>{const s=cv.width/W;c.save();c.beginPath();
+    if(amarelo){c.moveTo((X-17-camX)*s,(clipB-camY)*s);for(let dx=-17;dx<=17;dx++)c.lineTo((X+dx-camX)*s,(topC-domeH(dx)+1-camY)*s);c.lineTo((X+17-camX)*s,(clipB-camY)*s);c.closePath();} // inside the glass only
+    else c.rect(Math.round((X-20-camX)*s),0,Math.round(40*s),Math.round((clipB-camY)*s));
+    c.clip();
+    for(const q of riders){paperHi(c,s,q.spr,q.x,seat-1,K);
+      if(q.hat){const hc=hatCanvas('side',face==='left'),tp=seat-17*K;c.imageSmoothingEnabled=false;
+        c.drawImage(hc,Math.round((q.x-15*K-camX)*s),Math.round((tp-20*K-camY)*s),Math.round(hc.width*K*s),Math.round(hc.height*K*s));}}
+    c.restore();});
+  if(!(tr_.b!==0||tr_.c!==0||tr_.a!==1||tr_.d!==1))g=fctx;
   // the car
-  const top=Y-12-bob;
+  const top=topC; // (v4.68) "Percorrer a via", phase 1: a yellow car with a glass capsule over both riders
+  if(amarelo){
+    for(let dx=-17;dx<=17;dx++){const hh=domeH(dx);if(hh<1)continue;
+      g.globalAlpha=.18;r(X+dx,top-hh,1,hh,'#b8e6ff');g.globalAlpha=.9;r(X+dx,top-hh,1,1,'#e8f8ff');if(Math.abs(dx)>=16)r(X+dx,top-hh,1,hh,'#cfeeff');g.globalAlpha=1;}
+    g.globalAlpha=.7;for(let k=0;k<7;k++)px(X-13*d,top-20+k,'#ffffff');for(let k=0;k<4;k++)px(X-12*d+k*d,top-23-(k>1?1:0),'#ffffff');g.globalAlpha=1; // a shine on the glass
+    r(X-18,top-1,36,1,'#8a6d1f'); // the capsule's metal ring
+    r(X-18,top,36,10,'#1d1612');r(X-17,top+1,34,8,'#f2c94c');r(X-17,top+1,34,2,'#ffe58a');r(X-17,top+7,34,2,'#b8901f');
+    r(X-15,top+4,30,1,'#1d1612');
+    r(d>0?X+17:X-21,top+2,4,7,'#1d1612');r(d>0?X+17:X-20,top+3,3,5,'#e0b032');px(d>0?X+19:X-19,top+4,'#fff6c8'); // nose, with a headlight
+  }else{
   r(X-15,top,30,10,'#1d1612');r(X-14,top+1,28,8,'#a12a22');r(X-14,top+1,28,2,'#ef6a5c');r(X-14,top+7,28,2,'#5a2230');
   r(X-12,top+4,24,1,'#f2c94c');
   r(d>0?X+14:X-18,top+2,4,7,'#1d1612');r(d>0?X+14:X-17,top+3,3,5,'#d0352b'); // nose
   r(X-13,top-3,26,1,'#c99a3c');r(X-13,top-3,1,3,'#c99a3c');r(X+12,top-3,1,3,'#c99a3c');r(X-1,top-3,1,3,'#c99a3c'); // safety bar (one for each seat)
+  }
   // wheels on the rail, spokes turn as the car moves
   const sp=Math.floor(player.x/3)%2;
   r(X-11,top+9,22,2,'#2c3236'); // axle beam
@@ -9145,7 +9362,6 @@ function empTick(){
       R.toast={t:EMP_CURTO[R.stage]+(EMP_FX[R.stage]?' · '+EMP_FX[R.stage]:''),until:now+4};}
     if(s_>=1.05)R.cloud=null;
     return;}
-  if(!R.tor&&player.moving&&now>=(R.torNext||0))empTorcer(now);
   const lim=empLim(); // (v3.15) the cart waits at the enzyme: the sheet opens only when the player asks (ENTER, a tap)
   if(player.x>lim)player.x=lim;
 }
@@ -9200,7 +9416,7 @@ function empConfirm(){
   R.shake=now;R.tor=null;tone(196,.15,'square',.05);setTimeout(()=>tone(147,.25,'square',.05),160);
   const volta=()=>{const t0=performance.now()/1000;R.cloud=null;player.x=84;player.dir='right';keys.clear(); // (v3.31) back to the start, but the molecule stays the last right one: run straight back to the enzyme
     R.torNext=t0+30;R.toast={t:'Estrutura errada: volte até a '+GLIC_ENZ[R.stage+1].toLowerCase()+' e tente de novo.',until:t0+5};};
-  if(amigoX||duoHist)return volta();
+  return volta(); // (v4.68) no friend in the submarine: no remark
   const J=EMP_CRITICA[amigoAv]||EMP_CRITICA.f;let k=(Math.random()*J.length)|0;if(k===R.criLast)k=(k+1)%J.length;R.criLast=k;
   say([{who:String(amigoNome()).toUpperCase(),t:J[k]}],volta);
 }
@@ -9230,6 +9446,14 @@ function drawEmpPlates(){
     plateBox(x,y,w,h,'#1d1612',prox?'#5a2230':'#3a2414',prox?'#f2c94c':'#d9a441');
     L.forEach((l,k)=>pxText(l,cx,y+4+k*7,'#efe3c8','center'));}
 }
+// (v4.68) the part of a molecule picture that is not empty (computed once per picture)
+const EMP_BOX=new Map();
+function empBox(im){let b=EMP_BOX.get(im);if(b)return b;
+  const w=im.naturalWidth,h=im.naturalHeight;b=[0,0,w,h];
+  try{const [c,x]=mk(w,h);x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
+    for(let y=0;y<h;y++)for(let X=0;X<w;X++){const i=(y*w+X)*4;if(d[i+3]>24&&!(d[i]>235&&d[i+1]>235&&d[i+2]>235)){if(X<x0)x0=X;if(X>x1)x1=X;if(y<y0)y0=y;if(y>y1)y1=y;}}
+    if(x1>=x0&&y1>=y0)b=[Math.max(0,x0-2),Math.max(0,y0-2),Math.min(w,x1+3)-Math.max(0,x0-2),Math.min(h,y1+3)-Math.max(0,y0-2)];}catch(_){}
+  EMP_BOX.set(im,b);return b;}
 // (v3.15) the cart behind the player: the rope, the molecule on the cart, its name below the rail, the friend on top
 // cheering, and the cloud when the molecule changes
 function drawEmp(t){
@@ -9237,32 +9461,41 @@ function drawEmp(t){
   const C=R.cloud,s_=C?now-C.t0:9,hide=C&&s_>.12&&s_<.62;
   const i=R.stage,w=empW(i),sh=R.shake&&now-R.shake<.4?Math.round(Math.sin((now-R.shake)*60)*2):0;
   const Y=RIDE_Y,cx0=empCartX()+sh,ccx=cx0+EMP_CW/2,top=Y-12,bob=player.moving&&Math.floor(t*10)%2?1:0;
-  // (v3.30) no rope, no bar: the player drives the cart with a remote control (drawn at the end, over the player)
-  // (v3.21) a little monitor standing on the cart shows the molecule; the friend sits on top of the monitor
-  const MW_=36,MH_=EMP_H+8,mox=Math.round(ccx-MW_/2),moy=top-3-MH_,my=moy; // monitor frame (my: its top)
-  r(Math.round(ccx)-2,top-3,4,3,'#2c3236');r(Math.round(ccx)-4,top-1,8,1,'#5d646a'); // the stand
-  r(mox,moy,MW_,MH_,'#1d1612');r(mox+1,moy+1,MW_-2,MH_-2,'#4a5055');r(mox+1,moy+1,MW_-2,1,'#7b8186'); // the bezel
-  r(mox+3,moy+3,MW_-6,MH_-6,'#0b0806'); // the screen
-  px(mox+MW_-4,moy+MH_-2,'#5aa865'); // power light
+  // (v4.68) a yellow submarine floats along the pathway (no rail, no riders); the screen with the molecule hangs
+  // below it on a chain. It faces the way it goes; the propeller turns and leaves bubbles while it moves.
+  if(player.moving&&(player.dir==='left'||player.dir==='right'))R.amDir=player.dir;
+  const dS=(R.amDir||'right')==='left'?-1:1,fl=Math.round(Math.sin(t*2.2)*1.5);
+  const MW_=48,MH_=30,mox=Math.round(ccx-MW_/2),moy=Y-6+fl,my=moy; // the screen (my: its top), down where the rail was: under the enzymes' plates
+  const hx=Math.round(ccx),hy=moy-17,HL=24; // the hull: centre and half length
+  // the chain: links from the hull's belly to the screen's top (it sways a little)
+  for(let k=0,yy=hy+8;yy<moy-1;k++,yy+=3){const sw=Math.round(Math.sin(t*2.2+yy*.2)*.6);r(hx-1+sw,yy,2,2,k%2?'#9aa2a9':'#5d646a');px(hx-1+sw,yy,'#c9d0d6');}
+  r(hx-3,moy-2,6,2,'#2c3236'); // the clamp on the screen
+  // the screen
+  r(mox,moy,MW_,MH_,'#1d1612');r(mox+1,moy+1,MW_-2,MH_-2,'#4a5055');r(mox+1,moy+1,MW_-2,1,'#7b8186');
+  r(mox+3,moy+3,MW_-6,MH_-6,'#0b0806');px(mox+MW_-4,moy+MH_-2,'#5aa865');
   if(!hide){ // the molecule on the screen, drawn on the screen canvas at full resolution: the same picture as in the sheet
-    const mx=Math.round(ccx-w/2),im=EMP_IMG[i];
-    if(im.complete&&im.naturalWidth){const qx=mx,qy=moy+4;splitHere(c=>{const k=cv.width/W,sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=true;
-      c.drawImage(im,(qx-camX)*k,(qy-camY)*k,w*k,EMP_H*k);c.imageSmoothingEnabled=sm;});g=fctx;}
+    const im=EMP_IMG[i];
+    if(im.complete&&im.naturalWidth){ // (v4.68) framed: the picture's empty margins cut off, the molecule as large as the screen allows, centred
+      const [sx,sy,sw,sh]=empBox(im),iw=MW_-6-3,ih=MH_-6-3,sc=Math.min(iw/sw,ih/sh),dw=sw*sc,dh=sh*sc,qx=mox+MW_/2-dw/2,qy=moy+MH_/2-dh/2;
+      splitHere(c=>{const k=cv.width/W,sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=true;
+      c.drawImage(im,sx,sy,sw,sh,(qx-camX)*k,(qy-camY)*k,dw*k,dh*k);c.imageSmoothingEnabled=sm;});g=fctx;}
   }
-  // (v3.25) the friend runs behind the cart (no rope), full body, old paper drawing
-  const fx_=cx0-12,fy_=Y; // feet on the rail, just behind the cart
-  {const as=lead==='a'?'eu':'amigo',d_=drawAs;drawAs=as;
-    if(player.moving&&(player.dir==='left'||player.dir==='right'))R.amDir=player.dir; // (v3.28) faces the way the cart goes: behind it going right, ahead of it going left
-    try{const c=personSprite('player',lookCoat(as)?'coat':'shirt',R.amDir||'right',player.moving?Math.floor(player.anim):0,blinkAt(t,1.7));blit({c:c.c,x:fx_-8,y:fy_-23});}finally{drawAs=d_;}}
-  // the cart
-  r(cx0,top,EMP_CW,10,'#1d1612');r(cx0+1,top+1,EMP_CW-2,8,'#3a5a7a');r(cx0+1,top+1,EMP_CW-2,2,'#5b8dba');r(cx0+1,top+7,EMP_CW-2,2,'#2b4a6f');
-  r(cx0+3,top+4,EMP_CW-6,1,'#f2c94c');
-  const sp=Math.floor(player.x/3)%2;
-  for(const wx of [cx0+7,cx0+EMP_CW-7]){pxEllipse(wx,Y,3,3,'#b9c2c8');pxEllipse(wx,Y,2,2,'#2c3236');px(wx,Y,'#e9ece6');
-    if(sp){px(wx-1,Y,'#9aa2a9');px(wx+1,Y,'#9aa2a9');}else{px(wx,Y-1,'#9aa2a9');px(wx,Y+1,'#9aa2a9');}}
-  // (v3.19) no name under the cart: the names are only in the sheet
+  // the hull (an ellipse), its stripe and three portholes
+  pxEllipse(hx,hy,HL+1,9,'#1d1612');pxEllipse(hx,hy,HL,8,'#f2c94c');
+  for(let dx=-HL+3;dx<=HL-3;dx++){const e=Math.round(8*Math.sqrt(Math.max(0,1-(dx/HL)*(dx/HL))));if(e>2){r(hx+dx,hy-e+1,1,2,'#ffe58a');r(hx+dx,hy+e-2,1,2,'#b8901f');}}
+  r(hx-HL+4,hy+2,2*HL-8,1,'#d9a441');
+  for(const k of [-12,-1,10]){const px_=hx+k*dS;pxEllipse(px_,hy-1,3,3,'#1d1612');pxEllipse(px_,hy-1,2,2,'#7fd4ff');px(px_-1,hy-2,'#e8f8ff');}
+  // the tower with the periscope, and the nose light
+  r(hx-6-3*dS,hy-14,12,7,'#1d1612');r(hx-5-3*dS,hy-13,10,6,'#f2c94c');r(hx-5-3*dS,hy-13,10,1,'#ffe58a');
+  r(hx-1-3*dS,hy-19,2,6,'#1d1612');r(hx-1-3*dS,hy-20,dS>0?5:-3,2,'#1d1612');px(hx+(dS>0?2:-4)-3*dS,hy-20,'#7fd4ff');
+  px(hx+(HL-1)*dS,hy,'#fff6c8');
+  // the propeller at the back, turning
+  const pxP=hx-(HL+2)*dS,sp=Math.floor(t*(player.moving?16:5))%2;
+  r(pxP-(dS>0?1:0),hy-1,2,3,'#5d646a');
+  if(sp){r(pxP-dS*2,hy-5,1,4,'#c99a3c');r(pxP-dS*2,hy+2,1,4,'#c99a3c');}else{r(pxP-dS*2-1,hy-3,3,1,'#c99a3c');r(pxP-dS*2-1,hy+3,3,1,'#c99a3c');}
+  if(player.moving){g.globalAlpha=.6;for(let k=0;k<3;k++){const ph=(t*1.3+k/3)%1;px(Math.round(pxP-dS*(3+ph*14)),Math.round(hy-ph*9+Math.sin((t+k)*7)),'#cfeeff');}g.globalAlpha=1;}
   if(C&&s_<1.05){ // the cloud: puffs grow over the molecule, hide it, and thin out
-    const k=Math.min(1,s_/.25),fade=s_>.7?Math.max(0,1-(s_-.7)/.35):1,cy=moy+4+EMP_H/2;
+    const k=Math.min(1,s_/.25),fade=s_>.7?Math.max(0,1-(s_-.7)/.35):1,cy=moy+MH_/2;
     fctx.globalAlpha=fade;
     for(let j=0;j<10;j++){const a=j*2.4+.6,d=(4+(j%3)*3)*k+s_*4,rr=Math.round((3+(j%4))*k+(s_>.3?1:0));
       const px1=Math.round(ccx+Math.cos(a)*d*1.4),py1=Math.round(cy+Math.sin(a)*d*.8);
@@ -9270,26 +9503,10 @@ function drawEmp(t){
     if(s_<.5)for(let j=0;j<8;j++){const a=j*.785+s_*3,d=8+s_*36;px(Math.round(ccx+Math.cos(a)*d),Math.round(cy+Math.sin(a)*d*.7),j%2?'#f2c94c':'#ef6a5c');}
     fctx.globalAlpha=1;
   }
-  { // (v3.33) the remote control held in the player's hand: the hand of each walking frame of the paper avatar
-    // (sprite 21×30 drawn at x-10, y-26; the hand is a 2×2 patch of skin), the fingers drawn over the grip
-    const lf=player.dir==='left',fr_=Math.floor(player.anim)%4,X=Math.round(player.x),Yp=Math.round(player.y);
-    const H=lf?[[-2,-4],[4,-7],[-2,-4],[-6,-7]][fr_]:[[0,-4],[-6,-7],[0,-4],[4,-7]][fr_]; // hand (top-left of the 2×2 patch)
-    const hx=X+H[0],hy=Yp+H[1],rx=hx,ry=hy-3; // the remote: 2 wide, from 3 px above the hand down into the fist
-    r(rx-1,ry-1,4,7,'#1d1612');r(rx,ry,2,5,'#3a4045');px(rx,ry+1,'#ef6a5c');px(rx+1,ry+1,'#5fb4f0');
-    const sk=SKINS[pele][0];r(hx,hy,2,2,sk);px(lf?hx-1:hx+2,hy,sk); // the fingers round it
-    const axx=lf?rx:rx+1;r(axx,ry-3,1,2,'#9aa2a9');px(axx,ry-4,Math.floor(t*4)%2?'#ef6a5c':'#5a2230');
-    if(player.moving){fctx.globalAlpha=.55;for(let k=0;k<2;k++){const ph=(t*1.6+k/2)%1,wx=Math.round(axx+(ccx-axx)*ph),wy=Math.round(ry-4+(top+4-(ry-4))*ph);px(wx,wy,'#7fd4ff');}fctx.globalAlpha=1;} // discreet, to the cart
-  }
   // (v3.15) at the enzyme: how to open the sheet
-  if(empNaPorta()&&state==='play'){const k1=padOn?'A':'ENTER',k2=' ESCOLHER A MOLÉCULA',kw=pxW(k1),tw=kw+pxW(k2)+8,lx=Math.min(camX+W-tw-2,Math.round(player.x)+10),ly=Math.round(player.y)-28; // (to the right of the player: never over the friend)
+  if(empNaPorta()&&state==='play'){const k1=padOn?'A':'ENTER',k2=' ESCOLHER A MOLÉCULA',kw=pxW(k1),tw=kw+pxW(k2)+8,lx=Math.min(camX+W-tw-2,mox+MW_+4),ly=moy+6; // (v4.68) next to the screen
     R.portaRc={x:lx,y:ly,w:tw,h:10};r(lx,ly,tw,10,'#1d1612');r(lx,ly,tw,1,'#f2c94c');pxText(k1,lx+4,ly+3,'#f2c94c');pxText(k2,lx+4+kw,ly+3,'#efe3c8');}
   else R.portaRc=null;
-  // the friend's balloon
-  if(R.tor&&state==='play'&&!empNaPorta()){const L=pxWrap(R.tor.t.toUpperCase(),110),bw=Math.max(...L.map(pxW))+6,bh=L.length*7+3;
-    const bx=Math.max(camX+2,Math.min(camX+W-bw-2,Math.round(fx_-bw/2))),by=fy_-23-bh-6,a=Math.min(1,(R.tor.until-now)/.3);
-    fctx.globalAlpha=Math.max(0,a);
-    r(bx-1,by-1,bw+2,bh+2,'#1d1612');r(bx,by,bw,bh,'#f4f6f4');const tx=Math.max(bx+2,Math.min(bx+bw-5,fx_-1));r(tx,by+bh,3,2,'#f4f6f4');px(tx+1,by+bh+2,'#1d1612');
-    L.forEach((l,k)=>pxText(l,bx+3,by+3+k*7,'#3a2414'));fctx.globalAlpha=1;}
 }
 
 /* ---------- (v3.14) "Percorrer a via", a wrong answer: the rail breaks under the car and everybody falls ----------
@@ -9821,16 +10038,19 @@ function key(code){
 
 const ajusta=()=>{if(st)$g('gl-bal').style.width=cv.getBoundingClientRect().width+'px';};
 addEventListener('resize',ajusta);
-function abre(){
+function abre(rv){
   st={sel:-1,v:Array(6).fill(null),fall:[],caidos:[],spin:Array(6).fill(0),spinT:[],ok:false,tries:0,errs:[]};
   cur={t:'slot',i:0};escolha=false;tPrev=0;fa.mood='ok';
   $g('gl-msg').textContent='';$g('gl-msg').className='gl-msg';$g('gl-balT').textContent='';
   keys.clear();state='gulosa';root.hidden=false;ui();ajusta();requestAnimationFrame(ajusta);
   cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);tone(330,.12,'triangle',.04);
-  later(400,()=>{if(st)fala(...GULOSA.abre);});}
+  if(rv){st.v=P.map(p=>p.a);P.forEach((p,i)=>{if(p.a==='A')st.caidos.push(i);});st.ok=true;st.sel=-1;cur={t:'btn',id:'gl-bOk'}; // (v4.68) review: already solved
+    $g('gl-msg').className='gl-msg ok';$g('gl-msg').textContent='Desafio já resolvido: só para rever.';ui();}
+  rever=!!rv;later(400,()=>{if(st)fala(...(rv?GULOSA.certo:GULOSA.abre));});}
+let rever=false;
 function fecha(){
   if(state!=='gulosa')return;
-  const ok=st&&st.ok;st=null;root.hidden=true;state='play';keys.clear();
+  const ok=st&&st.ok&&!rever;rever=false;st=null;root.hidden=true;state='play';keys.clear();
   cancelAnimationFrame(raf);clearInterval(falaT);timers.forEach(clearTimeout);timers=[];
   if(ok)TAREFAS.lanche.fim();}
 // the buttons never keep the browser's focus (Enter acts only where the cursor is); clicks stay inside the panel
@@ -9974,19 +10194,105 @@ function key(code){
   if(D)return anda(...D);
   if(code==='Enter'||code==='NumpadEnter'||code==='Space'){if(cur.t==='carta')usa(cur.i);else $t(cur.id).click();return;}
   if(code==='Escape')fecha();}
-function abre(){
+let rever=false;
+function abre(rv){
   st={put:{},ok:false,novo:null};ORD=shuffle(['GALK','GALT','GALE','PGM']);cur={t:'carta',i:0};fa.mood='ok';$t('tr-balT').textContent='';
-  keys.clear();state='traca';root.hidden=false;ui();
+  if(rv){st.put={A:'GALK',B:'GALT',C:'PGM',D:'GALE'};st.ok=true;cur={t:'btn',id:'tr-bOk'};} // (v4.68) review: already solved
+  rever=!!rv;keys.clear();state='traca';root.hidden=false;ui();
   cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);tone(330,.12,'triangle',.04);
-  later(400,()=>{if(st)fala(...LINHA.abre);});}
+  later(400,()=>{if(st)fala(...(rv?LINHA.fim:LINHA.abre));});}
 function some(){st=null;root.hidden=true;cancelAnimationFrame(raf);clearInterval(falaT);timers.forEach(clearTimeout);timers=[];}
 function fecha(){
   if(state!=='traca')return;
-  const ok=st&&st.ok;some();state='play';keys.clear();
+  const ok=st&&st.ok&&!rever;rever=false;some();state='play';keys.clear();
   if(ok)TAREFAS.galactose.fim();}
 for(const id of ['tr-bSai','tr-bOk']){$t(id).tabIndex=-1;$t(id).addEventListener('mousedown',e=>e.preventDefault());$t(id).addEventListener('click',fecha);}
 root.addEventListener('click',e=>e.stopPropagation());
 $t('tr-bal').addEventListener('click',()=>{clearInterval(falaT);const el=$t('tr-balT');if(el.childNodes.length===2){el.firstChild.textContent+=el.lastChild.textContent;el.lastChild.textContent='';}});
+return {abre,fecha,key,some,aberto:()=>!!st,livro:LIVRO_C};
+})();
+/* (v4.68) The MANUAL DE HEMOTERAPIA (the blood bags quest, step 3) is read as a book, like Dona Traça's: three
+   spreads, the text on the left page, and on the right the questions for Dona Rubra, the moth who lives in this
+   manual (Dona Traça's cousin, reddish). Arrows over the questions and the buttons, Enter, Esc closes. Reaching the
+   last page and closing = the manual was read. */
+const MANUAL_M=(()=>{
+const $t=id=>document.getElementById(id);
+const root=$t('manual'),g=$t('mn-cv').getContext('2d');
+const PAGS=[
+ {tit:'AS BOLSAS DE HEMÁCIAS',
+  txt:['As hemácias doadas são guardadas em bolsas com a solução <b>CPDA-1</b>. Cada letra tem uma função.',
+   'O <b>citrato</b> prende o cálcio e evita a coagulação. O <b>fosfato</b> é tampão. A <b>dextrose</b> (glicose) alimenta a glicólise. A <b>adenina</b> ajuda a refazer o ATP.'],
+  abre:'Psiu! Aqui na margem! Sou a Dona Rubra, prima da Dona Traça. Moro neste manual e conheço cada bolsa de sangue. Leia a página e me pergunte o que quiser.',
+  perg:[['Por que tirar o cálcio do sangue?','Sem cálcio livre, a cascata da coagulação não anda. O citrato prende o cálcio, e o sangue da bolsa não coagula.'],
+   ['Para que a hemácia precisa de glicose?','A glicose é o único combustível da hemácia. Sem dextrose na bolsa, a glicólise para e não há ATP.'],
+   ['E a adenina, faz o quê?','A adenina é matéria-prima para refazer o ATP que a hemácia gasta. Mais ATP, hemácia viva por mais tempo.']]},
+ {tit:'A HEMÁCIA NA BOLSA',
+  txt:['A hemácia madura <b>não tem mitocôndrias</b>. Na bolsa, ela continua fazendo glicólise: consome glicose e acumula <b>lactato</b>.',
+   'Com o passar das semanas, <b>cai o ATP</b>, <b>cai o 2,3-BPG</b> e o <b>potássio sai</b> da hemácia para o plasma.'],
+  abre:'Esta é a minha página preferida: a vida da hemácia dentro da bolsa.',
+  perg:[['Por que acumula lactato?','Sem mitocôndrias, o piruvato vira lactato. É para regenerar o NAD+ para a glicólise. E o lactato fica ali, na bolsa.'],
+   ['Por que o potássio sai da hemácia?','A bomba de sódio e potássio gasta ATP. Quando o ATP cai, a bomba falha, e o potássio escapa para o plasma.'],
+   ['O 2,3-BPG vem de onde?','De um desvio da própria glicólise, que só as hemácias usam tanto. Glicólise lenta, menos 2,3-BPG.']]},
+ {tit:'O FRIO E O OXIGÊNIO',
+  txt:['A <b>refrigeração (2 a 6 °C)</b> deixa as enzimas lentas e prolonga a vida da bolsa.',
+   'Sem 2,3-BPG, a hemoglobina <b>retém o oxigênio</b> e o entrega menos aos tecidos. Por isso, uma bolsa velha transporta oxigênio, mas o entrega mal.'],
+  abre:'Última página! Depois de ler, feche o manual com cuidado, por favor. Eu durmo na lombada.',
+  perg:[['Por que guardar no frio?','No frio, as enzimas trabalham devagar. A glicose dura mais, o lactato sobe devagar, e a bolsa vale por mais semanas.'],
+   ['O que o 2,3-BPG faz na hemoglobina?','Ele se encaixa na hemoglobina e a faz soltar o oxigênio nos tecidos. Sem ele, a hemoglobina fica agarrada ao oxigênio.'],
+   ['Então a bolsa velha não serve?','Serve, mas a hemácia precisa de algumas horas no corpo para refazer o 2,3-BPG. Os professores adoram essa pergunta na prova!']]}];
+let st=null,cur={t:'p',i:0},raf=0,falaT=null,timers=[];
+const fa={mood:'ok',fala:0};
+const later=(ms,fn)=>{timers.push(setTimeout(fn,ms));};
+function ui(){const P=PAGS[st.pg];
+  $t('mn-tit').textContent=P.tit;$t('mn-txt').innerHTML=P.txt.map(s=>'<p>'+s+'</p>').join('');$t('mn-pgn').textContent='— '+(st.pg+1)+' de '+PAGS.length+' —';
+  const C=$t('mn-perg');C.innerHTML='';
+  P.perg.forEach(([q],i)=>{const b=document.createElement('button');b.type='button';b.tabIndex=-1;
+    b.className='tr-carta'+(st.lidas[st.pg+'_'+i]?' mn-lida':'')+(cur.t==='p'&&cur.i===i?' tr-sel':'');
+    b.innerHTML='<div class="tr-l"><b></b></div>';b.querySelector('b').textContent=q;
+    b.addEventListener('mousedown',ev=>ev.preventDefault());b.addEventListener('click',()=>{cur={t:'p',i};pergunta(i);});C.appendChild(b);});
+  $t('mn-bAnt').hidden=st.pg===0;$t('mn-bProx').hidden=st.pg===PAGS.length-1;
+  $t('mn-bSai').classList.toggle('tr-pri',st.pg===PAGS.length-1);
+  for(const id of ['mn-bAnt','mn-bSai','mn-bProx'])$t(id).classList.toggle('tr-kb',cur.t==='btn'&&cur.id===id);}
+function pergunta(i){if(!st)return;const P=PAGS[st.pg];st.lidas[st.pg+'_'+i]=true;tone(620,.06,'square',.03);fala(P.perg[i][1],'feliz');ui();}
+function vira(d){if(!st)return;const n=st.pg+d;if(n<0||n>=PAGS.length)return;st.pg=n;if(n===PAGS.length-1)st.fim=true;
+  tone(d>0?440:392,.08,'triangle',.04);cur={t:'p',i:0};ui();fala(PAGS[n].abre,'ok');}
+function tick(t){
+  if(!st)return;
+  g.clearRect(0,0,320,200);g.drawImage(TRACA_M.livro,0,0);
+  const falando=fa.fala>t&&Math.floor(t/140)%2===0,src=TRACA_IMG[fa.mood==='ok'&&falando?'fala':fa.mood]||TRACA_IMG.ok,el=$t('mn-img');
+  if(el.getAttribute('src')!==src)el.setAttribute('src',src);el.style.transform='translateY('+(Math.sin(t/600)*1.5).toFixed(1)+'px)';
+  raf=requestAnimationFrame(tick);}
+function fala(t,mood){fa.mood=mood||'ok';clearInterval(falaT);let n=0;const el=$t('mn-balT');el.innerHTML='<span></span><span style="visibility:hidden"></span>';
+  const vis=el.firstChild,esc=el.lastChild;esc.textContent=t;fa.fala=performance.now()+t.length*28+200;
+  falaT=setInterval(()=>{n++;vis.textContent=t.slice(0,n);esc.textContent=t.slice(n);if(n%3===0&&t[n-1]!==' ')tone(900+Math.random()*200,.025,'square',.02);if(n>=t.length)clearInterval(falaT);},28);}
+function alvos(){const L=[];[...$t('mn-perg').children].forEach((b,i)=>{const q=b.getBoundingClientRect();L.push({t:'p',i,x:q.left+q.width/2,y:q.top+q.height/2});});
+  for(const id of ['mn-bAnt','mn-bSai','mn-bProx']){const el=$t(id);if(el.hidden)continue;const q=el.getBoundingClientRect();L.push({t:'btn',id,x:q.left+q.width/2,y:q.top+q.height/2});}return L;}
+const mesmo=(a,b)=>a.t===b.t&&(a.t==='p'?a.i===b.i:a.id===b.id);
+function anda(dx,dy){const L=alvos(),c=L.find(a=>mesmo(a,cur))||L[0];if(!c)return;let best=null,bs=1e9;
+  for(const a of L){if(mesmo(a,c))continue;const vx=a.x-c.x,vy=a.y-c.y,prim=vx*dx+vy*dy;if(prim<=4)continue;const sec=Math.abs(vx*dy)+Math.abs(vy*dx),sc=prim+sec*2.2+(sec>prim?1e5:0);if(sc<bs){bs=sc;best=a;}}
+  if(best){cur=best.t==='p'?{t:'p',i:best.i}:{t:'btn',id:best.id};tone(520,.04,'square',.03);ui();}}
+function key(code){
+  if(!st)return;
+  const D={ArrowRight:[1,0],KeyD:[1,0],ArrowLeft:[-1,0],KeyA:[-1,0],ArrowDown:[0,1],KeyS:[0,1],ArrowUp:[0,-1],KeyW:[0,-1]}[code];
+  if(D)return anda(...D);
+  if(code==='Enter'||code==='NumpadEnter'||code==='Space'){if(cur.t==='p')pergunta(cur.i);else $t(cur.id).click();return;}
+  if(code==='PageDown')return vira(1);if(code==='PageUp')return vira(-1);
+  if(code==='Escape')fecha();}
+let depois=null;
+function abre(fim){
+  depois=fim||null;st={pg:0,lidas:{},fim:false};cur={t:'p',i:0};fa.mood='ok';$t('mn-balT').textContent='';
+  keys.clear();state='manual';root.hidden=false;ui();
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);tone(330,.12,'triangle',.04);
+  later(400,()=>{if(st)fala(PAGS[0].abre,'ok');});}
+function some(){st=null;root.hidden=true;cancelAnimationFrame(raf);clearInterval(falaT);timers.forEach(clearTimeout);timers=[];}
+function fecha(){
+  if(state!=='manual')return;
+  const lido=st&&st.fim,f=depois;some();state='play';keys.clear();depois=null;
+  if(f)f(lido);}
+$t('mn-bAnt').addEventListener('click',()=>vira(-1));$t('mn-bProx').addEventListener('click',()=>vira(1));$t('mn-bSai').addEventListener('click',fecha);
+for(const id of ['mn-bAnt','mn-bSai','mn-bProx']){$t(id).tabIndex=-1;$t(id).addEventListener('mousedown',e=>e.preventDefault());}
+root.addEventListener('click',e=>e.stopPropagation());
+$t('mn-bal').addEventListener('click',()=>{clearInterval(falaT);const el=$t('mn-balT');if(el.childNodes.length===2){el.firstChild.textContent+=el.lastChild.textContent;el.lastChild.textContent='';}});
 return {abre,fecha,key,some,aberto:()=>!!st};
 })();
 /* (v4.53) A CATARATA DA AVÓ: the old library computer, Seu Byte. Replaces the 'fila' panel of TAREFAS.sorbitol.
@@ -10228,16 +10534,18 @@ function key(code){
   if(D)return anda(...D);
   if(code==='Enter'||code==='NumpadEnter'||code==='Space'){if(cur.t==='nota')usa(cur.i);else $b(cur.id).click();return;}
   if(code==='Escape')fecha();}
-function abre(){
+let rever=false;
+function abre(rv){
   st={n:0,ok:false,novo:-1};ORD=shuffle(SEQ.slice());cur={t:'nota',i:0};parts.length=0;fa.mood='ok';
   const e=$b('by-rot');e.textContent='cristalino (ampliado)';e.style.color='';$b('by-msgT').textContent='';
-  keys.clear();state='byte';root.hidden=false;ui();
+  if(rv){st.n=4;st.ok=true;st.t4=performance.now()-60000;cur={t:'btn',id:'by-bOk'};e.textContent='catarata (cristalino opaco)';e.style.color='#b3261e';} // (v4.68) review
+  rever=!!rv;keys.clear();state='byte';root.hidden=false;ui();
   cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
-  later(400,()=>{if(st)fala(...LINHA.abre);});}
+  later(400,()=>{if(st)fala(...(rv?LINHA.fim:LINHA.abre));});}
 function some(){st=null;root.hidden=true;cancelAnimationFrame(raf);clearInterval(falaT);timers.forEach(clearTimeout);timers=[];}
 function fecha(){
   if(state!=='byte')return;
-  const ok=st&&st.ok;some();state='play';keys.clear();
+  const ok=st&&st.ok&&!rever;rever=false;some();state='play';keys.clear();
   if(ok)TAREFAS.sorbitol.fim();}
 for(const id of ['by-bSai','by-bOk']){$b(id).tabIndex=-1;$b(id).addEventListener('mousedown',e=>e.preventDefault());$b(id).addEventListener('click',fecha);}
 root.addEventListener('click',e=>e.stopPropagation());
@@ -10418,15 +10726,17 @@ function key(code){
   if(D)return anda(...D);
   if(code==='Enter'||code==='NumpadEnter'||code==='Space'){if(cur.t==='enz')usa(cur.i);else $p(cur.id).click();return;}
   if(code==='Escape')fecha();}
-function abre(){
+let rever=false;
+function abre(rv){
   st={n:0,ok:false,novo:-1};ORD=shuffle(SEQ.slice());cur={t:'enz',i:0};lapis=null;fa.mood='ok';$p('pc-balT').textContent='';
-  keys.clear();state='prancheta';root.hidden=false;ui();
+  if(rv){st.n=4;st.ok=true;cur={t:'btn',id:'pc-bOk'};} // (v4.68) review: already solved
+  rever=!!rv;keys.clear();state='prancheta';root.hidden=false;ui();
   cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
-  later(400,()=>{if(st)fala(...LINHA.abre);});}
+  later(400,()=>{if(st)fala(...(rv?LINHA.fim:LINHA.abre));});}
 function some(){st=null;root.hidden=true;cancelAnimationFrame(raf);clearInterval(falaT);timers.forEach(clearTimeout);timers=[];}
 function fecha(){
   if(state!=='prancheta')return;
-  const ok=st&&st.ok;some();state='play';keys.clear();
+  const ok=st&&st.ok&&!rever;rever=false;some();state='play';keys.clear();
   if(ok)TAREFAS.hemacia.fim();}
 for(const id of ['pc-bSai','pc-bOk']){$p(id).tabIndex=-1;$p(id).addEventListener('mousedown',e=>e.preventDefault());$p(id).addEventListener('click',fecha);}
 root.addEventListener('click',e=>e.stopPropagation());
@@ -10467,7 +10777,7 @@ const LINHA={
 const W=320,H=200;
 const pct=(x,y,w,h)=>'left:'+(x/W*100)+'%;top:'+(y/H*100)+'%;width:'+(w/W*100)+'%;height:'+(h/H*100)+'%';
 const BOX={N:{x:118,y:54,w:188,h:38},R:{x:118,y:140,w:80,h:40},A:{x:226,y:140,w:80,h:40}};
-const SLOT={N:[[123,67,58,20],[185,67,58,20],[247,67,58,20]],R:[[123,155,70,20]],A:[[231,155,70,20]]};
+const SLOT={N:[[124,67,56,19],[184,67,56,19],[244,67,56,19]],R:[[124,155,68,19]],A:[[232,155,68,19]]}; // (v4.68) inside the boxes' lines, with a margin
 const PLACA={x:177,y:108,w:70,h:18};
 let html='<div class="el cab" id="qb-cabImas" style="'+pct(14,46,92,8)+'">AS CÉLULAS</div>';
 for(const k in BOX){const b=BOX[k],d=DEST[k];
@@ -10649,17 +10959,19 @@ function key(code){
     else if(cur.t==='dest')poe(cur.id);
     else $q(cur.id).click();}}
 for(const k in DEST)$q('qb-d'+k).addEventListener('click',()=>{if(st&&sel!==null){cur={t:'dest',id:k};poe(k);}});
-function abre(){
+let rever=false;
+function abre(rv){
   st={pos:{},ok:false,novo:null};ORD=shuffle(Object.keys(CEL));sel=null;cur={t:'ima',i:0};tween=null;rastro=[];ap={...CASA};fa.mood='ok';
-  $q('qb-balT').textContent='';
+  $q('qb-balT').textContent='';rever=!!rv;
+  if(rv){const n={};for(const k of Object.keys(CEL)){const d=CEL[k].d;st.pos[k]=n[d]|0;n[d]=(n[d]|0)+1;}st.ok=true;cur={t:'btn',id:'qb-bOk'};} // (v4.68) review
   keys.clear();state='quadro';root.hidden=false;ui();alturaBalao();
   cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
   const ab=flags&&flags.apag?LINHA.abre2:LINHA.abre;if(flags)flags.apag=1; // (v4.56) he may already know the player
-  later(400,()=>{if(st)fala(...ab);});}
+  later(400,()=>{if(st)fala(...(rv?LINHA.fim:ab));});}
 function some(){st=null;root.hidden=true;cancelAnimationFrame(raf);clearInterval(falaT);timers.forEach(clearTimeout);timers=[];}
 function fecha(){
   if(state!=='quadro')return;
-  const ok=st&&st.ok;some();state='play';keys.clear();
+  const ok=st&&st.ok&&!rever;rever=false;some();state='play';keys.clear();
   if(ok)TAREFAS.encruzilhada.fim();}
 for(const id of ['qb-bSai','qb-bOk']){$q(id).tabIndex=-1;$q(id).addEventListener('mousedown',e=>e.preventDefault());$q(id).addEventListener('click',fecha);}
 root.addEventListener('click',e=>e.stopPropagation());
@@ -10828,7 +11140,7 @@ $('sg-amigo-btn').addEventListener('click',e=>{e.stopPropagation();sgAjUsar();})
   lk.key=()=>k0()+'|'+(flags.alost===1);
   lk.draw=()=>{d0();if(flags.alost===1){const x=lk.cx-8;r(x+3,36,9,6,'#efe3c8');r(x+3,36,9,1,'#d8c79a');px(x+7,39,'#a12a22');px(x+8,39,'#a12a22');}};
   wrap(lk,function(){
-    if(flags.alost===1)return say([{t:'Tem um envelope enfiado na fresta da porta do seu armário. Lacrado com cera vermelha: um selo de três cadeados. Sem remetente.',run:()=>{try{sfx.item();}catch(_){}}}],
+    if(flags.alost===1&&lkPula!==true)return say([{t:'Tem um envelope enfiado na fresta da porta do seu armário. Lacrado com cera vermelha: um selo de três cadeados. Sem remetente.',run:()=>{try{sfx.item();}catch(_){}}}],
       ()=>versoFolha(0,'Dez passos levam a uma sala que não está lá.\nTrês deles não têm volta.\nEncontre os passos amanhã e a parede saberá.',false,()=>say([ // (v4.40) the note opens on the screen, like Tadeo's and the ghosts'
       {t:'Dez passos... Dez reações? Deve haver fichas com esse mesmo selo escondidas pelo prédio.',run:()=>{flags.alost=2;$('slot-enigma').classList.add('got');syncEnigma();updatePauseExtra();}}].concat(diaMin(2)?[]:[
       {t:'Você guarda o bilhete no bolso. Por hoje, os corredores parecem os mesmos de sempre... Amanhã, com calma, dá para começar a procurar.'}])),{cls:'anonimo',aspas:false,vel:.8}));
@@ -10910,6 +11222,7 @@ function alostReset(){
   if(sg){sg=null;sgEl.hidden=true;}
   try{GULOSA_M.some();}catch(_){} // (v4.51)
   try{TRACA_M.some();}catch(_){} // (v4.52)
+  try{MANUAL_M.some();}catch(_){} // (v4.68)
   try{BYTE_M.some();}catch(_){} // (v4.53)
   try{PRANCHETA_M.some();}catch(_){} // (v4.54)
   try{QUADRO_M.some();}catch(_){} // (v4.55)
@@ -11261,8 +11574,9 @@ function tdReserva(){
     {who:me(),t:'Pronto. Agora é avisar a Larissa, no laboratório.'}]);
 }
 function tatiLista(){
-  say([{who:me(),t:'Dona Tati, a senhora tem a lista dos professores da faculdade?'},
-    {who:'DONA TATI',t:'Tenho, sim. Fica aqui no balcão. Pode ler com calma.'},
+  const de=!!flags.listaVi; // (v4.68) a second look
+  say([{who:me(),t:de?'Dona Tati, posso ver a lista dos professores de novo?':'Dona Tati, a senhora tem a lista dos professores da faculdade?'},
+    {who:'DONA TATI',t:de?'Claro. Continua aqui no balcão, no mesmo lugar.':'Tenho, sim. Fica aqui no balcão. Pode ler com calma.'},
     {who:'LISTA DE PROFESSORES',t:'Bioquímica: Prof. A. Neto e Profa. H. Rosa. Histologia: Prof. Kiko. Fisiologia: Prof. J. Lima. Anatomia: Profa. C. Duarte. Poções: Prof. E. Malvar.'},
     {t:'Você passa o dedo pela lista, nome por nome.',run:()=>{flags.listaVi=true;updatePauseExtra();}}]);
 }
@@ -11593,15 +11907,16 @@ function tdDuelSway(D,on){ // push and pull: the three give and take ground toge
 const tdBusy=()=>tdOc.hops.length>0||[tdOc.T,tdOc.L,tdOc.G].some(o=>tdMoving(o));
 function tdQueda(D){ // something goes wrong: the diary will glow
   const O=tdOc,T=O.T,L=O.L,G=O.G;D.ph='queda';D.t=0;
-  if(D.lv===0){L.down=true;sfx.bump();
+  tdVento(1); // (v4.68)
+  if(D.lv===0){L.down=true;sfx.bump();tdMarca(318,194,7,'#3fa682');
     tdMove(L,[[318,192]],150,()=>{tdDust(318,192,12);tdShake=.35;tone(70,.18,'triangle',.06);
       const n=D.tries?2:3,C=['#7a2e3e','#2b4a6f','#1f4a33','#a8862a'];
       for(let i=0;i<n;i++)tdFall(306+i*14,120+i*14,181+(i%2)*4,'book',C[(i+D.tries)%4],.05+i*.12,(i-1)*6);});}
   else if(D.lv===1){G.noWand=true;sfx.bump();const [hx,hy]=tdHand(G); // Gabriel's wand flies off; he rolls back
     tdFall(hx,hy-6,G.y+16,'wand','#5a3d24',0,-46);O.gWand=O.pt[O.pt.length-1];tdSparks(hx,hy,8,'#5fb4f0');
     tdHop(G,G.x+16,G.y+6,9,.5,-1,()=>{G.dir='left';});}
-  else{T.dir='right';tone(220,.2,'sawtooth',.03);D.aim=true; // Tadeo aims at the player: Gabriel dives in front
-    tdHop(G,...TD_DS.GF,15,.6,1,()=>{G.dir='left';tdDust(G.x,G.y,6);});}
+  else{T.dir='right';tone(220,.2,'sawtooth',.03);sfx.bump(); // (v4.68) Tadeo throws Gabriel back
+    tdHop(G,G.x+18,G.y+6,12,.6,-1,()=>{G.dir='left';tdDust(G.x,G.y,6);});}
 }
 function tdRecover(lv){ // back on their feet (after a light, or after a miss)
   const O=tdOc,L=O.L,G=O.G;
@@ -11612,7 +11927,7 @@ function tdRecover(lv){ // back on their feet (after a light, or after a miss)
   else if(lv===2&&(Math.abs(G.x-TD_DS.G[0])>2||Math.abs(G.y-TD_DS.G[1])>2))tdHop(G,...TD_DS.G,10,.5,-1,()=>{G.dir='left';});
 }
 function tdDuelTick(dt){
-  const D=tdDuel;if(!D)return;D.t+=dt;D.hit=Math.max(0,D.hit-dt);D.lift=Math.max(0,(D.lift||0)-dt);D.ray=Math.max(0,(D.ray||0)-dt);
+  const D=tdDuel;if(!D)return;D.t+=dt;D.hit=Math.max(0,D.hit-dt);D.zap=Math.max(0,(D.zap||0)-dt);tdArteTick(D,dt);D.ray=Math.max(0,(D.ray||0)-dt);D.erg=Math.max(0,(D.erg||0)-dt);
   const O=tdOc,T=O.T,AC=TD_ACRO[D.lv];
   tdDuelSway(D,D.ph==='luta'||D.ph==='diario'&&!T.hop);
   if(D.ph==='luta'){
@@ -11623,56 +11938,94 @@ function tdDuelTick(dt){
     while(D.acro<AC.length&&D.t>=AC[D.acro][0]){const [at,w,k]=AC[D.acro++];if(at<D.dur-.9)tdAcro(O[w],k);}
     if(D.t>=D.dur&&!tdBusy())tdQueda(D);
   }
-  else if(D.ph==='queda'&&D.t>=1.3&&!tdBusy()){D.ph='diario';D.t=0;}
+  else if(D.ph==='queda'&&D.t>=1.3&&!tdBusy()){D.ph='diario';D.t=0;T.dir='right';setMood('player','worried',4);tone(180,.25,'sawtooth',.03);} // (v4.68) now Tadeo turns on the player
   else if(D.ph==='diario'){const u=(D.t*TD_LV[D.lv].sp)%2;D.p=u<1?u:2-u;}
   else if(D.ph==='abalo'){ // Tadeo was thrown back; he gets up and comes at them again
     if(D.t>=.8&&!D.rec){D.rec=true;tdRecover(D.lv);}
     if(D.t>=2&&!D.back&&!T.hop){D.back=true;setMood('tadeo','angry',30);tdHop(T,...TD_DS.T,10,.5,1,()=>{T.dir='right';});}
     if(D.back&&!tdBusy()){D.lv++;Object.assign(D,{ph:'luta',t:0,dur:TD_LV[D.lv].dur,acro:0,rec:false,back:false,aim:false});}
   }
-  else if(D.ph==='falha'){
+  else if(D.ph==='falha'){ // (v4.68) the diary answered too late: the spell threw the player to the floor; up again
     if(D.t>=.5&&!D.rec){D.rec=true;D.aim=false;tdRecover(D.lv);}
-    if(D.t>=1.6&&!tdBusy())Object.assign(D,{ph:'luta',t:0,dur:1.6,acro:0,rec:false});
+    if(D.t>=1.5&&D.pDown){D.pDown=false;tone(330,.06,'triangle',.025);tdMove(player,[[D.px0,D.py0]],70,()=>{player.dir='left';});}
+    if(D.t>=2.1&&!D.pDown&&!tdBusy()&&!tdMoving(player))Object.assign(D,{ph:'luta',t:0,dur:1.6,acro:0,rec:false});
   }
   else if(D.ph==='ok'&&D.t>=1.6&&!tdBusy()){const f=D.then;tdDuel=null;state='play';O.L.down=false;tdDuelSway(D,false);f();}
 }
+function tdArteTick(D,dt){ // (v4.68) the room's light follows the fight
+  const O=tdOc;D.dk=D.ph==='ok'?Math.max(0,(D.dk||0)-dt/1.4):Math.min(1,(D.dk||0)+dt/.8);
+  if(O.apag)for(const k in O.apag){O.apag[k]-=dt;if(O.apag[k]<=0){delete O.apag[k];tone(660,.04,'triangle',.015);}}
+  if(O.marcas)for(const m of O.marcas)m.u+=dt;
+}
+function tdVento(n){const O=tdOc;O.apag=O.apag||{};for(let k=0;k<n;k++){const i=Math.floor(Math.random()*OC_CANDLES.length);O.apag[i]=2.5+Math.random()*2;}} // (v4.68)
+function tdMarca(x,y,r,c){const O=tdOc;O.marcas=O.marcas||[];O.marcas.push({x:Math.round(x),y:Math.round(y),r,c,u:0});if(O.marcas.length>9)O.marcas.shift();} // (v4.68)
 function tdDuelHit(){
-  const D=tdDuel;if(!D||D.ph!=='diario'||D.hit>0)return;D.hit=.3;D.lift=1;
+  const D=tdDuel;if(!D||D.ph!=='diario'||D.hit>0)return;D.hit=.3;
   const T=tdOc.T;
-  if(Math.abs(D.p-.5)<TD_LV[D.lv].z){D.ray=.7;[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.05,i*.08));
+  if(Math.abs(D.p-.5)<TD_LV[D.lv].z){D.ray=.7;D.erg=1.3;setMood('player','surprised',1.6);tdVento(2);tdMarca(T.x,T.y+2,8,'#f2c94c'); // (v4.68) a hit: the diary flies out of the hand and answers on its own
+    [523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.05,i*.08));
     tdShake=.3;tdSparks(T.x,T.y-12,14,'#fff27a');
     if(D.lv<2){D.ph='abalo';D.t=0;D.rec=false;D.back=false;setMood('tadeo','surprised',3);
       tdHop(T,Math.max(96,T.x-24),T.y+3,12,.55,-1,()=>{T.dir='right';tdShake=.25;tone(80,.18,'triangle',.05);});}  // thrown back with a flip
     else{D.ph='ok';D.t=0;D.aim=false;
       tdHop(T,90,130,16,.7,-1,()=>{T.dir='down';tdShake=.45;tone(80,.22,'triangle',.06);tdDust(90,130,10); // against the cauldron
         tdSmoke(70,108,8);tdSparks(70,110,12,'#5aa865');tone(196,.3,'sine',.03,.1);});}}
-  else{D.ph='falha';D.t=0;D.rec=false;D.tries++;sfx.bump();}
+  else{D.ph='falha';D.t=0;D.rec=false;D.tries++;sfx.bump(); // (v4.68) too late: Tadeo's spell throws the player to the floor
+    D.zap=.35;D.px0=player.x;D.py0=player.y;D.pDown=true;tdVento(1);tdMarca(player.x+10,player.y+3,7,'#3fa682');setMood('player','worried',3);tdShake=.3;tone(70,.18,'triangle',.06);
+    tdMove(player,[[Math.min(player.x+18,350),player.y+4]],160,()=>tdDust(player.x,player.y,8));}
+}
+function tdPlayerDownDraw(px_,py_){ // (v4.68) the player thrown to the floor (the old drawing, lying down)
+  paperPose='espanto';let c;try{c=personSprite0('player',flags.jaleco?'coat':'shirt','down',0,true).c;}finally{paperPose=null;}
+  const ox=c._ox||0,oy=c._oy||0;
+  splitHere(q=>{const k=cv.width/W,s=k*N1_ESCALA,sm=q.imageSmoothingEnabled;q.imageSmoothingEnabled=false;q.save();
+    q.translate((px_-camX)*k,(py_-camY-3)*k);q.rotate(Math.PI/2);q.drawImage(c,(-8-ox)*s,(-20-oy)*s,c.width*s,c.height*s);q.restore();q.imageSmoothingEnabled=sm;});
+  g=fctx;
 }
 function tdDuelDraw(t){
   const D=tdDuel;if(!D||!tdOc)return;
   const T=tdOc.T,L=tdOc.L,G=tdOc.G,hand=tdHand;
   const beam=(a,b,c1,c2)=>{const n=Math.max(4,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/2));
     for(let i=0;i<=n;i++){const u=i/n,x=Math.round(a[0]+(b[0]-a[0])*u),y=Math.round(a[1]+(b[1]-a[1])*u+Math.sin(u*9+t*30)*1.2);px(x,y,(i+Math.floor(t*20))%3?c1:c2);}};
+  const perp=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L_=Math.hypot(dx,dy)||1;return [dx,dy,-dy/L_,dx/L_,L_];};
+  const luz=(x,y,R,c,a)=>{fctx.globalCompositeOperation='lighter';fctx.globalAlpha=a;pxEllipse(Math.round(x),Math.round(y),R,Math.round(R*.75),c);fctx.globalAlpha=1;fctx.globalCompositeOperation='source-over';};
+  const fumaca=(a,b)=>{const [dx,dy,nx,ny,L_]=perp(a,b),n=Math.max(6,Math.round(L_/2)); // Tadeo: poison-green smoke that twists (cyanide)
+    for(let i=0;i<=n;i++){const u=i/n,e=Math.sin(Math.PI*u),o1=Math.sin(u*9-t*11)*2.6*e,o2=Math.sin(u*9-t*11+Math.PI)*2.6*e,x=a[0]+dx*u,y=a[1]+dy*u;
+      px(Math.round(x+nx*o1),Math.round(y+ny*o1),'#2f6b3a');px(Math.round(x+nx*o2),Math.round(y+ny*o2),'#7fdc5a');
+      if(i%5===0){fctx.globalAlpha=.45;pxEllipse(Math.round(x+nx*Math.sin(t*5+i)*2),Math.round(y-1+Math.cos(t*4+i)),2,1,'#1f4a2a');fctx.globalAlpha=1;}}
+    luz((a[0]+b[0])/2,(a[1]+b[1])/2,Math.min(30,L_/2+8),'#2a6a2a',.16);};
+  const espiral=(a,b)=>{const [dx,dy,nx,ny,L_]=perp(a,b),n=Math.max(6,Math.round(L_/1.5)); // Larissa: a red spiral
+    for(let i=0;i<=n;i++){const u=i/n,x=a[0]+dx*u,y=a[1]+dy*u,o=Math.sin(u*16-t*22)*2.4;
+      px(Math.round(x+nx*o),Math.round(y+ny*o),'#ef6a5c');px(Math.round(x-nx*o),Math.round(y-ny*o),'#ffd0c8');}
+    luz((a[0]+b[0])/2,(a[1]+b[1])/2,Math.min(26,L_/2+6),'#6a1a12',.18);};
+  const raio=(a,b)=>{const [dx,dy,nx,ny,L_]=perp(a,b),K=Math.max(3,Math.round(L_/9)),sd=Math.floor(t*14); // Gabriel: blue lightning, a new zigzag every instant
+    const rnd=i=>{const v=Math.sin((sd*31+i*17)*12.9898)*43758.5453;return v-Math.floor(v)-.5;};let pa=a;
+    for(let k=1;k<=K;k++){const u=k/K,j=k<K?rnd(k)*7:0,pb=[a[0]+dx*u+nx*j,a[1]+dy*u+ny*j];beam(pa,pb,'#5fb4f0','#e6f8ff');
+      if(k<K&&rnd(k+50)>.3){const q=[pb[0]+rnd(k+90)*8,pb[1]+rnd(k+70)*8];beam(pb,q,'#3f84c8','#5fb4f0');}pa=pb;}
+    luz((a[0]+b[0])/2,(a[1]+b[1])/2,Math.min(28,L_/2+6),'#123a6a',.2);};
+  { // the room sinks into the dark while they fight; the golden light clears it for an instant
+    const k=(D.dk||0)*(1-Math.min(1,(D.ray||0)/.5))*.42;if(k>0){fctx.globalAlpha=k;r(camX,camY,W,H,'#0a0612');fctx.globalAlpha=1;}}
   const wand=o=>{const [x,y]=hand(o),s=o.dir==='left'?-1:1;px(x,y,'#5a3d24');px(x+s,y-1,'#5a3d24');px(x+2*s,y-2,'#efe3c8');};
   const act=o=>!o.down&&!o.noWand&&!o.hop&&!tdMoving(o);
   [T,G,L].filter(o=>!o.down&&!o.noWand&&!o.rot).forEach(wand);
   const cast=[G,L].filter(act);
-  if(D.ph!=='ok'&&D.ph!=='abalo'&&act(T)&&cast.length){
+  if(D.ph!=='ok'&&D.ph!=='abalo'&&D.ph!=='diario'&&D.ph!=='falha'&&act(T)&&cast.length){
     const ht=hand(T),av=[cast.reduce((a,o)=>a+hand(o)[0],0)/cast.length,cast.reduce((a,o)=>a+hand(o)[1],0)/cast.length];
     const k=(cast.length>1?.5:.66)+(D.aim?.12:0); // the fewer they are, the closer Tadeo's spell gets to them
     const mid=[Math.round(ht[0]+(av[0]-ht[0])*k),Math.round(ht[1]+(av[1]-ht[1])*k)];
-    beam(ht,mid,'#3fa682','#a6e6a6');
-    if(cast.includes(G))beam(hand(G),mid,'#5fb4f0','#e6f8ff');if(cast.includes(L))beam(hand(L),mid,'#ef6a5c','#ffd0c8');
+    fumaca(ht,mid);
+    if(cast.includes(G))raio(hand(G),mid);if(cast.includes(L))espiral(hand(L),mid);
+    luz(mid[0],mid[1],7+Math.round(2*Math.sin(t*20)),'#806040',.35); // where the spells meet: sparks of every colour
+    for(let i=0;i<8;i++){const a_=t*9+i*.8,s=3+((i*7+Math.floor(t*30))%5);px(mid[0]+Math.round(Math.cos(a_)*s),mid[1]+Math.round(Math.sin(a_)*s),['#7fdc5a','#ef6a5c','#5fb4f0','#fff27a'][i%4]);}
     for(let i=0;i<6;i++)px(mid[0]+Math.round(Math.sin(t*17+i)*3),mid[1]+Math.round(Math.cos(t*13+i*2)*3),i%2?'#fff27a':'#ffffff');
   }
-  const msg=D.ph==='queda'?['A LARISSA CAIU!','O GABRIEL FOI DESARMADO!','O TADEO MIRA EM VOCÊ!'][D.lv]
-    :D.ph==='falha'?'NÃO FOI DESTA VEZ... '+['A LARISSA SE LEVANTA!','O GABRIEL VAI ATRÁS DA VARINHA!','O GABRIEL SEGURA O FEITIÇO!'][D.lv]
+  const msg=D.ph==='queda'?['A LARISSA CAIU!','O GABRIEL FOI DESARMADO!','O GABRIEL FOI JOGADO PARA TRÁS!'][D.lv]
+    :D.ph==='falha'?'O DIÁRIO REAGIU TARDE... VOCÊ FOI AO CHÃO!'
     :D.ph==='abalo'?['A LUZ ACERTOU! MAS ELE SE LEVANTA...','DE NOVO! ELE AINDA RESISTE...'][D.lv]
     :D.ph==='luta'?['LARISSA E GABRIEL CONTRA O TADEO','O TADEO VOLTA AO ATAQUE!','O TADEO ESTÁ FURIOSO!'][D.lv]:null;
   if(msg){const w=pxW(msg)+10;r(192-w/2,8,w,11,'#1d1612');r(192-w/2+1,9,w-2,9,'#3a2414');pxText(msg,192,11,'#f2c94c','center');}
   if(D.ph==='diario'){
     const bx=92,by=44,bw=200,zw=Math.round(TD_LV[D.lv].z*2*bw);
-    const m='O DIÁRIO BRILHA! LEVANTE NA HORA CERTA',k=padOn?'A':touchOn?'TOQUE':'ENTER';
+    const m='O TADEO ATACA VOCÊ! APERTE NA HORA CERTA',k=padOn?'A':touchOn?'TOQUE':'ENTER';
     r(bx-6,by-22,bw+12,40,'#1d1612');r(bx-5,by-21,bw+10,38,'#2a1d14');
     pxText(m,192,by-17,'#fff27a','center');
     r(bx,by-6,bw,9,'#0b0806');r(bx+bw/2-zw/2,by-6,zw,9,'#a8862a');r(bx+bw/2-zw/2,by-6,zw,1,'#f2c94c');
@@ -11681,17 +12034,30 @@ function tdDuelDraw(t){
     pxText('LUZ '+(D.lv+1)+' DE 3',bx,by+6,'#f2c94c');
     for(let i=0;i<3;i++){const x=bx+bw-24+i*9;r(x,by+5,7,7,'#1d1612');r(x+1,by+6,5,5,i<D.lv?'#fff27a':'#3a2414');} // the lights already landed
   }
-  if(D.ph==='diario'||D.lift>0){ // the diary: glowing in the hand, raised over the head on the key; on a hit the golden light goes from it to Tadeo
-    const [ax,ay]=protXY(Math.round(player.x),Math.round(player.y)),up=D.lift>0,bx=ax+(up?0:7),by=ay-(up?33:13),arm=flags.jaleco?'#f4f6f4':'#2d6fb5';
-    if(up){r(ax-6,ay-27,2,8,arm);r(ax+5,ay-27,2,8,arm);}
-    fctx.globalAlpha=.35+.25*Math.sin(t*10);pxEllipse(bx,by+3,up?10:7,up?8:5,'#fff27a');fctx.globalAlpha=1;
-    r(bx-5,by,11,7,'#1d1612');r(bx-4,by+1,9,5,'#7a2e3e');r(bx,by+1,1,5,'#f2c94c');
-    if(D.ray>0){const tx=T.x,ty=T.y-12;beam([bx,by],[tx,ty],'#fff27a','#ffffff');beam([bx,by+2],[tx,ty+3],'#f2c94c','#fff27a');beam([bx,by-2],[tx,ty-3],'#f2c94c','#fff27a');}
+  const [ax,ay]=protXY(Math.round(player.x),Math.round(player.y));
+  if(D.ph==='diario'&&act(T)){ // (v4.68) Tadeo charges a spell at the player: a green orb on the wand and its aim
+    const [hx,hy]=hand(T),R=2+Math.round(1.5+1.5*Math.sin(t*14)),tx=ax,ty=ay-12,n=Math.max(4,Math.round(Math.hypot(tx-hx,ty-hy)/5));
+    fctx.globalAlpha=.45;for(let i=1;i<n;i++)if((i+Math.floor(t*12))%2)px(Math.round(hx+(tx-hx)*i/n),Math.round(hy+(ty-hy)*i/n),'#a6e6a6');fctx.globalAlpha=1;
+    luz(hx,hy,10+R*2,'#2a6a2a',.3);for(let i=0;i<5;i++){const a_=t*4+i*1.3,s=R+3+Math.round(Math.sin(t*7+i)*1.5);fctx.globalAlpha=.6;px(hx+Math.round(Math.cos(a_)*s),hy+Math.round(Math.sin(a_)*s),i%2?'#2f6b3a':'#7fdc5a');fctx.globalAlpha=1;}
+    pxEllipse(hx,hy,R,R,'#3fa682');pxEllipse(hx,hy,Math.max(1,R-2),Math.max(1,R-2),'#e6fff0');}
+  if(D.zap>0){const [hx,hy]=hand(T);fumaca([hx,hy],[ax,ay-12]);luz(ax,ay-10,14,'#2a6a2a',.4);}
+  if(D.ph==='diario'&&!D.erg){ // the diary glowing in the hand
+    const bx=ax+7,by=ay-13;fctx.globalAlpha=.35+.25*Math.sin(t*10);pxEllipse(bx,by+3,7,5,'#fff27a');fctx.globalAlpha=1;
+    r(bx-5,by,11,7,'#1d1612');r(bx-4,by+1,9,5,'#7a2e3e');r(bx,by+1,1,5,'#f2c94c');}
+  if(D.erg>0){ // (v4.68) the diary has flown out of the hand: open in the air in front of the player, the golden light out of its pages
+    const u=Math.min(1,(1.3-D.erg)/.25),bx=Math.round(ax+7+(-10-7)*u),by=Math.round(ay-13+(-6)*u+Math.sin(t*6)*1.2);
+    fctx.globalAlpha=.4+.25*Math.sin(t*10);pxEllipse(bx,by+3,12,9,'#fff27a');fctx.globalAlpha=1;
+    r(bx-8,by-1,17,9,'#1d1612');r(bx-7,by,7,7,'#f6ead0');r(bx+1,by,7,7,'#f6ead0');r(bx,by,1,8,'#7a2e3e'); // two pages, the spine
+    r(bx-7,by+7,15,1,'#7a2e3e');for(let i=0;i<3;i++){r(bx-6,by+2+i*2,5,1,'#c9b48a');r(bx+2,by+2+i*2,5,1,'#c9b48a');} // the cover's edge, the lines
+    for(let i=0;i<4;i++)px(bx+Math.round(Math.sin(t*9+i*1.7)*10),by+3+Math.round(Math.cos(t*7+i*2.3)*6),i%2?'#fff27a':'#ffffff');
+    luz(bx,by+3,22,'#806010',.35);if(D.ray>0)luz(T.x,T.y-12,16,'#806010',.4);
+    if(D.ray>0){const tx=T.x,ty=T.y-12;beam([bx,by+3],[tx,ty],'#fff27a','#ffffff');beam([bx,by+5],[tx,ty+3],'#f2c94c','#fff27a');beam([bx,by+1],[tx,ty-3],'#f2c94c','#fff27a');}
   }
   if(D.ph==='ok'||D.ph==='abalo'){const k_=D.ph==='ok'?1.6:.7;if(D.t<k_){fctx.globalAlpha=Math.max(0,1-D.t/k_)*(D.ph==='ok'?1:.6);r(camX,camY,W,H,'#fff7d0');fctx.globalAlpha=1;}}
 }
 function tdVitoria(){
-  const O=tdOc,T=O.T,L=O.L,G=O.G;setMood('tadeo','angry',30);T.dir='down';music.duck(0); // silence for the notebook and LORDE CIANETO
+  const O=tdOc,T=O.T,L=O.L,G=O.G;setMood('tadeo','angry',30);pfMomento('tadeo'); // (v4.68)
+ T.dir='down';music.duck(0); // silence for the notebook and LORDE CIANETO
   say([{t:'Uma luz dourada enche a sala pela terceira vez. O Tadeo bate contra o caldeirão, cobre os olhos, e a varinha escapa da mão dele.',
       run:()=>{tdFall(T.x+7,T.y-14,T.y+10,'wand','#5a3d24',0,28);tone(1800,.04,'triangle',.02,.35);}},
     {t:'O caderno do Tadeo cai aberto no chão. Em cada linha, as mesmas letras, embaralhadas de novo e de novo: TADEO CORNIEL... ODETA CORNIEL... LORDE...',
@@ -11870,6 +12236,73 @@ function amRecTick(dt){
     {t:'Agora não',fn:()=>{N[r.k]=tdClock+120;say([{who:W,t:'Tudo bem. Depois a gente vê.'}]);}}]}]);
 }
 {const u0=update;update=function(dt){u0(dt);try{amRecTick(dt);}catch(_){}};}
+/* (v4.68) THE THREE GLUCOSES: with the gold (Tiago), the silver (Prof. Neto) and the bronze (Prof. Kiko), the director
+   comes in through the door of wherever the player is, praises them, and turns the three lights into the Crystal Magnifier. */
+let lupaCena=null,lupaFx=null,lupaCalmo=0;
+const tresGlic=()=>!!flags&&!!flags.adesivo&&!!(flags.prata||flags.regEnt)&&!!(flags.bronze||flags.bolsaQ===7);
+const LUPA_FORA=new Set(['salaSim','simGlic','salaOculta','salaCorredor','salaCorredor2','salaBanFterreo','salaBanFandar1','salaBanMterreo','salaBanMandar1']);
+function lupaTick(dt){
+  if(lupaFx)lupaFx.t+=dt;
+  if(lupaCena||!startTime||!flags||flags.lupa||flags.lupaCena||!tresGlic())return;
+  const calmo=state==='play'&&!fade&&!dialog&&!tdCut&&!abord&&!aulaOn&&!aulaAssento&&!(typeof NOITE!=='undefined'&&NOITE)&&!(typeof diaTelaOn!=='undefined'&&diaTelaOn)&&!LUPA_FORA.has(scene)&&!(typeof DUO!=='undefined'&&DUO.on);
+  if(!calmo){lupaCalmo=0;return;}
+  if((lupaCalmo+=dt)<1.5)return;
+  lupaCena={};flags.lupaCena=true;ghBub.length=0;lupaComeca();
+}
+{const u0=update;update=function(dt){u0(dt);try{lupaTick(dt);}catch(e){console.error(e);}};}
+{const d0=diraTick;diraTick=function(dt){if(lupaCena)return;return d0(dt);};}
+function lupaComeca(){
+  state='tdcut';keys.clear();tGo=null;player.moving=false;
+  const S=(STAIRS[scene]||[])[0];let sx,sy;
+  if(S&&S.x0!=null){sx=Math.round((S.x0+S.x1)/2);sy=S.edge!=null?S.edge+(S.up?6:-6):player.y;}
+  if(sx==null||Math.hypot(sx-player.x,sy-player.y)>200){sx=player.x>camX+W/2?camX+10:camX+W-10;sy=player.y;}
+  lupaCena.sx=sx;lupaCena.sy=sy;
+  diraPlace(scene,sx,sy,'down');dirA.zone={x:-99,y:-99,w:0,h:0};
+  [784,988,1175,1568].forEach((f,i)=>tone(f,.18,'triangle',.03,i*.12)); // a little golden chime: the door opens
+  for(let i=0;i<10;i++)lupaFxPart(sx,sy-12);
+  const tx=player.x+(sx<player.x?-22:22),ty=player.y;
+  tdMove(dirA,[[tx,ty]],34,()=>{dirA.dir=faceTo(dirA,player);player.dir=faceTo(player,dirA);lupaFala();});
+}
+function lupaFala(){
+  const D=DIRA_W,ob=genero==='f'?'Obrigada':'Obrigado';
+  say([{who:D,t:'Com licença, '+nome1()+'. Posso falar com você um instante?'},
+    {who:D,t:'O Tiago me contou da Glicose de Ouro. O Prof. Neto, da de Prata. E o Prof. Kiko, da de Bronze.'},
+    {who:D,t:'As três glicoses na mesma semana. Faz muito tempo que um aluno do primeiro ano não consegue isso.'},
+    {t:'Uma luz de ouro, uma de prata e uma de bronze sobem da sua bolsa e giram à sua volta.',run:()=>{lupaFx={t:0};tone(523,.3,'sine',.03);}},
+    {t:'As três se juntam num clarão. Quando a luz se apaga, uma lupa desce devagar até as suas mãos.'},
+    {who:D,t:'Esta é a Lupa de Cristal. A lente foi lapidada no formato da glicose: seis lados, como o anel.'},
+    {who:D,t:'Quando uma pergunta das folhas parecer difícil, olhe por ela: duas respostas erradas vão desaparecer. Ela funciona uma vez em cada pergunta.'},
+    {t:'Você ganhou: LUPA DE CRISTAL',item:'lupa',run:()=>{lupaFx=null;}},
+    {who:D,t:'Use com sabedoria. A lupa ajuda a enxergar, mas quem pensa é você.'},
+    {who:me(),t:ob+', diretora!'}],()=>{
+      state='tdcut';lupaFx=null;
+      tdMove(dirA,[[lupaCena.sx,lupaCena.sy]],34,()=>{diraReset();lupaCena=null;state='play';updatePauseExtra();});});
+}
+const lupaParts=[];
+function lupaFxPart(x,y){const a=Math.random()*Math.PI*2,s=8+Math.random()*16;lupaParts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,l:.8+Math.random()*.5,c:Math.random()<.5?'#fff27a':'#f2c94c'});}
+function lupaFxDraw(t){
+  for(let i=lupaParts.length-1;i>=0;i--){const q=lupaParts[i];q.l-=1/60;q.x+=q.vx/60;q.y+=q.vy/60;q.vy+=10/60;if(q.l<=0){lupaParts.splice(i,1);continue;}
+    fctx.globalAlpha=Math.min(1,q.l*1.5);px(Math.round(q.x),Math.round(q.y),q.c);fctx.globalAlpha=1;}
+  if(!lupaFx)return;
+  const T=lupaFx.t,cx=Math.round(player.x),cy=Math.round(player.y)-12,C=[['#f2c94c','#a8862a'],['#d8dee2','#7d8790'],['#e0a46a','#7a4a22']];
+  const med=(x,y,c)=>{pxEllipse(x,y,3,3,c[1]);pxEllipse(x,y,2,2,c[0]);px(x,y,c[1]);};
+  const luz=(x,y,R,c,a)=>{fctx.globalCompositeOperation='lighter';fctx.globalAlpha=a;pxEllipse(x,y,R,Math.round(R*.8),c);fctx.globalAlpha=1;fctx.globalCompositeOperation='source-over';};
+  if(T<1.9){ // the three lights rise and circle the player, closing in over the head
+    const u=Math.min(1,T/1.9),R=16*(1-u*u),h=-u*22;
+    for(let i=0;i<3;i++){const a=T*5+i*Math.PI*2/3,x=Math.round(cx+Math.cos(a)*R),y=Math.round(cy+h+Math.sin(a)*R*.45);luz(x,y,6,C[i][1],.35);med(x,y,C[i]);
+      fctx.globalAlpha=.5;px(Math.round(cx+Math.cos(a-.4)*R),Math.round(cy+h+Math.sin(a-.4)*R*.45),C[i][0]);fctx.globalAlpha=1;}
+  }else if(T<2.4){ // the flash
+    const k=1-(T-1.9)/.5;if(!lupaFx.boom){lupaFx.boom=1;for(let i=0;i<18;i++)lupaFxPart(cx,cy-22);tone(1568,.25,'triangle',.04);}
+    luz(cx,cy-22,Math.round(14+10*(1-k)),'#a08030',.6*k);fctx.globalAlpha=k*.35;r(camX,camY,W,H,'#fff7d0');fctx.globalAlpha=1;
+  }
+  if(T>=2.1){ // the magnifier comes down to the hands
+    const u=Math.min(1,(T-2.1)/1.2),y=Math.round(cy-22+u*14+Math.sin(T*4)*(1-u)),x=cx;
+    luz(x,y,9,'#806010',.35);
+    pxEllipse(x,y,5,5,'#8a6a1e');pxEllipse(x,y,4,4,'#c99a2e');pxEllipse(x,y,3,3,'#bfe8ff');px(x-1,y-1,'#ffffff');px(x-2,y,'#ffffff');
+    for(let i=0;i<3;i++)px(x+4+i,y+4+i,i<1?'#c99a2e':'#5e3f24');
+    if(Math.floor(T*8)%3===0)px(x+Math.round(Math.sin(T*9)*7),y+Math.round(Math.cos(T*7)*5),'#fff27a');
+  }
+}
 function abordDraw(){
   if(!abord)return;const o=abord.o,x=Math.round(o.x),y=Math.round((o.sitting>0&&o.seat?o.seat.top+23:o.y)-37-Math.abs(Math.sin(abord.t*9))*2);
   // (v4.10) the same colour as that person's "!" when standing still (it used to be always blue: a story mission, gold, turned blue while they came over)
@@ -12042,12 +12475,21 @@ function topicMenu(o,who,greet,topics){
   topicMenu(tati,'DONA TATI',()=>'Pois não? Em que posso ajudar?',[
     {label:()=>'O caderno do Tiago, nos achados e perdidos',ok:()=>flags.tiagoQ===4,run(){return tati._preTd.call(this);}},
     {label:()=>'O registro do crachá de monitor',ok:()=>flags.td===5&&!tdC().cracha,run(){return tati._menuNext.call(this);}},
-    {label:()=>'A lista de professores',ok:()=>flags.alost===6&&!flags.fundador,run(){return tatiLista();}},
+    {label:()=>flags.listaVi?'Ver de novo a lista dos professores':'A lista de professores',ok:()=>flags.alost===6&&!flags.fundador||(flags.alost>=6&&!!flags.listaVi),run(){return tatiLista();}}, // (v4.68) again, as often as wanted
     {label:()=>'A reserva do simulador',ok:()=>flags.td===4&&flags.tdTarefa===1&&!flags.tdFurto,run(){return tdReserva();}}]);
   { // the list of teachers: Larissa's clue about "E. M."; alone, it opens straight away
     const t0=tati.act;
     tati.act=function(){const res=flags.td===4&&flags.tdTarefa===1&&!flags.tdFurto,lista=flags.alost===6&&!flags.fundador&&!flags.listaVi,outro=flags.tiagoQ===4||(flags.td===5&&!tdC().cracha);
+      const deNovo=flags.alost>=6&&!!flags.listaVi; // (v4.68) the list can be read again: alone, a small menu (the list or the usual talk)
+      if(deNovo&&!outro&&!res){const me_=this;if('meet' in this)stopChat(this);this.wait=Math.max(this.wait||0,6);if(!(this.sitting>0))this.dir=faceTo(this,player);
+        return say([{who:'DONA TATI',t:'Pois não? Em que posso ajudar?',choices:[{t:'Ver de novo a lista dos professores',fn:()=>tatiLista()},{t:'Só passei para dar um oi',fn:()=>t0.call(me_)}]}]);}
       return outro||(res&&lista)?t0.call(this):res?tdReserva():lista?tatiLista():t0.call(this);};
+  }
+  { // (v4.68) Bruna: Tiago's notebook and the sealed envelope (her card of the Liga) at the same time: the player chooses
+    const brn=tdFind('bruna');
+    if(brn&&brn._tiagoAct)topicMenu(brn,'BRUNA (1º ANO)',()=>'Oi! Precisa de alguma coisa?',[
+      {label:()=>'O caderno do Tiago',ok:()=>flags.tiagoQ===2&&tiagoSub()===1,run(){return brn._tiagoAct.call(this);}},
+      {label:()=>'O envelope com o selo dos cadeados',ok:()=>flags.alost===2&&!fichaSet()[5]&&diaMin(2),run(){return brn._menuNext.call(this);}}]);
   }
   topicMenu(luc,'DONA LÚCIA (BIBLIOTECÁRIA)',()=>'Fale baixinho, que aqui é biblioteca. Pois não?',[
     {label:()=>'O caderno do Tiago',ok:()=>flags.tiagoQ===2&&tiagoSub()>=2,run(){return luc._tiagoAct.call(this);}},
@@ -12442,7 +12884,7 @@ function hatCutDraw(t){
   let hx=null,hy=null;
   if(H.st==='sobe'){const u=ease(H.u||0);hx=152;hy=Math.round(84-u*30+Math.sin(t*9)*1.2);}             // floating up out of the crate
   else if(H.st==='mao'||H.st==='anda'&&H.out){hx=Math.round(M.x);hy=Math.round(M.y-3+Math.sin(t*6)*1);}  // in his hands (it wriggles)
-  else if(H.st==='poe'){const u=ease(H.u||0),x0=M.x,y0=M.y-3,x1=player.x,y1=player.y-23;
+  else if(H.st==='poe'){const u=ease(H.u||0),x0=M.x,y0=M.y-3,x1=player.x,y1=player.y-23+hatDy();
     hx=Math.round(x0+(x1-x0)*u);hy=Math.round(y0+(y1-y0)*u-Math.sin(u*Math.PI)*10);}
   if(hx!=null){g=fctx;drawHat(hx,hy,'down');}
   for(const p of H.pt)if(p.age>0){g.globalAlpha=Math.max(0,1-p.age/p.life);px(Math.round(p.x),Math.round(p.y),p.c);g.globalAlpha=1;}
@@ -12760,6 +13202,8 @@ function hatCanvas(view,mirror){
   cx.putImageData(img,0,0);hatCache.set(key,cv_);return cv_;
 }
 // px: the player's x; top: the screen y of the sprite's first grid row
+// (v4.68) the PixelLab head is smaller than the paper one: the hat sits higher, its brim on the hair (not on the eyes)
+function hatDy(){return hiOn()&&!aulaPapelOn()&&!pfOn('player')?-3:0;}
 function drawHat(px,top,dir){
   const view=dir==='up'?'back':dir==='down'?'front':'side';
   fctx.drawImage(hatCanvas(view,dir==='left'),Math.round(px)-15,Math.round(top)-20);
@@ -12786,7 +13230,10 @@ function drawTopHat(x,y,dir){
   }
   // the head's centre on the top-view player canvas (see topCanvas): the canonical (12,9.4), turned with the player
   const T=TOP_N,h=dir==='down'?[12,9.4]:dir==='up'?[12,T-1-9.4]:dir==='right'?[9.4,12]:[T-1-9.4,12];
-  fctx.drawImage(c.cv,Math.round(x-13+1+h[0]-c.o[0]),Math.round(y-21+1+h[1]-c.o[1]));
+  { // (v4.68) at the corridor's smaller scale too: the same offsets from the figure's centre, shrunk
+    const s0=N1_ESCALA,X0=x-13+1+h[0]-c.o[0],Y0=y-21+1+h[1]-c.o[1],cx_=Math.round(x),cy_=Math.round(y)-8,cv_=c.cv;
+    splitHere(q=>{const k=cv.width/W,s=k*s0,sm=q.imageSmoothingEnabled;q.imageSmoothingEnabled=false;
+      q.drawImage(cv_,Math.round((cx_+(X0-cx_)*s0-camX)*k),Math.round((cy_+(Y0-cy_)*s0-camY)*k),Math.round(cv_.width*s),Math.round(cv_.height*s));q.imageSmoothingEnabled=sm;});g=fctx;}
 }
 /* ---------- music ----------
    One playlist per floor, each with its own combination of tracks: ground floor (and its lab), 1st floor
@@ -12931,6 +13378,7 @@ function onEnter(){
   if(state==='segredo'){sgEnter();return;}
   if(state==='gulosa'){GULOSA_M.key('Enter');return;}
   if(state==='traca'){TRACA_M.key('Enter');return;}
+  if(state==='manual'){MANUAL_M.key('Enter');return;}
   if(state==='byte'){BYTE_M.key('Enter');return;}
   if(state==='prancheta'){PRANCHETA_M.key('Enter');return;}
   if(state==='quadro'){QUADRO_M.key('Enter');return;}
@@ -12941,7 +13389,12 @@ function onEnter(){
 }
 function onKey(e){
   if(state==='boot')return;
-  if(state==='inv'){e.preventDefault&&e.preventDefault();if(!e.repeat&&(e.code==='Escape'||e.code==='KeyI'||e.code==='Enter'||e.code==='NumpadEnter'))invFecha();return;} // (v4.37) the inventory
+  if(state==='inv'){e.preventDefault&&e.preventDefault();if(e.repeat&&!/^(Arrow|Key[WS]$)/.test(e.code))return;const en=e.code==='Enter'||e.code==='NumpadEnter'; // (v4.37) the inventory
+    if(invFl){const n=invFolhasN().length;if(e.code==='Escape'||e.code==='Backspace'){invFl=null;invMonta();return;}
+      if(/^(ArrowUp|KeyW)$/.test(e.code)){invFl.sel=(invFl.sel+n-1)%n;invMonta();return;}if(/^(ArrowDown|KeyS)$/.test(e.code)){invFl.sel=(invFl.sel+1)%n;invMonta();return;}
+      if(en){invFolhaAbre();return;}if(e.code==='KeyI')invFecha();return;}
+    if(en&&invFolhasN().length){invFl={sel:0};invMonta();return;}
+    if(e.code==='Escape'||e.code==='KeyI'||en)invFecha();return;}
   if(e.code==='KeyI'&&!e.repeat&&(state==='play')){invAbre();return;}
   if(state==='finale'){if((e.code==='Enter'||e.code==='NumpadEnter')&&!e.repeat&&agFase){e.preventDefault&&e.preventDefault();agSegue();return;} // the letter: Enter goes on to the credits, whenever the player wants
     if((e.code==='Enter'||e.code==='NumpadEnter')&&!e.repeat&&!$('btn-ag').hidden){e.preventDefault&&e.preventDefault();$('btn-ag').click();}return;} // opening screens own the keyboard (the name field needs W/A/S/D/M)
@@ -12997,7 +13450,8 @@ function onKey(e){
     else if(e.code==='Escape'){e.preventDefault();closeQuiz();}
     else if(e.code==='KeyW'||e.code==='ArrowUp'){e.preventDefault();quizMove(-1);}
     else if(e.code==='KeyS'||e.code==='ArrowDown'){e.preventDefault();quizMove(1);}
-    else if(e.code==='KeyH'&&!e.repeat){e.preventDefault();ajUsar();} // (v3.00) ask the adventure friend
+    else if(e.code==='KeyH'&&!e.repeat){e.preventDefault();ajUsar();}
+    else if(e.code==='KeyL'&&!e.repeat){e.preventDefault();lupaUsar();} // (v4.68) the crystal magnifier // (v3.00) ask the adventure friend
     else if(k>=0&&!e.repeat){quizPick(k);} // A, B, C or D marks that option
     return;
   }
@@ -13024,6 +13478,7 @@ function onKey(e){
   if(state==='end'&&['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault&&e.preventDefault();endMove();return;}
   if(state==='gulosa'){e.preventDefault&&e.preventDefault();if(!e.repeat||/^(Arrow|Key[WASD]$)/.test(e.code))GULOSA_M.key(e.code);return;} // (v4.51)
   if(state==='traca'){e.preventDefault&&e.preventDefault();if(!e.repeat||/^(Arrow|Key[WASD]$)/.test(e.code))TRACA_M.key(e.code);return;} // (v4.52)
+  if(state==='manual'){e.preventDefault&&e.preventDefault();if(!e.repeat||/^(Arrow|Key[WASD]$)/.test(e.code))MANUAL_M.key(e.code);return;} // (v4.68)
   if(state==='byte'){e.preventDefault&&e.preventDefault();if(!e.repeat||/^(Arrow|Key[WASD]$)/.test(e.code))BYTE_M.key(e.code);return;} // (v4.53)
   if(state==='prancheta'){e.preventDefault&&e.preventDefault();if(!e.repeat||/^(Arrow|Key[WASD]$)/.test(e.code))PRANCHETA_M.key(e.code);return;} // (v4.54)
   if(state==='quadro'){e.preventDefault&&e.preventDefault();if(!e.repeat||/^(Arrow|Key[WASD]$)/.test(e.code))QUADRO_M.key(e.code);return;} // (v4.55)
@@ -13176,7 +13631,7 @@ function padKey(code,repeat){
     return;
   }
   if(code==='KeyX'&&state==='play'&&(scene==='salaSim'||scene==='simGlic'))code='Escape';
-  if(code==='KeyX'&&['quiz','review','caca','poster','laudo','pause','duelo','segredo','gulosa','traca','byte','prancheta','quadro','dz','emp','regl'].includes(state))code='Escape'; // X: leave the sheet, back, close
+  if(code==='KeyX'&&['quiz','review','caca','poster','laudo','pause','duelo','segredo','gulosa','traca','manual','byte','prancheta','quadro','dz','emp','regl'].includes(state))code='Escape'; // X: leave the sheet, back, close
   if(code==='Menu'){
     if(state==='play'||state==='dialog')openPause();
     else if(state==='pause')closePause();
@@ -13252,8 +13707,11 @@ function renderPause(){
   });
   renderDiary();
 }
+// (v4.68) the diary and the bag also open over a sheet, a poster or a simulator screen (and over each other)
+const PAUSA_DE=new Set(['play','dialog','poster','regl','dz','emp','laudo','quiz','caca','review','gulosa','traca','manual','byte','prancheta','quadro','segredo']);
 function openPause(){
-  if(state!=='play'&&state!=='dialog')return;
+  if(state==='inv'){$('invTela').hidden=true;state=invVolta||'play';invVolta=null;}
+  if(!PAUSA_DE.has(state))return;
   closeVol();pauseBack=state;pauseAt=performance.now();pzPage=0;pzOp=-1;keys.clear();
   state='pause';diaryOpens++;pauseEl.hidden=false;music.hold(true); // (v4.40) the music stops with the game
   pauseSel=pauseItems().findIndex(q=>q.id===(pzNovo('prin')||!pzNovo('sec')?'prin':'sec')); // opens on the list with fresh ink
@@ -13301,7 +13759,7 @@ function syncPauseBtn(){const off=state==='boot'||state==='intro';if(pauseBtn.hi
 /* (v4.37) THE INVENTORY: a screen opened by the bag button (or I). Everything the player gets and keeps goes there,
    each object with its icon (and how many) and a short name under it. Built from the old slots of the HUD, which the
    game still marks; a new object puts a dot on the bag until it is opened. The clock stands still while it is open. */
-const INV_NOME={jaleco:'Jaleco',cracha:'Crachá',folhas:'Folhas',caderno:'Caderno',adesivo:'Adesivo',trofeu:'Troféu',enigma:'Fichas',bolsas:'Bolsas',
+const INV_NOME={jaleco:'Jaleco',cracha:'Crachá',folhas:'Folhas',caderno:'Caderno',adesivo:'Glicose de Ouro',prata:'Glicose de Prata',bronze:'Glicose de Bronze',lupa:'Lupa de Cristal',trofeu:'Troféu',enigma:'Fichas',bolsas:'Bolsas',
   convite:'Convite',distintivo:'Distintivo',ligafolhas:'Folhas da Liga',chave:'Chave',chapeu:'Chapéu'};
 let invVolta=null;
 function invMonta(){
@@ -13313,11 +13771,43 @@ function invMonta(){
     const c=sl.querySelector('.cnt');if(c&&c.textContent){const b=document.createElement('b');b.textContent=c.textContent;ic.appendChild(b);}
     const n=document.createElement('span');n.className='inv-nome';n.textContent=INV_NOME[k]||sl.title;it.appendChild(ic);it.appendChild(n);G.appendChild(it);}
 }
+/* (v4.68) the glycolysis sheets stay in the bag as the player answered them, even after some are handed in:
+   the letter marked, whether it was handed in, and right/wrong only for the sheets Camila (the monitor) checked */
+let invFl=null; // null: the grid; {sel}: the list of the sheets
+function invFolhasN(){const L=[];for(let n=1;n<=QUIZ_N;n++)if(provas[n])L.push(n);if(provas.b)L.push('b');return L;}
+function invFolhasMonta(){
+  const G=$('invGrade'),L=invFolhasN(),cv_=flags.camVisto||{},ent=flags.entregue||[],abre=invVolta==='play';G.textContent='';
+  $('invTit').textContent='FOLHAS DA GLICÓLISE';
+  const box=document.createElement('div');box.className='inv-folhas';
+  L.forEach((n,i)=>{const a=provas[n],q=qOf(n),b=document.createElement('button');b.type='button';b.className='inv-fl'+(i===invFl.sel?' sel':'');
+    const tit=n==='b'?'Questão bônus':'Reação '+n+': '+q.enz,onde=(Array.isArray(ent)&&ent.includes(n))||flags.graded?'entregue aos professores':'com você';
+    const st=cv_[n]?(a.ok?'<span class="st ok">✓ certa</span>':'<span class="st err">✗ errada</span>'):'<span class="st nc">não conferida</span>';
+    b.innerHTML='<span>'+tit+'<small>'+onde+'</small></span><span class="lt">'+LETTERS[a.sel]+'</span>'+st;
+    if(!abre)b.disabled=true;else b.addEventListener('click',e=>{e.stopPropagation();invFl.sel=i;invFolhaAbre();});
+    box.appendChild(b);});
+  G.appendChild(box);
+  const v=document.createElement('button');v.type='button';v.className='inv-volta';v.textContent='← VOLTAR';v.addEventListener('click',e=>{e.stopPropagation();invFl=null;invMonta();});G.appendChild(v);
+  const s=box.querySelector('.sel');if(s)s.scrollIntoView({block:'nearest'});
+}
+function invFolhaAbre(){const sel=invFl.sel,n=invFolhasN()[sel];if(n==null||invVolta!=='play')return;invFl=null;invFecha();openQuiz(n);quiz.inv=sel+1;renderQuiz();}
+{const c0=closeQuiz;closeQuiz=function(...a){const v=quiz&&quiz.inv;c0.apply(this,a);if(v&&state==='play'){invAbre();invFl={sel:v-1};invMonta();}};} // back to the list in the bag
+{const m0=invMonta;invMonta=function(){
+  if(invFl)return invFolhasMonta();
+  $('invTit').textContent='INVENTÁRIO';m0();
+  if(!invFolhasN().length)return;
+  const G=$('invGrade'),va=G.querySelector('.inv-vazio');if(va)va.remove();
+  const it=document.createElement('div');it.className='inv-item clica';it.title='Ver as folhas da glicólise que você respondeu';
+  const ic=document.createElement('div');ic.className='inv-ic';const sv=document.querySelector('#slot-folhas svg');if(sv)ic.appendChild(sv.cloneNode(true));
+  const nm=document.createElement('span');nm.className='inv-nome';nm.textContent='Folhas respondidas';it.appendChild(ic);it.appendChild(nm);
+  it.addEventListener('click',e=>{e.stopPropagation();invFl={sel:0};invMonta();});G.insertBefore(it,G.firstChild);
+  const fo=G.querySelectorAll('.inv-item');fo.forEach(x=>{if(x!==it&&x.querySelector('.inv-nome')&&x.querySelector('.inv-nome').textContent==='Folhas')x.remove();}); // the loose sheets are in the list
+};}
 function invAbre(){
-  if(state!=='play'&&state!=='dialog')return;
+  if(state==='pause')closePause();
+  if(!PAUSA_DE.has(state))return;
   invVolta=state;state='inv';keys.clear();invMonta();$('invTela').hidden=false;$('btnInv').classList.remove('novo');try{tone(520,.06,'square',.03);}catch(_){}
 }
-function invFecha(){if(state!=='inv')return;$('invTela').hidden=true;state=invVolta||'play';invVolta=null;try{tone(392,.06,'square',.03);}catch(_){}}
+function invFecha(){if(state!=='inv')return;invFl=null;$('invTela').hidden=true;state=invVolta||'play';invVolta=null;try{tone(392,.06,'square',.03);}catch(_){}}
 $('btnInv').addEventListener('click',e=>{e.stopPropagation();if(state==='inv')invFecha();else invAbre();});
 $('invTela').addEventListener('click',e=>{if(e.target.id==='invTela')invFecha();});
 new MutationObserver(ms=>{for(const m of ms)if(m.target.classList&&m.target.classList.contains('got')&&!(m.oldValue||'').includes('got')&&state!=='boot'&&state!=='intro')$('btnInv').classList.add('novo');})
@@ -13335,6 +13825,9 @@ function pauseSelect(){
   const it=pauseItems()[pauseSel];
   if(it.id==='voltar')closePause();
   else if(it.id==='sairSim'){closePause();
+    if(state!=='play'&&state!=='dialog'){ // (v4.68) paused over a simulator screen: that screen closes too
+      for(const id of ['poster','regl','dz','emp'])if($(id))$(id).hidden=true;
+      if(state==='regl')regl=null;if(state==='dz')dz=null;if(state==='emp')emp=null;state='play';keys.clear();}
     if(state==='dialog'){dialog=null;$('dialog').hidden=true;$('laudo-mini').hidden=true;$('dlg-choices').textContent='';state='play';} // (v3.40) paused in the middle of a line: it closes with the activity (what it grants is given before the line)
     if(scene==='simGlic')simBack();else simExit();}
   else if(it.id==='opcoes'&&pzOp<0){pzOp=0;sfx.blip();renderDiary();}
@@ -13481,6 +13974,7 @@ function render(t){
   camY=T2_EXR[scene]?Math.max(0,Math.min(T2_EXT,Math.round(fy_-154))):0; // the new area: the camera goes down with the player
   if(scene==='simGlic')drawGlicPano(); // (v3.09) the panorama under the track layer
   fctx.drawImage(bgLeve({terreo:bgT2,andar1:bg1T2,andar2:bg2T2,sala101:bgS,sala103:bgS3,sala201:bgS201,sala204:bgS204,salaLab:bgLab,salaOculta:bgOc,salaCorredor:BG_COR[0][0],salaCorredor2:BG_COR[1][0],salaSim:bgSim,simGlic:bgGlic,salaBib:bgBib,salaAud:bgAud,salaAlx:bgAlx,salaSec:bgSec}[scene]||T2_BG[scene]),0,0); // (v4.39) bgLeve
+  if(scene==='simGlic'&&!empOn())fctx.drawImage(bgLeve(bgRail),0,0); // (v4.68) the rail (not under the submarine)
   if(scene==='terreo')drawClock();
   drawJanitorFloor();
   drawTorches(t);
@@ -13489,6 +13983,8 @@ function render(t){
       const fr=s_&&q&&psCalls===1&&s_.c===q.c&&(!q.crop||HI_CROP[q.who])&&NPCHI[q.who]&&!pfOn(q.who)&&!(aulaPapelOn()&&!PROF_HI[q.who])?npcFrame(q,o):null;
       if(fr){if(q.crop)fr.clipY=s_.y+q.crop;const fx_=s_.x+8,fy_=s_.y+23;o._rc={x:s_.x-(s_.c._ox||0),y:s_.y-(s_.c._oy||0),w:s_.c.width,h:s_.c.height};
         splitHere(c=>drawHi(c,cv.width/W,fr,fx_,fy_));g=fctx;if(o.fx)o.fx(t);continue;}
+      if(s_&&q&&!q.crop&&NPCHI[q.who]&&pfOn(q.who)){const ox_=s_.x+8,oy_=s_.y+23;pfPos(q.who,ox_,oy_); // (v4.68) the paper flash: the size of the classes, on the same feet
+        o._rc={x:s_.x-(s_.c._ox||0),y:s_.y-(s_.c._oy||0),w:s_.c.width,h:s_.c.height};hiQ.push(c=>paperHi(c,cv.width/W,s_,ox_,oy_,N1_ESCALA));hiFlush();if(o.fx){g=fctx;o.fx(t);}continue;}
       blit(s_);o._rc=s_?{x:s_.x-(s_.c._ox||0),y:s_.y-(s_.c._oy||0),w:s_.c.width,h:s_.c.height}:null;if(o.fx){g=fctx;o.fx(t);}continue;}
     blitO(o,t);if(o.fx){g=fctx;o.fx(t);}}
   const items=objects.filter(o=>!o.wall);
@@ -13499,14 +13995,14 @@ function render(t){
   const topV=isCor();
   const emp_=ride&&empOn(); // (v3.13) pushing the glucose: the player walks on the track
   const deskSit=!!aulaAssento&&aulaAssento.mode==='desk'; // (v3.31) drawn inside the desk
-  if(!sim&&(!ride||emp_)&&!topV&&!deskSit&&!aulaAssento)shadow(px_,py_+1,10);
+  if(!sim&&!ride&&!topV&&!deskSit&&!aulaAssento)shadow(px_,py_+1,10);
   const amDesk=!!aulaAmigo&&aulaAmigo.mode==='desk'&&!aulaAmigo.anda; // (v3.35) drawn inside the desk
   if(!topV&&amigoVis()&&!aulaAmigo&&buddy.sitTop==null)shadow(Math.round(buddy.x),Math.round(buddy.y)+1,10);
-  g=fctx;tdVelaChao(t);trilhaDraw(t);g=fctx; // (v2.99) the crumpled sheets on the floor
+  g=fctx;tdVelaChao(t);trilhaDraw(t);g=fctx;paredeChao(); // (v2.99) the crumpled sheets on the floor
   if(emp_){drawEmpPlates();g=fctx;}
   const list=items.map(o=>({y:o.base,o}));
   const semEu_=!!(NOITE&&NOITE.semEu); // (v4.19) at the dinner the player and the friend are drawn as paper stand-ins
-  if(!sim&&(!ride||emp_)&&!deskSit&&!semEu_)list.push({y:py_,o:null});
+  if(!sim&&!ride&&!deskSit&&!semEu_)list.push({y:py_,o:null}); // (v4.68) phase 2: the submarine, nobody on foot
   if(amigoVis()&&!amDesk&&!semEu_)list.push({y:Math.round(buddy.y),o:buddy}); // the adventure friend
   list.sort((a,b)=>a.y-b.y);
   for(const it of list){
@@ -13529,8 +14025,8 @@ function render(t){
         if(fr){const fx_=s_.x+8,fy_=banq_?Math.round(it.o.y):s_.y+23;it.o._rc={x:s_.x-(s_.c._ox||0),y:s_.y-(s_.c._oy||0),w:s_.c.width,h:s_.c.height};
           splitHere(c=>drawHi(c,cv.width/W,fr,fx_,fy_,fa));g=fctx;if(it.o.fx)it.o.fx(t);continue;}
         // (v4.40) a single person on paper (no PixelLab figure; not a professor): 82%, like the classmates in the classes
-        const pf_=s_&&q&&NPCHI[q.who]&&pfOn(q.who);if(pf_)pfPos(q.who,s_.x+8,s_.y+23); // (v4.47) the paper flash: the old drawing, whole size
-        if(!pf_&&s_&&q&&psCalls===1&&s_.c===q.c&&!q.crop&&!PROF_HI[q.who]&&!it.o.papelInteiro){const ox_=s_.x+8,oy_=s_.y+23; // (scaled about the feet)
+        const pf_=s_&&q&&NPCHI[q.who]&&pfOn(q.who);if(pf_)pfPos(q.who,s_.x+8,s_.y+23); // (v4.47) the paper flash (v4.68: at the size of the classes, 82%)
+        if(s_&&q&&psCalls===1&&s_.c===q.c&&!q.crop&&(pf_||!PROF_HI[q.who]&&!it.o.papelInteiro)){const ox_=s_.x+8,oy_=s_.y+23; // (scaled about the feet)
           it.o._rc={x:s_.x-(s_.c._ox||0),y:s_.y-(s_.c._oy||0),w:s_.c.width,h:s_.c.height};
           hiQ.push(c=>{if(fa<1)c.globalAlpha=fa;paperHi(c,cv.width/W,s_,ox_,oy_,N1_ESCALA);c.globalAlpha=1;});if(it.o.fx){hiFlush();g=fctx;it.o.fx(t);}continue;}
         if(fa<1)fctx.globalAlpha=fa;
@@ -13543,13 +14039,14 @@ function render(t){
       fctx.globalAlpha=1;
     }
     else if(topV)drawTopPlayer(px_,py_,player.dir,player.anim,player.moving);
+    else if(typeof tdDuel!=='undefined'&&tdDuel&&tdDuel.pDown)tdPlayerDownDraw(px_,py_); // (v4.68)
     else{const f_=Math.floor(player.anim),pfP=pfOn('player'),fr=aulaPapelOn()||pfP?null:asLook(drawAs||(lead==='a'?'amigo':'eu'),()=>hiFrame(player.dir,f_,player.moving,t,0,lead==='a')); // (v4.35) on paper during a class
       const stool=!!aulaAssento&&aulaAssento.mode==='stool'&&!player.moving; // (v3.31) on a lab stool: only the upper body shows
       if(fr){if(stool)fr.clipY=py_-8;splitHere(c=>drawHi(c,cv.width/W,fr,px_,py_));} // in high resolution
       else{const c=personSprite('player',flags.jaleco?'coat':'shirt',player.dir,f_,blinkAt(t,0),stool?20:undefined),spr={c:c.c,x:px_-8,y:py_-(stool?21:23)}; // (v4.35) on a stool: the whole back, sitting
         const dyA=aulaAssento&&aulaAssento.mode==='aud'?5:stool?LAB_DY:0; // (v4.40) on a stool: up on the seatif(dyA)spr.y-=dyA;
-        if(pfP)pfPos('player',px_,py_);hiQ.push(cc=>paperHi(cc,cv.width/W,spr,px_,py_-dyA,pfP?1:N1_ESCALA));} // (v4.36) during a class: smaller, like the classmates (v4.40: always, on paper)
-      if(flags.chapeu&&diaryAtPlayer())drawHat(px_,py_-23-(f_%2),player.dir);}
+        if(pfP)pfPos('player',px_,py_);hiQ.push(cc=>paperHi(cc,cv.width/W,spr,px_,py_-dyA,N1_ESCALA));} // (v4.36) during a class: smaller, like the classmates (v4.40: always, on paper)
+      if(flags.chapeu&&diaryAtPlayer())drawHat(px_,py_-23-(f_%2)+(fr?hatDy():0),player.dir);}
   }
   if(hiQ.length)hiFlush();
   g=fctx;pfDraw(); // (v4.47)
@@ -13593,7 +14090,7 @@ function render(t){
   }
   tdOcDraw(t);
   if(state==='tdDuel')tdDuelDraw(t);
-  abordDraw();
+  abordDraw();lupaFxDraw(t);
   diaLuz(); // the late-afternoon light (see "the days")
   if(banner){const a=Math.min(1,banner.t/.4);fctx.globalAlpha=a;plaque(camX+W/2,camY+58,banner.text,'#3a2414','#d9a441');fctx.globalAlpha=1;}
   if(saveFlash>0)drawSaveFlash();
@@ -13611,7 +14108,11 @@ let duoPauseTick=()=>{}; // (online: the pause still talks to the other device)
 function loop(now){
   const raw=Math.min(1,(now-last)/1000),dt=Math.min(.05,raw);last=now;frameRaw=raw;
   tickClock(raw); // the clock follows real time, even when frames come slowly
-  pollPad();syncPauseBtn();if(state==='pause'){music.tick(dt);duoPauseTick(dt);}else{update(dt);diaryTick(dt);scoreTick(dt);autoTick(raw);}render(now/1000);
+  pollPad();syncPauseBtn();if(state==='pause'){music.tick(dt);duoPauseTick(dt);}else{update(dt);diaryTick(dt);scoreTick(dt);autoTick(raw);}
+  if(contEspera>0){ // (v4.68) after a Continue: the world goes on (faster, unseen), the player and the clock stand still
+    contEspera-=raw;keys.clear();if(state==='play')for(let i=0;i<3;i++)update(dt);gameMin=contGm;
+    if(contEspera<=0){contEspera=0;const f=contDepois;contDepois=null;if(f)f();}}
+  render(now/1000);
   if(state==='intro')drawDiaryArt(now/1000);
   requestAnimationFrame(loop);
 }
@@ -13622,9 +14123,9 @@ reset();state='boot';
    to continue it or to start over with a new character. It saves only at a calm moment (walking around: not in a
    dialog, a sheet or the simulator); if the 5 minutes run out mid-dialog, it saves as soon as the player is free.
    A game over, "jogar de novo"/"reiniciar" and the 100% thank-you erase the save. */
-const SAVE_KEY='uninogwarts-save-v1',SAVE_EVERY=300,SLOTS=['jaleco','cracha','folhas','caderno','adesivo','trofeu','bolsas','enigma','convite','distintivo','chapeu'];
+const SAVE_KEY='uninogwarts-save-v1',SAVE_EVERY=300,SLOTS=['jaleco','cracha','folhas','caderno','adesivo','prata','bronze','lupa','trofeu','bolsas','enigma','convite','distintivo','chapeu'];
 // whether an inventory slot is lit, from the story's state (the blood bags follow their mission's step, not a flag)
-const slotOn=k=>k==='bolsas'?(flags.bolsaQ||0)>=2&&flags.bolsaQ<=6:k==='folhas'?!!(flags.held&&flags.held.length):!!flags[k];
+const slotOn=k=>k==='prata'?!!(flags.prata||flags.regEnt):k==='bronze'?!!(flags.bronze||flags.bolsaQ===7):k==='bolsas'?(flags.bolsaQ||0)>=2&&flags.bolsaQ<=6:k==='folhas'?!!(flags.held&&flags.held.length):!!flags[k];
 let saveT=0,saveFlash=0;
 function saveRead(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');return d&&d.v===1&&d.flags?d:null;}catch(e){return null;}}
 function saveClear(){try{localStorage.removeItem(SAVE_KEY);}catch(e){}}
@@ -13669,9 +14170,13 @@ function loadGame(d,opt){ // opt.quiet: a new day or the bench (the world rebuil
   $('intro').hidden=true;startTime=performance.now();state='play';music.scene(scene);preloadPosters();
   updateObjective();updateScore();diaryCheck();
   if(opt&&opt.quiet)return;
-  banner={text:'JOGO CARREGADO',t:2.6};
-  say([{t:gen('Bem-vindo','Bem-vinda')+' de volta, '+nome1()+'! O jogo continua de onde parou: '+(semDia?'':diaNome()+', ')+hhmm(gameMinutes())+' no relógio da faculdade.'}]);
+  // (v4.68) 3 s of a dark screen while the world settles in silence (the clock stands still): nobody appears out of nowhere
+  contEspera=3;contGm=gameMin;music.duck(0);const E_=$('contEscuro');E_.classList.remove('sai');E_.hidden=false;
+  contDepois=()=>{music.duck(isCor()?.12:1);E_.classList.add('sai');setTimeout(()=>{E_.hidden=true;E_.classList.remove('sai');},520);
+    banner={text:'JOGO CARREGADO',t:2.6};
+    say([{t:gen('Bem-vindo','Bem-vinda')+' de volta, '+nome1()+'! O jogo continua de onde parou: '+(semDia?'':diaNome()+', ')+hhmm(gameMinutes())+' no relógio da faculdade.'}]);};
 }
+var contEspera=0,contGm=0,contDepois=null;
 function autoTick(dt){
   if(saveFlash>0)saveFlash-=dt;
   if(!startTime||state==='boot'||state==='intro'||state==='finale'||(flags.finale))return;
@@ -15398,12 +15903,12 @@ const manualMesa=()=>SCENES.salaBib.find(o=>o.id==='bibMesa2');
   M.act=function(){
     if(flags.bolsaQ!==3)return say([{t:'Outra mesa de leitura. Sobre o tampo, um livro grosso de capa vermelha com uma cruz branca: "Manual de Hemoterapia". Só para consulta.'}]);
     if(!flags.bolsaLucia)return say([{t:'Sobre a mesa de leitura, um livro grosso de capa vermelha. Os livros da biblioteca ficam com a Dona Lúcia: melhor perguntar a ela antes.'}]); // (v4.35) first the librarian
-    say([{t:'Sobre a mesa de leitura, um livro grosso de capa vermelha com uma cruz branca: "MANUAL DE HEMOTERAPIA". Uma fita marca o capítulo das bolsas de sangue.'},
-      {who:'MANUAL DE HEMOTERAPIA',t:'Bolsas de hemácias com CPDA-1: o citrato prende o cálcio e evita a coagulação.'},{who:'MANUAL DE HEMOTERAPIA',t:'O fosfato é tampão; a dextrose (glicose) alimenta a glicólise; a adenina ajuda a refazer o ATP.'},
-      {who:'MANUAL DE HEMOTERAPIA',t:'A hemácia não tem mitocôndrias: na bolsa, ela continua fazendo glicólise, consome glicose e acumula lactato.'},{who:'MANUAL DE HEMOTERAPIA',t:'Com o tempo, cai o ATP, cai o 2,3-BPG e o potássio sai para o plasma.'},
-      {who:'MANUAL DE HEMOTERAPIA',t:'A refrigeração (2 a 6 °C) deixa as enzimas lentas e prolonga a vida da bolsa.'},{who:'MANUAL DE HEMOTERAPIA',t:'Sem 2,3-BPG, a hemoglobina retém o oxigênio e o entrega menos aos tecidos.'},
-      {t:'Você fecha o manual e o deixa sobre a mesa, como a Dona Lúcia pediu.'},
-      {who:me(),t:'Agora sim! Vou voltar para a professora Rosa.',run:()=>{flags.bolsaManual=true;bolsaUpd(2);}}]);
+    // (v4.68) read as a book, with Dona Rubra (no narrator)
+    say([{t:'Sobre a mesa de leitura, um livro grosso de capa vermelha com uma cruz branca: "MANUAL DE HEMOTERAPIA". Uma fita marca o capítulo das bolsas de sangue.',
+      run:()=>setTimeout(()=>MANUAL_M.abre(lido=>{
+        if(!lido)return say([{t:'Você deixa o manual aberto sobre a mesa. Ainda faltam páginas do capítulo das bolsas.'}]);
+        say([{t:'Você fecha o manual com cuidado e o deixa sobre a mesa, como a Dona Lúcia pediu.'},
+          {who:me(),t:'Agora sim! Vou voltar para a professora Rosa.',run:()=>{flags.bolsaManual=true;bolsaUpd(2);}}]);}),0)}]);
   };
   // Dona Lúcia now points to the table
   const luc=SCENES.salaBib.find(o=>o.id==='lucia');
@@ -15549,7 +16054,8 @@ function alunosVoltam(){ // and comes back to the desks
   const m=()=>{if(scene==='sala101')return lunchLater(2,m);lunchFora=false;};m();
 }
 function lunchStart(force){
-  lunchMake();lunchOn=true;lunchFora=true;flags.lunchVisto=true;
+  lunchMake();lunchOn=true;lunchFora=true;flags.lunchVisto=true;pfMomento('almoco'); // (v4.68)
+ 
   const in101=!force&&scene==='sala101';
   alunosSaem(in101);
   [[aldair,'aldair',146],[heloisa,'heloisa',238]].forEach(([o,k,ex],i)=>{
@@ -15618,7 +16124,10 @@ function netoRegOferta(fim){ // (v4.63) mandatory on day 1, after "Percorrer a v
 }
 function netoReg(fim){ // (v4.63) telling Prof. Neto about the regulation
   say([{who:me(),t:'Professor, acelerei e freei a via no simulador! Encaixei os reguladores das reações 1, 3 e 10.'},
-    {who:'PROF. NETO',t:'Hexocinase, fosfofrutocinase-1 e piruvato-cinase: as três enzimas que controlam a via. Agora, sim, você está '+gen('pronto','pronta')+' para a prova, '+nome1()+'!',run:()=>{flags.regEnt=true;updatePauseExtra();}}],fim);
+    {who:'PROF. NETO',t:'Hexocinase, fosfofrutocinase-1 e piruvato-cinase: as três enzimas que controlam a via. Agora, sim, você está '+gen('pronto','pronta')+' para a prova, '+nome1()+'!',run:()=>{flags.regEnt=true;updatePauseExtra();}},
+    {who:'PROF. NETO',t:'Você percorreu a via e aprendeu a controlá-la. Isso merece um prêmio. Guardo estes adesivos para quem vai até o fim.',run:()=>setMood('aldair','happy',4)}, // (v4.68) the silver glucose
+    {t:'Você ganhou: ADESIVO GLICOSE DE PRATA',item:'prata'},
+    {t:'Você cola o adesivo no seu crachá. A glicose prateada reluz com a luz da janela.'}],fim);
 }
 { // during lunch they talk about it (the missions go first)
   const h1=heloisa.act,a1=aldair.act;
@@ -15746,7 +16255,20 @@ function miniOferece(k){
   if(flags['m_no_'+k])return say([{who:M.who,t:'E aí, mudou de ideia? '+M.oferta().slice(-1)[0].t,choices:miniCh(k)}]);
   const L=M.oferta();L[L.length-1]=Object.assign({},L[L.length-1],{choices:miniCh(k)});say(L);
 }
-const miniCh=k=>{const M=MINI[k];return [{t:M.sim,oferta:1,fn:()=>{mqSet(k,1);say([{who:M.who,t:M.aceito}]);}},
+// (v4.68) where the student sends the player depends on where they are talking: "here", "on this floor" or the floor
+const MINI_ONDE={
+  jul:{aceito:{terreo:'Obrigada! A máquina fica aqui mesmo, neste corredor. Depois me conta o que descobriu.'},
+       lembra:{terreo:'Conseguiu ler os rótulos da máquina de lanches, aqui no corredor?'}},
+  dav:{aceito:{salaBib:'Valeu! Procure na estante, aqui mesmo na biblioteca. Depois me explica?',andar2:'Valeu! Procure na estante da biblioteca, aqui neste andar. Depois me explica?'},
+       lembra:{salaBib:'Achou alguma coisa na estante daqui da biblioteca?'}},
+  raf:{aceito:{andar1:'Valeu. Ele costuma ficar aqui, no corredor deste andar.',sala101:'Valeu. Ele fica no corredor do 1º andar. Vou ficar aqui sentado, quieto.',_:'Valeu. Ele fica no corredor do 1º andar.'}},
+  cai:{aceito:{salaLab:'Boa! O quadro branco é este aqui, do laboratório.',terreo:'Boa! O quadro branco fica no laboratório, aqui no térreo. Vá de jaleco, senão não entra!'},
+       lembra:{salaLab:'Já tentou o exercício do quadro branco, aqui do laboratório?'}},
+  san:{aceito:{salaBib:'Obrigada! Os computadores ficam aqui mesmo, na biblioteca. O arquivo se chama "catarata da vó". O caminho começa com a glicose alta no sangue.',
+               andar2:'Obrigada! A biblioteca fica aqui neste andar. O arquivo se chama "catarata da vó". O caminho começa com a glicose alta no sangue.'},
+       lembra:{salaBib:'Já abriu as minhas anotações, aqui nos computadores da biblioteca?'}}};
+const miniLocal=(k,campo)=>{const O=(MINI_ONDE[k]||{})[campo]||{},M=MINI[k];return O[scene]||O._||M[campo];};
+const miniCh=k=>{const M=MINI[k];return [{t:M.sim,oferta:1,fn:()=>{mqSet(k,1);say([{who:M.who,t:miniLocal(k,'aceito')}]);}},
   {t:'Agora não',fn:()=>{flags['m_no_'+k]=true;say([{who:M.who,t:M.nao}]);}}];};
 // a student of the quests talks: true if this conversation was theirs
 function miniFala(key,o){
@@ -15756,17 +16278,24 @@ function miniFala(key,o){
     if(miniFeita(k))continue;
     if(P&&P.alvo===key){face();if(o&&'meet' in o)stopChat(o);P.entrega();return true;}
     if(!st&&M.quem===key&&miniDia(k)&&(!M.precisa||M.precisa())){face();if(o&&'meet' in o)stopChat(o);miniOferece(k);return true;}
-    if(st&&M.quem===key&&((flags.fala||{})['mq'+k+st]|0)<1){falaMais('mq'+k+st);face();say([{who:M.who,t:M.lembra}]);return true;}}
+    if(st&&M.quem===key&&((flags.fala||{})['mq'+k+st]|0)<1){falaMais('mq'+k+st);face();say([{who:M.who,t:miniLocal(k,'lembra')}]);return true;}}
   return false;
 }
 const miniOferta=o=>{if(!flags||!miniPronto())return false;const a=miniAluno(o);if(!a)return false;
   return Object.keys(MINI).some(k=>MINI[k].quem===a&&!mq(k)&&miniDia(k)&&(!MINI[k].precisa||MINI[k].precisa()));};
+// (v4.68) a challenge of Sala 101 already solved can be seen again where it happened (only to look: no points, no story)
+const miniRevTar=id=>{for(const k in MINI){const L=MINI[k].passos;for(let i=1;i<L.length;i++){const P=L[i];if(P&&P.alvo===id&&P.tar&&mq(k)>i)return P.tar;}}return null;};
+const miniRever=tar=>{const M={lanche:GULOSA_M,galactose:TRACA_M,sorbitol:BYTE_M,hemacia:PRANCHETA_M,encruzilhada:QUADRO_M}[tar];if(M)setTimeout(()=>M.abre(true),0);};
 const miniAlvo=id=>{for(const k in MINI){const P=MINI[k].passos[mq(k)];if(mq(k)&&P&&P.alvo===id)return P;}return null;};
 {
   const s1=sideNeeds;sideNeeds=o=>{if(miniOferta(o))return true;const a=miniAluno(o);if(miniAlvo(a||o.id))return true;return s1(o);};
   for(const [id,sc] of [['lanches','terreo'],['bibEstanteE','salaBib'],['mesaProf103','sala103'],['quadroLab','salaLab'],['bibComputadores','salaBib']]){
     const ob=SCENES[sc].find(q=>q.id===id),a0=ob.act;
-    ob.act=function(){const P=miniAlvo(id);if(!P||!P.tar)return a0.call(this);
+    ob.act=function(){const P=miniAlvo(id);
+      if(!P||!P.tar){const tar=miniRevTar(id);if(tar&&!duoAjud()){const me_=this;
+          return say([{t:'Você já resolveu o desafio daqui. O que quer fazer?',choices:[
+            {t:'Rever o desafio',fn:()=>miniRever(tar)},{t:'Outra coisa',fn:()=>a0.call(me_)},{t:'Agora não',fn:()=>{}}]}]);}
+        return a0.call(this);}
       if(duoAjud())return say([{t:'Esta atividade fica com '+duoPeerName()+', quem criou a sala. Chame '+duoPeerName()+' até aqui.'}]);
       openTarefa(P.tar);};}
   const k0=kido.act;
@@ -15927,9 +16456,9 @@ function miniDone(L){for(const k in MINI)if(miniFeita(k))L.push({k,t:MINI[k].nom
       if(flags.tiagoQ>=1&&flags.tiagoQ<=5)L.push({t:'Um recado escrito às pressas: "PERDI UM CADERNO LARANJA, CHEIO DE ADESIVOS. Tiago, 1º ano."'});
       if(flags.duelWin)L.push({t:'Alguém anotou no canto: "O Gabriel perdeu o Duelo Relâmpago! Eu vi!"'});
       say(L);}});
-  mv({id:'convCafe',name:'Máquina de café',cx:642,top:450,base:500,solid:{x:626,y:488,w:32,h:12},draw:()=>{
-      r(628,452,28,48,'#3a4048');r(628,452,28,1,'#6a737c');r(631,456,22,10,'#1d2226');r(633,458,18,6,'#6fd0a8');r(631,470,12,14,'#2c3236');r(635,478,5,6,'#efe3c8');r(646,470,7,3,'#d0352b');r(646,475,7,3,'#e8bf3f');r(646,480,7,3,'#2d6fb5');r(628,498,28,2,'#1d2226');},
-    fx:t=>{const k=Math.floor(t*3)%3;px(637,474-k,'#c9cfd3');px(638,472-k,'#9aa2a9');},
+  mv({id:'convCafe',name:'Máquina de café',cx:642,top:478,base:528,solid:{x:626,y:516,w:32,h:12},draw:()=>{ // (v4.68) against the south wall: the way past the tables is free
+      r(628,480,28,48,'#3a4048');r(628,480,28,1,'#6a737c');r(631,484,22,10,'#1d2226');r(633,486,18,6,'#6fd0a8');r(631,498,12,14,'#2c3236');r(635,506,5,6,'#efe3c8');r(646,498,7,3,'#d0352b');r(646,503,7,3,'#e8bf3f');r(646,508,7,3,'#2d6fb5');r(628,526,28,2,'#1d2226');},
+    fx:t=>{const k=Math.floor(t*3)%3;px(637,502-k,'#c9cfd3');px(638,500-k,'#9aa2a9');},
     act:()=>say([{t:'A máquina de café da turma. Um copo custa o preço de uma prova de resistência.'},{t:'Um aviso colado nela: "Cafeína não fornece ATP. Ela só bloqueia os receptores de adenosina e adia o cansaço."'}])});
   const mesaCafe=(id,cx,by,L)=>mv({id,name:'Mesa de café',cx,top:by-28,base:by,solid:{x:cx-24,y:by-10,w:48,h:10},draw:()=>{
       for(const x of [cx-24,cx+16]){r(x+3,by-8,2,8,'#3a2414');r(x,by-10,8,3,'#7a2e3e');r(x,by-10,8,1,'#b85a68');}
@@ -16253,7 +16782,8 @@ const ghBub=[];
 // (v2.94) every balloon lasts 4 s and they never overlap: a new one waits for the ones on screen (in that scene) to end;
 // after the last one, BAL_PAUSA seconds of quiet before a new exchange starts
 const BAL_PAUSA=8;let balQuieto=0;
-function ghSay(o,text,delay=0,dur=BAL_DUR,sc=scene){
+function ghSay(o,text,delay=0,dur=BAL_DUR,sc=scene){if(typeof lupaCena!=='undefined'&&lupaCena)return; // (v4.68) nobody chats over the director's scene
+
   let fim=-.3;for(const b of ghBub)if(b.sc===sc)fim=Math.max(fim,b.delay+b.dur-b.t);
   ghBub.push({o,sc,text:horaTxt(text),t:0,delay:Math.max(delay,fim+.3),dur:BAL_DUR});}
 const ghBusy=()=>ghBub.length>0||balQuieto>0; // one exchange at a time, with a pause between them
@@ -16318,7 +16848,7 @@ function ghNear(o,dt){ // the ghost meets someone in the scene the player is in
   if(S.armed&&S.gcool<=0&&S.ph==='roam'&&dp<52&&!ghBusy()){
     S.armed=false;S.gcool=40;S.wait=Math.max(S.wait,2.5);o.dir=faceTo(o,player);
     if(o===ghZ){o.greetT=1.6;tone(660,.1,'sine',.02);tone(880,.14,'sine',.02,.1);}else{o.scare=1.2;tone(392,.08,'triangle',.015);tone(370,.1,'triangle',.015,.09);}
-    ghSay(o,ghMeet(o));return;
+    ghSay(o,ghMeet(o));pfMomento('fantasma');return; // (v4.68)
   }
   if((S.chk-=dt)>0||S.ph!=='roam'||ghBusy())return;S.chk=.5;
   // good morning to the professors
@@ -16532,9 +17062,10 @@ function withLook(fn){ // draws as the friend: their avatar, skin and gender, on
   if((drawAs||(lead==='a'?'amigo':'eu'))==='amigo')return withLook(()=>dt0.apply(this,a));return dt0.apply(this,a);};}
 {const cs0=crSprite;crSprite=function(who,o){if(who!=='player')return cs0(who,o);const d_=drawAs;drawAs='eu';try{return cs0(who,o);}finally{drawAs=d_;}};}
 // the one walking behind (drawn among the scene's objects, by depth)
-const buddy={id:'amigo',get name(){return amigoNome();},x:0,y:0,dir:'down',anim:0,moving:false,noShadow:true,sc:null,trail:[],wait:null,get hiPaper(){return typeof aulaPapelOn==='function'&&aulaPapelOn()&&!isCor();},escala:.82,get hiDy(){return typeof aulaAmigo!=='undefined'&&aulaAmigo&&!aulaAmigo.anda?(aulaAmigo.mode==='aud'?5:aulaAmigo.mode==='stool'?LAB_DY:0):0;}, // (v4.36) during a class: on paper, smaller
+const buddy={id:'amigo',get name(){return amigoNome();},x:0,y:0,dir:'down',anim:0,moving:false,noShadow:true,sc:null,trail:[],wait:null,get hiPaper(){return typeof aulaPapelOn==='function'&&(aulaPapelOn()||this===buddy&&pfOn('amigo'))&&!isCor();},escala:.82,get hiDy(){return typeof aulaAmigo!=='undefined'&&aulaAmigo&&!aulaAmigo.anda?(aulaAmigo.mode==='aud'?5:aulaAmigo.mode==='stool'?LAB_DY:0):0;}, // (v4.36) during a class: on paper, smaller
   sprite(t){
     if(this===buddy&&isCor())return null; // (in the candle corridors: drawn from above, by fx)
+    if(this===buddy&&pfOn('amigo'))pfPos('amigo',Math.round(this.x),Math.round(this.y)); // (v4.68) the friend's paper flash
     const d_=drawAs;drawAs=this===buddy?(lead==='p'?'amigo':'eu'):'amigo';
     try{const banq=this===buddy&&aulaAmigo&&aulaAmigo.mode==='stool'&&!aulaAmigo.anda; // (v4.35) on a lab stool during a class: the whole back, sitting
       const c=personSprite('player',lookCoat(drawAs)?'coat':'shirt',this.dir,Math.floor(this.anim),blinkAt(t,1.7),banq?20:undefined);return {c:c.c,x:Math.round(this.x)-8,y:this.sitTop!=null?this.sitTop:Math.round(this.y)-(banq?21:23)};} // (v3.55) sitTop: sitting on a bench, like the students
@@ -16542,7 +17073,7 @@ const buddy={id:'amigo',get name(){return amigoNome();},x:0,y:0,dir:'down',anim:
   fx(t){
     const bx=Math.round(buddy.x),by=Math.round(buddy.y);
     if(isCor()){const d_=drawAs;drawAs=lead==='p'?'amigo':'eu';try{drawTopPlayer(bx,by,buddy.dir,buddy.anim,buddy.moving);}finally{drawAs=d_;}return;}
-    if(flags.chapeu&&!diaryAtPlayer())drawHat(bx,by-23-(Math.floor(buddy.anim)%2),buddy.dir);}}; // the Liga's hat stays on the player's own head
+    if(flags.chapeu&&!diaryAtPlayer())drawHat(bx,by-23-(Math.floor(buddy.anim)%2)+hatDy(),buddy.dir);}}; // the Liga's hat stays on the player's own head
 // the lab coat of whoever is drawn: online each player has their own (the other one's comes with their position)
 const lookCoat=as=>as==='amigo'&&duoPeerJal!=null?duoPeerJal:!!flags.jaleco;
 const amigoVis=()=>!!startTime&&state!=='finale'&&!flags.finale&&scene!=='salaSim'&&scene!=='simGlic'&&buddy.sc===scene;
@@ -17069,7 +17600,7 @@ function duoGhost(o,dt){
 };} // only the main character's device saves
 /* Whoever is talking to someone keeps them: the person stands still and faces the one talking, on both screens (the
    main character's device moves people, so it holds them still for either player). */
-const DUO_BUSY=['dialog','quiz','caca','duelo','dz','segredo','gulosa','traca','byte','prancheta','quadro','laudo','poster','review','pause'];
+const DUO_BUSY=['dialog','quiz','caca','duelo','dz','segredo','gulosa','traca','manual','byte','prancheta','quadro','laudo','poster','review','pause'];
 const DUO_DESAFIO=['quiz','caca','duelo','dz','segredo','gulosa','traca','byte','prancheta','quadro','laudo'];
 {const s0=say;say=function(l,cb){if(DUO.on&&state==='play'){const n=nearest();DUO.talkO=n&&typeof n.id==='string'?n.id:null;}return s0(l,cb);};}
 function duoFrozen(){
@@ -17684,9 +18215,9 @@ let diaPular=null; // (v4.15) a key while the diary is still writing itself: eve
 function diaTelaKey(){if(diaTelaOn&&!diaTelaPronta&&diaPular&&diaPular())return;if(diaTelaOn&&diaTelaPronta&&diaTelaFim)diaTelaFim();}
 // the stickers of the day: the inventory's own pictures, or a small drawing of their own
 function diaAdesivo(k){
-  const slot={cracha:'cracha',folhas:'folhas',folha10:'folhas',trilha:'folhas',entregue:'folhas',tiago:'caderno',bolsas:'bolsas',esbarrao:'jaleco',
+  const slot={cracha:'cracha',folhas:'folhas',folha10:'folhas',trilha:'folhas',entregue:'folhas',tiago:'caderno',esbarrao:'jaleco',
     bilhete:'enigma',fichas:'enigma',ordem:'enigma',parede:'chave',convite:'convite',fundador:'chapeu',malvar2:'chapeu',dz:'distintivo',
-    galactose:'ligafolhas',frutose:'ligafolhas',duelo:'trofeu',caca:'adesivo'}[k];
+    galactose:'ligafolhas',frutose:'ligafolhas',duelo:'trofeu',caca:'adesivo',bolsas:'bronze',reg:'prata'}[k];
   const sv=slot&&document.querySelector('#slot-'+slot+' svg');if(sv)return sv.outerHTML;
   if(/^noite/.test(k))return '<svg viewBox="0 0 12 12"><path d="M7.5 1.5a4.5 4.5 0 1 0 3 7.8A5 5 0 0 1 7.5 1.5z" fill="#f2c53d" stroke="#a8862a" stroke-width=".6"/><rect x="2" y="2" width="1" height="1" fill="#8fb7e8"/><rect x="4" y="9" width="1" height="1" fill="#8fb7e8"/></svg>'; // (a moon)
   if(/^aula/.test(k))return '<svg viewBox="0 0 12 12"><rect x="0" y="1" width="12" height="9" fill="#7a522f"/><rect x="1" y="2" width="10" height="7" fill="#2f5a3a"/><rect x="2" y="4" width="4" height="1" fill="#efe3c8"/><rect x="2" y="6" width="6" height="1" fill="#efe3c8"/><rect x="8" y="3" width="2" height="2" fill="#f2c53d"/><rect x="3" y="10" width="1" height="2" fill="#5a3d24"/><rect x="8" y="10" width="1" height="2" fill="#5a3d24"/></svg>'; // (a blackboard)
@@ -18050,7 +18581,7 @@ for(const e of TRILHA){
     const o=(SCENES[sc]||[]).find(q=>q.id===id);if(!o)return;
     const a0=o.act,here=()=>trilhaPode(e)&&(!gk||gen('m','f')===gk),[bx,by]=e.xy[k];
     (TR_DRAW[sc]||(TR_DRAW[sc]=[])).push({e,here,x:bx,y:by});
-    if(e.n===9){o.act=function(){return here()?trilhaAchar(e):a0.apply(this,arguments);};return;} // (inside the player's own locker: found by opening it)
+    if(e.n===9){o.act=function(){return here()&&!lkPula?trilhaAchar(e):a0.apply(this,arguments);};o._folha={here,abre:()=>trilhaAchar(e)};return;} // (inside the player's own locker: found by opening it)
     // (v3.79) the crumpled ball itself is what the player clicks or presses ENTER on, not the thing it lies in or by
     const OFF={x:-99,y:-99,w:0,h:0},Z={x:bx-16,y:by-14,w:32,h:Math.max(28,92-(by-14))}; // (a ball up on a wall: reachable from the floor below)
     const b={id:'amassada'+e.n+'_'+k,name:'Folha amassada',wall:true,prio:true,cx:bx,oy:by,top:by-6,draw:()=>{},act:()=>here()?trilhaAchar(e):undefined};
@@ -18271,7 +18802,7 @@ const TR_BIL={2:'Achou mais algumas? Parabéns. Quem procura demais acaba achand
    from the moment the day's note exists. Reading it, a big sheet of lined paper fills the screen with only the message,
    in an angry pencil hand; the narration comes after, in the dialog box. */
 function trEnvPend(){
-  if(!flags||!startTime||!trilhaOn()||(typeof DUO!=='undefined'&&DUO.on)||(flags.td||0)>=7||!flags.trTinta)return false;
+  if(lkPula||!flags||!startTime||!trilhaOn()||(typeof DUO!=='undefined'&&DUO.on)||(flags.td||0)>=7||!flags.trTinta)return false;
   const d=diaN(),B=flags.trBil||{};return !!TR_BIL[d]&&!B[d];
 }
 function trBilTick(){} // (the envelope is read at the locker: trEnvLer)
@@ -18354,7 +18885,7 @@ const ajSolo=()=>!(typeof DUO!=='undefined'&&DUO.on);
 function ajPode(){return !!quiz&&ajSolo()&&!flags.review&&!ansOf(quiz.n)&&!ajDe();}
 function ajUsar(){
   if(!ajPode())return;
-  const q=qOf(quiz.n),errs=q.o.map((_,i)=>i).filter(i=>i!==q.c),pick=a=>a[Math.floor(Math.random()*a.length)];
+  const lu=lupaDe()||[],q=qOf(quiz.n),errs=q.o.map((_,i)=>i).filter(i=>i!==q.c&&!lu.includes(i)),pick=a=>a[Math.floor(Math.random()*a.length)];
   const t=Math.random()<.5?'x':'p',i=t==='x'?pick(errs):(Math.random()<.5?q.c:pick(errs));
   const L=AJ_FALAS[amigoAv]||AJ_FALAS.f,f=pick(L[t]).replace(/\{L\}/g,LETTERS[i]);
   (flags.ajuda||(flags.ajuda={}))[ajKey()]={t,i,f};
@@ -18372,19 +18903,41 @@ function ajRender(){
     if(b&&!a){if(aj.t==='x'){b.classList.add('elim');b.disabled=true;}else{b.classList.add('palp');b.dataset.tag='palpite de '+amigoNome();}}}
 }
 $('quiz-amigo-btn').addEventListener('click',ajUsar);
-{const rq=renderQuiz;renderQuiz=function(){rq();ajRender();fitQuiz();};}
-{const qp=quizPick;quizPick=function(i){const aj=ajDe();if(aj&&aj.t==='x'&&aj.i===i&&quiz&&!ansOf(quiz.n)){sfx.bump();return;}return qp(i);};
+/* (v4.68) THE CRYSTAL MAGNIFIER (the director's reward for the three glucoses): once per sheet, two wrong answers
+   disappear (never the one the friend already ruled out). Kept in flags.lupaUso[sheet]. */
+const lupaDe=()=>quiz&&flags.lupaUso?flags.lupaUso[ajKey()]||null:null;
+function lupaPode(){return !!quiz&&!!flags.lupa&&!flags.review&&!ansOf(quiz.n)&&!lupaDe();}
+function lupaUsar(){
+  if(!lupaPode())return;
+  const q=qOf(quiz.n),aj=ajDe(),bad=aj&&aj.t==='x'?aj.i:-1,errs=q.o.map((_,i)=>i).filter(i=>i!==q.c&&i!==bad);
+  for(let i=errs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[errs[i],errs[j]]=[errs[j],errs[i]];}
+  const el=errs.slice(0,2);(flags.lupaUso||(flags.lupaUso={}))[ajKey()]=el;
+  if(el.includes(quiz.sel))quiz.sel=-1;
+  [1047,1319,1568].forEach((f,i)=>tone(f,.12,'triangle',.03,i*.06));renderQuiz();
+}
+function lupaRender(){
+  const btn=$('quiz-lupa-btn'),box=$('quiz-amigo');if(!btn||!box)return;
+  const a=quiz&&ansOf(quiz.n),u=lupaDe(),pode=lupaPode();
+  btn.hidden=!pode;btn.textContent='🔍 OLHAR PELA LUPA DE CRISTAL (L)';btn.classList.toggle('kb',!!quiz&&quiz.sel===6&&pode);
+  if(pode&&box.hidden)box.hidden=false;
+  if(u&&!a)for(const i of u){const b=quizOpts.children[i];if(b){b.classList.add('lupa-elim');b.disabled=true;}}
+}
+$('quiz-lupa-btn').addEventListener('click',lupaUsar);
+{const rq=renderQuiz;renderQuiz=function(){rq();ajRender();lupaRender();fitQuiz();};}
+{const qp=quizPick;quizPick=function(i){const aj=ajDe(),lu=lupaDe();if(quiz&&!ansOf(quiz.n)&&(aj&&aj.t==='x'&&aj.i===i||lu&&lu.includes(i))){sfx.bump();return;}return qp(i);};
  quizMove=function(d){ // the d-pad skips the option the friend ruled out; (v3.76) A-D, the friend's help (5), then DEIXAR PARA DEPOIS (4)
-  if(!quiz||ansOf(quiz.n)||flags.review)return;const aj=ajDe(),bad=aj&&aj.t==='x'?aj.i:-1;
-  const P=[0,1,2,3].filter(i=>i!==bad).concat(ajPode()&&!$('quiz-amigo').hidden?[5]:[],[4]);
+  if(!quiz||ansOf(quiz.n)||flags.review)return;const aj=ajDe(),bad=aj&&aj.t==='x'?aj.i:-1,lu=lupaDe()||[];
+  const P=[0,1,2,3].filter(i=>i!==bad&&!lu.includes(i)).concat(ajPode()&&!$('quiz-amigo').hidden&&!$('quiz-amigo-btn').hidden?[5]:[],lupaPode()?[6]:[],[4]);
   const j=P.indexOf(quiz.sel),s_=j<0?(d>0?P[0]:P[P.length-1]):P[(j+d+P.length)%P.length];
   quizPick(s_);};
  const qp2=quizPick;quizPick=function(i){
+  if(i===6){if(!lupaPode())return;quiz.sel=6;renderQuiz();sfx.blip();$('quiz-lupa-btn').scrollIntoView({block:'nearest'});return;} // (v4.68)
   if(i!==5)return qp2(i);
   if(!quiz||ansOf(quiz.n)||flags.review||!ajPode())return;
   quiz.sel=5;renderQuiz();sfx.blip();$('quiz-amigo-btn').scrollIntoView({block:'nearest'});};
  const qe=quizEnter;quizEnter=function(){
   if(quiz&&quiz.sel===5){quiz.sel=-1;if(ajPode())ajUsar();else renderQuiz();return;}
+  if(quiz&&quiz.sel===6){quiz.sel=-1;if(lupaPode())lupaUsar();else renderQuiz();return;} // (v4.68)
   return qe();};}
 /* ---------- (v3.00) handing the sheets in a few at a time ----------
    The four days: the player may give Prof. Neto or Profa. Rosa the answered sheets they carry, any day, any time.
@@ -18466,7 +19019,7 @@ var AD_Q={
     o:['Para o rim, que o elimina na urina','Para o cérebro, que o usa como único combustível','Fica guardado no músculo','Para o fígado, que o transforma de novo em glicose'],c:3,who:'PROFA. ROSA',
     fb:'O lactato vai pelo sangue até o fígado, que faz gliconeogênese e devolve glicose ao músculo.'},
   au42:{enz:'Jejum, exercício e o ciclo de Cori',sub:'Bioquímica e Fisiologia · Profa. Rosa e Profa. Ana Carolina',q:'Por que o músculo produz lactato durante um exercício intenso?',
-    o:['Porque o músculo não faz glicólise','Porque a glicólise corre mais rápido do que a mitocôndria dá conta, e é preciso regenerar NAD+','Porque o lactato dá mais ATP do que o ciclo de Krebs','Porque falta glicose no sangue'],c:1,who:'PROFA. ROSA',
+    o:['Porque o músculo não faz glicólise','Porque é preciso regenerar o NAD+ para a glicólise','Porque o lactato dá mais ATP do que o ciclo de Krebs','Porque falta glicose no sangue'],c:1,who:'PROFA. ROSA',
     fb:'No esforço intenso, sobra piruvato e falta NAD+. Virar lactato devolve o NAD+, e a glicólise segue fornecendo ATP rápido.'},
   au43:{enz:'Jejum, exercício e o ciclo de Cori',sub:'Bioquímica e Fisiologia · Profa. Rosa e Profa. Ana Carolina',q:'Num jejum de algumas horas, qual órgão segura a glicemia?',
     o:['O músculo esquelético','O coração','O fígado','A hemácia'],c:2,who:'PROFA. ANA CAROLINA',
@@ -18660,7 +19213,7 @@ function adFim(){
       const i=(C.esc.find(x=>x[0]===e.o)||[0,L.length])[1];L.splice(Math.min(i,L.length),0,e.o);e.o.dir=e.dir;
       if(A.sc==='sala101'&&d===1&&profWait&&!flags.seated)try{profsStand();}catch(_){}}; // (v4.12) day 4: the class leaves, nobody to walk among // (v3.95) after the class, up from the desk: from student to student, answering questions
     for(const T of C.atr){
-      if(T.adP){const [x,y]=T.adP,j=AD_PLATEIA.findIndex(p=>'adp_'+p[0]===T.id); // the audience: row by row, out by the door
+      if(T.adP){T.hiPaper=false;const [x,y]=T.adP,j=AD_PLATEIA.findIndex(p=>'adp_'+p[0]===T.id); // the audience: row by row, out by the door (v4.68: the class is over: PixelLab figures again)
         adLater(.6+j*.7,()=>tdMove(T,[[x,y+24],[a,y+24],[a,206],[a,244]],46,()=>adTira(T)));continue;}
       const e=d===4?null:C.real[T.adK]; // (v4.14) day 4: Rosa goes to the teachers' room too, out by the door
       if(d===1&&A.sc==='sala101'&&e&&!flags.seated&&(T.adK==='aldair'||T.adK==='heloisa')){ // (v4.35) from where they stand, straight to answering questions
@@ -19988,6 +20541,20 @@ function noite2Tick(dt){
 }
 
 try{trEnvInstala();}catch(_){} // (v4.14)
+/* (v4.68) the player's locker with more than one thing to see (Tadeo's envelope, the sealed envelope of the Liga, a
+   crumpled sheet, the lab coat): the player chooses which one. lkPula: the locker's own act, with the others skipped */
+{const lk=SCENES.terreo.find(o=>o.id==='locker42');
+  if(lk){const a0=lk.act;
+    lk.act=function(){
+      if((typeof DUO!=='undefined'&&DUO.on)||lkPula)return a0.apply(this,arguments); // (lkPula: true = the coat and the cards only; 'lacre' = the Liga's envelope)
+      const fo=lk._folha,T=[];
+      if(trEnvPend())T.push({t:'Ler o envelope preso na porta',fn:()=>trEnvLer()});
+      if(flags.alost===1)T.push({t:'Abrir o envelope lacrado com cera',fn:()=>{lkPula='lacre';try{a0.call(lk);}finally{lkPula=false;}}});
+      if(fo&&fo.here())T.push({t:'Pegar a folha amassada lá no fundo',fn:()=>fo.abre()});
+      if(T.length&&(flags.jalecoPego||T.length>1)){
+        if(flags.jalecoPego)T.push({t:flags.alost===3?'Mexer nas fichas e no jaleco':'Mexer no jaleco e nas minhas coisas',fn:()=>{lkPula=true;try{a0.call(lk);}finally{lkPula=false;}}});
+        if(T.length>1)return say([{t:'Seu armário. Tem mais de uma coisa aqui. Com o que você quer mexer?',choices:T.concat([{t:'Fechar o armário',fn:()=>{}}])}]);}
+      return a0.apply(this,arguments);};}}
 /* (v4.35) the step of a quest comes first: Pedro on Tiago's notebook (and, while the quest is on, only about it);
    Prof. Kiko, when the player brings the blood bags' answer, goes straight to it (no "sala que não está lá" menu) */
 {const p_=pedro.act;pedro.act=function(){
