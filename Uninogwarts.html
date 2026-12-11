@@ -1453,7 +1453,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 4.75 &middot; Última atualização: 10 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 4.76 &middot; Última atualização: 10 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -11717,7 +11717,7 @@ function tdConfissao(walked){
 }
 
 
-/* (v4.72) option F of 10/dez: a film cut. When Tadeo comes to talk on the 2nd floor, the screen goes black for a moment
+/* (v4.72) option F of 10/dez: a film cut (v4.76: only Tadeo's first talk, day 1, in 096). When Tadeo comes to talk on the 2nd floor, the screen goes black for a moment
    and opens again with the two of them standing side by side in the middle of the corridor (never on the stairs),
    the camera between them; then the talk. tdCorte: {t, o, then, pos}. */
 let tdCorte=null;
@@ -12434,7 +12434,7 @@ function tdScene(from,to){
   if(from==='salaOculta'&&to==='salaOculta'&&tdOc&&tdOc.ending){tdTempOut();tdOc=null;return;}
   if(from==='salaOculta'&&tdOc&&!tdOc.ending){tdTempOut();tdOc=null;tdCut=false;tdWait=null;if(tdMalOut)tdMalBack=tdClock+tdTravel('salaOculta','sala204');} // left in the middle (never by walking): the trap starts again
   if(to==='salaOculta'&&flags.td===6&&flags.tdTrap&&!onArrive){onArrive=tdOcStart;return;}
-  if(to==='andar2'&&flags.alost===6&&flags.fundador&&(flags.td||0)<3&&!onArrive&&from!=='salaCorredor'){onArrive=()=>tdCorteEncontro(tadeo,tdConfissao);return;} // (v4.72) a film cut: never on the stairs
+  if(to==='andar2'&&flags.alost===6&&flags.fundador&&(flags.td||0)<3&&!onArrive&&from!=='salaCorredor'){onArrive=()=>tdConfissao(false);return;} // (v4.76) back as before v4.72: the film cut is only for the first talk (096)
   if(to==='salaLab'&&flags.td===4&&!flags.tdFurto)flags.tdLabVi=true;
   if(to==='salaOculta'&&flags.larJunto&&!SCENES.salaOculta.includes(larissaOc))SCENES.salaOculta.push(larissaOc); // (v4.43) back in the old lab before leaving: she is still there
 }
@@ -12611,7 +12611,7 @@ function tdWalkIns(){
   if(tdBruPend&&scene==='andar2'&&!bruVis&&flags.alost===6&&!flags.dzAsked&&tdClock>=tdArrive('bruno','andar2')){ // Bruno, up the stairs
     tdBruPend=false;brunoVisitIn();Object.assign(bruVis,{x:363,y:200,dir:'up'});syncW(bruVis);state='tdcut';tdCut=true;keys.clear();tGo=null;
     tdMove(bruVis,[[363,122],[Math.max(20,Math.min(SW1-20,player.x+(player.x>363?-20:20))),player.y]],40,()=>{tdCut=false;state='play';brunoVisitTalk();});return;}
-  if(scene==='andar2'&&tdWhere(tadeo)==='andar2'&&flags.alost===6&&flags.fundador&&(flags.td||0)<3){tdCorteEncontro(tadeo,tdConfissao);return;} // (v4.72)
+  if(scene==='andar2'&&tdWhere(tadeo)==='andar2'&&flags.alost===6&&flags.fundador&&(flags.td||0)<3){tdWalkUp(tadeo,'andar2',tdConfissao);return;} // (v4.76) as before v4.72
   tdLarissaSai();
   if(tdLarReady()){ // Larissa, back from the old lab, comes in the way she would (stairs, wall or door) and up to the player
     const room=TD_POS[scene][1]>0,[ex]=tdEntry(scene,'salaOculta');
@@ -18538,13 +18538,13 @@ function trTdTick(){
       [{t:'Ele passa por você e sai pela porta sem olhar para trás.'}],()=>{
         tadeo.wait=60;tdMove(tadeo,[[192,206],[192,226]],44,()=>{wOff(tadeo);tadeo._dep={sc:'sala201',t:tdClock};tadeo.wait=2;});});}
   if(scene!=='andar2'||!flags.trTinta||Math.hypot(tadeo.x-player.x,tadeo.y-player.y)>46)return;
-  if(d===1&&!flags.trTd1){flags.trTd1=true;
-    return trTdTalk([{t:'O Tadeo se aproxima, com as mãos nos bolsos do colete.'},
+  if(d===1&&!flags.trTd1){flags.trTd1=true; // (v4.76) the first talk (on the stairs, day 1): the film cut of 064, only here
+    return tdCorteEncontro(tadeo,()=>trTdTalk([{t:'O Tadeo se aproxima, com as mãos nos bolsos do colete.'},
       {who:TW,t:'Ouvi o Seu Antônio reclamar de folhas de lição amassadas pelas lixeiras. Suas, imagino.',run:()=>setMood('tadeo','smug',6)},
       {who:me(),t:'São. E alguém escreveu adivinhações no verso, mostrando onde estão as outras.'},
       {t:'Por um instante, o meio-sorriso do Tadeo some.',run:()=>setMood('tadeo','surprised',4)},
       {who:TW,t:'...Adivinhações. Tem gente com tempo livre demais nesta faculdade.'}].concat(trTdGhosts(),[
-      {who:TW,t:'Boa caçada, '+nome1()+'. Quem guarda bem as próprias coisas não precisa procurar por elas.',run:()=>setMood('tadeo','smug',8)}]),1);}
+      {who:TW,t:'Boa caçada, '+nome1()+'. Quem guarda bem as próprias coisas não precisa procurar por elas.',run:()=>setMood('tadeo','smug',8)}]),1));}
   if(d===3&&!flags.trTd3&&answered()>0){flags.trTd3=true;
     return trTdTalk([{t:'O Tadeo para na sua frente e estende a mão.'},
       {who:TW,t:'Uma das suas famosas folhas. Posso ver?',run:()=>setMood('tadeo','smug',6)},
