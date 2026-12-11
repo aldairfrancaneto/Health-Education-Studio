@@ -1453,7 +1453,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 4.76 &middot; Última atualização: 10 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 4.78 &middot; Última atualização: 10 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -5639,6 +5639,7 @@ function tdRondaTick(){
         {t:'Agora não',fn:()=>say([{t:'O Tadeo dobra a folha e guarda no bolso do colete.'},{who:TW,t:'Quando quiser, ela está comigo.'}])}]}]));
   };
   tadeo.act=function(){
+    if(!flags.tadeo&&scene==='andar2'&&!tadeo._corteOk){tadeo._corteOk=true;return tdCorteEncontro(tadeo,()=>tadeo.act.call(tadeo));} // (v4.77) the first talk on the 2nd floor: the film cut of 064
     stopChat(this);this.wait=5;this.dir=faceTo(this,player);setMood('tadeo','smug',6);
     if(!flags.tadeo){flags.tadeo=true;
       const ask=folhaPend()?[{who:me(),t:'Com licença... Você por acaso viu alguma folha de atividade perdida? De glicólise.'}]:[];
@@ -18537,7 +18538,7 @@ function trTdTick(){
       {who:TW,t:'Se achar alguma coisa sua por aí... guarde melhor, desta vez.'}],2,
       [{t:'Ele passa por você e sai pela porta sem olhar para trás.'}],()=>{
         tadeo.wait=60;tdMove(tadeo,[[192,206],[192,226]],44,()=>{wOff(tadeo);tadeo._dep={sc:'sala201',t:tdClock};tadeo.wait=2;});});}
-  if(scene!=='andar2'||!flags.trTinta||Math.hypot(tadeo.x-player.x,tadeo.y-player.y)>46)return;
+  if(scene!=='andar2'||!flags.trTinta||flags.tadeo&&Math.hypot(tadeo.x-player.x,tadeo.y-player.y)>46)return; // (v4.78) the first meeting: at once, wherever he is on the floor
   if(d===1&&!flags.trTd1){flags.trTd1=true; // (v4.76) the first talk (on the stairs, day 1): the film cut of 064, only here
     return tdCorteEncontro(tadeo,()=>trTdTalk([{t:'O Tadeo se aproxima, com as mãos nos bolsos do colete.'},
       {who:TW,t:'Ouvi o Seu Antônio reclamar de folhas de lição amassadas pelas lixeiras. Suas, imagino.',run:()=>setMood('tadeo','smug',6)},
@@ -18587,7 +18588,15 @@ function trEnvInstala(){ // the locker reads the envelope first (installed after
   const lk=SCENES.terreo.find(o=>o.id==='locker42');if(!lk||lk._trEnv)return;const a0=lk.act;lk._trEnv=true;
   lk.act=function(){if(trEnvPend())return trEnvLer();return a0.apply(this,arguments);};
 }
-{const u0=update;update=function(dt){u0(dt);trTdTick();trBilTick();};}
+/* (v4.78) the first meeting with Tadeo (option 1 of 10/dez): if he is on the 2nd floor when the player gets there, the
+   film cut comes at once (no waiting for him to walk up), then his first talk; the trail's first talk takes over when due */
+function tdPrimeiroTick(){
+  if(!flags||flags.tadeo||tadeo._corteOk||scene!=='andar2'||state!=='play'||fade||dialog||tdCut||abord||onArrive||!startTime)return;
+  if(tdWhere(tadeo)!=='andar2'||tdMoving(tadeo))return;
+  if(!trTdOff()&&diaN()===1&&flags.trTinta&&!flags.trTd1)return;
+  tadeo._corteOk=true;tdCorteEncontro(tadeo,()=>tadeo.act.call(tadeo));
+}
+{const u0=update;update=function(dt){u0(dt);trTdTick();trBilTick();tdPrimeiroTick();};}
 /* (v3.82) the first time the player is on the 2nd floor, Tadeo comes over by himself (a short walk, like a cut
    scene) and the first talk with him (his presentation, tadeo.act with !flags.tadeo) begins. Single player only. */
 let tdVem=null;
