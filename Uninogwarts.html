@@ -60,7 +60,7 @@ canvas{display:block;width:100%;height:100%;image-rendering:auto}
 
 /* Dialog */
 /* bottom-left, lined up with the clock and just above the HUD strip (never over the clock) */
-#dialog{position:absolute;left:calc(var(--u)*12);width:max-content;max-width:calc(100% - var(--u)*24);min-width:calc(var(--u)*110);bottom:calc(var(--u)*14);background:rgba(32,21,16,.96);border:calc(var(--u)*1) solid var(--ink);box-shadow:inset 0 0 0 calc(var(--u)*1) var(--line);padding:calc(var(--u)*4) calc(var(--u)*6) calc(var(--u)*8.5);box-sizing:border-box}
+#dialog{position:absolute;left:calc(var(--u)*12);width:max-content;max-width:calc(100% - var(--u)*24);min-width:calc(var(--u)*110);bottom:calc(var(--u)*14);background:rgba(32,21,16,.85);border:calc(var(--u)*1) solid var(--ink);box-shadow:inset 0 0 0 calc(var(--u)*1) var(--line);padding:calc(var(--u)*4) calc(var(--u)*6) calc(var(--u)*8.5);box-sizing:border-box}
 #dlg-who{position:absolute;top:calc(var(--u)*-5);left:calc(var(--u)*5);font-family:var(--f-display);font-size:calc(var(--u)*3.4);background:var(--accent);color:#1a1606;padding:calc(var(--u)*1.4) calc(var(--u)*2.4)}
 #dlg-who:empty{display:none}
 /* (v3.99) the face of who is talking, in the old paper pixel art, on the left of the box */
@@ -1453,7 +1453,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 4.72 &middot; Última atualização: 10 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 4.75 &middot; Última atualização: 10 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -9698,31 +9698,34 @@ function drawEmp(t){
 /* (v4.72) THE TUNNEL at the end of the pathway (instead of the finish line): a big closed pipe; its mouth is a little
    above the submarine's usual height, so the player raises (or lowers) the submarine until it fits, and goes in. The
    pipe is opaque: what enters it disappears. The phase ends when the whole submarine is inside. */
-const TUN_X=1316,TUN_Y0=94,TUN_Y1=192,SUB_DY=[-100,6];
+const TUN_X=1346,TUN_Y0=94,TUN_Y1=192,SUB_DY=[-100,6];
 const subTopo=R=>RIDE_Y-6+Math.round(R.subDy||0)-37,subBase=R=>RIDE_Y-6+Math.round(R.subDy||0)+38+2; // periscope to the screen's bottom (with its float)
 const subCabe=R=>subTopo(R)>=TUN_Y0+2&&subBase(R)<=TUN_Y1-1;
 const subFrente=()=>Math.round(player.x)-EMP_ROPE-EMP_CW/2+30,subCauda=()=>Math.round(player.x)-EMP_ROPE-EMP_CW/2-32;
-const empNoTunel=()=>!!rideSt&&rideSt.stage>=10&&subCauda()>TUN_X+10;
-function empSobe(vy,dt){ // the arrows up and down (or the finger) move the submarine; inside the tunnel it keeps within the mouth
-  const R=rideSt;if(!R||R.cloud)return;let d=(R.subDy||0)+vy*SPEED_RIDE*.8*dt,lo=SUB_DY[0],hi=SUB_DY[1];
+const empNoTunel=()=>!!rideSt&&rideSt.stage>=10&&subCauda()>TUN_X+1; // (v4.73) the scene ends at x 1425: tail behind the rim
+function empSobe(vy,dt,max){ // the arrows up and down (or the finger) move the submarine; inside the tunnel it keeps within the mouth
+  const R=rideSt;if(!R||R.cloud)return;let d=(R.subDy||0)+vy*Math.min(SPEED_RIDE*.8*dt,max==null?1e9:max),lo=SUB_DY[0],hi=SUB_DY[1];
   if(subFrente()>TUN_X+2){const t0=subTopo(R)-(R.subDy||0),b0=subBase(R)-(R.subDy||0);lo=Math.max(lo,TUN_Y0+2-t0);hi=Math.min(hi,TUN_Y1-1-b0);}
   R.subDy=Math.max(lo,Math.min(hi,d));R.subMov=performance.now()/1000;
 }
-function empTunel(frente){
-  const x0=TUN_X,mid=(TUN_Y0+TUN_Y1)>>1,ry=(TUN_Y1-TUN_Y0)>>1,cx=x0+6;
+function empTunel(frente){ // (v4.73) a green pipe lying down, Mario style: a wider rim at the mouth, facing the way the submarine
+  // comes (left); it starts after the "2 PIRUVATO" plate, so the word stays readable
+  const x0=TUN_X,mid=(TUN_Y0+TUN_Y1)>>1,LT=TUN_Y0-8,LB=TUN_Y1+8,BT=TUN_Y0-2,BB=TUN_Y1+2,LW=16,ry=(LB-LT)>>1;
   if(camX+W<x0-12)return;
-  if(!frente){ // behind the submarine: the dark inside of the mouth
-    pxEllipse(cx,mid,15,ry,'#06130c');pxEllipse(cx+1,mid,12,ry-3,'#020604');return;}
-  // the pipe's body (from the mouth to the end of the pathway), shaded like a round tube, with rings
-  const top=TUN_Y0-26,bot=212;
-  for(let y=top;y<bot;y++){const k=(y-top)/(bot-top),c=k<.12?'#5aa865':k<.3?'#3f8a4c':k<.75?'#2f6e3c':k<.9?'#235a30':'#173f22';r(cx,y,GLIC_W-cx,1,c);}
-  for(let x=cx+18;x<GLIC_W;x+=22){r(x,top,2,bot-top,'#1d4a28');r(x+2,top,1,bot-top,'#4f9a5c');}
-  r(cx,top,GLIC_W-cx,1,'#1d1612');
-  // the face around the mouth (the wall above and below the opening) and the rim of the mouth, near side
-  r(x0-10,top,16,TUN_Y0-top,'#2f6e3c');r(x0-10,TUN_Y1,16,bot-TUN_Y1,'#2f6e3c');r(x0-11,top,1,TUN_Y0-top,'#1d1612');r(x0-11,TUN_Y1,1,bot-TUN_Y1,'#1d1612');
-  for(let dy=-ry;dy<=ry;dy++){const e=Math.round(15*Math.sqrt(Math.max(0,1-(dy/ry)*(dy/ry))));px(cx-e-1,mid+dy,'#1d1612');px(cx-e,mid+dy,'#7cc47e');px(cx-e+1,mid+dy,'#5aa865');}
-  // a sign over the mouth
-  const sw=pxW('TÚNEL DO PIRUVATO')+10;r(cx-4,top-14,sw,11,'#1d1612');r(cx-3,top-13,sw-2,9,'#5a2230');pxText('TÚNEL DO PIRUVATO',cx+1,top-11,'#f2c94c');
+  const tubo=(x,w,y0,y1)=>{ // shaded across its height: light on top, dark below, a bright stripe
+    for(let y=y0;y<=y1;y++){const k=(y-y0)/(y1-y0),c=k<.08?'#b8f08a':k<.2?'#79d65a':k<.3?'#d9ffb0':k<.62?'#3fae3f':k<.85?'#2b8a2e':'#1f6424';r(x,y,w,1,c);}
+    r(x,y0-1,w,1,'#1d1612');r(x,y1+1,w,1,'#1d1612');};
+  if(!frente){ // behind the submarine: the face of the rim, a ring with the dark hole the submarine goes into
+    pxEllipse(x0,mid,8,ry+1,'#1d1612');pxEllipse(x0,mid,7,ry,'#5fcf5a');pxEllipse(x0+1,mid,6,ry-2,'#2b8a2e');
+    pxEllipse(x0+2,mid,5,ry-7,'#06130c');pxEllipse(x0+3,mid,3,ry-10,'#020604');return;}
+  // in front of the submarine: the rim and the long body to the end of the pathway (what goes in disappears)
+  tubo(x0+LW,GLIC_W-x0-LW,BT,BB);
+  tubo(x0,LW,LT,LB);
+  r(x0+LW-1,LT,1,LB-LT+1,'#1d1612');r(x0+LW,BT,1,BB-BT,'#17501c'); // the rim's back edge and its shadow on the body
+  r(x0,LT-1,1,LB-LT+3,'#1d1612');
+  // a sign on top of the pipe
+  const t_='TÚNEL DO PIRUVATO',sw=pxW(t_)+10,sx=Math.min(GLIC_W-sw-4,x0+LW+6),sy=BT-15;
+  r(sx,sy,sw,11,'#1d1612');r(sx+1,sy+1,sw-2,9,'#5a2230');pxText(t_,sx+5,sy+3,'#f2c94c');
 }
 
 /* ---------- (v3.14) "Percorrer a via", a wrong answer: the rail breaks under the car and everybody falls ----------
@@ -10156,9 +10159,10 @@ function boca(t){
   if(fa.mood==='brava'||fa.mood==='sabida'){r(cx-4,y-2,8,7,R);r(cx-3,y-3,6,1,R);r(cx-3,y+5,6,1,R);r(cx-2,y+1,4,1,D);r(cx-3,y-1,2,1,L);return;}
   r(cx-8,y-2,2,1,R);r(cx+6,y-2,2,1,R);r(cx-7,y-1,14,2,R);r(cx-6,y+1,12,3,R);r(cx-6,y+1,12,1,D);r(cx-4,y+3,4,1,L);
   if(fa.mood==='feliz'){r(cx-9,y-4,1,2,R);r(cx+8,y-4,1,2,R);}}
-function fala(t,mood){fa.mood=mood||'ok';const el=$g('gl-balT');clearInterval(falaT);let n=0;el.textContent='';
+function fala(t,mood){fa.mood=mood||'ok';const el=$g('gl-balT');clearInterval(falaT);let n=0; // (v4.75) the line laid out whole from the start: no jumping words
+  el.innerHTML='<span></span><span style="visibility:hidden"></span>';const vis=el.firstChild,esc=el.lastChild;esc.textContent=t;
   fa.fala=performance.now()+t.length*28+200;
-  falaT=setInterval(()=>{n++;el.textContent=t.slice(0,n);if(n%3===0&&t[n-1]!==' ')tone(560+Math.random()*180,.03,'square',.022);if(n>=t.length)clearInterval(falaT);},28);}
+  falaT=setInterval(()=>{n++;vis.textContent=t.slice(0,n);esc.textContent=t.slice(n);if(n%3===0&&t[n-1]!==' ')tone(560+Math.random()*180,.03,'square',.022);if(n>=t.length)clearInterval(falaT);},28);}
 const GULOSA={
   abre:['Olá! Eu sou a Dona Gulosa. Escolha à vontade: tudo aqui é saudável!','ok'],
   ve:[['Barra de cereal: aveia, fibras e saúde! O mel? Só um toque natural, meu bem.','ok'],
@@ -10273,7 +10277,7 @@ root.querySelectorAll('button').forEach(b=>{b.tabIndex=-1;b.addEventListener('mo
 root.addEventListener('click',e=>e.stopPropagation());
 $g('gl-bP').addEventListener('click',()=>decide('A'));$g('gl-bE').addEventListener('click',()=>decide('F'));
 $g('gl-bOk').addEventListener('click',()=>{if(st)conferir();});$g('gl-bSai').addEventListener('click',fecha);
-$g('gl-bal').addEventListener('click',()=>clearInterval(falaT));
+$g('gl-bal').addEventListener('click',()=>{clearInterval(falaT);const el=$g('gl-balT');if(el.childNodes.length===2){el.firstChild.textContent+=el.lastChild.textContent;el.lastChild.textContent='';}}); // (v4.75) a click completes the line
 cv.addEventListener('click',e=>{if(!st)return;const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*W/b.width,y=(e.clientY-b.top)*H/b.height;
   P.forEach((p,i)=>{if(x>=slotX(i)&&x<slotX(i)+30&&y>=slotT(i)&&y<slotS(i)+6){pick(i);cur={t:'slot',i};escolha=false;marca();}});});
 function some(){st=null;root.hidden=true;cancelAnimationFrame(raf);clearInterval(falaT);timers.forEach(clearTimeout);timers=[];} // (a new game)
@@ -13831,7 +13835,8 @@ let touchOn=false,lastPtr='';addEventListener('pointerdown',e=>{lastPtr=e.pointe
 const tapped=e=>(e.pointerType||lastPtr)==='touch';
 $('dialog').addEventListener('click',e=>{if(e.target.closest('button'))return;if(state==='dialog'&&!dialogChoices()){unlockAudio();advance();}});
 cvTela.addEventListener('mousemove',e=>{if(!inSim())return;const i=simHit(e);if(i>=0&&i!==simSel)simSel=i;});
-cvTela.addEventListener('click',e=>{if(state==='tdDuel'){unlockAudio();tdDuelHit();return;}if(inSim()){const i=simHit(e);if(i>=0){simSel=i;unlockAudio();simSelect();}return;}if(regOn()){if(!tapped(e)&&regMonta()){unlockAudio();regClick(e);}return;}if(tapped(e))return;unlockAudio();if(state==='play')interact();});
+const viaPtr=e=>{const t=e.pointerType||lastPtr;return t==='touch'||t==='mouse'||t==='pen';}; // (v4.73) the mouse walks like the finger (pointerdown)
+cvTela.addEventListener('click',e=>{if(!inSim()&&viaPtr(e))return;if(state==='tdDuel'){unlockAudio();tdDuelHit();return;}if(inSim()){const i=simHit(e);if(i>=0){simSel=i;unlockAudio();simSelect();}return;}if(regOn()){if(!tapped(e)&&regMonta()){unlockAudio();regClick(e);}return;}if(tapped(e))return;unlockAudio();if(state==='play')interact();});
 let tGo=null,tDrag=null; // tGo: where the player is walking to {x,y,o,sc}; tDrag: the finger still on the screen
 function tWorld(e){const b=cvTela.getBoundingClientRect();return{x:camX+(e.clientX-b.left)/b.width*W,y:camY+(e.clientY-b.top)/b.height*H};}
 const inRc=(p,r_,m=0)=>r_&&p.x>=r_.x-m&&p.x<=r_.x+r_.w+m&&p.y>=r_.y-m&&p.y<=r_.y+r_.h+m;
@@ -13860,8 +13865,8 @@ function tSetGoal(p,o){
   tGo={x,y,o,sc:scene,still:0,lx:player.x,ly:player.y};
 }
 cvTela.addEventListener('pointerdown',e=>{
-  if(e.pointerType!=='touch')return;
-  touchOn=true;unlockAudio();e.preventDefault();
+  if(e.pointerType!=='touch'&&e.pointerType!=='pen'&&!(e.pointerType==='mouse'&&e.button===0))return; // (v4.73) the mouse's left button too
+  touchOn=e.pointerType!=='mouse';unlockAudio();e.preventDefault();
   if(state==='tdDuel'){tdDuelHit();return;}
   if(state==='dialog'){if(!dialogChoices())advance();return;}
   if(state!=='play'||inSim())return; // the simulator menu answers to the click (simHit)
@@ -13890,6 +13895,12 @@ function touchSteer(dt){
   if(tGo.sc!==scene||state!=='play'||keys.size){tGo=null;return null;}
   if(tGo.o){const o=tGo.o,z=o.zone; // arrived where one talks to it: talk/inspect (as ENTER would)
     if(player.x>=z.x&&player.x<=z.x+z.w&&player.y>=z.y&&player.y<=z.y+z.h){tGo=null;tDrag=null;inspected.add(o.id);sfx.blip();o.act();return null;}}
+  if(empOn()){ // (v4.73) the submarine: the finger points where the submarine itself goes (its middle), not the hidden player
+    const R=rideSt,sx=player.x-EMP_ROPE-EMP_CW/2,sy=(subTopo(R)+subBase(R))/2,dx=tGo.x-sx,dy=tGo.y-sy;
+    if(Math.abs(dx)<1.5&&Math.abs(dy)<1.5){if(!tDrag)tGo=null;return null;}
+    const sd=R.subDy||0;if(Math.abs(player.x-tGo.lx)<.3&&Math.abs(sd-(tGo.ld||0))<.3){tGo.still+=dt;if(tGo.still>.35){tGo=null;return null;}}else tGo.still=0;
+    tGo.lx=player.x;tGo.ld=sd;
+    return{vx:Math.abs(dx)<1.5?0:Math.sign(dx),vy:Math.abs(dy)<1.5?0:Math.sign(dy),d:Math.abs(dx),dy:Math.abs(dy)};}
   const dx=tGo.x-player.x,dy=scene==='simGlic'?0:tGo.y-player.y,d=Math.hypot(dx,dy);
   if(d<1.5){if(!tDrag)tGo=null;return null;}
   // walked into a desk, a wall or someone: give up after a moment (the finger can always point somewhere else)
@@ -14208,7 +14219,7 @@ function update(dt){
   const tv=vx||vy?null:touchSteer(dt); // touch screens: walking towards the finger
   if(tv){vx=tv.vx;vy=tv.vy;}
   if(aulaAssento){vx=0;vy=0;} // (v3.31) sitting in class
-  if(scene==='simGlic'){if(vy&&empOn())empSobe(vy>0?1:-1,dt);vy=0;if(rideSt&&rideSt.mode==='desafio')vx=rideDone?0:1;if(rideSt&&rideSt.mode==='reg')vx=rideSt.fase==='corre'&&!rideDone?1:0;if(rideSt&&rideSt.fall)vx=0;}
+  if(scene==='simGlic'){if(vy&&empOn())empSobe(vy>0?1:-1,dt,tv?tv.dy:1e9);vy=0;if(rideSt&&rideSt.mode==='desafio')vx=rideDone?0:1;if(rideSt&&rideSt.mode==='reg')vx=rideSt.fase==='corre'&&!rideDone?1:0;if(rideSt&&rideSt.fall)vx=0;}
   const spd=scene==='simGlic'&&rideSt?(rideSt.mode==='desafio'||rideSt.mode==='reg'?110:SPEED_RIDE)*rideFactor(player.x):SPEED;
   if(vx||vy){
     const n=Math.hypot(vx,vy);vx/=n;vy/=n;
@@ -17329,7 +17340,7 @@ ghPlace(ghZ,'andar1');ghPlace(ghT,'andar2');ghSync(ghZ);ghSync(ghT);
     for(let k=0;k<4;k++){const q=placed.find(p_=>bx<p_.x+p_.w+2&&bx+w+2>p_.x&&by<p_.y+p_.h+4&&by+h+4>p_.y);if(!q)break;by=q.y-h-6;} // stacked above a balloon already there
     placed.push({x:bx,y:by,w,h});
     const a=Math.min(1,b.t/.15,(b.dur-b.t)/.3);fctx.globalAlpha=Math.max(0,a);
-    const BF='rgba(244,246,244,.82)',tx=Math.max(bx+2,Math.min(bx+w-5,ox-1)); // (v4.72) a light see-through white: the scene shows behind
+    const BF='rgba(244,246,244,.7)',tx=Math.max(bx+2,Math.min(bx+w-5,ox-1)); // (v4.72) a light see-through white: the scene shows behind
     r(bx-1,by-1,w+2,1,'#1d1612');r(bx-1,by+h,tx-bx+1,1,'#1d1612');r(tx+3,by+h,bx+w-tx-2,1,'#1d1612');r(bx-1,by,1,h,'#1d1612');r(bx+w,by,1,h,'#1d1612');
     r(bx,by,w,h,BF);r(tx,by+h,3,2,BF);px(tx+1,by+h+2,'#1d1612');px(tx-1,by+h+1,'#1d1612');px(tx+3,by+h+1,'#1d1612');
     L.forEach((l,i)=>pxText(l,bx+3,by+3+i*7,'#3a2414'));
@@ -18613,28 +18624,30 @@ function tdVemFala(){
 /* ---------- (v3.00) the adventure friend helps on the sheets ----------
    Single player only (online the friend is a real person). On a sheet still blank (glycolysis, the bonus or Prof.
    Malvar's fructose/galactose sheets), the player may ask the adventure friend once per question: at random the
-   friend either rules out one option that is surely wrong (always right about it) or bets on one option (right half
-   of the time; otherwise a wrong one). Each friend says it in their own way. Kept in flags.ajuda[sheet]. */
+   friend either rules out one option that is surely wrong (always right about it) or bets on one option (v4.74: right
+   75%, 50% or 25% of the time, by friend: AJ_ACERTO; otherwise a wrong one). Each friend says it in their own way. Kept in flags.ajuda[sheet]. */
 const AJ_FALAS={
   m:{x:['Essa eu sei! A letra {L} está errada, com certeza. Pode confiar em mim.','Da certa eu não tenho certeza... mas a letra {L} eu juro que não é. Estamos juntos nessa!'],
-     p:['Eu acho que é a letra {L}. Não tenho certeza, mas eu iria nela. Se der errado, a culpa é dos dois!','Meu palpite é a letra {L}. Não sei explicar direito, mas sinto que é ela. Coragem!']},
+     p:['Eu iria na letra {L}. Não tenho certeza, mas, se errarmos, erramos juntos.','Meu palpite é a letra {L}. Posso estar errado, mas estou com você.']},
   f:{x:['Elementar! A letra {L} está errada, com certeza. Eu li isso três vezes no livro de Bioquímica.','A letra {L}? Impossível. Está no capítulo da glicólise, eu tenho certeza absoluta.'],
-     p:['Hum... eu acho que é a letra {L}. Acho, viu? Dessa vez eu não decorei a página inteira.','Pelo que eu lembro das minhas anotações coloridas, deve ser a letra {L}. Mas não me cobre se eu errar.']},
+     p:['É a letra {L}. Eu li isso no Lehninger.','A letra {L}. Está nas minhas anotações coloridas, sublinhado de verde.']},
   r:{x:['A letra {L} está errada, com certeza. Tenho a mesma certeza de que o almoço hoje vai atrasar.','Olha, da certa eu não sei... mas a letra {L} é furada, igual biscoito sem recheio.'],
-     p:['Meu estômago diz que é a letra {L}. E o meu estômago raramente erra. Raramente.','Sei lá... a letra {L}? Parece a resposta de quem tomou café da manhã direito. Eu não tomei.']},
+     p:['Letra {L}? Desculpe, estou com fome e não consigo pensar direito.','Sei lá... a letra {L}? Meu cérebro só pensa em pão de queijo.']},
   g:{x:['Corta a letra {L}! Está errada, com certeza. Agora é com você: a gente não vai perder essa.','A letra {L} está errada. Certeza. Aposto meu lugar no time do pebolim nisso.'],
-     p:['Vai na letra {L}! Eu acho que é essa. Quem não arrisca não ganha.','Eu chutaria a letra {L}, e chutaria com força. Acho que é ela!']},
+     p:['Letra {L}, sem medo! Quem não arrisca não ganha.','Vou chutar a letra {L}, e chutar com força!']},
   d:{x:['Francamente. A letra {L} está errada, com certeza. Isso é básico, mas eu explico para você.','A letra {L} é obviamente errada. Só não conte a ninguém que eu te ajudei.'],
-     p:['Eu diria que é a letra {L}. Provavelmente. O meu palpite costuma ser melhor que o da maioria.','A letra {L}, imagino. Não que eu precise pensar muito nisso, é claro.']},
+     p:['Obviamente é a letra {L}.','A letra {L}, é claro. Isso é básico.']},
   p:{x:['A letra {L}? Errada, com certeza. Ouvi a Profa. Rosa dizendo isso no corredor.','Ai, a letra {L} está errada. Até o gato preto do 1º andar sabe disso.'],
-     p:['Hmm, acho que é a letra {L}. Não me cite, mas foi o que eu ouvi da turma do 2º ano.','Aposto na letra {L}. Se estiver errada, a gente finge que nunca conversou.']}};
+     p:['Ouvi no corredor que é a letra {L}. Não sei quem disse, mas foi o que ouvi.','A turma do 2º ano disse que é a letra {L}. Vale o que vale.']}};
+// (v4.74) how often each friend's guess is right (the player is not told: he finds out playing)
+const AJ_ACERTO={f:.75,d:.75,m:.5,p:.5,r:.25,g:.25};
 const ajKey=()=>quiz?String(quiz.n):'';
 const ajDe=()=>quiz&&flags.ajuda?flags.ajuda[ajKey()]||null:null;
 function ajPode(){return !!quiz&&!flags.review&&!ansOf(quiz.n)&&!ajDe()&&!lupaDe();} // (v4.72) one help per question: the friend or the magnifier
 function ajUsar(){
   if(!ajPode())return;
   const lu=lupaDe()||[],q=qOf(quiz.n),errs=q.o.map((_,i)=>i).filter(i=>i!==q.c&&!lu.includes(i)),pick=a=>a[Math.floor(Math.random()*a.length)];
-  const t=Math.random()<.5?'x':'p',i=t==='x'?pick(errs):(Math.random()<.5?q.c:pick(errs));
+  const t=Math.random()<.5?'x':'p',i=t==='x'?pick(errs):(Math.random()<(AJ_ACERTO[amigoAv]??.5)?q.c:pick(errs));
   const L=AJ_FALAS[amigoAv]||AJ_FALAS.f,f=pick(L[t]).replace(/\{L\}/g,LETTERS[i]);
   (flags.ajuda||(flags.ajuda={}))[ajKey()]={t,i,f};
   if(t==='x'&&quiz.sel===i)quiz.sel=-1;
@@ -20404,8 +20417,9 @@ const FAGO=(()=>{
   function riso(){if(!somOk())return;try{[620,560,620,560,680].forEach((f,i)=>tone(f,.07,'square',.03,.6+i*.11));}catch(_){}}
   function diz(t,m,seg){ // the balloon types the line; the face talks while typing; hides after seg seconds (0 = stays)
     mood=m||'base';el.classList.toggle('pane',mood==='pane');bal.classList.remove('vazio');clearInterval(tipo);clearTimeout(esconde);
-    let n=0;tx.textContent='';ate=performance.now()+t.length*28+150;bal.dataset.t=t;
-    tipo=setInterval(()=>{n++;tx.textContent=t.slice(0,n);if(n%3===0)voz();if(n>=t.length)clearInterval(tipo);},28);
+    let n=0;ate=performance.now()+t.length*28+150;bal.dataset.t=t; // (v4.75) the line laid out whole from the start: no jumping words
+    tx.innerHTML='<span></span><span style="visibility:hidden"></span>';const vis=tx.firstChild,esc=tx.lastChild;esc.textContent=t;
+    tipo=setInterval(()=>{n++;vis.textContent=t.slice(0,n);esc.textContent=t.slice(n);if(n%3===0)voz();if(n>=t.length)clearInterval(tipo);},28);
     // the time to read: after typing, at least seg s or 3 s + ~11 characters per second, whichever is longer
     if(seg)esconde=setTimeout(()=>{bal.classList.add('vazio');if(mood!=='base'){mood='base';el.classList.remove('pane');}},t.length*28+Math.max(seg*1000,3000+t.length*90));}
   bal.addEventListener('click',e=>{e.stopPropagation();clearInterval(tipo);tx.textContent=bal.dataset.t||tx.textContent;ate=0;}); // (4) a click completes the line
@@ -20469,14 +20483,14 @@ ligaResult=function(){
     const im=IM[md==='base'?(fala?'fala':'base'):md]||IM.base;
     const x=cv_.getContext('2d');x.clearRect(0,0,64,64);x.imageSmoothingEnabled=false;if(im.complete)x.drawImage(im,0,0);};}
 
-window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
-})();
-
 // (v4.72) Tadeo's film cut on the 2nd floor (064): the camera stays between the two while they talk
 {const c0=camFocus;camFocus=function(){
   if(tdCorte&&tdCorte.cam)return tdCorte.cam;
   if(tdCorteCam){if(scene==='andar2'&&(dialog||state==='dialog'||state==='tdcut'))return tdCorteCam;tdCorteCam=null;}
   return c0.apply(this,arguments);};}
+
+window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
+})();
 
 </script>
 <script>
