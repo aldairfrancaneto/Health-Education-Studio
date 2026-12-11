@@ -587,6 +587,7 @@ body.gp .tela-enredo .ctl-help{display:flex}
 .sheet.liga .sh-head{color:#5a2230;padding-right:40px}
 #dlg-choices{display:flex;flex-direction:column;gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*2.5)}
 #dlg-choices:empty{display:none}
+#dlg-choices.espera{visibility:hidden;pointer-events:none}
 #dlg-choices button{all:unset;cursor:pointer;font-size:calc(var(--u)*7);line-height:1.05;color:var(--ink);padding:calc(var(--u)*.6) calc(var(--u)*2);border:calc(var(--u)*.5) solid transparent}
 #dlg-choices button::before{content:'  ';white-space:pre;font-family:var(--f-display);font-size:.5em}
 #dlg-choices button.on{color:var(--accent);border-color:var(--line);background:rgba(217,164,65,.08)}
@@ -855,14 +856,32 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 .tela-titulo:focus, .tela-carregando:focus, #telaTitulo:focus, #telaCarregando:focus{ outline:none; }
 
 /* (v4.51) Dona Gulosa, the snack machine of "O lanche do primo" */
-#gulosa .gl-palco{flex:1;min-height:0;display:flex;gap:18px;align-items:center;justify-content:center}
-#gulosa .gl-maq{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;min-width:0}
-#gulosa canvas{image-rendering:pixelated;display:block;cursor:pointer;height:min(calc(100% - 112px),620px);aspect-ratio:152/188;max-width:100%}
+/* (v4.83) a fixed stage: always laid out at the same size and scaled to fit the room left (no scroll bar on phones) */
+#gulosa .gl-area{flex:1;min-height:0;position:relative;overflow:hidden}
+#gulosa .gl-palco{position:absolute;left:50%;top:50%;display:flex;gap:18px;align-items:center;transform-origin:50% 50%;transform:translate(-50%,-50%)}
+#gulosa .gl-palco.vert{flex-direction:column;gap:12px}
+#gulosa .gl-maq{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
+#gulosa canvas{image-rendering:pixelated;display:block;cursor:pointer;height:520px;width:auto;aspect-ratio:152/188}
+#gulosa .gl-palco.vert canvas{height:300px}
+#gulosa .gl-palco.vert .gl-maq{flex-direction:row-reverse;align-items:center;gap:16px}
+#gulosa .gl-palco.vert .gl-bal{width:200px!important}
+#gulosa .gl-palco.vert .gl-bal::after{right:auto;left:-14px;top:24px;bottom:auto;border:11px solid transparent;border-right-color:#2a1c16;border-left:0}
+#gulosa .gl-palco.vert .gl-bal::before{right:auto;left:-9px;top:27px;bottom:auto;border:8px solid transparent;border-right-color:#fbf6e6;border-left:0}
+/* (v4.83) short landscape screens (phone on its side): a smaller machine and the label panel in two columns */
+#gulosa .gl-palco.baixa canvas{height:340px}
+#gulosa .gl-palco.baixa .gl-rot{width:780px;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;align-items:start}
+#gulosa .gl-palco.baixa .gl-pede{grid-column:1;grid-row:1}
+#gulosa .gl-palco.baixa .gl-etq{grid-column:1;grid-row:2/span 4}
+#gulosa .gl-palco.baixa .gl-btns{grid-column:2;grid-row:1}
+#gulosa .gl-palco.baixa .gl-lista{grid-column:2;grid-row:2}
+#gulosa .gl-palco.baixa .gl-msg{grid-column:2;grid-row:3}
+#gulosa .gl-palco.baixa .gl-fb{grid-column:2;grid-row:4}
+#gulosa .gl-palco.baixa .gl-foot{grid-column:2;grid-row:5}
 #gulosa .gl-bal{position:relative;align-self:center;background:#fbf6e6;border:3px solid #2a1c16;box-shadow:4px 4px 0 #0d0806;color:#2a1c16;padding:8px 12px;min-height:84px;font-family:var(--f-body);font-size:21px;line-height:1.05;cursor:pointer}
 #gulosa .gl-bal b{display:block;font-family:var(--f-display);font-size:8px;font-weight:400;color:#a12a5a;margin-bottom:5px}
 #gulosa .gl-bal::after{content:"";position:absolute;right:13%;bottom:-14px;border:11px solid transparent;border-top-color:#2a1c16;border-bottom:0}
 #gulosa .gl-bal::before{content:"";position:absolute;right:calc(13% + 3px);bottom:-9px;border:8px solid transparent;border-top-color:#fbf6e6;border-bottom:0;z-index:1}
-#gulosa .gl-rot{width:min(400px,38vw);background:#ece0c4;border:4px solid #c99a3c;color:#2a1c16;padding:14px 16px;box-shadow:8px 8px 0 #0d0806;display:flex;flex-direction:column;gap:10px;font-family:var(--f-body)}
+#gulosa .gl-rot{width:420px;background:#ece0c4;border:4px solid #c99a3c;color:#2a1c16;padding:14px 16px;box-shadow:8px 8px 0 #0d0806;display:flex;flex-direction:column;gap:10px;font-family:var(--f-body)}
 #gulosa .gl-pede{font-size:20px;line-height:1.1}
 #gulosa .gl-etq{background:#fbf6e6;border:2px dashed #b3a38a;padding:10px 12px;min-height:150px;position:relative}
 #gulosa .gl-etq .nm{font-family:var(--f-display);font-size:10px;line-height:1.6;color:#2a1c16;padding-right:70px}
@@ -893,7 +912,6 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 #gulosa .gl-fb b{font-family:var(--f-display);font-size:7px;display:block;color:#1f7a43;margin-bottom:4px;font-weight:400}
 #gulosa .gl-foot{display:flex;gap:8px;justify-content:flex-end}
 #gulosa .gl-foot .gl-btn{flex:0 0 auto}
-@media (max-aspect-ratio:1/1){#gulosa .gl-palco{flex-direction:column;gap:10px;overflow:auto;justify-content:flex-start}#gulosa .gl-maq{height:auto}#gulosa canvas{height:46vh}#gulosa .gl-rot{width:min(560px,100%)}#gulosa .gl-bal{min-height:64px;font-size:19px}}
 /* (v4.52) the library book of "A mamadeira da irmã", with Dona Traça */
 @font-face{font-family:"LivroNum";src:local("Liberation Serif"),local("Times New Roman"),local("DejaVu Serif"),local("Noto Serif");unicode-range:U+30-39}
 #traca{--f-book:"LivroNum","IM Fell English",Georgia,serif;padding:8px 10px}
@@ -1453,7 +1471,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 4.80 &middot; Última atualização: 11 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 4.83 &middot; Última atualização: 11 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -1679,7 +1697,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 
 <div class="modal" id="gulosa" hidden role="dialog" aria-label="Dona Gulosa, a máquina de lanches">
   <div class="modal-bar"><span class="mt">O LANCHE DO PRIMO · DONA GULOSA</span></div>
-  <div class="gl-palco">
+  <div class="gl-area"><div class="gl-palco">
     <div class="gl-maq"><div class="gl-bal" id="gl-bal" aria-live="polite"><b>DONA GULOSA</b><span id="gl-balT"></span></div><canvas id="gl-cv" width="152" height="188" aria-label="Dona Gulosa, a máquina de lanches"></canvas></div>
     <div class="gl-rot">
       <div class="gl-pede">Clique num lanche da máquina e leia o rótulo. O primo da Júlia pode comer?</div>
@@ -1690,7 +1708,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
       <div class="gl-fb" id="gl-fb" hidden><b>O QUE VOCÊ APRENDEU</b>O mel e o suco de fruta têm frutose livre. O açúcar comum é sacarose: glicose mais frutose. E o sorbitol vira frutose no fígado. Sem aldolase B, tudo isso acumula frutose-1-fosfato.</div>
       <div class="gl-foot"><button class="gl-btn" id="gl-bSai" type="button">DEIXAR PARA DEPOIS</button><button class="gl-btn pri" id="gl-bOk" type="button" disabled>CONFERIR</button></div>
     </div>
-  </div>
+  </div></div>
 </div>
 <div class="modal" id="manual" hidden role="dialog" aria-label="Manual de Hemoterapia">
   <div class="tr-palco">
@@ -6299,7 +6317,8 @@ function renderDialog(){
     v.firstChild.nodeValue=L.t.slice(0,n);v.lastChild.textContent=L.t.slice(n);}
   $('dlg-next').style.visibility=done&&!L.choices?'visible':'hidden';
   box.textContent='';
-  if(L.choices&&done){
+  box.classList.toggle('espera',!!L.choices&&!done); // (v4.82) the choices take their place from the first letter (hidden until the line is typed): the box never grows
+  if(L.choices){
     L.choices.forEach((c,i)=>{
       const b=document.createElement('button');b.type='button';b.textContent=c.t;b.className=(i===dialog.ch?'on':'')+(c.cls?' '+c.cls:'');
       b.addEventListener('click',()=>{dialog.ch=i;pickChoice();});
@@ -6786,7 +6805,7 @@ function closeQuiz(){
     return say(got);
   }
   if(answered()===QUIZ_N&&!flags.seated){
-    say([{t:'Você respondeu as '+QUIZ_N+' folhas da lição de casa.'}].concat(sheetsReadyLines()),sheetsReadyEnd);
+    say([{t:'Você respondeu às '+QUIZ_N+' folhas da lição de casa.'}].concat(sheetsReadyLines()),sheetsReadyEnd);
   }
 }
 // the 10 sheets are ready: from 9h30 the professors wait at their desk; before that, the player has time to explore
@@ -10304,7 +10323,12 @@ function key(code){
   if(code==='Escape'){if(escolha){escolha=false;cur={t:'slot',i:st.sel<0?0:st.sel};marca();}else fecha();return;}
   if(code==='KeyP'&&!$g('gl-bP').disabled)decide('A');else if(code==='KeyE'&&!$g('gl-bE').disabled)decide('F');}
 
-const ajusta=()=>{if(st)$g('gl-bal').style.width=cv.getBoundingClientRect().width+'px';};
+const ajusta=()=>{if(!st)return;$g('gl-bal').style.width=cv.offsetWidth+'px'; // (v4.83) the fixed stage: scaled to fit the room left, never a scroll bar
+  const ar=root.querySelector('.gl-area'),pc=root.querySelector('.gl-palco'),aw=ar.clientWidth,ah=ar.clientHeight;if(!aw||!ah)return;
+  const vert=aw/ah<.95;pc.classList.toggle('vert',vert);pc.classList.remove('baixa');$g('gl-bal').style.width=cv.offsetWidth+'px';
+  let k=Math.min(aw/pc.offsetWidth,ah/pc.offsetHeight,1.5);
+  if(!vert&&k<.75){pc.classList.add('baixa');$g('gl-bal').style.width=cv.offsetWidth+'px';const k2=Math.min(aw/pc.offsetWidth,ah/pc.offsetHeight,1.5);if(k2>k)k=k2;else pc.classList.remove('baixa');}pc.style.transform='translate(-50%,-50%) scale('+k.toFixed(4)+')';};
+try{new ResizeObserver(ajusta).observe(root.querySelector('.gl-palco'));}catch(_){}
 addEventListener('resize',ajusta);
 function abre(rv){
   st={sel:-1,v:Array(6).fill(null),fall:[],caidos:[],spin:Array(6).fill(0),spinT:[],ok:false,tries:0,errs:[]};
@@ -13889,12 +13913,19 @@ cvTela.addEventListener('click',e=>{if(!inSim()&&viaPtr(e))return;if(state==='td
 let tGo=null,tDrag=null; // tGo: where the player is walking to {x,y,o,sc}; tDrag: the finger still on the screen
 function tWorld(e){const b=cvTela.getBoundingClientRect();return{x:camX+(e.clientX-b.left)/b.width*W,y:camY+(e.clientY-b.top)/b.height*H};}
 const inRc=(p,r_,m=0)=>r_&&p.x>=r_.x-m&&p.x<=r_.x+r_.w+m&&p.y>=r_.y-m&&p.y<=r_.y+r_.h+m;
+// (v4.81) the side-wall doors: a tall place to talk to it (the whole height of the doorway) at a wall thing
+const ladoPorta=o=>o.wall&&o.zone&&o.zone.h>=48&&o.zone.w<=30;
+function ladoPortaRc(o){const z=o.zone,x0=Math.min(z.x,o.cx-12),x1=Math.max(z.x+z.w,o.cx+12);
+  return{x:x0-16,y:(o.top??z.y)-14,w:x1-x0+32,h:z.y+z.h-(o.top??z.y)+28};}
 function tObjAt(p){ // the person or thing under the finger
   let best=null,bd=1e9;
   for(const o of objects){
     if(!o.zone||!o.act)continue;
     // its drawing or solid part; a wall thing also from the wall down to the floor in front of it; something drawn
     // nowhere (a doorway) by the spot itself. Plain floor never counts, so a tap near a bench just walks.
+    // (v4.81) a door in a side wall (east/west): the door drawn in the wall and a wide margin around it count too
+    // (the place where one talks to it is only a 24 px strip of floor beside it, too small for a finger)
+    if(ladoPorta(o)&&inRc(p,ladoPortaRc(o))){const d=Math.abs(p.x-o.cx)*.2;if(d<bd){bd=d;best=o;}continue;}
     const hit=inRc(p,o._rc,2)||inRc(p,o.solid,2)||(o.wall&&p.x>=o.zone.x&&p.x<=o.zone.x+o.zone.w&&p.y>=(o.top??0)&&p.y<=o.zone.y)||(!o._rc&&!o.solid&&inRc(p,o.zone));
     if(!hit)continue;
     const d=Math.abs(p.x-o.cx)+(o.wall?0:Math.abs(p.y-(o.base??p.y)))*.5;
@@ -13909,8 +13940,11 @@ function tClampY(y,x){ // keep the target on the floor (in the new areas it goes
 // the player walks in a straight line; something in the way: he stops, and the finger shows another way
 function tSetGoal(p,o){
   let x=p.x,y=tClampY(p.y,p.x);
+  // (v4.81) the candle corridors: a tap near one end goes through its archway (to the middle of the doorway and on)
+  if(!o&&isCor()){if(p.x<COR_HW+44){x=-60;y=COR_MID;}else if(p.x>CW-COR_HW-44){x=CW+60;y=COR_MID;}}
   if(o){const z=o.zone,m=Math.min(4,z.w/3,z.h/3); // the nearest spot inside the place where one talks to it
-    x=Math.max(z.x+m,Math.min(z.x+z.w-m,player.x));y=Math.max(z.y+m,Math.min(z.y+z.h-m,player.y));}
+    x=Math.max(z.x+m,Math.min(z.x+z.w-m,player.x));y=Math.max(z.y+m,Math.min(z.y+z.h-m,player.y));
+    if(ladoPorta(o)){x=z.x+z.w/2;y=Math.max(z.y+m,Math.min(z.y+z.h-m,o.oy??(z.y+z.h/2)));}} // (v4.81) a side door: its middle
   tGo={x,y,o,sc:scene,still:0,lx:player.x,ly:player.y};
 }
 cvTela.addEventListener('pointerdown',e=>{
@@ -14281,6 +14315,11 @@ function update(dt){
     else if(isCor()&&vx&&Math.abs(COR_MID-player.y)<26){ // walking into a door frame: slide towards the doorway
       const ny2=player.y+Math.sign(COR_MID-player.y)*Math.min(Math.abs(COR_MID-player.y),spd*dt);if(!blocked(player.x,ny2))player.y=ny2;}
     if(stuck||!blocked(player.x,ny))player.y=ny;
+    // (v4.81) walking towards the finger and something is in the way on one axis: slide along it at the full pace
+    // on the other axis (before, the leftover of a nearly straight line was so small that the walk gave up)
+    if(tv&&tGo&&!stuck){const bx=player.x!==nx,by=player.y!==ny,ty=tGo.y-player.y,tx=tGo.x-player.x;
+      if(bx&&!by&&Math.abs(ty)>.5){const y2=player.y+Math.sign(ty)*Math.min(Math.abs(ty),spd*dt);if(!blocked(player.x,y2))player.y=y2;}
+      else if(by&&!bx&&Math.abs(tx)>.5){const x2=player.x+Math.sign(tx)*Math.min(Math.abs(tx),spd*dt);if(!blocked(x2,player.y))player.x=x2;}}
     player.moving=true;player.anim+=dt*8; /* (v3.62) steps at the new pace */
   }
   if(scene==='simGlic'&&rideSt&&rideSt.mode==='trilho'){
@@ -18416,7 +18455,7 @@ for(const e of TRILHA){
 function trilhaAchar(e){
   const L=[{t:e.achar}];
   if(!flags.trAmassada)L.push({who:me(),t:'Amassada... Quem faria uma coisa dessas com a minha lição?',run:()=>{flags.trAmassada=true;setMood('player','angry',3);}});
-  L.push({t:'Responder a folha agora?',choices:[
+  L.push({t:'Responder à folha agora?',choices:[
     {t:'Desamassar e responder',fn:()=>{openQuiz(e.n);if(quiz)pileBack={list:e.list,surf:'trilha'};}},
     {t:'Deixar aqui por enquanto',fn:()=>{}}]});
   say(L);
@@ -18685,7 +18724,7 @@ function tdVemFala(){
 
 /* ---------- (v3.00) the adventure friend helps on the sheets ----------
    Single player only (online the friend is a real person). On a sheet still blank (glycolysis, the bonus or Prof.
-   Malvar's fructose/galactose sheets), the player may ask the adventure friend once per question: at random the
+   Malvar's fructose/galactose sheets), the player may ask the adventure friend once per question: at random (v4.82: 75% of the time) the
    friend either rules out one option that is surely wrong (always right about it) or bets on one option (v4.74: right
    75%, 50% or 25% of the time, by friend: AJ_ACERTO; otherwise a wrong one). Each friend says it in their own way. Kept in flags.ajuda[sheet]. */
 const AJ_FALAS={
@@ -18709,7 +18748,7 @@ function ajPode(){return !!quiz&&!flags.review&&!ansOf(quiz.n)&&!ajDe()&&!lupaDe
 function ajUsar(){
   if(!ajPode())return;
   const lu=lupaDe()||[],q=qOf(quiz.n),errs=q.o.map((_,i)=>i).filter(i=>i!==q.c&&!lu.includes(i)),pick=a=>a[Math.floor(Math.random()*a.length)];
-  const t=Math.random()<.5?'x':'p',i=t==='x'?pick(errs):(Math.random()<(AJ_ACERTO[amigoAv]??.5)?q.c:pick(errs));
+  const t=Math.random()<.75?'x':'p',i=t==='x'?pick(errs):(Math.random()<(AJ_ACERTO[amigoAv]??.5)?q.c:pick(errs));
   const L=AJ_FALAS[amigoAv]||AJ_FALAS.f,f=pick(L[t]).replace(/\{L\}/g,LETTERS[i]);
   (flags.ajuda||(flags.ajuda={}))[ajKey()]={t,i,f};
   if(t==='x'&&quiz.sel===i)quiz.sel=-1;
