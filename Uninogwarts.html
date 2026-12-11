@@ -80,6 +80,7 @@ canvas{display:block;width:100%;height:100%;image-rendering:auto}
 #dlg-text{font-size:calc(var(--u)*8.2);line-height:1.05;max-width:52ch;min-height:2.1em;display:grid}
 /* the whole line sits invisible under the typed part, so the balloon takes the size of the line from the start */
 #dlg-text>span{grid-area:1/1}#dlg-text>.dg{visibility:hidden}
+#dlg-text>span{text-wrap:pretty}#dlg-text .dg-resto{font-style:inherit;visibility:hidden} /* (v4.72) better spread words: no lonely word on the last line */
 #dialog.item #dlg-text{color:var(--accent)}
 #dlg-next{position:absolute;right:calc(var(--u)*4);bottom:calc(var(--u)*2.5);font-family:var(--f-display);font-size:calc(var(--u)*3);color:var(--accent);animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -143,7 +144,7 @@ body.gp .tela-nome,body.xbox .tela-nome{gap:14px;padding-block:20px}
 .ctl-help .gpb{font-size:.4em;flex:none}
 /* Pause menu (Menu button on the controller, P on the keyboard) */
 /* the pause menu in the colored-pencil look of the main menu: the list on the left, a diary page on the right; nothing here ever scrolls (long lists turn pages, see pzPaginar) */
-#pausa{z-index:25;padding:0;--f-lapis:"Patrick Hand","Comic Sans MS",cursive}
+#pausa{z-index:2147479000;padding:0;--f-lapis:"Patrick Hand","Comic Sans MS",cursive}
 .tela-menu.pz-tela{grid-template-rows:minmax(0,1fr);overflow:hidden}
 .pz-tela .tm-corpo{grid-template-columns:minmax(0,36fr) minmax(0,64fr);grid-template-rows:minmax(0,1fr);gap:clamp(20px,3vw,44px);height:100%;min-height:0}
 .pz-tela .tm-quadro{min-height:0}
@@ -282,6 +283,17 @@ body.gp .tela-nome,body.xbox .tela-nome{gap:14px;padding-block:20px}
 .tm-rodape kbd{font-family:var(--f-display);font-size:9px;color:#fff;padding:4px 7px;margin-right:6px;border-radius:4px;box-shadow:0 2px 0 rgba(0,0,0,.3)}
 .tm-rodape>span:nth-child(3n+1) kbd{background:var(--p-azu)}.tm-rodape>span:nth-child(3n+2) kbd{background:var(--p-vde)}.tm-rodape>span:nth-child(3n) kbd{background:var(--p-ver)}
 .tm-rodape .so-gp{display:none}body.gp .tm-rodape .so-gp{display:inline}body.gp .tm-rodape .so-tec{display:none}
+/* the controls screen, right after the loading (v4.72): the player confirms before going on */
+.tela-controles .tc-corpo{padding:clamp(14px,2.6vh,26px) clamp(16px,2.4vw,30px);display:flex;align-items:center;--b1:var(--p-azu);--b2:var(--p-vde);--b3:var(--p-ama);--c:var(--p-azu);--c2:var(--p-ros)}
+.tc-ajuda{font-size:clamp(18px,2.1vw,25px);gap:14px 20px}
+.tc-ajuda b{font-size:clamp(10px,1.1vw,13px)}
+.tc-ajuda svg{width:150px;height:100px}
+.tc-pe{display:flex;justify-content:center}
+.tc-pronto{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--f-display);font-size:clamp(12px,1.7vw,18px);letter-spacing:.05em;color:#fff;padding:clamp(12px,2vh,18px) clamp(22px,3vw,40px);border-radius:8px;
+  background:var(--p-vde);border:3px solid var(--grafite);box-shadow:0 5px 0 rgba(0,0,0,.4);text-shadow:2px 2px 0 rgba(0,0,0,.3)}
+.tc-pronto .tm-cur{visibility:visible;animation:ttBlink .8s steps(1) infinite}
+.tc-pronto:hover,.tc-pronto:focus-visible{background:#3f9a4b;outline:3px solid var(--p-ama);outline-offset:3px}
+@media (max-height:520px){.tc-ajuda{font-size:15px;gap:6px 12px}.tc-ajuda svg{width:96px;height:64px}}
 .tm-rabisco{position:absolute;z-index:0;pointer-events:none;opacity:.55}
 @media (max-width:640px) and (orientation:portrait){.tm-corpo{grid-template-columns:1fr;grid-template-rows:auto auto}.tela-menu{overflow-y:auto;grid-template-rows:auto auto auto}.tm-corpo,.tm-quadro{min-height:auto}.tm-item{flex:none;min-height:52px}}
 @media (max-height:520px){.tela-menu{gap:9px;padding:44px 18px 8px}.tm-topo{flex-direction:row;gap:16px;padding:5px 14px}.tm-logo{font-size:17px}.tm-sub{margin:0;font-size:17px}
@@ -595,7 +607,14 @@ body.gp .tela-enredo .ctl-help{display:flex}
 .qopt.off{opacity:.55}
 .qopt.elim{opacity:.4;text-decoration:line-through;cursor:not-allowed}
 .qopt.lupa-elim{opacity:.3;text-decoration:line-through;cursor:not-allowed;background-image:linear-gradient(90deg,rgba(242,201,76,.25),rgba(242,201,76,0))} /* (v4.68) ruled out by the crystal magnifier */
-#quiz-lupa-btn{font-size:9px;margin-top:4px;background:#fff6d6;border-color:#a8862a}#quiz-lupa-btn.kb{outline:3px solid #2a1c16}
+#quiz-lupa-btn{font-size:9px} /* (v4.72) the same look as the adventure friend's button, beside it */
+#quiz .sh-amigo{display:grid;align-items:start}#quiz .sh-amigo>*{grid-area:1/1}.sh-amigo-btns{display:flex;flex-wrap:wrap;gap:6px}
+/* (v4.72) the sheet keeps the room of what only shows after the answer (unseen until then): it never changes size */
+#quiz .sheet:not(.revendo) #quiz-amigo[hidden]{display:grid!important;visibility:hidden} /* (!important: the page's [hidden] rule is !important too) */
+#quiz-amigo-fala[hidden]{display:block!important;visibility:hidden}#quiz-amigo-fala{margin-top:0!important}
+#quiz-fb.reserva{visibility:hidden}
+#quiz-back[hidden]{display:inline-block!important;visibility:hidden}
+#quiz-msg{min-height:3.4em}
 .qopt.palp{border-color:#7a5ca8;box-shadow:inset 0 0 0 2px #b79be0}
 .qopt.palp::after{content:attr(data-tag);margin-left:auto;align-self:center;font-family:var(--f-display);font-size:8px;color:#5b3f8a;white-space:nowrap;padding-left:8px}
 .sh-amigo{margin:2px 0 8px}
@@ -721,7 +740,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 /* Fullscreen and volume buttons: icon-only, top-right corner of the page, same pattern as the other games.
    They never cover the game: fit() reserves a strip above it (#app.strip) when the side margins are too narrow. */
 #app.strip{padding-top:44px}
-#btnTelaCheia,#btnMusica,#btnPausa,#btnInv{position:absolute;top:8px;z-index:60;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;font-size:15px;line-height:1;color:rgba(217,164,65,.8);background:transparent;border:1px solid rgba(217,164,65,.3);border-radius:6px;cursor:pointer;transition:color .15s ease,border-color .15s ease,background .15s ease}
+#btnTelaCheia,#btnMusica,#btnPausa,#btnInv{position:absolute;top:8px;z-index:2147480500;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;font-size:15px;line-height:1;color:rgba(217,164,65,.8);background:transparent;border:1px solid rgba(217,164,65,.3);border-radius:6px;cursor:pointer;transition:color .15s ease,border-color .15s ease,background .15s ease}
 #btnTelaCheia{right:10px}
 #btnMusica{right:46px}
 #btnPausa{right:10px}
@@ -739,6 +758,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 .inv-nome{font-size:11px;line-height:1.15;color:#c9b994;text-align:center;max-width:72px;overflow-wrap:anywhere}
 .inv-vazio{color:#c9b994;text-align:center;font-size:14px;margin:6px 0 2px}
 .inv-dica{color:#8f7f63;text-align:center;font-size:11px;margin:12px 0 0}
+.modal-bar .mh,.inv-dica{display:none!important} /* (v4.72) no key hints written on the activities' screens */
 .inv-item.clica{cursor:pointer}.inv-item.clica .inv-ic{border-color:#f2d27a;box-shadow:0 0 0 2px rgba(242,210,122,.25)}.inv-item.clica:hover .inv-ic,.inv-item.clica.sel .inv-ic{background:#4d3826}
 .inv-painel.folhas{width:min(94vw,540px)} /* (v4.70) the list of the sheets: wide panel, short lines in two groups */
 .inv-grade.so-folhas{display:block}
@@ -756,8 +776,8 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 /* (v3.56) fullscreen and volume only in the Options menu (it clicks these hidden buttons) */
 #btnTelaCheia,#btnMusica{display:none!important}
 #btnPausa svg{width:12px;height:12px;display:block}
-#btnInv:hover,#btnInv:focus-visible,#btnTelaCheia:hover,#btnTelaCheia:focus-visible,#btnPausa:hover,#btnPausa:focus-visible,#btnPausa[aria-pressed="true"],#btnMusica:hover,#btnMusica:focus-visible,#btnMusica[aria-expanded="true"]{color:var(--accent);border-color:#a8862a;background:rgba(13,8,6,.6);outline:none}
-#painelVolume{position:absolute;top:44px;right:10px;z-index:61;display:none;flex-direction:column;gap:11px;align-items:stretch;width:212px;padding:9px 11px 11px;box-sizing:border-box;background:rgba(22,16,13,.97);border:1px solid #a8862a;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.55)}
+#btnInv:hover,#btnInv:focus-visible,#btnTelaCheia:hover,#btnTelaCheia:focus-visible,#btnPausa:hover,#btnPausa:focus-visible,#btnPausa[aria-pressed="true"],#btnInv[aria-pressed="true"],#btnMusica:hover,#btnMusica:focus-visible,#btnMusica[aria-expanded="true"]{color:var(--accent);border-color:#a8862a;background:rgba(13,8,6,.6);outline:none}
+#painelVolume{position:absolute;top:44px;right:10px;z-index:2147480600;display:none;flex-direction:column;gap:11px;align-items:stretch;width:212px;padding:9px 11px 11px;box-sizing:border-box;background:rgba(22,16,13,.97);border:1px solid #a8862a;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.55)}
 #painelVolume.on{display:flex}
 #painelVolume .pv-bloco{display:flex;flex-direction:column;gap:6px}
 #painelVolume .pv-tit{display:flex;justify-content:space-between;font-family:var(--f-display);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
@@ -1223,7 +1243,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 </div></div>
 <button id="btnTelaCheia" type="button" title="Tela cheia" aria-label="Entrar em tela cheia"><span class="btn-tc-ico" aria-hidden="true">&#9974;</span></button>
 <button id="btnPausa" type="button" title="Diário (pausa o jogo)" aria-label="Abrir o diário e pausar o jogo" aria-pressed="false" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="10" rx=".8" fill="currentColor"/><rect x="3" y="1" width="1" height="10" fill="#0d0806" opacity=".45"/><rect x="5" y="3" width="4" height="1" fill="#0d0806" opacity=".55"/><rect x="5" y="5" width="3" height="1" fill="#0d0806" opacity=".55"/><rect x="9" y="7" width="2" height="3" fill="currentColor"/></svg></button>
-<button id="btnInv" type="button" title="Inventário (I)" aria-label="Abrir o inventário" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="4" y="1" width="4" height="1" fill="currentColor"/><rect x="3" y="2" width="1" height="2" fill="currentColor"/><rect x="8" y="2" width="1" height="2" fill="currentColor"/><rect x="2" y="4" width="8" height="7" fill="currentColor"/><rect x="3" y="6" width="6" height="1" fill="#2a1a10"/><rect x="5" y="6" width="2" height="2" fill="#2a1a10"/></svg></button>
+<button id="btnInv" type="button" title="Inventário (I)" aria-label="Abrir o inventário" aria-pressed="false" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="4" y="1" width="4" height="1" fill="currentColor"/><rect x="3" y="2" width="1" height="2" fill="currentColor"/><rect x="8" y="2" width="1" height="2" fill="currentColor"/><rect x="2" y="4" width="8" height="7" fill="currentColor"/><rect x="3" y="6" width="6" height="1" fill="#2a1a10"/><rect x="5" y="6" width="2" height="2" fill="#2a1a10"/></svg></button>
 <div id="invTela" hidden role="dialog" aria-label="Inventário"><div class="inv-painel"><p class="inv-tit" id="invTit">INVENTÁRIO</p><div class="inv-grade" id="invGrade"></div><p class="inv-dica">I ou ESC para fechar</p></div></div>
 <button id="btnMusica" type="button" title="Volume da música e dos efeitos" aria-label="Volume da música e dos efeitos" aria-haspopup="true" aria-expanded="false">&#128266;</button>
 <div id="painelVolume" role="group" aria-label="Volume da música e dos efeitos">
@@ -1252,7 +1272,6 @@ body:not(.kb) .caca-grid div.cur{outline:none}
   <div class="tt-start">▶ Press Start</div>
 </div>
 
-<div class="tela-menu" id="telaMenu" style="display:none;">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="tmLapis" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
     <filter id="pzLapis" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2"/></filter>
@@ -1265,6 +1284,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
       <path d="M22 4c-1 4 1 6 5 6" fill="none" stroke="#ee8a2c" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="20" cy="6" rx="3.6" ry="2" transform="rotate(-55 20 6)" fill="#ee8a2c"/>
     </symbol>
   </svg>
+<div class="tela-menu" id="telaMenu" style="display:none;">
   <div class="tm-quadro tm-topo"><div class="tm-borda"></div><svg class="tm-canto tl" aria-hidden="true"><use href="#tmCanto"/></svg><svg class="tm-canto tr" aria-hidden="true"><use href="#tmCanto"/></svg><svg class="tm-canto bl" aria-hidden="true"><use href="#tmCanto"/></svg><svg class="tm-canto br" aria-hidden="true"><use href="#tmCanto"/></svg>
     <div class="tm-logo" aria-label="Uninogwarts"><span>U</span><span>n</span><span>i</span><span>n</span><span>o</span><span>g</span><span>w</span><span>a</span><span>r</span><span>t</span><span>s</span></div><div class="tm-sub">O desafio bioquímico · <b>Temporada 1</b></div></div>
   <div class="tm-corpo">
@@ -1275,6 +1295,14 @@ body:not(.kb) .caca-grid div.cur{outline:none}
     <span class="so-tec"><kbd>↑↓</kbd>Escolher</span><span class="so-tec"><kbd>ENTER</kbd>Confirmar</span><span class="so-tec"><kbd>ESC</kbd>Voltar</span>
     <span class="so-gp"><span class="gpb d"><i>✚</i></span> Escolher</span><span class="so-gp"><span class="gpb a">A</span> Confirmar</span><span class="so-gp"><span class="gpb x">X</span> Voltar</span>
   </div>
+</div>
+
+<div class="tela-menu tela-controles" id="telaControles" style="display:none;" role="dialog" aria-label="Como jogar">
+  <div class="tm-quadro tm-topo"><div class="tm-borda"></div><svg class="tm-canto tl" aria-hidden="true"><use href="#tmCanto"/></svg><svg class="tm-canto tr" aria-hidden="true"><use href="#tmCanto"/></svg><svg class="tm-canto bl" aria-hidden="true"><use href="#tmCanto"/></svg><svg class="tm-canto br" aria-hidden="true"><use href="#tmCanto"/></svg>
+    <div class="tm-logo" aria-label="Como jogar"><span>C</span><span>o</span><span>m</span><span>o</span> <span>j</span><span>o</span><span>g</span><span>a</span><span>r</span></div><div class="tm-sub">Teclado, toque na tela ou <b>controle</b></div></div>
+  <div class="tm-quadro tc-corpo"><div class="tm-borda"></div><svg class="tm-canto tl" aria-hidden="true"><use href="#tmCanto"/></svg><svg class="tm-canto tr" aria-hidden="true"><use href="#tmCanto"/></svg><svg class="tm-canto bl" aria-hidden="true"><use href="#tmCanto"/></svg><svg class="tm-canto br" aria-hidden="true"><use href="#tmCanto"/></svg>
+    <div class="tm-ajuda tc-ajuda" id="tcAjuda"></div></div>
+  <div class="tc-pe"><button type="button" class="tc-pronto" id="btnControlesPronto"><span class="tm-cur">▶</span> Entendi, estou pronto!</button></div>
 </div>
 
 <div class="tela-carregando aguarda-fontes" id="telaCarregando">
@@ -1425,7 +1453,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 4.71 &middot; Última atualização: 9 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 4.72 &middot; Última atualização: 10 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -1498,7 +1526,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
       <div class="sh-sub" id="quiz-sub"></div>
       <p id="quiz-q"></p>
       <div id="quiz-opts"></div>
-      <div class="sh-amigo" id="quiz-amigo" hidden><button class="mbtn" id="quiz-amigo-btn" type="button"></button><button class="mbtn" id="quiz-lupa-btn" type="button" hidden></button><div id="quiz-amigo-fala" hidden><b id="quiz-amigo-who"></b><span id="quiz-amigo-t"></span></div></div>
+      <div class="sh-amigo" id="quiz-amigo" hidden><div class="sh-amigo-btns"><button class="mbtn" id="quiz-amigo-btn" type="button"></button><button class="mbtn" id="quiz-lupa-btn" type="button" hidden></button></div><div id="quiz-amigo-fala" hidden><b id="quiz-amigo-who"></b><span id="quiz-amigo-t"></span></div></div>
       <div class="sh-fb" id="quiz-fb" hidden><b id="quiz-fb-who"></b><span id="quiz-fb-t"></span></div>
       <div class="sh-foot">
         <span id="quiz-msg" aria-live="polite"></span>
@@ -5030,7 +5058,7 @@ function malvarWrong(){
     {who:MW,t:'Leia antes de entrar na minha sala.'}]);
 }
 function malvarReveal(){
-  setMood('malvar','normal',30);
+  setMood('malvar','normal',30);music.duck(MUS_DRAMA); // (v4.72) drama: the music drops, back when the talk ends
   say([{who:MW,t:'Pare aí.'},
     {who:MW,t:flags.jaleco?'...O que é isso saindo do bolso do seu jaleco?':'...O que é isso aparecendo na sua mochila?'},
     {who:me(),t:'É... uma carta-convite. Da Liga de Metabolismo.'},
@@ -5047,7 +5075,7 @@ function malvarReveal(){
       :[{who:MW,t:'Mas falta o último teste: o Desafio da Liga, no simulador do laboratório. Só depois dele eu autorizo a sua entrada na Liga.'}, // (v4.43) Bruno's challenge not won yet
         {who:MW,t:'Quando vencer as três fases, peça ao Bruno para escrever o seu nome no livro. Ele sabe qual.',run:()=>{flags.brunoAuth=true;}}]),
     {who:MW,t:'Hoje, no fim do dia. Não se atrase. Detesto atrasos quase tanto quanto detesto quem decora sem entender.',
-      run:()=>{flags.fundador=true;updatePauseExtra();}}]);
+      run:()=>{flags.fundador=true;updatePauseExtra();}}],()=>music.duck(tdMusicBase()));
 }
 /* ---------- Prof. Malvar's rounds ----------
    Twice in the morning he leaves the Potions room and walks a corridor, with the cat Arsenato at his heels:
@@ -5065,16 +5093,19 @@ const MR_Q=[
    ok:'Correto. Tente não se exibir.',bad:'A PFK-1. A porta mais pesada do caminho. Guarde isso.'}];
 let mr=null; // the round under way: {k,sc,path,i,wait,endMin,o}
 var malvarAssunto=()=>false; // (v4.43) set with Malvar's menu: a story step or an accepted challenge with him
+var mvVisita=null,malvarAbre=()=>false,mvTick=()=>{}; // (v4.72) set with Malvar's menu (070): one visit, every subject
 const malvarR={id:'malvarRonda',name:'Prof. Malvar (Poções)',x:0,y:0,dir:'down',anim:0,moving:false,
   sprite(t){const c=personSprite('malvar','coat',this.dir,this.moving?Math.floor(this.anim):0,blinkAt(t,1.7));return {c:c.c,x:Math.round(this.x)-8,y:Math.round(this.y)-23};},
   act(){
     if(!mr)return;mr.wait=Math.max(mr.wait,4);this.moving=false;this.dir=faceTo(this,player);
     const k=mr.k;
-    if(malvarAssunto())return malvar.act.call(malvar); // (v4.43) a challenge with him comes before the corridor questions
+    const perg=()=>{const Q=MR_Q[k];setMood('malvar','smug',4);
+      say([{who:MW,t:Q.q,choices:Q.o.map((t,i)=>({t,fn:()=>{flags['mrq'+k]=true;
+        if(i===Q.c){sfx.item();say([{who:MW,t:Q.ok}]);}else{sfx.bump();setMood('malvar','angry',4);say([{who:MW,t:Q.bad}]);}}}))}]);};
+    // (v4.72) a challenge with him and the corridor question share one menu ("Mais alguma coisa?" after each)
+    if(malvarAssunto()&&malvarAbre(this,()=>{if(mr)mr.wait=Math.max(mr.wait,8);return flags['mrq'+k]?[]:[{k:'corredor',corredor:1,t:'Pergunta de corredor',fn:perg}];}))return;
     if(flags['mrq'+k])return say([{who:MW,t:['Não tenho o dia todo.','Circulando. O corredor não é sala de estar.','O gato também acha que você devia estar estudando.'][(this.talk=(this.talk||0)+1)%3]}]);
-    const Q=MR_Q[k];setMood('malvar','smug',4);
-    say([{who:MW,t:Q.q,choices:Q.o.map((t,i)=>({t,fn:()=>{flags['mrq'+k]=true;
-      if(i===Q.c){sfx.item();say([{who:MW,t:Q.ok}]);}else{sfx.bump();setMood('malvar','angry',4);say([{who:MW,t:Q.bad}]);}}}))}]);
+    perg();
   }};
 syncW(malvarR);
 function mrPlace(on){ // Malvar either in his room or on his round
@@ -5414,6 +5445,7 @@ function nearSeat(o){
 function standUp(o){ // walks back the same way and frees the seat
   const st=o.seat;o.sitting=0;o.noShadow=false;o.sitCool=o.lunch?4+Math.random()*6:35+Math.random()*50;
   o.queue=st.go(o.y0).reverse().slice(1);o.seat=null;st.by=null;o.homing=true; // (homing: on the way back, not free to chat yet)
+  try{if(typeof tdRota==='function'&&SCENES[scene]&&SCENES[scene].includes(o))o.queue=tdRota(o,o.queue);}catch(_){} // (v4.72) getting up: round the tables too, never through them
   [o.tx,o.ty]=o.queue.shift();syncW(o);
 }
 function updateWanderers(dt){
@@ -6172,8 +6204,22 @@ function say(lines,onEnd){
   state='dialog';$('dialog').hidden=false;startLine();
 }
 // what the clock changes in a line: the greeting after noon; Prof. Kiko's practical class is over from 14h00 on
+/* (v4.72) every sentence starts with a capital letter, also in lines put together from pieces (a line that goes on
+   from the one before, starting with "...", stays as it is) */
+function capFrase(t){
+  if(typeof t!=='string'||!t)return t;
+  t=t.replace(/^([\s"“'(¡¿—-]*)([a-zà-ÿ])/,(m,a,c)=>/^\s*(\.\.\.|…)/.test(t)?m:a+c.toUpperCase());
+  return t.replace(/([^.][.!?]["”]?\s+)([a-zà-ÿ])/g,(m,a,c)=>a+c.toUpperCase());
+}
+/* (v4.72) the voice of who speaks in the dialog box: the Fago and Seu Apagador with the same voice as in their own
+   screens (modem chirps; a grumbling low voice), everybody else the usual blip */
+function vozDe(who){
+  if(who==='FAGO'){tone(700+Math.random()*700,.03,'square',.02);tone(1400+Math.random()*500,.02,'square',.015,.03);return;}
+  if(who==='SEU APAGADOR'){tone(150+Math.random()*70,.05,'square',.035);return;}
+  sfx.blip();
+}
 function horaTxt(t,who){
-  t=diaTxt(t); // the pieces that name a day (step 2 of the four days)
+  t=capFrase(diaTxt(t)); // the pieces that name a day (step 2 of the four days)
   const m=gameMinutes();if(m<12*60)return t;
   t=t.replace(/Bom dia/g,'Boa tarde').replace(/bom dia/g,'boa tarde');
   if(m>=14*60){t=t.replace('A aula prática é hoje à tarde!','A próxima aula prática depende disso!');
@@ -6198,7 +6244,10 @@ function renderDialog(){
   const tx=$('dlg-text');
   if(tx.dataset.full!==L.t||tx.children.length!==2){tx.dataset.full=L.t;tx.textContent='';
     const a=document.createElement('span'),b=document.createElement('span');a.className='dg';a.textContent=L.t;tx.append(a,b);}
-  tx.lastChild.textContent=L.t.slice(0,Math.floor(dialog.shown));
+  { // (v4.72) the line is laid out whole from the start (the part still to come is transparent): the words never jump between lines while typing
+    const n=Math.floor(dialog.shown),v=tx.lastChild;
+    if(!v.firstChild||v.childNodes.length!==2){v.textContent='';v.append(document.createTextNode(''),document.createElement('i'));v.lastChild.className='dg-resto';}
+    v.firstChild.nodeValue=L.t.slice(0,n);v.lastChild.textContent=L.t.slice(n);}
   $('dlg-next').style.visibility=done&&!L.choices?'visible':'hidden';
   box.textContent='';
   if(L.choices&&done){
@@ -6297,7 +6346,7 @@ function needsMarker(o){
   if(flags.bonusAsked&&!provas.b&&!flags.bonusSkip&&!flags.timeUp&&(o.id==='bancada3'||o.id==='lab'))return true;
   if(flags.seated)return o===aldair||o===heloisa||o.id==='sala101';
   if(!flags.profs&&!answered())return flags.profsIn?(folhasOn()?(o===aldair||o===heloisa||(!lunchOn&&o.id===(profNaSala()?'professores':'sala101'))):o.id==='sala101')
-    :profCafe&&!flags.cafeVisto?(o.id==='professores'||o.id==='pc_heloisa'||o.id==='pc_aldair') // (v3.24) before 7h47 they are having coffee: knock at the teachers' room
+    :profCafe&&!flags.cafeVisto?o.id==='professores' // (v3.24) before 7h47 they are having coffee: knock at the teachers' room
     :o.id==='sala101';
   if(o.provas)return !trilhaOn()&&o.provas.some(n=>!provas[n]); // (v2.99: the trail sheets have no "!")
   return false; // (v2.94: the doors of the rooms with sheets no longer get the "!": only the piles themselves)
@@ -6625,8 +6674,14 @@ function renderQuiz(){
   fitQuiz();
 }
 // shrink the sheet's text until the whole sheet fits the screen, so it never needs a scrollbar
-function fitQuiz(){ // the sheet fills the box it has: as wide as reads well, the text as big as still fits without scrolling
+/* (v4.72) one size per sheet: measured when the sheet opens (with the room kept for what only shows after the answer:
+   the professor's comment, the friend's words) and kept while it is answered; only a new sheet or a resize measures again */
+let quizFitLivre=false,quizFitK='';
+function fitQuiz(force){ // the sheet fills the box it has: as wide as reads well, the text as big as still fits without scrolling
   if(quizEl.hidden)return;
+  const fk=(quiz?quiz.n:'')+'|'+(flags&&flags.review?1:0)+'|'+innerWidth+'x'+innerHeight;
+  if(!force&&!quizFitLivre&&fk===quizFitK)return;
+  if(!quizFitLivre)quizFitK=fk;
   const sh=quizEl.querySelector('.sheet'),body=$('quiz-body'),room=body.clientHeight-10;
   sh.style.fontSize='';sh.style.width='';
   if(body.clientWidth>980)sh.style.width='min(100%,'+Math.round(Math.max(940,Math.min(1320,room*1.7)))+'px)';
@@ -6635,7 +6690,7 @@ function fitQuiz(){ // the sheet fills the box it has: as wide as reads well, th
   while(lo<=hi){const m=(lo+hi)>>1;sh.style.fontSize=m+'px';if(sh.offsetHeight<=room){best=m;lo=m+1;}else hi=m-1;}
   sh.style.fontSize=best+'px';sh.classList.remove('medindo');
 }
-addEventListener('resize',fitQuiz);
+addEventListener('resize',()=>fitQuiz());
 function quizPick(i){
   if(!quiz||ansOf(quiz.n)||flags.review)return;
   quiz.sel=i;renderQuiz();sfx.blip();
@@ -7108,8 +7163,8 @@ function pzPager(n){
     b.addEventListener('click',e=>{e.stopPropagation();pauseSide(d);});return b;};
   w.append(seta(-1,'◀','Página anterior'),'Página '+(pzPage+1)+' de '+n,seta(1,'▶','Próxima página'));
 }
-const pzOpLin=()=>[['Música',$('pvPct').textContent,'pvMenos','pvMais'],['Efeitos',$('pvPctEf').textContent,'pvMenosEf','pvMaisEf'],['Tela cheia',fsEl()?'Ligada':'Desligada','btnTelaCheia','btnTelaCheia']];
-function pzOpMuda(i,d){const L=pzOpLin()[i];sfx.blip();$(d<0?L[2]:L[3]).click();setTimeout(()=>{if(state==='pause')renderDiary();},i===2?350:0);}
+const pzOpLin=()=>[['Música',$('pvPct').textContent,'pvMenos','pvMais'],['Efeitos',$('pvPctEf').textContent,'pvMenosEf','pvMaisEf'],['Tela cheia',fsEl()?'Ligada':'Desligada','btnTelaCheia','btnTelaCheia'],['Medidor de desempenho',window.medidorOn&&window.medidorOn()?'Ligado':'Desligado',()=>window.medidorAlterna(),()=>window.medidorAlterna()]]; // (v4.72) the meter that was on F9
+function pzOpMuda(i,d){const L=pzOpLin()[i],a=d<0?L[2]:L[3];sfx.blip();if(typeof a==='function')a();else $(a).click();setTimeout(()=>{if(state==='pause')renderDiary();},i===2?350:0);}
 function renderDiary(){
   const id=(pauseItems()[pauseSel]||{}).id,box=$('pz-lista'),pct=missPct(scoreGot),lst=!!PZ_LISTA[id],dono=jogHist()?'Diário de '+jogHist().split(/\s+/)[0]:'Meu diário';
   $('pz-tit').textContent=PZ_LISTA[id]||{opcoes:'Opções',sair:'Sair do jogo'}[id]||dono;
@@ -7742,13 +7797,13 @@ function alostStart(){
     if(la.seat){la.seat.by=null;la.seat=null;}
     stopChat(la);Object.assign(la,{sitting:0,noShadow:false,tx:null,queue:[],wait:0,dir:'left',x:Math.min(la.x1,player.x+16),y:player.y+8});syncW(la);
   }
-  music.duck(.12); // the music drops for the bump (drama), back when the dialog ends
+  music.duck(MUS_DRAMA); // the music drops for the bump (drama), back when the dialog ends
   say([{t:'Na saída do laboratório, alguém de jaleco esbarra em você com pressa.'},
     {who:LW,t:'Ai! Desculpa, desculpa... Estou atrasada.'},
     {t:'Ela para por um instante, olha bem para você e baixa a voz:'},
     {who:LW,t:'Sabe... às vezes o que a gente nem sabia que procurava já está esperando no lugar de sempre. Aquele que tem o seu nome.'},
     {t:'Antes que você pergunte qualquer coisa, ela some pelo corredor, na direção dos armários.'}],()=>{
-      music.duck(1);flags.alost=1;updateObjective();updatePauseExtra();
+      music.duck(tdMusicBase());flags.alost=1;updateObjective();updatePauseExtra();
       if(la)laRun=[[la.x,la.y0],[226,la.y0]];});
 }
 // called by updateFade when the scene changes
@@ -8531,8 +8586,7 @@ function buildBgGlic(){
   r(33,ry-46,4,4,'#5a1a1a');r(33,ry-41,4,4,'#3ddc6e');px(34,ry-40,'#c8ffd8'); // red off, green on
   r(5,ry-34,1,32,'#c9cfd3');
   for(let i=0;i<4;i++)for(let k=0;k<3;k++)r(6+i*3,ry-34+k*3,3,3,(i+k)%2?'#1d1612':'#ffffff');
-  // the finish: a gantry over the track with a chequered beam and the CHEGADA banner
-  g=bgGlicctx;
+  // the finish: a gantry over the track with a chequered beam and the CHEGADA banner (v4.72: on the rail's layer: the submarine phase has a tunnel instead)
   const F0=GLIC_W-40,F1=GLIC_W-6;
   for(const x of [F0,F1]){r(x,ry-50,3,52,'#c99a3c');r(x,ry-50,1,52,'#f2c94c');r(x-1,ry,5,2,'#6b4a2a');}
   r(F0-2,ry-54,F1-F0+7,4,'#8a5d14');
@@ -8540,6 +8594,7 @@ function buildBgGlic(){
   r(F0+4,ry-48,F1-F0-5,11,'#a12a22');r(F0+4,ry-48,F1-F0-5,1,'#d0453a');r(F0+4,ry-38,F1-F0-5,1,'#5a1a1a');
   pxText('CHEGADA',(F0+F1+3)/2,ry-46,'#ffffff','center');
   for(let i=0;i<4;i++){px(F0+6+i*7,ry-36,'#a12a22');px(F0+7+i*7,ry-35,'#a12a22');} // the banner's fringe
+  g=bgGlicctx;
   r(0,212,GLIC_W,12,'#0e0e0e');r(0,212,GLIC_W,1,'#3a3a3a');
   g=fctx;
 }
@@ -8553,6 +8608,20 @@ for(let n=1;n<=10;n++){const x=glicX(n);
     zone:{x:x-2,y:RIDE_Y-20,w:32,h:30},draw:()=>{g.save();g.translate(0,POSTER_DY);drawReactionPoster(x,n);g.restore();},act:()=>{glicVer(n);openPoster(n);}});}
 GLIC_POSTERS.push(...SCENES.simGlic);
 objects=SCENES.terreo;
+/* (v4.72) "Regular a via", phases 1 and 2: each rider wears a round diving helmet, a glass bowl upside down over
+   the head, with a metal collar at the neck. Drawn on the screen canvas c (scale s), at the head (game pixels). */
+const CAP_DX=0,CAP_CY=5,CAP_R=7.2;
+function capaceteMergulho(c,s,x,cy,K){
+  const X=(x-camX)*s,Y=(cy-camY)*s,R=CAP_R*K*s,base=Y+R*.62;
+  c.save();
+  c.beginPath();c.ellipse(X,Y,R,R*1.02,0,Math.PI*1.02,Math.PI*1.98,false);c.lineTo(X+R*.97,base);c.lineTo(X-R*.97,base);c.closePath();
+  c.fillStyle='rgba(184,230,255,.22)';c.fill();
+  c.lineWidth=Math.max(1,s*.7);c.strokeStyle='rgba(232,248,255,.95)';c.stroke();
+  c.beginPath();c.ellipse(X-R*.42,Y-R*.38,R*.2,R*.36,-.6,0,Math.PI*2);c.fillStyle='rgba(255,255,255,.75)';c.fill(); // the shine
+  const ch=Math.max(2,1.6*K*s);c.fillStyle='#1d1612';c.fillRect(X-R*1.04,base-ch*.15,R*2.08,ch*1.3); // the collar
+  c.fillStyle='#9aa2a9';c.fillRect(X-R*.98,base,R*1.96,ch*.9);c.fillStyle='#c9d0d6';c.fillRect(X-R*.98,base,R*1.96,Math.max(1,ch*.3));
+  c.restore();
+}
 function drawRide(t){
   g=fctx;
   const X=Math.round(player.x),Y=Math.round(player.y),mv=player.moving,bob=mv&&Math.floor(t*12)%2?1:0;
@@ -8567,7 +8636,7 @@ function drawRide(t){
   const K=N1_ESCALA,seat=Y-10-bob+du,riders=[];
   const rider=(as,x)=>{const d_=drawAs;drawAs=as;
     try{const c=personSprite('player',lookCoat(as)?'coat':'shirt',face,0,blinkAt(t,as===look?0:1.7),17);
-      riders.push({spr:{c:c.c,x:x-8,y:seat-17},x,hat:flags.chapeu&&as!=='amigo'&&!(rideSt&&rideSt.mode==='trilho')});}finally{drawAs=d_;}};
+      riders.push({spr:{c:c.c,x:x-8,y:seat-17},x,hat:flags.chapeu&&as!=='amigo'&&!(rideSt&&(rideSt.mode==='trilho'||rideSt.mode==='reg'))});}finally{drawAs=d_;}};
   if(two)rider(other,X-7*d);
   rider(look,two?X+5*d:X);
   const clipB=Y-4-bob;
@@ -8588,7 +8657,8 @@ function drawRide(t){
     for(const q of riders){paperHi(c,s,q.spr,q.x,seat-1,K);
       if(q.hat){const hc=hatCanvas('side',face==='left'),tp=seat-17*K;c.imageSmoothingEnabled=false;
         c.drawImage(hc,Math.round((q.x-15*K-camX)*s),Math.round((tp-20*K-camY)*s),Math.round(hc.width*K*s),Math.round(hc.height*K*s));}}
-    c.restore();});
+    c.restore();
+    if(rideSt&&rideSt.mode==='reg')for(const q of riders)capaceteMergulho(c,s,q.x+CAP_DX*d,seat-17*K+CAP_CY*K,K);});
   if(!(tr_.b!==0||tr_.c!==0||tr_.a!==1||tr_.d!==1))g=fctx;
   // the car
   const top=topC; // (v4.68) "Percorrer a via", phase 1: a yellow car with a glass capsule over both riders
@@ -8836,6 +8906,8 @@ function drawTunnels(front){
       px(wx-2-((Math.random()*5)|0),RIDE_Y+((Math.random()*3)|0)-1,Math.random()<.5?'#f2c94c':'#ef6a5c');}
   }
 }
+/* (v4.72) balanced: the same number of lines as the greedy wrap, but as narrow as possible, so no line ends up with a lonely word */
+function pxWrapBal(s_,max){const n=pxWrap(s_,max).length;if(n<2)return pxWrap(s_,max);let lo=1,hi=max;while(lo<hi){const m=(lo+hi)>>1;if(pxWrap(s_,m).length<=n)hi=m;else lo=m+1;}return pxWrap(s_,lo);}
 function pxWrap(s_,max){const out=[];let cur='';for(const w of s_.split(' ')){const t=cur?cur+' '+w:w;if(pxW(t)>max&&cur){out.push(cur);cur=w;}else cur=t;}if(cur)out.push(cur);return out;}
 function hudRow(s_,y,bg,line,col){const w=pxW(s_)+10,x=camX+Math.round((W-w)/2);r(x,y,w,10,bg);r(x,y,w,1,line);pxText(s_,x+5,y+3,col);}
 function drawRideHud(){
@@ -8852,10 +8924,8 @@ function drawRideHud(){
     const L=pxWrap(ts.t.toUpperCase(),W-24).slice(0,3),w=Math.max(...L.map(pxW))+10,x=camX+Math.round((W-w)/2),y=rideSt.mode==='reg'||rideSt.mode==='emp'?26:180;
     r(x,y,w,L.length*8+3,'#0b0806');r(x,y,w,1,'#f2c94c');L.forEach((l,i)=>pxText(l,x+5,y+3+i*8,'#efe3c8'));
   }
-  const s2=rideSt.mode==='reg'&&rideSt.fase==='monta'?(padOn?'✚ ESCOLHER A ENZIMA · A ESCOLHER AS MOLÉCULAS · X SAIR':'← → ENZIMA · ENTER ESCOLHER AS MOLÉCULAS · ESC SAIR')
-    :rideSt.mode==='desafio'||rideSt.mode==='reg'?(padOn?'A GLICOSE CORRE SOZINHA · X DESISTIR':'A GLICOSE CORRE SOZINHA · ESC DESISTIR')
-    :(padOn?'← → MOVER · X SAIR':'← → MOVER · ESC SAIR');
-  pxText(s2,camX+W/2,215,'#efe3c8','center');
+  // (v4.72) no key hints at the bottom: only what is happening, when it helps
+  if((rideSt.mode==='desafio'||rideSt.mode==='reg')&&!(rideSt.mode==='reg'&&rideSt.fase==='monta'))pxText('A GLICOSE CORRE SOZINHA',camX+W/2,215,'#efe3c8','center');
 }
 function rideEnd(){
   rideDone=true;keys.clear();sfx.open();
@@ -8873,13 +8943,21 @@ let simSel=0;
 const inSim=()=>scene==='salaSim'&&state==='play';
 function simItems(){
   const exit={id:'sair',name:'Sair',rc:{x:168,y:196,w:48,h:18}};
-  if(simPage==='estado')return [{id:'via',rc:{x:16,y:90,w:110,h:42}},{id:'emp',rc:{x:16,y:134,w:110,h:42}}] // (v3.13) phase 2: push the glucose
-    .concat(REG_SC.map((sc,i)=>({id:'reg',sc,rc:{x:130,y:90+i*44,w:240,h:42}})),[exit]); // (v3.07) accelerate / brake
+  if(simPage==='estado')return [{id:'via',rc:{x:16,y:90,w:172,h:46}},{id:'emp',rc:{x:16,y:140,w:172,h:46}}] // (v3.13) phase 2: push the glucose
+    .concat(REG_SC.map((sc,i)=>({id:'reg',sc,rc:{x:196,y:90+i*50,w:172,h:46}})),[exit]); // (v3.07) accelerate / brake (v4.72: four cards of one size, two columns)
   const L=[{id:'iniciar',rc:{x:119,y:119,w:146,h:19}}];
   if(flags.dzOn)L.push({id:'desafio',rc:{x:119,y:154,w:146,h:16}});
   return L.concat([exit]);
 }
 function simMove(d){const n=simItems().length;simSel=(simSel+d+n)%n;sfx.blip();}
+/* (v4.72) the arrows move on the screen as it looks: to the card above, below, on the left or on the right */
+function simMoveDir(dx,dy){
+  const its=simItems();if(simSel>=its.length)simSel=0;const c=its[simSel].rc,cx=c.x+c.w/2,cy=c.y+c.h/2;let best=-1,bs=1e9;
+  its.forEach((it,i)=>{if(i===simSel)return;const q=it.rc,x=q.x+q.w/2,y=q.y+q.h/2,ax=(x-cx)*dx+(y-cy)*dy;if(ax<=2)return;
+    const s_=ax+4*(Math.abs((x-cx)*dy)+Math.abs((y-cy)*dx));if(s_<bs){bs=s_;best=i;}});
+  if(best<0)return simMove(dx+dy>0?1:-1);
+  simSel=best;sfx.blip();
+}
 function simExit(){
   if(simPage!=='main'){simPage='main';simSel=0;sfx.blip();return;}
   tone(660,.06,'square',.04);goScene('salaLab',284,204,'left','LABORATÓRIO');
@@ -8912,32 +8990,23 @@ function drawSimMenu(t){
   const its=simItems();if(simSel>=its.length)simSel=0;
   if(simPage==='estado'){
     const x=8,y=66,w=368,h=126;simWindow(x,y,w,h,'REGULAÇÃO DA VIA');
-    pxText('1º PERCORRA A VIA',71,y+15,'#7a2e3e','center');
-    pxText('2º REGULE A VIA',252,y+15,'#7a2e3e','center');
-    its.forEach(it=>{const rc=it.rc,cx=rc.x+rc.w/2;
-      if(it.id==='via'){
-        r(rc.x,rc.y,rc.w,rc.h,'#1d1612');r(rc.x+1,rc.y+1,rc.w-2,rc.h-2,'#1f4a33');r(rc.x+1,rc.y+1,rc.w-2,1,'#5aa865');
-        pxText('PERCORRER A VIA',cx,rc.y+5,'#f2c94c','center');
-        ['FASE 1: RESPONDA AOS','CARTAZES'].forEach((l,i)=>pxText(l,cx,rc.y+14+i*8,'#efe3c8','center'));
-        const k=viaFeitas();
-        pxText(flags.viaOk?'CONCLUÍDA':k?'REAÇÕES: '+k+' DE 10':'COMECE POR AQUI',cx,rc.y+32,flags.viaOk?'#5aa865':'#f2c94c','center');
-        return;}
+    pxText('1º PERCORRA A VIA',102,y+15,'#7a2e3e','center');
+    pxText('2º REGULE A VIA',282,y+15,'#7a2e3e','center');
+    const cadeado=(cx,cy)=>{r(cx-3,cy+3,7,5,'#9aa2a9');r(cx-2,cy,5,4,'#9aa2a9');r(cx-1,cy+1,3,3,'#3a3a3a');px(cx,cy+5,'#3a3a3a');};
+    // (v4.72) one card: name on top, what to do in the middle, the state (or the padlock) at the bottom, all centred
+    const cartao=(rc,ab,cor,luz,tit,txt,est,estCor)=>{const cx=rc.x+rc.w/2;
+      r(rc.x,rc.y,rc.w,rc.h,'#1d1612');r(rc.x+1,rc.y+1,rc.w-2,rc.h-2,ab?cor:'#3a3a3a');r(rc.x+1,rc.y+1,rc.w-2,1,ab?luz:'#5d646a');
+      pxText(tit,cx,rc.y+6,ab?'#f2c94c':'#9aa2a9','center');
+      const L=pxWrapBal(txt,rc.w-14);L.forEach((l,i)=>pxText(l,cx,rc.y+(L.length>1?16:20)+i*8,ab?'#efe3c8':'#9aa2a9','center'));
+      if(!ab){const tw=pxW('BLOQUEADA'),x0=Math.round(cx-(tw+10)/2);cadeado(x0+3,rc.y+33);pxText('BLOQUEADA',x0+10,rc.y+36,'#9aa2a9');}
+      else pxText(est,cx,rc.y+36,estCor,'center');};
+    its.forEach(it=>{const rc=it.rc;
+      if(it.id==='via'){const k=viaFeitas();
+        cartao(rc,true,'#1f4a33','#5aa865','FASE 1 · RESPONDER','UMA PERGUNTA EM CADA REAÇÃO',flags.viaOk?'CONCLUÍDA':k?'REAÇÕES: '+k+' DE 10':'COMECE POR AQUI',flags.viaOk?'#5aa865':'#f2c94c');return;}
       if(it.id==='emp'){const ok=!!flags.viaOk; // (v3.13; v4.62: locked until phase 1 is complete)
-        r(rc.x,rc.y,rc.w,rc.h,'#1d1612');r(rc.x+1,rc.y+1,rc.w-2,rc.h-2,ok?'#1f4a33':'#3a3a3a');r(rc.x+1,rc.y+1,rc.w-2,1,ok?'#5aa865':'#5d646a');
-        pxText('PERCORRER A VIA',cx,rc.y+5,ok?'#f2c94c':'#9aa2a9','center');
-        ['FASE 2: PUXE A','GLICOSE'].forEach((l,i)=>pxText(l,cx,rc.y+14+i*8,ok?'#efe3c8':'#9aa2a9','center'));
-        if(!ok){r(cx-3,rc.y+27,7,5,'#9aa2a9');r(cx-2,rc.y+24,5,4,'#9aa2a9');r(cx-1,rc.y+25,3,3,'#3a3a3a');} // a padlock
-        if(ok)pxText(flags.via2Ok?'CONCLUÍDA':'NOVA!',cx,rc.y+32,!ok?'#9aa2a9':flags.via2Ok?'#5aa865':'#f2c94c','center');
-        return;}
-      if(it.id!=='reg')return;const sc=it.sc,ac=sc.k==='acel',ab=regFaseAberta(sc); // (v4.63) gray with a padlock until Prof. Neto gives it; (v4.65) phase 2 until phase 1
-      r(rc.x,rc.y,rc.w,rc.h,'#1d1612');
-      r(rc.x+1,rc.y+1,rc.w-2,rc.h-2,!ab?'#3a3a3a':ac?'#2b4a6f':'#5a2230');r(rc.x+1,rc.y+1,rc.w-2,1,!ab?'#5d646a':ac?'#5b8dba':'#a12a22');
-      pxText((ac?'FASE 1 · ':'FASE 2 · ')+sc.nome,cx,rc.y+6,ab?'#f2c94c':'#9aa2a9','center');
-      pxText(sc.q,cx,rc.y+17,ab?'#efe3c8':'#9aa2a9','center');
-      const ok=!!(flags.regOk&&flags.regOk[sc.k]);
-      if(!ab){r(cx-3,rc.y+31,7,5,'#9aa2a9');r(cx-2,rc.y+28,5,4,'#9aa2a9');r(cx-1,rc.y+29,3,3,'#3a3a3a');}
-      else pxText(ok?'CONCLUÍDO':'AINDA NÃO CONCLUÍDO',cx,rc.y+30,ok?'#5aa865':'#9aa2a9','center');});
-    pxText(padOn?'✚ ESCOLHER · A COMEÇAR · X VOLTAR':'SETAS ESCOLHER · ENTER COMEÇAR · ESC VOLTAR',x+w/2,y+h-8,'#2a1a10','center');
+        cartao(rc,ok,'#1f4a33','#5aa865','FASE 2 · PERCORRER','LEVE A GLICOSE ATÉ O PIRUVATO',flags.via2Ok?'CONCLUÍDA':'NOVA!',flags.via2Ok?'#5aa865':'#f2c94c');return;}
+      if(it.id!=='reg')return;const sc=it.sc,ac=sc.k==='acel',ab=regFaseAberta(sc),ok=!!(flags.regOk&&flags.regOk[sc.k]); // (v4.63) gray with a padlock until Prof. Neto gives it; (v4.65) phase 2 until phase 1
+      cartao(rc,ab,ac?'#2b4a6f':'#5a2230',ac?'#5b8dba':'#a12a22',(ac?'FASE 1 · ':'FASE 2 · ')+sc.nome,sc.q,ok?'CONCLUÍDA':'AINDA NÃO CONCLUÍDA',ok?'#5aa865':'#c9cfd4');});
   }else{
     const x=112,y=76,w=160,h=72;simWindow(x,y,w,h,'SIMULADOR DE GLICÓLISE');
     pxText('VIA DE EMBDEN-MEYERHOF',x+w/2,y+16,'#7a2e3e','center');
@@ -8948,7 +9017,6 @@ function drawSimMenu(t){
     pxText('INICIAR SIMULAÇÃO DA GLICÓLISE',x+w/2+4,y+50,'#ffffff','center');
     if(flags.dzOn){r(119,154,146,16,'#1d1612');r(120,155,144,14,'#7a2e3e');r(120,155,144,1,'#ef6a5c');
       pxText(flags.dzDone?'DESAFIO DA LIGA · CONCLUÍDO':'DESAFIO DA LIGA · FASE '+flags.dzFase+' DE 3',192,160,'#ffffff','center');}
-    pxText(padOn?'↑ ↓ ESCOLHER · A CONFIRMAR · X SAIR':'↑ ↓ ESCOLHER · ENTER CONFIRMAR · ESC SAIR',W/2,flags.dzOn?178:170,'#a9c7d2','center');
   }
   // selection: blinking frame and a mouse pointer
   const rc=its[simSel].rc,c=Math.floor(t*3)%2?'#f2c94c':'#fff27a';
@@ -9459,10 +9527,13 @@ function startEmp(){
   rideSt={mode:'emp',stage:0,armed:true,cloud:null,toast:null,tun:null,inT:0,tor:null,torNext:performance.now()/1000+30};glicPosters(false);
   const first=!flags.empTut;flags.empTut=true;
   const go=()=>{rideDone=false;goScene('simGlic',84,RIDE_Y,'right','PERCORRER A VIA · FASE 2');};
-  if(!first)return go();
+  if(!first){if(flags.empTun)return go();flags.empTun=true; // (v4.72) who had already played: the news
+    return say([{who:'SIMULADOR',t:'Novidade: o submarino agora sobe e desce. No fim da via, entre com ele no grande túnel.'}],go);}
+  flags.empTun=true;
   say([{who:'SIMULADOR',t:'Agora é você quem puxa a glicose pela via, reação por reação.'},
     {who:'SIMULADOR',t:'Em cada enzima, o carrinho para. Aperte ENTER e escolha a molécula que ela forma.'},{who:'SIMULADOR',t:'Se acertar, a molécula se transforma.'},
-    {who:'SIMULADOR',t:'Se errar, você volta ao início da via e corre de novo até a enzima em que errou.'}],go);
+    {who:'SIMULADOR',t:'Se errar, você volta ao início da via e corre de novo até a enzima em que errou.'},
+    {who:'SIMULADOR',t:'O submarino também sobe e desce. No fim da via, entre com ele no grande túnel.'}],go);
 }
 function empTick(){
   const R=rideSt,now=performance.now()/1000;
@@ -9474,6 +9545,9 @@ function empTick(){
     return;}
   const lim=empLim(); // (v3.15) the cart waits at the enzyme: the sheet opens only when the player asks (ENTER, a tap)
   if(player.x>lim)player.x=lim;
+  if(R.stage>=10&&subFrente()>=TUN_X-1&&subFrente()<=TUN_X+4&&!subCabe(R)){ // (v4.72) not lined up with the mouth: it stops at the tunnel
+    player.x-=subFrente()-(TUN_X-1);
+    if(!R.tunAviso||now-R.tunAviso>6){R.tunAviso=now;tone(196,.1,'square',.03);R.toast={t:'O submarino não cabe assim: suba ou desça até a entrada do túnel.',until:now+4};}}
 }
 const empNaPorta=()=>{const R=rideSt;return !!R&&!R.cloud&&R.stage<10&&player.x>=empLim()-1;};
 function empEnter(){if(empNaPorta())openEmp();}
@@ -9574,8 +9648,10 @@ function drawEmp(t){
   // (v4.68) a yellow submarine floats along the pathway (no rail, no riders); the screen with the molecule hangs
   // below it on a chain. It faces the way it goes; the propeller turns and leaves bubbles while it moves.
   if(player.moving&&(player.dir==='left'||player.dir==='right'))R.amDir=player.dir;
+  const anda=player.moving||(R.subMov&&now-R.subMov<.12);
   const dS=(R.amDir||'right')==='left'?-1:1,fl=Math.round(Math.sin(t*2.2)*1.5);
-  const MW_=48,MH_=30,mox=Math.round(ccx-MW_/2),moy=Y-6+fl,my=moy; // the screen (my: its top), down where the rail was: under the enzymes' plates
+  const MW_=60,MH_=38,mox=Math.round(ccx-MW_/2),moy=Y-6+fl+Math.round(R.subDy||0),my=moy; // the screen (my: its top), down where the rail was: under the enzymes' plates (v4.72: 25% bigger; up and down with the player)
+  empTunel(false);
   const hx=Math.round(ccx),hy=moy-17,HL=24; // the hull: centre and half length
   // the chain: links from the hull's belly to the screen's top (it sways a little)
   for(let k=0,yy=hy+8;yy<moy-1;k++,yy+=3){const sw=Math.round(Math.sin(t*2.2+yy*.2)*.6);r(hx-1+sw,yy,2,2,k%2?'#9aa2a9':'#5d646a');px(hx-1+sw,yy,'#c9d0d6');}
@@ -9600,10 +9676,10 @@ function drawEmp(t){
   r(hx-1-3*dS,hy-19,2,6,'#1d1612');r(hx-1-3*dS,hy-20,dS>0?5:-3,2,'#1d1612');px(hx+(dS>0?2:-4)-3*dS,hy-20,'#7fd4ff');
   px(hx+(HL-1)*dS,hy,'#fff6c8');
   // the propeller at the back, turning
-  const pxP=hx-(HL+2)*dS,sp=Math.floor(t*(player.moving?16:5))%2;
+  const pxP=hx-(HL+2)*dS,sp=Math.floor(t*(anda?16:5))%2;
   r(pxP-(dS>0?1:0),hy-1,2,3,'#5d646a');
   if(sp){r(pxP-dS*2,hy-5,1,4,'#c99a3c');r(pxP-dS*2,hy+2,1,4,'#c99a3c');}else{r(pxP-dS*2-1,hy-3,3,1,'#c99a3c');r(pxP-dS*2-1,hy+3,3,1,'#c99a3c');}
-  if(player.moving){g.globalAlpha=.6;for(let k=0;k<3;k++){const ph=(t*1.3+k/3)%1;px(Math.round(pxP-dS*(3+ph*14)),Math.round(hy-ph*9+Math.sin((t+k)*7)),'#cfeeff');}g.globalAlpha=1;}
+  if(anda){g.globalAlpha=.6;for(let k=0;k<3;k++){const ph=(t*1.3+k/3)%1;px(Math.round(pxP-dS*(3+ph*14)),Math.round(hy-ph*9+Math.sin((t+k)*7)),'#cfeeff');}g.globalAlpha=1;}
   if(C&&s_<1.05){ // the cloud: puffs grow over the molecule, hide it, and thin out
     const k=Math.min(1,s_/.25),fade=s_>.7?Math.max(0,1-(s_-.7)/.35):1,cy=moy+MH_/2;
     fctx.globalAlpha=fade;
@@ -9613,10 +9689,40 @@ function drawEmp(t){
     if(s_<.5)for(let j=0;j<8;j++){const a=j*.785+s_*3,d=8+s_*36;px(Math.round(ccx+Math.cos(a)*d),Math.round(cy+Math.sin(a)*d*.7),j%2?'#f2c94c':'#ef6a5c');}
     fctx.globalAlpha=1;
   }
-  // (v3.15) at the enzyme: how to open the sheet
-  if(empNaPorta()&&state==='play'){const k1=padOn?'A':'ENTER',k2=' ESCOLHER A MOLÉCULA',kw=pxW(k1),tw=kw+pxW(k2)+8,lx=Math.min(camX+W-tw-2,mox+MW_+4),ly=moy+6; // (v4.68) next to the screen
-    R.portaRc={x:lx,y:ly,w:tw,h:10};r(lx,ly,tw,10,'#1d1612');r(lx,ly,tw,1,'#f2c94c');pxText(k1,lx+4,ly+3,'#f2c94c');pxText(k2,lx+4+kw,ly+3,'#efe3c8');}
+  empTunel(true); // (v4.72) the tunnel's walls over the submarine: inside it nothing shows
+  // (v3.15) at the enzyme: the sheet opens with a tap on this label (v4.72: no keys written on the screen)
+  if(empNaPorta()&&state==='play'){const k2='ESCOLHER A MOLÉCULA',tw=pxW(k2)+8,lx=Math.min(camX+W-tw-2,mox+MW_+4),ly=moy+6; // (v4.68) next to the screen
+    R.portaRc={x:lx,y:ly,w:tw,h:10};r(lx,ly,tw,10,'#1d1612');r(lx,ly,tw,1,'#f2c94c');pxText(k2,lx+4,ly+3,'#efe3c8');}
   else R.portaRc=null;
+}
+/* (v4.72) THE TUNNEL at the end of the pathway (instead of the finish line): a big closed pipe; its mouth is a little
+   above the submarine's usual height, so the player raises (or lowers) the submarine until it fits, and goes in. The
+   pipe is opaque: what enters it disappears. The phase ends when the whole submarine is inside. */
+const TUN_X=1316,TUN_Y0=94,TUN_Y1=192,SUB_DY=[-100,6];
+const subTopo=R=>RIDE_Y-6+Math.round(R.subDy||0)-37,subBase=R=>RIDE_Y-6+Math.round(R.subDy||0)+38+2; // periscope to the screen's bottom (with its float)
+const subCabe=R=>subTopo(R)>=TUN_Y0+2&&subBase(R)<=TUN_Y1-1;
+const subFrente=()=>Math.round(player.x)-EMP_ROPE-EMP_CW/2+30,subCauda=()=>Math.round(player.x)-EMP_ROPE-EMP_CW/2-32;
+const empNoTunel=()=>!!rideSt&&rideSt.stage>=10&&subCauda()>TUN_X+10;
+function empSobe(vy,dt){ // the arrows up and down (or the finger) move the submarine; inside the tunnel it keeps within the mouth
+  const R=rideSt;if(!R||R.cloud)return;let d=(R.subDy||0)+vy*SPEED_RIDE*.8*dt,lo=SUB_DY[0],hi=SUB_DY[1];
+  if(subFrente()>TUN_X+2){const t0=subTopo(R)-(R.subDy||0),b0=subBase(R)-(R.subDy||0);lo=Math.max(lo,TUN_Y0+2-t0);hi=Math.min(hi,TUN_Y1-1-b0);}
+  R.subDy=Math.max(lo,Math.min(hi,d));R.subMov=performance.now()/1000;
+}
+function empTunel(frente){
+  const x0=TUN_X,mid=(TUN_Y0+TUN_Y1)>>1,ry=(TUN_Y1-TUN_Y0)>>1,cx=x0+6;
+  if(camX+W<x0-12)return;
+  if(!frente){ // behind the submarine: the dark inside of the mouth
+    pxEllipse(cx,mid,15,ry,'#06130c');pxEllipse(cx+1,mid,12,ry-3,'#020604');return;}
+  // the pipe's body (from the mouth to the end of the pathway), shaded like a round tube, with rings
+  const top=TUN_Y0-26,bot=212;
+  for(let y=top;y<bot;y++){const k=(y-top)/(bot-top),c=k<.12?'#5aa865':k<.3?'#3f8a4c':k<.75?'#2f6e3c':k<.9?'#235a30':'#173f22';r(cx,y,GLIC_W-cx,1,c);}
+  for(let x=cx+18;x<GLIC_W;x+=22){r(x,top,2,bot-top,'#1d4a28');r(x+2,top,1,bot-top,'#4f9a5c');}
+  r(cx,top,GLIC_W-cx,1,'#1d1612');
+  // the face around the mouth (the wall above and below the opening) and the rim of the mouth, near side
+  r(x0-10,top,16,TUN_Y0-top,'#2f6e3c');r(x0-10,TUN_Y1,16,bot-TUN_Y1,'#2f6e3c');r(x0-11,top,1,TUN_Y0-top,'#1d1612');r(x0-11,TUN_Y1,1,bot-TUN_Y1,'#1d1612');
+  for(let dy=-ry;dy<=ry;dy++){const e=Math.round(15*Math.sqrt(Math.max(0,1-(dy/ry)*(dy/ry))));px(cx-e-1,mid+dy,'#1d1612');px(cx-e,mid+dy,'#7cc47e');px(cx-e+1,mid+dy,'#5aa865');}
+  // a sign over the mouth
+  const sw=pxW('TÚNEL DO PIRUVATO')+10;r(cx-4,top-14,sw,11,'#1d1612');r(cx-3,top-13,sw-2,9,'#5a2230');pxText('TÚNEL DO PIRUVATO',cx+1,top-11,'#f2c94c');
 }
 
 /* ---------- (v3.14) "Percorrer a via", a wrong answer: the rail breaks under the car and everybody falls ----------
@@ -9769,7 +9875,7 @@ function ocReveal(){
 }
 // the player looks at the sheets: the missing pages of Lucas's notebook; a candle lights up by itself... Larissa
 function ocPages(){
-  music.duck(.12); // the music drops while Larissa shows herself (drama), back when the dialog ends
+  music.duck(MUS_DRAMA); // the music drops while Larissa shows herself (drama), back when the dialog ends
   say([{t:flags.hintLucas?'Três folhas soltas, escritas à mão. Você reconhece o papel e a letra: são do mesmo caderno de capa preta do Lucas!':'Três folhas soltas, escritas à mão, com a mesma letra das fichas. Parecem arrancadas de um caderno antigo.'},
     {t:flags.hintLucas?'São as páginas que faltavam no caderno: as reações 1, 3 e 10, e como cada uma é regulada.':'São as reações 1, 3 e 10, e como cada uma é regulada.'},
     {t:'Uma vela se acende sozinha... Não: alguém a acendeu.',run:()=>{larissaIn();setMood('larissa','smug',12);tone(880,.18,'triangle',.03);tone(1320,.25,'sine',.02,.08);}},
@@ -9792,7 +9898,7 @@ function ocPages(){
     {who:me(),t:'O meu diário... já foi de alguém da Liga? Eu preciso descobrir quem é esse E. M.'},
     {who:LW,t:'Ah, e a sala continua aqui. Sempre que você passar três vezes diante daquela parede.'},
     {who:LW,t:'Agora vamos sair. O Bruno, também da Liga, espera vocês lá fora, no corredor, para apresentar a segunda parte do desafio de entrada na Liga de Metabolismo.'},
-    {who:LW,t:'Eu acompanho vocês até a parede.'}],()=>music.duck(1));
+    {who:LW,t:'Eu acompanho vocês até a parede.'}],()=>music.duck(tdMusicBase()));
 }
 
 /* the modal: put the cards in order (mode 'ordem') or fill an iron door's slots (mode 'porta') */
@@ -11407,7 +11513,15 @@ function tdRota(o,path){
   if(tdWhere(o)!==scene)return path;
   const livre=(x0,y0,x1,y1)=>{const n=Math.ceil(Math.hypot(x1-x0,y1-y0)/3);for(let i=1;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n;if(walkBlocked(x,y,o,true))return false;}return true;};
   const R=[];let cx=o.x,cy=o.y;const px=player.x;player.x=-9999;
-  try{for(const [x,y] of path){
+  try{
+  const naMobilia=(x,y)=>objects.some(q=>q!==o&&(q.solids||(q.solid?[q.solid]:[])).some(s_=>x+5>s_.x&&x-5<s_.x+s_.w&&y>s_.y&&y-4<s_.y+s_.h));
+  if(path.length&&naMobilia(cx,cy)){ // (only inside furniture: somebody coming in off the floor, by the stairs or a door, keeps their way) // (v4.72) getting up from a seat inside the furniture: first the nearest free spot, towards the first stop
+    const [x1,y1]=path[0];let best=null,bd=1e9;
+    for(let rr=2;rr<=40&&!best;rr+=2)for(let a=0;a<16;a++){const x=Math.round(cx+Math.cos(a*Math.PI/8)*rr),y=Math.round(cy+Math.sin(a*Math.PI/8)*rr);
+      if(walkBlocked(x,y,o,true))continue;const d=Math.hypot(x1-x,y1-y);if(d<bd){bd=d;best=[x,y];}}
+    if(best&&Math.hypot(path[0][0]-cx,path[0][1]-cy)>3){R.push(best);cx=best[0];cy=best[1];}
+  }
+  for(const [x,y] of path){
     if(livre(cx,cy,x,y)||walkBlocked(x,y,o,true)){R.push([x,y]);cx=x;cy=y;continue;}
     const P=(()=>{const ox=o.x,oy=o.y;o.x=cx;o.y=cy;try{return findPath(o,x,y);}finally{o.x=ox;o.y=oy;}})();
     if(P&&P.length){for(const p of P.slice(1))R.push(p);}else R.push([x,y]);
@@ -11417,6 +11531,7 @@ function tdRota(o,path){
 }
 {const m0=tdMove;tdMove=function(o,path,speed,then){
   if(o&&(o===tadeo||o.ck==='tadeo'||((o.id==='gabriel'||o.ck==='gabriel')&&scene!=='salaOculta'))&&Array.isArray(path)&&path.length){try{path=tdRota(o,path);}catch(_){}} // (v4.35) Gabriel too
+  else if(o&&o!==player&&o!==cat&&o.id!=='zeca'&&o.id!=='tiburcio'&&!o.semRota&&Array.isArray(path)&&path.length&&objects.includes(o)){try{path=tdRota(o,path);}catch(_){}} // (v4.72) every NPC on screen walks round the furniture (getting up from a seat included); the ghosts go through
   return m0.call(this,o,path,speed,then);};}
 // temporary people for the scenes (the hidden-room trap)
 function tdNpc(id,name,key,outfit,x,y,dir,blink,act){
@@ -11470,11 +11585,11 @@ const TD_ROOMDOOR={salaLab:['terreo',522,66],sala101:['andar1',52,66],sala103:['
 function tdEntry(sc,from){ // where somebody coming from `from` steps into `sc` (and, the other way, where they leave it)
   const S=TD_POS[sc]||[0,0],F=TD_POS[from]||S;
   if(S[1]>0&&S[1]<8||sc==='salaOculta')return [192,224];                                              // a room / the old lab: the door in the bottom wall
-  if(F[0]<S[0])return sc==='andar1'?[352,200]:[363,200];                   // up the stairs
-  if(F[0]>S[0])return sc==='terreo'?[352,60]:[572,58];                     // down the stairs
+  if(F[0]<S[0])return sc==='andar1'?[352,216]:[363,216];                   // up the stairs (v4.72: from the far end of the flight, still unseen, never popping up half-way)
+  if(F[0]>S[0])return sc==='terreo'?[352,46]:[572,44];                     // down the stairs
   if(TD_ROOMDOOR[from]&&TD_ROOMDOOR[from][0]===sc)return TD_ROOMDOOR[from].slice(1); // out of a room on this floor
   if(F[1]>=8)return [684,112];                                             // out of the secret wall
-  return sc==='andar1'?[352,200]:sc==='terreo'?[352,60]:[363,200];
+  return sc==='andar1'?[352,216]:sc==='terreo'?[352,46]:[363,216];
 }
 function tdPlace(o,sc,spot){
   if(spot&&spot.laneL){wOff(o);larissaMove(sc,...spot.laneL);return;}
@@ -11575,13 +11690,14 @@ function tdGlintGo(){
   if(w)wOff(tadeo);tdNicho=true;tdGlint=4;tdGlintSeen=false;
 }
 const tdMusicBase=()=>isCor(scene)?.12:1; // the normal level where the player is (the candle corridors stay low)
+var MUS_DRAMA=.12; // (v4.72) ONE level for every important talk (the story's and Malvar's), back to tdMusicBase() when it ends
 const tdAfter=(t,fn)=>{if(tdClock>=t)fn();else tdWait={t,fn};}; // a scene that waits for somebody to be able to get there
 const tdCatPin=()=>!!flags&&flags.td===5&&!tdC().esconderijo&&cat.sc==='andar2'&&Math.abs(cat.x-480)<6&&Math.abs(cat.y-74)<6;
 
 /* ---------- chapter 3: the confession, on the 2nd floor right after Malvar's revelation ---------- */
 function tdConfissao(walked){
   const t_=tadeo;if(!walked)wOn(t_,'andar2',Math.max(20,Math.min(SW1-20,player.x-26)),player.y,'right',true);t_.wait=60;t_.dir=faceTo(t_,player);
-  setMood('tadeo','normal',30);
+  setMood('tadeo','normal',30);music.duck(MUS_DRAMA); // (v4.72) drama: the music drops, back when the talk ends
   say((flags.tadeoLiga?[{who:TW_,t:'Calma. Não vim te morder. Vim pedir desculpas.'},
     {who:TW_,t:'Fui amargo com você mais cedo. Você não tem culpa de ter recebido o que eu esperei.'}]
     :[{who:TW_,t:'Ei, '+gen('calouro','caloura')+'. Tadeo Corniel, 3º ano, monitor deste andar. Vi o selo no seu bolso.'},
@@ -11593,9 +11709,47 @@ function tdConfissao(walked){
     {t:'Você entrega o convite. O Tadeo o segura com as duas mãos e fecha os dedos sobre o selo, em silêncio, como quem faz uma prece.'},
     {who:TW_,t:'Obrigado. De verdade.'},
     {t:'Ele devolve o convite.'},
-    {who:TW_,t:'Cuide bem dele.',run:()=>{flags.td=3;t_.wait=3;updatePauseExtra();}}]));
+    {who:TW_,t:'Cuide bem dele.',run:()=>{flags.td=3;t_.wait=3;updatePauseExtra();}}]),()=>music.duck(tdMusicBase()));
 }
 
+
+/* (v4.72) option F of 10/dez: a film cut. When Tadeo comes to talk on the 2nd floor, the screen goes black for a moment
+   and opens again with the two of them standing side by side in the middle of the corridor (never on the stairs),
+   the camera between them; then the talk. tdCorte: {t, o, then, pos}. */
+let tdCorte=null;
+const TDC_Y=112,TDC_IN=.35,TDC_OUT=.4;
+function tdCorteEncontro(o,then){
+  state='tdcut';tdCut=true;keys.clear();tGo=null;player.moving=false;
+  tdCorte={t:0,o,then,pos:false};
+}
+function tdCorteLugar(){ // a free spot in the corridor near the player, room for Tadeo on one side
+  const SW=SCENE_W.andar2||SW1,x0=Math.max(60,Math.min(SW-60,Math.round(player.x)));
+  for(let d=0;d<SW;d+=4)for(const x of [x0+d,x0-d]){
+    if(x<40||x>SW-40)continue;
+    for(const s of [-1,1])if(!blocked(x,TDC_Y)&&!blocked(x+s*26,TDC_Y)&&!blocked(x-s*18,TDC_Y))return {x,s};}
+  return {x:x0,s:-1};
+}
+function tdCorteTick(dt){
+  const C=tdCorte;if(!C)return;
+  if(scene!=='andar2'){tdCorte=null;tdCut=false;if(state==='tdcut')state='play';return;}
+  C.t+=dt;
+  if(!C.pos&&C.t>=TDC_IN){C.pos=true; // in the dark: everybody in place
+    const L=tdCorteLugar(),tx=L.x+L.s*26;
+    player.x=L.x;player.y=TDC_Y;player.dir=L.s<0?'left':'right';player.moving=false;
+    if(typeof buddy!=='undefined'&&buddy.sc==='andar2'&&!buddy.wait){buddy.x=L.x-L.s*18;buddy.y=TDC_Y-2;buddy.dir=player.dir;buddy.trail=[];buddy.moving=false;}
+    try{wOff(C.o);}catch(_){}
+    wOn(C.o,'andar2',tx,TDC_Y,L.s<0?'right':'left',true);C.o.wait=60;C.o.tx=null;C.o.queue=[];C.o.dir=faceTo(C.o,player);syncW(C.o);
+    C.cam=[(L.x+tx)/2,TDC_Y];}
+  if(C.t>=TDC_IN+TDC_OUT){tdCorte=null;tdCut=false;state='play';C.then(true);
+    tdCorteCam=C.cam;} // the camera stays between them while they talk
+}
+let tdCorteCam=null;
+// (the camera between them: see the end of 103, after camFocus exists)
+{const u0=update;update=function(dt){u0(dt);try{tdCorteTick(dt);}catch(e){console.error(e);tdCorte=null;tdCut=false;}};}
+function tdCorteNegro(){ // the black over the scene (drawn on top of everything)
+  const C=tdCorte;if(!C)return 0;
+  return C.t<TDC_IN?C.t/TDC_IN:Math.max(0,1-(C.t-TDC_IN)/TDC_OUT);
+}
 /* ---------- chapter 4: Bruno goes up to write the name (the player brought Malvar's message) ---------- */
 function tdRecado(bru){
   stopChat(bru);bru.wait=6;bru.dir=faceTo(bru,player);setMood('bruno','happy',6);
@@ -11655,7 +11809,7 @@ function tdLarissaVem(walked){
     larissa.x=Math.max(20,Math.min(SCENE_W[sc]-20,player.x+(player.x>SCENE_W[sc]-60?-24:24)));larissa.y=player.y;syncW(larissa);}
   larissa.wait=30;larissa.dir=faceTo(larissa,player);
   player.dir=faceTo(player,larissa);setMood('larissa','worried',20);
-  music.duck(.12); // drama: the music drops with the news, back once the player names Tadeo
+  music.duck(MUS_DRAMA); // drama: the music drops with the news, back once the player names Tadeo
   say([...(flags.tdTarefa===2?[{who:me(),t:'Larissa! A reserva do simulador está renovada.'}]:[]),
     {who:LW,t:nome1()+'! O Livro dos Convites sumiu! Subi para acender as velas e o lugar dele estava vazio. Vim correndo te contar.'},
     {who:LW,t:'Só o Bruno subiu. Cruzei com ele na escada, com um livro grosso debaixo do braço.'},
@@ -12276,7 +12430,7 @@ function tdScene(from,to){
   if(from==='salaOculta'&&to==='salaOculta'&&tdOc&&tdOc.ending){tdTempOut();tdOc=null;return;}
   if(from==='salaOculta'&&tdOc&&!tdOc.ending){tdTempOut();tdOc=null;tdCut=false;tdWait=null;if(tdMalOut)tdMalBack=tdClock+tdTravel('salaOculta','sala204');} // left in the middle (never by walking): the trap starts again
   if(to==='salaOculta'&&flags.td===6&&flags.tdTrap&&!onArrive){onArrive=tdOcStart;return;}
-  if(to==='andar2'&&flags.alost===6&&flags.fundador&&(flags.td||0)<3&&!onArrive&&from!=='salaCorredor'){onArrive=()=>tdConfissao(false);return;}
+  if(to==='andar2'&&flags.alost===6&&flags.fundador&&(flags.td||0)<3&&!onArrive&&from!=='salaCorredor'){onArrive=()=>tdCorteEncontro(tadeo,tdConfissao);return;} // (v4.72) a film cut: never on the stairs
   if(to==='salaLab'&&flags.td===4&&!flags.tdFurto)flags.tdLabVi=true;
   if(to==='salaOculta'&&flags.larJunto&&!SCENES.salaOculta.includes(larissaOc))SCENES.salaOculta.push(larissaOc); // (v4.43) back in the old lab before leaving: she is still there
 }
@@ -12346,43 +12500,53 @@ function amRecTick(dt){
 let lupaCena=null,lupaFx=null,lupaCalmo=0;
 const tresGlic=()=>!!flags&&!!flags.adesivo&&!!(flags.prata||flags.regEnt)&&!!(flags.bronze||flags.bolsaQ===7);
 const LUPA_FORA=new Set(['salaSim','simGlic','salaOculta','salaCorredor','salaCorredor2','salaBanFterreo','salaBanFandar1','salaBanMterreo','salaBanMandar1']);
-function lupaTick(dt){
-  if(lupaFx)lupaFx.t+=dt;
-  if(lupaCena||!startTime||!flags||flags.lupa||flags.lupaCena||!tresGlic())return;
-  const calmo=state==='play'&&!fade&&!dialog&&!tdCut&&!abord&&!aulaOn&&!aulaAssento&&!(typeof NOITE!=='undefined'&&NOITE)&&!(typeof diaTelaOn!=='undefined'&&diaTelaOn)&&!LUPA_FORA.has(scene);
-  if(!calmo){lupaCalmo=0;return;}
-  if((lupaCalmo+=dt)<1.5)return;
-  lupaCena={};flags.lupaCena=true;ghBub.length=0;lupaComeca();
-}
+/* (v4.72) the reward waits for the player to leave the room: on the next door or stairs, instead of the place they
+   were going, the player lands in the director's office; she explains it there and hands over the magnifier (the
+   three glucoses leave the bag); then the player goes on to where they were going. */
+let lupaVolta=null;
+const lupaCalma=()=>!fade&&!dialog&&!tdCut&&!abord&&!aulaOn&&!aulaAssento&&!(typeof NOITE!=='undefined'&&NOITE)&&!(typeof diaTelaOn!=='undefined'&&diaTelaOn);
+function lupaTick(dt){if(lupaFx)lupaFx.t+=dt;}
+{const g0=goScene;goScene=function(name,x,y,dir,label){
+  if(!lupaCena&&startTime&&flags&&!flags.lupa&&tresGlic()&&state==='play'&&lupaCalma()&&!onArrive
+     &&!LUPA_FORA.has(scene)&&!LUPA_FORA.has(name)&&name!=='salaDiretor'&&scene!=='salaDiretor'){
+    lupaCena={volta:[name,x,y,dir,label],dira:dira,dSc:null,dx:dirA.x,dy:dirA.y,dDir:dirA.dir};flags.lupaCena=true;ghBub.length=0;
+    for(const k in SCENES)if(SCENES[k].includes(dirA))lupaCena.dSc=k;
+    dira=null;diraPlace('salaDiretor',192,94,'down');
+    onArrive=lupaComeca;
+    return g0.call(this,'salaDiretor',W-30,124,'left','SALA DA DIRETORA');
+  }
+  return g0.call(this,name,x,y,dir,label);};}
 {const u0=update;update=function(dt){u0(dt);try{lupaTick(dt);}catch(e){console.error(e);}};}
 {const d0=diraTick;diraTick=function(dt){if(lupaCena)return;return d0(dt);};}
 function lupaComeca(){
-  state='tdcut';keys.clear();tGo=null;player.moving=false;
-  const S=(STAIRS[scene]||[])[0];let sx,sy;
-  if(S&&S.x0!=null){sx=Math.round((S.x0+S.x1)/2);sy=S.edge!=null?S.edge+(S.up?6:-6):player.y;}
-  if(sx==null||Math.hypot(sx-player.x,sy-player.y)>200){sx=player.x>camX+W/2?camX+10:camX+W-10;sy=player.y;}
-  lupaCena.sx=sx;lupaCena.sy=sy;
-  diraPlace(scene,sx,sy,'down');dirA.zone={x:-99,y:-99,w:0,h:0};
-  [784,988,1175,1568].forEach((f,i)=>tone(f,.18,'triangle',.03,i*.12)); // a little golden chime: the door opens
-  for(let i=0;i<10;i++)lupaFxPart(sx,sy-12);
-  const tx=player.x+(sx<player.x?-22:22),ty=player.y;
-  tdMove(dirA,[[tx,ty]],34,()=>{dirA.dir=faceTo(dirA,player);player.dir=faceTo(player,dirA);lupaFala();});
+  state='tdcut';keys.clear();tGo=null;player.moving=false;player.dir='left';
+  [784,988,1175,1568].forEach((f,i)=>tone(f,.18,'triangle',.03,i*.12)); // a little golden chime
+  for(let i=0;i<10;i++)lupaFxPart(player.x,player.y-12);
+  say([{t:'Ao passar pela porta, você sente um puxão leve, como um vento morno... e aparece na sala da diretora.'}],()=>{
+    state='tdcut';
+    tdMove(dirA,[[player.x-24,player.y]],34,()=>{dirA.dir=faceTo(dirA,player);player.dir=faceTo(player,dirA);lupaFala();});});
 }
 function lupaFala(){
   const D=DIRA_W,ob=genero==='f'?'Obrigada':'Obrigado';
-  say([{who:D,t:'Com licença, '+nome1()+'. Posso falar com você um instante?'},
+  say([{who:D,t:'Não se assuste, '+nome1()+'. Fui eu que chamei você até aqui. A porta da minha sala às vezes encurta o caminho.'},
     {who:D,t:'O Tiago me contou da Glicose de Ouro. O Prof. Neto, da de Prata. E o Prof. Kiko, da de Bronze.'},
     {who:D,t:'As três glicoses na mesma semana. Faz muito tempo que um aluno do primeiro ano não consegue isso.'},
     {t:'Uma luz de ouro, uma de prata e uma de bronze sobem da sua bolsa e giram à sua volta.',run:()=>{lupaFx={t:0};tone(523,.3,'sine',.03);}},
     {t:'As três se juntam num clarão. Quando a luz se apaga, uma lupa desce devagar até as suas mãos.'},
     {who:D,t:'Esta é a Lupa de Cristal. A lente foi lapidada no formato da glicose: seis lados, como o anel.'},
-    {who:D,t:'Quando uma pergunta das folhas parecer difícil, olhe por ela: duas respostas erradas vão desaparecer. Ela funciona uma vez em cada pergunta.'},
-    {t:'Você ganhou: LUPA DE CRISTAL',item:'lupa',run:()=>{lupaFx=null;}},
+    {who:D,t:'Quando uma pergunta das folhas parecer difícil, olhe por ela: duas respostas erradas vão desaparecer.'},
+    {who:D,t:'Mas atenção: em cada pergunta, você escolhe uma ajuda só. Ou a lupa, ou o seu amigo de aventura.'},
+    {t:'Você ganhou: LUPA DE CRISTAL',item:'lupa',run:()=>{lupaFx=null;lupaTiraGlicoses();}},
     {who:D,t:'Use com sabedoria. A lupa ajuda a enxergar, mas quem pensa é você.'},
-    {who:me(),t:ob+', diretora!'}],()=>{
+    {who:me(),t:ob+', diretora!'},
+    {who:D,t:'Agora pode seguir o seu caminho. A porta leva você aonde você ia.'}],()=>{
       state='tdcut';lupaFx=null;
-      tdMove(dirA,[[lupaCena.sx,lupaCena.sy]],34,()=>{diraReset();lupaCena=null;state='play';updatePauseExtra();});});
+      tdMove(dirA,[[192,94]],34,()=>{
+        const C=lupaCena;dirA.dir='down';
+        const volta=()=>{if(C.dira){dira=C.dira;if(C.dSc&&C.dSc!=='salaDiretor')diraPlace(C.dSc,C.dx,C.dy,C.dDir);}else diraReset();lupaCena=null;updatePauseExtra();};
+        volta();state='play';goScene(...C.volta);});});
 }
+function lupaTiraGlicoses(){['adesivo','prata','bronze'].forEach(k=>{try{$('slot-'+k).classList.remove('got');}catch(_){}});}
 const lupaParts=[];
 function lupaFxPart(x,y){const a=Math.random()*Math.PI*2,s=8+Math.random()*16;lupaParts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,l:.8+Math.random()*.5,c:Math.random()<.5?'#fff27a':'#f2c94c'});}
 function lupaFxDraw(t){
@@ -12443,7 +12607,7 @@ function tdWalkIns(){
   if(tdBruPend&&scene==='andar2'&&!bruVis&&flags.alost===6&&!flags.dzAsked&&tdClock>=tdArrive('bruno','andar2')){ // Bruno, up the stairs
     tdBruPend=false;brunoVisitIn();Object.assign(bruVis,{x:363,y:200,dir:'up'});syncW(bruVis);state='tdcut';tdCut=true;keys.clear();tGo=null;
     tdMove(bruVis,[[363,122],[Math.max(20,Math.min(SW1-20,player.x+(player.x>363?-20:20))),player.y]],40,()=>{tdCut=false;state='play';brunoVisitTalk();});return;}
-  if(scene==='andar2'&&tdWhere(tadeo)==='andar2'&&flags.alost===6&&flags.fundador&&(flags.td||0)<3){tdWalkUp(tadeo,'andar2',tdConfissao);return;}
+  if(scene==='andar2'&&tdWhere(tadeo)==='andar2'&&flags.alost===6&&flags.fundador&&(flags.td||0)<3){tdCorteEncontro(tadeo,tdConfissao);return;} // (v4.72)
   tdLarissaSai();
   if(tdLarReady()){ // Larissa, back from the old lab, comes in the way she would (stairs, wall or door) and up to the player
     const room=TD_POS[scene][1]>0,[ex]=tdEntry(scene,'salaOculta');
@@ -12859,7 +13023,7 @@ function ligaCorrigidas(){
 function ligaCorrecao(cb){reviewLiga=ligaCorrigidas();reviewCb=cb||null;reviewSel=0;flags.review=true;showReview();}
 // the end of a grading: he offers the correction, sheet by sheet
 function ligaFecha(L,end){
-  const fim=()=>{music.duck(1);updatePauseExtra();if(end)end();};
+  const fim=()=>{music.duck(tdMusicBase());updatePauseExtra();if(end)end();};
   L.push({who:MW,t:'Quer ver a correção, folha por folha? Ou a sua memória basta?',choices:[
     {t:'Ver a correção',fn:()=>ligaCorrecao(fim)},{t:'Agora não',fn:fim}]});
   say(L);
@@ -12869,7 +13033,7 @@ function ligaGrade(set){
   const nota=list.filter(n=>ansOf(n)&&ansOf(n).ok).length;
   (flags.lgNota||(flags.lgNota={}))[set]=nota;
   flags.lgHeld=(flags.lgHeld||[]).filter(n=>!list.includes(n));ligaSlot();
-  malvar.dir='down';music.duck(.3);setMood('malvar','smug',60);
+  malvar.dir='down';music.duck(MUS_DRAMA);setMood('malvar','smug',60);
   const L=[{who:MW,t:'Dê-me isso.'},
     {t:'O professor puxa as folhas da sua mão. Molha a pena no tinteiro e lê em pé, em silêncio. Devagar. Muito devagar.'}];
   if(set==='G1')L.push({who:MW,t:'E a chave do armário. ...Inteira. Surpreendente.',run:()=>{flags.lgChave=false;ligaSlot();sfx.item();}});
@@ -12931,7 +13095,7 @@ function ligaGrade(set){
 // both challenges done with a final grade of 7 or more: the old hat of the Liga
 function ligaHat(){
   const N=flags.lgNota,tot=N.F1+N.F2+N.G1+N.G2,liga=(flags.alost||0)>=6;
-  music.duck(.3);setMood('malvar','normal',30);
+  music.duck(MUS_DRAMA);setMood('malvar','normal',30);
   // the scene, seen by everyone (tdCut: online the other device watches it): Malvar walks to the old crate, opens it,
   // takes the hat out, walks up to the player and puts it on their head; then back to his place
   const L=SCENES.sala204,M=tdNpc('malvarHat','Prof. Malvar (Poções)','malvar','coat',262,100,'down',1.7);
@@ -12946,7 +13110,7 @@ function ligaHat(){
       const k=L.indexOf(M);if(k>=0)L.splice(k,1);const j=tdTemp.indexOf(M);if(j>=0)tdTemp.splice(j,1);
       const f=L.indexOf(hatCut.fxO);if(f>=0)L.splice(f,1);hatCut=null;
       if(!L.includes(malvar))L.push(malvar);malvar.dir='down';
-      tdCut=false;state='play';music.duck(1);updatePauseExtra();});};
+      tdCut=false;state='play';music.duck(tdMusicBase());updatePauseExtra();});};
   const poe=()=>{cut();
     tdMove(M,[[PX,PY-20]],22,()=>{M.dir='down';player.dir='up';hatCut.st='poe';hatCut.u=0;
       later(1.4,()=>{flags.chapeu=true;flags.chapeuPego=true;hatT=0;hatCut.st='posto';setMood('player','surprised',5);sfx.item();
@@ -12993,7 +13157,7 @@ function hatCutDraw(t){
   if(hx!=null){g=fctx;drawHat(hx,hy,'down');}
   for(const p of H.pt)if(p.age>0){g.globalAlpha=Math.max(0,1-p.age/p.life);px(Math.round(p.x),Math.round(p.y),p.c);g.globalAlpha=1;}
 }
-{const u0=update;update=function(dt){u0(dt);hatCutTick(dt);};}
+{const u0=update;update=function(dt){u0(dt);hatCutTick(dt);try{mvTick();}catch(e){console.error(e);}};} // (v4.72) Malvar's "Mais alguma coisa?"
 function ligaOffer(again){
   const ch=[{t:'Aceito o desafio, professor.',oferta:1,fn:ligaAccept},
     {t:'Agora não.',fn:()=>{flags.lgNo=true;setMood('malvar','angry',5);
@@ -13049,7 +13213,7 @@ function ligaRetry(k){
 function ligaRegrade(k){
   const L8=ligaRe8(k),N=flags.lgNota,old=ligaTot(k);
   const half=h=>LIGA_SETS[k+h].filter(n=>ansOf(n)&&ansOf(n).ok).length,nova=half('1')+half('2');
-  delete flags.lgRe;music.duck(.3);setMood('malvar','smug',60);malvar.dir='down';
+  delete flags.lgRe;music.duck(MUS_DRAMA);setMood('malvar','smug',60);malvar.dir='down';
   const L=[{t:'O professor recolhe as '+(k==='F'?'sete':'oito')+' folhas antes mesmo de a tinta secar. Lê em pé, em silêncio. Devagar. Mais devagar ainda do que da outra vez.'}];
   L8.forEach(n=>{const q=LIGA_Q[n],a=ansOf(n);
     L.push({t:'Folha '+n[1]+' · '+q.t+'.'});
@@ -13153,22 +13317,47 @@ function ligaNeto(o){
   // (v4.43) a challenge the player ACCEPTED that needs Malvar (sheets to hand in or to see corrected, the hat)
   const ligaAceito=()=>{const F=flags.lgF||0,G=flags.lgG||0;return !!G&&(ligaHeldSets().length>0||ligaCorrigidas().length>0||(F===5&&G===5&&!flags.chapeuPego));};
   malvarAssunto=()=>revPend()||ligaAceito();
+  /* (v4.72) EVERY subject with Malvar in one menu (option A of 10/dez): the story first (marked ★), then the
+     challenges; after each one he asks "Mais alguma coisa?" and the menu comes back with what is left, until nothing
+     is left or the player says "Nada, professor". A visit remembers what was already talked about (mvVisita). */
+  function malvarTopicos(o,extra){
+    let T=[];
+    if(flags.alost===6&&!flags.fundador&&(flags.dzDone||!flags.malvarConvite||!flags.diaAntigo))T.push({k:'convite',t:'A carta-convite',hist:1,rev:1,fn:()=>semVelas(()=>a0.call(o))});
+    if(flags.alost>=1&&flags.alost<=5&&!flags.malvarLenda)T.push({k:'lenda',t:'A sala que não está lá',hist:1,fn:()=>semVelas(()=>a0.call(o))});
+    if(velasOk())T.push({k:'velas',t:'O senhor parece irritado, professor...',hist:1,fn:()=>{flags.tdVelas=true;setMood('malvar','angry',5);
+      say([{who:MW,t:'Sumiram três velas do meu armário. Se eu descobrir quem foi, vai desejar ter sido o arsenato.'}]);}});
+    if(ligaPend())T.push({k:'liga',t:(flags.lgG||0)?'Os desafios da galactose e da frutose':'Algum desafio para mim, professor?',aceito:!!(flags.lgG||0),fn:()=>{if(ligaTalk()===null)semVelas(()=>a0.call(o));}});
+    if(ligaCorrigidas().length)T.push({k:'correcao',t:'Ver a correção das folhas',aceito:1,fn:()=>ligaCorrecao(null)});
+    if(extra)T=T.concat(extra);
+    if(revPend())T=T.filter(c=>c.rev||c.aceito||c.corredor); // (v4.43) the revelation first: only what was already accepted shares the menu
+    const V=mvVisita&&mvVisita.o===o?mvVisita.vistos:null;
+    return V?T.filter(c=>!V.has(c.k)):T;
+  }
+  function malvarFala(o,c){mvVisita.vistos.add(c.k);mvVisita.espera=true;c.fn();}
+  function malvarMenu(o,extra,mais){
+    const T=malvarTopicos(o,typeof extra==='function'?extra():extra);
+    if(!T.length){mvVisita=null;return false;}
+    if(!mais&&T.length===1){malvarFala(o,T[0]);return true;}
+    setMood('malvar','smug',4);
+    say([{who:MW,t:mais?'Mais alguma coisa?':'Fale de uma vez. Sobre o quê?',choices:T.map(c=>({t:(c.hist?'★ ':'')+c.t,fn:()=>malvarFala(o,c)}))
+      .concat([{t:'Nada, professor.',fn:()=>{mvVisita=null;say([{who:MW,t:['Ótimo. Silêncio é uma virtude rara.','Então não me faça perder tempo.','Excelente. Circulando.'][(Math.random()*3)|0]}]);}}])}]);
+    return true;
+  }
+  malvarAbre=function(o,extra){ // a new visit (talking to him in his room or on his round)
+    mvVisita={o,sc:scene,extra,vistos:new Set(),espera:false};
+    return malvarMenu(o,extra,false);
+  };
+  mvTick=function(){ // the talk about one subject has ended: "Mais alguma coisa?"
+    const v=mvVisita;if(!v||!v.espera)return;
+    if(scene!==v.sc||!(SCENES[scene]||[]).includes(v.o)){mvVisita=null;return;}
+    if(state!=='play'||dialog||fade||tdCut||abord)return;
+    v.espera=false;
+    if(!malvarMenu(v.o,v.extra,true))mvVisita=null;
+  };
   malvar.act=function(){
     if(!flags.malvarQ&&revPend())flags.malvarQ=1; // (v4.43) the revelation comes before his first-visit question
-    if(!flags.malvarQ)return a0.call(this);
-    // more than one thing to talk about: the player chooses (like the other people with several subjects)
-    let T=[];
-    if(flags.alost>=1&&flags.alost<=5&&!flags.malvarLenda)T.push({t:'A sala que não está lá',fn:()=>semVelas(()=>a0.call(this))});
-    if(flags.alost===6&&!flags.fundador&&(flags.dzDone||!flags.malvarConvite||!flags.diaAntigo))T.push({t:'A carta-convite',rev:1,fn:()=>semVelas(()=>a0.call(this))});
-    if(velasOk())T.push({t:'O senhor parece irritado, professor...',fn:()=>{flags.tdVelas=true;setMood('malvar','angry',5);
-      say([{who:MW,t:'Sumiram três velas do meu armário. Se eu descobrir quem foi, vai desejar ter sido o arsenato.'}]);}});
-    if(ligaPend())T.push({t:(flags.lgG||0)?'Os desafios da galactose e da frutose':'Algum desafio para mim, professor?',aceito:!!(flags.lgG||0),fn:()=>{if(ligaTalk()===null)semVelas(()=>a0.call(this));}});
-    if(ligaCorrigidas().length){T.push({t:'Ver a correção das folhas',aceito:1,fn:()=>ligaCorrecao(null)});
-      if(T.length<2&&!revPend())T.push({t:horaTxt('Só passei para dar bom dia'),fn:()=>semVelas(()=>a0.call(this))});}
-    if(revPend())T=T.filter(c=>c.rev||c.aceito); // (v4.43) the revelation first: only the challenges already accepted share the menu
-    if(T.length>=2){setMood('malvar','smug',4);
-      return say([{who:MW,t:'Fale de uma vez. Sobre o quê?',choices:T.map(c=>({t:c.t,fn:c.fn}))}]);}
-    if(T.length)return T[0].fn();
+    if(!flags.malvarQ){mvVisita={o:this,sc:scene,vistos:new Set(),espera:true};return a0.call(this);} // the first meeting, then what is pending
+    if(malvarAbre(this,null))return;
     return a0.call(this);
   };
 }
@@ -13228,7 +13417,7 @@ function hatSpeak(){
   if(n%3){const L=next(HAT_FOFOCA,'hatC',l=>!l[2]||l[2]());
     return say([{who:HW_,t:L[0]},{who:HW_,t:L[1]}]);}
   const S=next(HAT_SEGREDO,'hatM',l=>!l.ok||l.ok());
-  music.duck(Math.min(.3,tdMusicBase()));
+  music.duck(MUS_DRAMA);
   say([{who:HW_,t:'Psst. '+nome1()+'. Chegue mais perto. Vou contar uma coisa que ninguém nesta faculdade sabe.'},
     {who:HW_,t:S.t[0]},{who:HW_,t:S.t[1]},
     ...S.m.map((l,i)=>i?l:Object.assign({},l,{run:()=>{sfx.bump();setMood('player','surprised',4);if(l.run)l.run();}}))],()=>music.duck(tdMusicBase()));
@@ -13304,7 +13493,7 @@ function hatCanvas(view,mirror){
 }
 // px: the player's x; top: the screen y of the sprite's first grid row
 // (v4.68) the PixelLab head is smaller than the paper one: the hat sits higher, its brim on the hair (not on the eyes)
-function hatDy(){return hiOn()&&!aulaPapelOn()&&!pfOn('player')?-3:0;}
+function hatDy(){return hiOn()&&!aulaPapelOn()&&!pfOn('player')?1:0;} // (v4.72) lower: the brim just above the eyes, like a real hat (was -3)
 function drawHat(px,top,dir){
   const view=dir==='up'?'back':dir==='down'?'front':'side';
   fctx.drawImage(hatCanvas(view,dir==='left'),Math.round(px)-15,Math.round(top)-20);
@@ -13624,7 +13813,7 @@ function onKey(e){
   if(inSim()&&(MOVE[e.code]||e.code==='Escape')){ // the simulator screen is a menu
     e.preventDefault&&e.preventDefault();unlockAudio();
     if(e.code==='Escape'){if(!e.repeat)simExit();}
-    else simMove(['KeyW','KeyA','ArrowUp','ArrowLeft'].includes(e.code)?-1:1);
+    else{const D={KeyW:[0,-1],ArrowUp:[0,-1],KeyS:[0,1],ArrowDown:[0,1],KeyA:[-1,0],ArrowLeft:[-1,0],KeyD:[1,0],ArrowRight:[1,0]}[e.code];if(D)simMoveDir(D[0],D[1]);} // (v4.72) on the screen as it looks
     return;
   }
   if(MOVE[e.code]){keys.add(e.code);e.preventDefault();unlockAudio();}
@@ -13721,6 +13910,7 @@ if('gamepadInputEmulation' in navigator)try{navigator.gamepadInputEmulation='gam
 const keyLabel=()=>padOn?'<span class="gpb a">A</span>':'ENTER';
 function padKey(code,repeat){
   if(state==='boot'){ // opening screens: the name screen has its own keyboard; A or Menu leaves the title screen
+    if(window.telaControlesPad&&window.telaControlesPad(code))return;
     if(window.telaMenuPad&&window.telaMenuPad(code))return;
     if(window.telaPersonagemPad&&window.telaPersonagemPad(code))return;
     if(window.telaAmigoPad&&window.telaAmigoPad(code))return;
@@ -13731,10 +13921,10 @@ function padKey(code,repeat){
   if(code==='KeyX'&&state==='play'&&(scene==='salaSim'||scene==='simGlic'))code='Escape';
   if(code==='KeyX'&&['quiz','review','caca','poster','laudo','pause','duelo','segredo','gulosa','traca','manual','byte','prancheta','quadro','dz','emp','regl'].includes(state))code='Escape'; // X: leave the sheet, back, close
   if(code==='Menu'){
-    if(state==='play'||state==='dialog')openPause();
-    else if(state==='pause')closePause();
+    if(state==='pause')closePause();
     else if(state==='intro'||state==='end')onEnter();
     else if(state==='finale'){if(!$('btn-carta').hidden)agSegue();else if(!$('btn-ag').hidden)$('btn-ag').click();}
+    else if(PAUSA_DE.has(state)||state==='inv')openPause();
     return;
   }
   onKey({code,key:code,repeat,target:document.body,preventDefault(){}});
@@ -13806,14 +13996,28 @@ function renderPause(){
   renderDiary();
 }
 // (v4.68) the diary and the bag also open over a sheet, a poster or a simulator screen (and over each other)
-const PAUSA_DE=new Set(['play','dialog','poster','regl','dz','emp','laudo','quiz','caca','review','gulosa','traca','manual','byte','prancheta','quadro','segredo']);
+const PAUSA_DE={has:s=>!!s&&s!=='boot'&&s!=='intro'&&s!=='pause'&&s!=='inv'&&!pausaAbertura()}; // (v4.72) from any screen, once the opening scene is over
+/* (v4.72) the opening scene (the adventure friend, then the talk with Marina): no pause, no bag, no buttons */
+function pausaAbertura(){try{return !startTime||!flags||(!flags.diaAntigo&&diaN()===1&&!flags.marina&&!flags.cracha)||(typeof amIntro!=='undefined'&&!!amIntro);}catch(_){return false;}}
+/* (v4.72) the game's timers wait while the game is paused (a scene that goes on by a timer does not go on behind the
+   menu); the timers the menu itself starts while paused run as usual */
+const pzAdiados=new Map();
+{const st0=window.setTimeout.bind(window),ct0=window.clearTimeout.bind(window);
+  window.setTimeout=function(fn,ms,...a){
+    if(typeof fn!=='function'||state==='pause')return st0(fn,ms,...a);
+    let id;const w=()=>{if(state==='pause'){pzAdiados.set(id,w);return;}pzAdiados.delete(id);fn(...a);};id=st0(w,ms);return id;};
+  window.clearTimeout=function(id){pzAdiados.delete(id);ct0(id);};
+  {const si0=window.setInterval.bind(window); // the typing of the talking objects (and the Fago) stops too: a tick in the pause is skipped
+    window.setInterval=function(fn,ms,...a){if(typeof fn!=='function'||state==='pause')return si0(fn,ms,...a);return si0(()=>{if(state!=='pause')fn(...a);},ms);};}
+  window.pzSolta=()=>{const L=[...pzAdiados.values()];pzAdiados.clear();L.forEach(f=>st0(f,0));};}
 function openPause(){
-  if(state==='inv'){$('invTela').hidden=true;state=invVolta||'play';invVolta=null;}
+  if(state==='inv'){$('invTela').hidden=true;state=invVolta||'play';invVolta=null;$('btnInv').setAttribute('aria-pressed','false');}
   if(!PAUSA_DE.has(state))return;
   closeVol();pauseBack=state;pauseAt=performance.now();pzPage=0;pzOp=-1;keys.clear();
   state='pause';diaryOpens++;pauseEl.hidden=false;music.hold(true); // (v4.40) the music stops with the game
   pauseSel=pauseItems().findIndex(q=>q.id===(pzNovo('prin')||!pzNovo('sec')?'prin':'sec')); // opens on the list with fresh ink
   renderPause();syncDiaryDot();tone(520,.06,'square',.03);pauseBtn.setAttribute('aria-pressed','true');
+  {const fg=document.getElementById('fago');if(fg)fg.hidden=true;} // (v4.72) the Fago never stays over the pause
 }
 addEventListener('resize',()=>{if(state==='pause')renderDiary();});
 /* (v3.97) 3 minutes with no key, click, touch, mouse or controller: the game pauses by itself (the menu opens and the
@@ -13845,6 +14049,7 @@ function closePause(){
   if(state!=='pause')return;
   if(!endTime)startTime+=performance.now()-pauseAt; // the paused time does not count on the clock
   pauseAt=0;pauseEl.hidden=true;state=pauseBack;music.hold(false);keys.clear();diaryNew.clear();diaryLoud.clear();syncDiaryDot();pauseBtn.setAttribute('aria-pressed','false');
+  try{pzSolta();ociosoReset();}catch(_){}
 }
 // the pause button sits next to volume and full screen; it only shows once the game has started
 const pauseBtn=$('btnPausa');
@@ -13852,7 +14057,7 @@ pauseBtn.addEventListener('click',e=>{
   e.stopPropagation();pauseBtn.blur();unlockAudio();
   if(state==='pause')closePause();else openPause();
 });
-function syncPauseBtn(){const off=state==='boot'||state==='intro';if(pauseBtn.hidden!==off)pauseBtn.hidden=off;const bi=$('btnInv');if(bi&&bi.hidden!==off)bi.hidden=off;}
+function syncPauseBtn(){const off=state==='boot'||state==='intro'||pausaAbertura();if(pauseBtn.hidden!==off)pauseBtn.hidden=off;const bi=$('btnInv');if(bi&&bi.hidden!==off)bi.hidden=off;}
 /* (v4.37) THE INVENTORY: a screen opened by the bag button (or I). Everything the player gets and keeps goes there,
    each object with its icon (and how many) and a short name under it. Built from the old slots of the HUD, which the
    game still marks; a new object puts a dot on the bag until it is opened. The clock stands still while it is open. */
@@ -13910,15 +14115,16 @@ function invFolhaAbre(){const sel=invFl.sel,n=invFolhasN()[sel];if(n==null||invV
 function invAbre(){
   if(state==='pause')closePause();
   if(!PAUSA_DE.has(state))return;
-  invVolta=state;state='inv';keys.clear();invMonta();$('invTela').hidden=false;$('btnInv').classList.remove('novo');try{tone(520,.06,'square',.03);}catch(_){}
+  invVolta=state;state='inv';keys.clear();invMonta();$('invTela').hidden=false;$('btnInv').classList.remove('novo');$('btnInv').setAttribute('aria-pressed','true'); // (v4.72) lit while open, like the pause button
+  try{tone(520,.06,'square',.03);}catch(_){}
 }
-function invFecha(){if(state!=='inv')return;invFl=null;$('invTela').hidden=true;state=invVolta||'play';invVolta=null;try{tone(392,.06,'square',.03);}catch(_){}}
+function invFecha(){if(state!=='inv')return;invFl=null;$('invTela').hidden=true;$('btnInv').setAttribute('aria-pressed','false');state=invVolta||'play';invVolta=null;try{tone(392,.06,'square',.03);}catch(_){}}
 $('btnInv').addEventListener('click',e=>{e.stopPropagation();if(state==='inv')invFecha();else invAbre();});
 $('invTela').addEventListener('click',e=>{if(e.target.id==='invTela')invFecha();});
 new MutationObserver(ms=>{for(const m of ms)if(m.target.classList&&m.target.classList.contains('got')&&!(m.oldValue||'').includes('got')&&state!=='boot'&&state!=='intro')$('btnInv').classList.add('novo');})
   .observe(document.querySelector('.hud .inv'),{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
 function pauseMove(d){
-  if(pzOp>=0){pzOp=(pzOp+d+3)%3;sfx.blip();return renderDiary();}
+  if(pzOp>=0){const n_=pzOpLin().length;pzOp=(pzOp+d+n_)%n_;sfx.blip();return renderDiary();}
   const n=pauseItems().length;pauseSel=(pauseSel+d+n)%n;pzPage=0;sfx.blip();renderPause();
 }
 function pauseSide(d){ // ◀ ▶: the pages of a list, or the option being changed
@@ -13965,7 +14171,7 @@ function update(dt){
       const before=Math.floor(dialog.shown);
       dialog.shown=Math.min(L.t.length,dialog.shown+dt*48);
       if(Math.floor(dialog.shown)!==before){
-        if(Math.floor(dialog.shown)%3===0)sfx.blip();
+        if(Math.floor(dialog.shown)%3===0)vozDe(L.who);
         renderDialog();
       }
     }
@@ -14002,7 +14208,7 @@ function update(dt){
   const tv=vx||vy?null:touchSteer(dt); // touch screens: walking towards the finger
   if(tv){vx=tv.vx;vy=tv.vy;}
   if(aulaAssento){vx=0;vy=0;} // (v3.31) sitting in class
-  if(scene==='simGlic'){vy=0;if(rideSt&&rideSt.mode==='desafio')vx=rideDone?0:1;if(rideSt&&rideSt.mode==='reg')vx=rideSt.fase==='corre'&&!rideDone?1:0;if(rideSt&&rideSt.fall)vx=0;}
+  if(scene==='simGlic'){if(vy&&empOn())empSobe(vy>0?1:-1,dt);vy=0;if(rideSt&&rideSt.mode==='desafio')vx=rideDone?0:1;if(rideSt&&rideSt.mode==='reg')vx=rideSt.fase==='corre'&&!rideDone?1:0;if(rideSt&&rideSt.fall)vx=0;}
   const spd=scene==='simGlic'&&rideSt?(rideSt.mode==='desafio'||rideSt.mode==='reg'?110:SPEED_RIDE)*rideFactor(player.x):SPEED;
   if(vx||vy){
     const n=Math.hypot(vx,vy);vx/=n;vy/=n;
@@ -14027,7 +14233,7 @@ function update(dt){
   if(empOn())empTick(); // (v3.13)
   if(scene==='simGlic'&&rideSt&&rideSt.fall)viaQuedaTick(); // (v3.14)
   rideTick();
-  if(scene==='simGlic'&&!rideDone&&player.x>=RIDE_END&&!(rideSt&&rideSt.crash))rideEnd();
+  if(scene==='simGlic'&&!rideDone&&(empOn()?empNoTunel():player.x>=RIDE_END)&&!(rideSt&&rideSt.crash))rideEnd(); // (v4.72) the submarine: all inside the tunnel
   checkStairs();
 }
 
@@ -14201,6 +14407,7 @@ function render(t){
   if(banner){const a=Math.min(1,banner.t/.4);fctx.globalAlpha=a;plaque(camX+W/2,camY+58,banner.text,'#3a2414','#d9a441');fctx.globalAlpha=1;}
   if(saveFlash>0)drawSaveFlash();
   if(fade){const a=fade.phase==='out'?fade.t/fade.dur:1-fade.t/fade.dur;fctx.fillStyle='rgba(13,8,6,'+Math.max(0,Math.min(1,a))+')';fctx.fillRect(camX,camY,W,H);}
+  {const a=tdCorteNegro();if(a>0){fctx.fillStyle='rgba(13,8,6,'+Math.min(1,a)+')';fctx.fillRect(camX,camY,W,H);}} // (v4.72) Tadeo's film cut
   {const sh=tdShake>0?[Math.round(Math.random()*2-1),Math.round(Math.random()*2-1)]:[0,0]; // the old lab shakes (the duel)
   // Phaser puts the frame together (see the compositor): the visible part of the floor, the texts, then each layer
   Motor.compor(frame,sh[0],sh[1],W,H,c=>{const c0=ctx;ctx=c;try{if(isCor())drawCorText();drawNameTagText();}finally{ctx=c0;}},splits);}
@@ -14227,7 +14434,7 @@ reset();state='boot';
    A game over, "jogar de novo"/"reiniciar" and the 100% thank-you erase the save. */
 const SAVE_KEY='uninogwarts-save-v1',SAVE_EVERY=300,SLOTS=['jaleco','cracha','folhas','caderno','adesivo','prata','bronze','lupa','trofeu','bolsas','enigma','convite','distintivo','chapeu'];
 // whether an inventory slot is lit, from the story's state (the blood bags follow their mission's step, not a flag)
-const slotOn=k=>k==='prata'?!!(flags.prata||flags.regEnt):k==='bronze'?!!(flags.bronze||flags.bolsaQ===7):k==='bolsas'?(flags.bolsaQ||0)>=2&&flags.bolsaQ<=6:k==='folhas'?!!(flags.held&&flags.held.length):!!flags[k];
+const slotOn=k=>(k==='adesivo'||k==='prata'||k==='bronze')&&flags.lupa?false:k==='prata'?!!(flags.prata||flags.regEnt):k==='bronze'?!!(flags.bronze||flags.bolsaQ===7):k==='bolsas'?(flags.bolsaQ||0)>=2&&flags.bolsaQ<=6:k==='folhas'?!!(flags.held&&flags.held.length):!!flags[k];
 let saveT=0,saveFlash=0;
 function saveRead(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');return d&&d.v===1&&d.flags?d:null;}catch(e){return null;}}
 function saveClear(){try{localStorage.removeItem(SAVE_KEY);}catch(e){}}
@@ -15804,7 +16011,7 @@ const profCafeOn=()=>!!startTime&&!!flags&&!flags.profsIn&&gameMinutes()<PROFS_M
       for(const [x,cl] of [[124,'#a12a22'],[160,'#2d6fb5'],[228,'#3f8a4c'],[262,'#5a2230']]){r(x,108,4,5,cl);r(x+4,109,1,2,cl);} // the four mugs in use
       r(176,106,30,6,'#efe3c8');r(178,105,26,1,'#f4f6f4');r(190,104,10,3,'#efe3c8');}, // papers in the middle
     act:()=>say([{t:'Uma mesa comprida, com oito cadeiras. Quatro delas ainda nem foram usadas.'}])});
-  add({id:'profCadeiras',name:'Cadeiras',cx:192,top:146,base:158,solid:{x:112,y:150,w:160,h:6},draw:()=>{
+  add({id:'profCadeiras',name:'Cadeiras',cx:192,top:146,base:158,solid:{x:112,y:150,w:160,h:6},solids:[120,160,224,264].map(x=>({x:x-6,y:150,w:12,h:6})), /* (v4.72) each stool blocks only itself: the player walks around them */draw:()=>{
       for(const x of [120,160,224,264]){r(x-6,146,12,10,'#2b4a6f');r(x-6,146,12,1,'#3a5a7a');r(x-5,156,2,2,'#1d1612');r(x+3,156,2,2,'#1d1612');}}, // the near side: backs towards us
     act:()=>say([{t:'Cadeiras vazias, à espera de quem chegar.'}])});
   add({id:'profPlanta',name:'Planta',cx:357,top:172,base:204,solid:{x:350,y:194,w:14,h:10},draw:()=>drawPlant(350),
@@ -16094,7 +16301,9 @@ function lunchChega(o){
   if(scene!==sc&&st){wOn(o,sc,o.x0,o.y0,'down',true);lunchSenta(o,st);return;}
   const [ex,ey]=tdEntry(sc,sc==='terreo'?'andar1':'andar1'); // in by the stairs
   wOn(o,sc,ex,ey,'down',true);o.sitCool=0;o.wait=0;
-  if((o.study||o.quieto)&&st){st.by=o;o.seat=st;o.queue=st.go(o.y0);[o.tx,o.ty]=o.queue.shift();}
+  const esc=tdEscada(sc,ex,ey); // (v4.72) the whole flight first, then the corridor
+  if((o.study||o.quieto)&&st){st.by=o;o.seat=st;o.queue=esc.concat(st.go(o.y0));[o.tx,o.ty]=o.queue.shift();}
+  else if(esc.length){[o.tx,o.ty]=esc[0];o.homing=true;}
 }
 /* (v4.10) at lunch Profa. Rosa does not stand still in the lounge: she walks the ground floor like the students
    (the same lane), stops to chat with them and now and then rests on one of the lounge sofas. */
@@ -17113,15 +17322,16 @@ ghPlace(ghZ,'andar1');ghPlace(ghT,'andar2');ghSync(ghZ);ghSync(ghT);
   g=fctx;const placed=[];
   for(const b of ghBub){if(b.delay>0||b.sc!==scene)continue;
     const o=b.o,ox=Math.round(o.x??o.cx),top=(o===ghZ||o===ghT)?Math.round(o.y)-29:Math.round(o.top??(o.y-26))-((()=>{try{return !!markKind(o)||(!!abord&&abord.o===o);}catch(_){return false;}})()?14:0); // (v4.14) above the "!" of a person with a challenge, never behind it
-    const L=pxWrap(b.text.toUpperCase(),92),w=Math.max(...L.map(pxW))+6,h=L.length*7+3;
+    const L=b._L||(b._L=pxWrapBal(b.text.toUpperCase(),92)),w=Math.max(...L.map(pxW))+6,h=L.length*7+3;
     if(ox<camX-6||ox>camX+W+6||top>camY+H||top+30<camY)continue; // (v4.10) the speaker is off the screen: the balloon stays with them, it does not follow the player's camera
     let bx=Math.max(camX+2,Math.min(camX+W-w-2,ox-Math.round(w/2))),by=Math.max(camY+2,top-h-5);
     bx=Math.max(ox-w+4,Math.min(ox-4,bx)); // (v4.10) always over the speaker (the tail never leaves them)
     for(let k=0;k<4;k++){const q=placed.find(p_=>bx<p_.x+p_.w+2&&bx+w+2>p_.x&&by<p_.y+p_.h+4&&by+h+4>p_.y);if(!q)break;by=q.y-h-6;} // stacked above a balloon already there
     placed.push({x:bx,y:by,w,h});
     const a=Math.min(1,b.t/.15,(b.dur-b.t)/.3);fctx.globalAlpha=Math.max(0,a);
-    r(bx-1,by-1,w+2,h+2,'#1d1612');r(bx,by,w,h,'#f4f6f4');
-    const tx=Math.max(bx+2,Math.min(bx+w-5,ox-1));r(tx,by+h,3,2,'#f4f6f4');px(tx+1,by+h+2,'#1d1612');px(tx-1,by+h,'#1d1612');px(tx+3,by+h,'#1d1612');
+    const BF='rgba(244,246,244,.82)',tx=Math.max(bx+2,Math.min(bx+w-5,ox-1)); // (v4.72) a light see-through white: the scene shows behind
+    r(bx-1,by-1,w+2,1,'#1d1612');r(bx-1,by+h,tx-bx+1,1,'#1d1612');r(tx+3,by+h,bx+w-tx-2,1,'#1d1612');r(bx-1,by,1,h,'#1d1612');r(bx+w,by,1,h,'#1d1612');
+    r(bx,by,w,h,BF);r(tx,by+h,3,2,BF);px(tx+1,by+h+2,'#1d1612');px(tx-1,by+h+1,'#1d1612');px(tx+3,by+h+1,'#1d1612');
     L.forEach((l,i)=>pxText(l,bx+3,by+3+i*7,'#3a2414'));
     fctx.globalAlpha=1;}
 };}
@@ -17580,7 +17790,16 @@ function diaTela(o){
     }else ps.push([P('dt-c',padOn?'A · continuar':'Toque na tela ou aperte uma tecla para continuar'),t0+3000]);
   }
   if(T_.dataset.tardio){const tard=[...T_.children].slice(+T_.dataset.tardio);tard.forEach(e=>{e.dataset.disp=e.style.display;e.style.display='none';});at(t0-60,()=>tard.forEach(e=>{e.style.display=e.dataset.disp||'';}));}
-  T0.hidden=false;void T0.offsetWidth;T0.classList.add('on');
+  T0.hidden=false;void T0.offsetWidth;
+  try{ // (v4.72) the frame keeps one size for the whole screen: the biggest it will need (the night picture or the day's page)
+    const u=parseFloat(getComputedStyle($('frame')).getPropertyValue('--u'))||1,h=()=>T_.getBoundingClientRect().height;
+    let hm=h();
+    if(T_.dataset.tardio){const K=[...T_.children],tard=K.slice(+T_.dataset.tardio),cedo=K.slice(0,+T_.dataset.tardio).filter(e=>!e.classList.contains('tm-borda')&&!e.classList.contains('tm-canto'));
+      cedo.forEach(e=>e.style.display='none');tard.forEach(e=>e.style.display=e.dataset.disp||'');hm=Math.max(hm,h());
+      tard.forEach(e=>e.style.display='none');cedo.forEach(e=>e.style.display='');}
+    T_.style.minHeight='calc(var(--u)*'+(hm/u).toFixed(2)+')';
+  }catch(_){}
+  T0.classList.add('on');
   ps.forEach(([p,ms])=>at(ms,()=>p.classList.add('on')));
   at(1500,()=>{if(o.atras)o.atras();}); // the screen is black by now
   const fecha=()=>{if(diaTelaFim!==fecha)return;diaTelaFim=null;diaTelaPronta=false;diaPular=null;tm.forEach(t=>t&&t.clear?t.clear():clearTimeout(t));T0.classList.remove('on');
@@ -18246,6 +18465,7 @@ function fd2Tick(dt){
     o.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');syncW(o);return;}
   o.moving=false;o.dir=faceTo(o,player);player.dir=faceTo(player,o);syncW(o);fd2.talk=true;
   setMood('malvar','smug',30);
+  music.duck(MUS_DRAMA); // (v4.72) drama: the music drops (the day screen brings it back)
   say([{who:MW,t:'Ora, ora. '+nome1()+'. Zanzando pelos corredores como quem procura um cérebro perdido.'},
     {who:MW,t:'Revirando cestos de lixo, ainda por cima. Um hábito encantador... para um rato de porão.'},
     {who:me(),t:'Professor, eu só estava procurando as minhas...',run:()=>setMood('player','worried',4)},
@@ -18410,7 +18630,7 @@ const AJ_FALAS={
      p:['Hmm, acho que é a letra {L}. Não me cite, mas foi o que eu ouvi da turma do 2º ano.','Aposto na letra {L}. Se estiver errada, a gente finge que nunca conversou.']}};
 const ajKey=()=>quiz?String(quiz.n):'';
 const ajDe=()=>quiz&&flags.ajuda?flags.ajuda[ajKey()]||null:null;
-function ajPode(){return !!quiz&&!flags.review&&!ansOf(quiz.n)&&!ajDe();}
+function ajPode(){return !!quiz&&!flags.review&&!ansOf(quiz.n)&&!ajDe()&&!lupaDe();} // (v4.72) one help per question: the friend or the magnifier
 function ajUsar(){
   if(!ajPode())return;
   const lu=lupaDe()||[],q=qOf(quiz.n),errs=q.o.map((_,i)=>i).filter(i=>i!==q.c&&!lu.includes(i)),pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -18424,8 +18644,9 @@ function ajRender(){
   const box=$('quiz-amigo');if(!box)return;
   const aj=ajDe(),a=quiz&&ansOf(quiz.n),rev=!!flags.review,show=!!quiz&&!rev&&(!a||!!aj);
   box.hidden=!show;if(!show)return;
-  const btn=$('quiz-amigo-btn');btn.hidden=!!aj||!!a;btn.classList.toggle('kb',!!quiz&&quiz.sel===5&&!btn.hidden);btn.textContent='💬 PEDIR AJUDA A '+String(amigoNome()).toUpperCase()+' (H)';
+  const btn=$('quiz-amigo-btn');btn.hidden=!!aj||!!a||!!lupaDe();btn.classList.toggle('kb',!!quiz&&quiz.sel===5&&!btn.hidden);btn.textContent='💬 PEDIR AJUDA A '+String(amigoNome()).toUpperCase();
   $('quiz-amigo-fala').hidden=!aj;
+  if(!aj){const L_=AJ_FALAS[amigoAv]||AJ_FALAS.f,lg_=[...L_.x,...L_.p].reduce((m,s)=>s.length>m.length?s:m,'');$('quiz-amigo-who').textContent=String(amigoNome()).toUpperCase()+' · TEM CERTEZA';$('quiz-amigo-t').textContent=lg_.replace(/\{L\}/g,'D');} // (v4.72) the room of the friend's words, unseen
   if(aj){$('quiz-amigo-who').textContent=String(amigoNome()).toUpperCase()+(aj.t==='x'?' · TEM CERTEZA':' · ACHA QUE É');$('quiz-amigo-t').textContent=aj.f;
     const b=quizOpts.children[aj.i];
     if(b&&!a){if(aj.t==='x'){b.classList.add('elim');b.disabled=true;}else{b.classList.add('palp');b.dataset.tag='palpite de '+amigoNome();}}}
@@ -18434,7 +18655,7 @@ $('quiz-amigo-btn').addEventListener('click',ajUsar);
 /* (v4.68) THE CRYSTAL MAGNIFIER (the director's reward for the three glucoses): once per sheet, two wrong answers
    disappear (never the one the friend already ruled out). Kept in flags.lupaUso[sheet]. */
 const lupaDe=()=>quiz&&flags.lupaUso?flags.lupaUso[ajKey()]||null:null;
-function lupaPode(){return !!quiz&&!!flags.lupa&&!flags.review&&!ansOf(quiz.n)&&!lupaDe();}
+function lupaPode(){return !!quiz&&!!flags.lupa&&!flags.review&&!ansOf(quiz.n)&&!lupaDe()&&!ajDe();}
 function lupaUsar(){
   if(!lupaPode())return;
   const q=qOf(quiz.n),aj=ajDe(),bad=aj&&aj.t==='x'?aj.i:-1,errs=q.o.map((_,i)=>i).filter(i=>i!==q.c&&i!==bad);
@@ -18446,12 +18667,13 @@ function lupaUsar(){
 function lupaRender(){
   const btn=$('quiz-lupa-btn'),box=$('quiz-amigo');if(!btn||!box)return;
   const a=quiz&&ansOf(quiz.n),u=lupaDe(),pode=lupaPode();
-  btn.hidden=!pode;btn.textContent='🔍 OLHAR PELA LUPA DE CRISTAL (L)';btn.classList.toggle('kb',!!quiz&&quiz.sel===6&&pode);
+  btn.hidden=!pode;btn.textContent='🔍 USAR A LUPA DE CRISTAL';btn.classList.toggle('kb',!!quiz&&quiz.sel===6&&pode);
   if(pode&&box.hidden)box.hidden=false;
   if(u&&!a)for(const i of u){const b=quizOpts.children[i];if(b){b.classList.add('lupa-elim');b.disabled=true;}}
+  if(u&&!a&&!ajDe()){box.hidden=false;$('quiz-amigo-fala').hidden=false;$('quiz-amigo-who').textContent='LUPA DE CRISTAL';$('quiz-amigo-t').textContent='Duas respostas erradas desapareceram. A escolha agora é sua.';}
 }
 $('quiz-lupa-btn').addEventListener('click',lupaUsar);
-{const rq=renderQuiz;renderQuiz=function(){rq();ajRender();lupaRender();fitQuiz();};}
+{const rq=renderQuiz;renderQuiz=function(){rq();quizEl.querySelector('.sheet').classList.toggle('revendo',!!flags.review);ajRender();lupaRender();fitQuiz();};}
 {const qp=quizPick;quizPick=function(i){const aj=ajDe(),lu=lupaDe();if(quiz&&!ansOf(quiz.n)&&(aj&&aj.t==='x'&&aj.i===i||lu&&lu.includes(i))){sfx.bump();return;}return qp(i);};
  quizMove=function(d){ // the d-pad skips the option the friend ruled out; (v3.76) A-D, the friend's help (5), then DEIXAR PARA DEPOIS (4)
   if(!quiz||ansOf(quiz.n)||flags.review)return;const aj=ajDe(),bad=aj&&aj.t==='x'?aj.i:-1,lu=lupaDe()||[];
@@ -19004,12 +19226,14 @@ function aulaTravaAviso(){
   $('quiz-head').textContent='UNINOGWARTS · PERGUNTA DA AULA';
   $('quiz-title').textContent=q.enz;$('quiz-sub').textContent=q.sub;
   renderQuiz();};}
+{const oq=openQuiz;openQuiz=function(n){quizFitLivre=true;try{oq(n);}finally{quizFitLivre=false;}fitQuiz(true);};} // (v4.72) measured once, with everything in place
 {const rq=renderQuiz;renderQuiz=function(){rq();if(!quiz||!adQ(quiz.n))return;
   const q=AD_Q[quiz.n],a=ansOf(quiz.n),msg=$('quiz-msg');
   if(a){[...quizOpts.children].forEach((b,i)=>{b.className='qopt'+(i===q.c?' right':i===a.sel?' wrong':' off');b.disabled=true;});
     msg.className=a.ok?'ok':'err';msg.textContent=a.ok?'Resposta correta!':'Resposta errada. A certa é a letra '+LETTERS[q.c]+'.';
-    $('quiz-fb').hidden=false;$('quiz-fb-who').textContent='COMENTÁRIO · '+q.who;$('quiz-fb-t').textContent=q.fb;}
-  else{msg.className='';msg.textContent='Pergunta da aula: não vale nota, mas os professores estão de olho.';$('quiz-fb').hidden=true;}
+    $('quiz-fb').hidden=false;$('quiz-fb').classList.remove('reserva');$('quiz-fb-who').textContent='COMENTÁRIO · '+q.who;$('quiz-fb-t').textContent=q.fb;}
+  else{msg.className='';msg.textContent='Pergunta da aula: não vale nota, mas os professores estão de olho.';
+    $('quiz-fb').hidden=false;$('quiz-fb').classList.add('reserva');$('quiz-fb-who').textContent='COMENTÁRIO · '+q.who;$('quiz-fb-t').textContent=q.fb;} // (v4.72) the comment's room is kept from the start (unseen)
   $('quiz-back').hidden=true;$('quiz-ok').textContent=a?'CONTINUAR':'CONFIRMAR RESPOSTA';
   fitQuiz();};}
 {const qm=quizMove;quizMove=function(d){qm(d);if(quiz&&adQ(quiz.n)&&quiz.sel===4)qm(d);};}
@@ -19042,7 +19266,7 @@ function adObj(){
 const objAntesMarina=()=>!!flags&&diaN()===1&&!flags.marina&&!flags.cracha;
 {const uo=updateObjective;updateObjective=function(){uo.apply(this,arguments);if(objAntesMarina()){curObj='';try{diaryCheck();}catch(_){}}};}
 {const nm=needsMarker;needsMarker=function(o){
-  try{if(adCafe())return !!o&&(o.id==='professores'||o.id==='pc_heloisa'||o.id==='pc_aldair');}catch(_){}
+  try{if(adCafe())return !!o&&o.id==='professores';}catch(_){} // (v4.72) only the door: inside, the greeting comes by itself (no "!" over Rosa and Neto before the first class)
   try{if(adObj()&&diaN()<3){const A=AD_DIA[diaN()];if(scene===A.porta[0]&&o&&o.id===A.porta[1])return true;}}catch(_){} // (v4.44) Wednesday and Thursday start inside the class: no "!" for it
   return nm(o);};}
 {const dm=diaMarcas;diaMarcas=function(){const L=dm();
@@ -20075,12 +20299,13 @@ try{trEnvInstala();}catch(_){} // (v4.14)
     return say([{who:'PEDRO (VETERANO)',t:q===2&&tiagoSub()===1?'Já te falei: quem levou o caderno do Tiago foi a Bruna, do 1º ano. Ela anda pelo 1º andar.':'E o caderno do Tiago, achou? Aquele resumo da PFK-1 merece voltar para o dono.'}]);}
   return p_.apply(this,arguments);};}
 {const k_=kido.act;kido.act=function(){if(flags.bolsaQ===6&&kido._bolsaAct)return kido._bolsaAct.call(this);return k_.apply(this,arguments);};}
-/* (v4.33) a hidden meter (F9): frames per second, time to draw a frame, layers, canvases made. It only watches. */
+/* (v4.33) a meter: frames per second, time to draw a frame, layers, canvases made. It only watches. (v4.72: switched on and off in the pause menu's Options, no longer on F9) */
 {let on=false,box=null,n=0,ms=0,pior=0,t0=performance.now();const r0=render;
   render=function(t){if(!on)return r0(t);const a=performance.now();r0(t);const d=performance.now()-a;n++;ms+=d;if(d>pior)pior=d;};
-  addEventListener('keydown',e=>{if(e.code!=='F9')return;e.preventDefault();on=!on;
+  window.medidorOn=()=>on;
+  window.medidorAlterna=()=>{on=!on;
     if(on&&!box){box=document.createElement('div');box.style.cssText='position:fixed;left:8px;top:8px;z-index:2147483000;background:rgba(0,0,0,.78);color:#9f9;font:12px monospace;padding:6px 8px;border-radius:6px;pointer-events:none;white-space:pre';document.body.appendChild(box);}
-    if(box)box.hidden=!on;n=0;ms=0;pior=0;t0=performance.now();});
+    if(box)box.hidden=!on;n=0;ms=0;pior=0;t0=performance.now();};
   setInterval(()=>{if(!on||!box)return;const dt=(performance.now()-t0)/1000;
     box.textContent='FPS '+(n/dt).toFixed(0)+' · quadro '+(ms/Math.max(1,n)).toFixed(1)+' ms (pior '+pior.toFixed(0)+')\ncamadas '+HI_LAYERS.length+' · telas criadas '+(window.__mkN||0)+' · tela '+cv.width+'×'+cv.height+(NOITE?' · noite':'');
     n=0;ms=0;pior=0;t0=performance.now();},1000);}
@@ -20192,7 +20417,7 @@ const FAGO=(()=>{
   img.addEventListener('click',e=>{e.stopPropagation();if(noMenu())diz(APRES,'base',9);}); // a click on the Fago in the menu: he introduces himself again
   img.addEventListener('mousedown',e=>e.preventDefault());
   let eraMenu=false,selAnt=-1;
-  setInterval(()=>{const menu=noMenu(),on=naLiga()||menu;
+  setInterval(()=>{const menu=noMenu(),on=(naLiga()||menu)&&state!=='pause'&&state!=='inv'; // (v4.72) never over the pause menu or the bag
     if(el.hidden===on)el.hidden=!on;
     if(menu&&!eraMenu){el.classList.add('parado');selAnt=-1;bal.classList.add('vazio');setTimeout(()=>el.classList.remove('parado'),60);
       setTimeout(()=>{if(noMenu())menuFala();},700);}
@@ -20246,6 +20471,12 @@ ligaResult=function(){
 
 window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
 })();
+
+// (v4.72) Tadeo's film cut on the 2nd floor (064): the camera stays between the two while they talk
+{const c0=camFocus;camFocus=function(){
+  if(tdCorte&&tdCorte.cam)return tdCorte.cam;
+  if(tdCorteCam){if(scene==='andar2'&&(dialog||state==='dialog'||state==='tdcut'))return tdCorteCam;tdCorteCam=null;}
+  return c0.apply(this,arguments);};}
 
 </script>
 <script>
@@ -20456,7 +20687,42 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
     return true;
   };
   var pronto = false;
-  function mostrarTitulo(){ carregando.style.display = 'none'; titulo.style.display = ''; pronto = true; try{ titulo.focus(); }catch(e){} }
+  function mostrarTitulo(){ carregando.style.display = 'none'; telaControles.style.display = 'none'; titulo.style.display = ''; pronto = true; try{ titulo.focus(); }catch(e){} }
+  /* (v4.72) the controls screen comes right after the loading: keyboard, touch and controller; the player
+     confirms (click, ENTER, space or A) before the title screen. It left the Options of the main menu. */
+  var telaControles = document.getElementById('telaControles'), ctlPronto = false;
+  function montarAjuda(a){
+    a.textContent = '';
+    [['Teclado', 'Setas ou W A S D: andar · ENTER: falar e examinar · ESC: sair da folha · M: tirar o som'],
+     ['Toque', 'Toque onde quer ir; toque numa pessoa ou coisa para ir até ela e falar']].forEach(function(l){
+      var p = document.createElement('div'), b = document.createElement('b'); b.textContent = l[0]; p.appendChild(b); p.appendChild(document.createTextNode(l[1])); a.appendChild(p); });
+    var gp = document.createElement('div'), gb = document.createElement('b'); gb.textContent = 'Controle'; gp.appendChild(gb);
+    var src = document.getElementById('intro-ctl'); if (src){ var cp = document.createElement('div'); cp.style.display = 'contents'; cp.innerHTML = src.innerHTML; gp.appendChild(cp); }
+    a.appendChild(gp);
+  }
+  function mostrarControles(){
+    carregando.style.display = 'none'; titulo.style.display = 'none';
+    montarAjuda(document.getElementById('tcAjuda'));
+    telaControles.style.display = ''; ctlPronto = false;
+    setTimeout(function(){ ctlPronto = true; }, 400); // a key held since the loading does not skip the screen
+    try{ document.getElementById('btnControlesPronto').focus({preventScroll: true}); }catch(e){}
+  }
+  function controlesOk(){
+    if (!ctlPronto || telaControles.style.display === 'none') return;
+    ctlPronto = false;
+    bipLoad(660, 0, .08, 'square', .05); bipLoad(990, .07, .14, 'square', .05);
+    mostrarTitulo();
+  }
+  document.getElementById('btnControlesPronto').addEventListener('click', controlesOk);
+  document.addEventListener('keydown', function(e){
+    if (telaControles.style.display === 'none') return;
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if (!e.repeat) controlesOk(); }
+  });
+  window.telaControlesPad = function(code){
+    if (telaControles.style.display === 'none') return false;
+    if (code === 'Enter' || code === 'Menu') controlesOk();
+    return true;
+  };
   function entrar(){ if (!pronto) return; pronto = false; titulo.style.display = 'none'; pedirMenu(); }
   /* main menu, right after Press Start: Continuar · Novo jogo · Opções (v4.57: no Dupla online), always all on screen (Continuar
      greyed out when there is no saved game). A blinking ▶ marks the item; the panel on the right shows what it does
@@ -20484,7 +20750,7 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
         fn: function(){ tmFechar(); window.continuarJogo(); }},
       {t: 'Novo jogo', ico: '🎒', pt: 'Novo jogo', pd: 'Sozinho, com um amigo de aventura do jogo. Começa às 7h30, na entrada da faculdade.', ps: d ? 'O jogo salvo neste navegador será apagado.' : '',
         fn: function(){ if (d) tmAbrir(tmConfirmaNovo(d)); else { tmFechar(); pedirPersonagem(); } }},
-      {t: 'Opções', ico: '⚙️', pt: 'Opções', pd: 'Volume da música e dos efeitos, tela cheia e os controles.',
+      {t: 'Opções', ico: '⚙️', pt: 'Opções', pd: 'Volume da música e dos efeitos e tela cheia.',
         fn: function(){ tmAbrir(tmOpcoes()); }}]};
   }
   function tmConfirmaNovo(d){
@@ -20501,7 +20767,6 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
         lr: function(k){ tmClique(k < 0 ? 'pvMenosEf' : 'pvMaisEf'); bipLoad(660, 0, .05, 'square', .05); }},
       {t: 'Tela cheia', ico: '⛶', pt: 'Tela cheia', pd: 'Liga ou desliga a tela cheia. O botão do canto superior direito faz o mesmo.', val: function(){ return tmFs() ? 'Ligada' : 'Desligada'; },
         lr: function(){ tmClique('btnTelaCheia'); setTimeout(tmRender, 350); }},
-      {t: 'Controles', ajuda: true},
       {t: 'Voltar', ico: '↩', pt: 'Voltar', pd: 'Volta ao menu principal.', fn: tmVoltar}]};
   }
   function tmPainelDe(it, cor){
@@ -20512,15 +20777,6 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
       var pd = document.createElement('div'); pd.className = 'tm-pd'; pd.textContent = d.hora + ' no relógio da faculdade · ' + d.pct + '% das missões';
       var sm = document.createElement('small'); sm.textContent = 'Salvo em ' + d.quando; pd.appendChild(sm);
       tmPainel.append(ic, tmSpan('tm-pt', d.nome || 'Sem nome'), pd); return;
-    }
-    if (it.ajuda){ // the controls: keyboard, touch, game controller
-      var a = document.createElement('div'); a.className = 'tm-ajuda';
-      [['Teclado', 'Setas ou W A S D: andar · ENTER: falar e examinar · ESC: sair da folha · M: tirar o som'],
-       ['Toque', 'Toque onde quer ir; toque numa pessoa ou coisa para ir até ela e falar']].forEach(function(l){
-        var p = document.createElement('div'); p.appendChild(tmSpan('', '')).appendChild(document.createElement('b')).textContent = l[0]; p.appendChild(document.createElement('br')); p.appendChild(document.createTextNode(l[1])); a.appendChild(p); });
-      var gp = document.createElement('div'), gb = document.createElement('b'); gb.textContent = 'Controle'; gp.appendChild(gb);
-      var src = document.getElementById('intro-ctl'); if (src){ var cp = document.createElement('div'); cp.style.display = 'contents'; cp.innerHTML = src.innerHTML; gp.appendChild(cp); }
-      a.appendChild(gp); tmPainel.appendChild(a); return;
     }
     var ic2 = tmSpan('tm-ico', it.ico || ''); ic2.setAttribute('aria-hidden', 'true');
     var pd2 = document.createElement('div'); pd2.className = 'tm-pd'; pd2.textContent = it.pd || '';
@@ -20610,7 +20866,7 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
       if (p < 100){ requestAnimationFrame(passo); }
       else {
         bipLoad(880, 0, .12, 'triangle', .12); bipLoad(1175, .1, .18, 'triangle', .12);
-        setTimeout(mostrarTitulo, 420);
+        setTimeout(mostrarControles, 420);
       }
     }
     requestAnimationFrame(passo);
