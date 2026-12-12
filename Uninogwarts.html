@@ -294,6 +294,10 @@ body.gp .tela-nome,body.xbox .tela-nome{gap:14px;padding-block:20px}
 .tc-ajuda{font-size:clamp(18px,2.1vw,25px);gap:14px 20px}
 .tc-ajuda b{font-size:clamp(10px,1.1vw,13px)}
 .tc-ajuda svg{width:150px;height:100px}
+.tc-ajuda.dois{grid-template-columns:1fr 1fr;align-items:stretch;gap:18px 26px;width:min(100%,980px);margin:0 auto} /* (v4.85) keyboard and touch only */
+.tc-ajuda.dois>div{padding:16px 20px}.tc-ajuda.dois b{font-size:clamp(11px,1.2vw,14px);margin-bottom:12px}.tc-ajuda.dois ul{gap:10px}
+@media (max-width:640px){.tc-ajuda.dois{grid-template-columns:1fr}}
+#rcPrev .rc-dica{margin-top:calc(var(--u)*3)}
 .tc-pe{display:flex;justify-content:center}
 .tc-pronto{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--f-display);font-size:clamp(12px,1.7vw,18px);letter-spacing:.05em;color:#fff;padding:clamp(12px,2vh,18px) clamp(22px,3vw,40px);border-radius:8px;
   background:var(--p-vde);border:3px solid var(--grafite);box-shadow:0 5px 0 rgba(0,0,0,.4);text-shadow:2px 2px 0 rgba(0,0,0,.3)}
@@ -307,7 +311,7 @@ body.gp .tela-nome,body.xbox .tela-nome{gap:14px;padding-block:20px}
   .tm-painel{padding:8px 12px;gap:6px;overflow:auto;justify-content:space-evenly}.tm-ico{width:58px;font-size:28px;box-shadow:0 0 0 3px var(--papel),0 0 0 5px var(--p-ama)}.tm-pd{font-size:16px}.tm-pt{font-size:10px}
   .tm-ajuda{font-size:14px;gap:5px}.tm-ajuda>div{padding:4px 7px}.tm-ajuda svg{display:none}.tm-rodape{padding:7px 10px;font-size:15px}.tm-canto{width:20px;height:20px}.tm-canto.tl,.tm-canto.bl{left:-12px}.tm-canto.tr,.tm-canto.br{right:-12px}.tm-canto.tl,.tm-canto.tr{top:-12px}.tm-canto.bl,.tm-canto.br{bottom:-12px}}
 .tela-titulo::after,.tela-carregando::after,.tela-personagem::after,.tela-nome::after,.tela-enredo::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px);opacity:.4}
-.tt-ico{display:block;width:auto;height:auto;max-width:min(92vw,720px);max-height:40vh;aspect-ratio:1408/768;object-fit:contain;border:3px solid #1d1612;border-radius:10px;box-shadow:0 6px 0 rgba(0,0,0,.35);image-rendering:pixelated}
+.tt-ico{display:block;width:auto;height:auto;max-width:min(92vw,720px);max-height:40vh;aspect-ratio:2560/1440;object-fit:contain;border:3px solid #1d1612;border-radius:10px;box-shadow:0 6px 0 rgba(0,0,0,.35);image-rendering:pixelated}
 @media (max-height:500px){.tela-titulo{gap:10px;padding-top:12px;padding-bottom:12px}.tela-titulo .tt-ico{max-height:34vh}.tela-titulo .tt-titulo{font-size:clamp(16px,3.6vw,26px);line-height:1.35}.tela-titulo .tt-start{margin-top:0}}
 @media (max-height:380px){.tela-titulo .tt-ico{max-height:26vh}}
 /* Story screen: its own screen between the name and the game (nothing of the game shows) */
@@ -803,11 +807,12 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 .tela-titulo.lp .tt-logo span:nth-child(9n+1){color:var(--p-ver)}.tela-titulo.lp .tt-logo span:nth-child(9n+2){color:var(--p-lar)}.tela-titulo.lp .tt-logo span:nth-child(9n+3){color:#d9a21c}
 .tela-titulo.lp .tt-logo span:nth-child(9n+4){color:var(--p-vde)}.tela-titulo.lp .tt-logo span:nth-child(9n+5){color:var(--p-tur)}.tela-titulo.lp .tt-logo span:nth-child(9n+6){color:var(--p-azu)}
 .tela-titulo.lp .tt-logo span:nth-child(9n+7){color:var(--p-rox)}.tela-titulo.lp .tt-logo span:nth-child(9n+8){color:var(--p-ros)}.tela-titulo.lp .tt-logo span:nth-child(9n+9){color:var(--p-mar)}
-.tela-titulo.lp .tt-ico{max-width:min(calc(100vw - 80px),1060px);max-height:clamp(140px,calc(100vh - 370px),62vh);border:3px solid var(--grafite);border-radius:6px;box-shadow:0 0 0 3px var(--papel),0 0 0 6px var(--p-tur),0 0 0 8px var(--papel),0 0 0 10px var(--p-lar),0 8px 0 10px rgba(58,44,34,.3);filter:url(#pzLapis)}
+.tela-titulo.lp .tt-palco{position:relative;display:block;line-height:0}
+.tela-titulo.lp .tt-ico{max-width:min(calc(100vw - 120px),1180px);max-height:clamp(140px,calc(100vh - 310px),68vh);border:3px solid var(--grafite);border-radius:6px;box-shadow:0 0 0 3px var(--papel),0 0 0 6px var(--p-tur),0 0 0 8px var(--papel),0 0 0 10px var(--p-lar),0 8px 0 10px rgba(58,44,34,.3);filter:url(#pzLapis)}
 .tela-titulo.lp .tt-titulo small{font-family:var(--f-lapis);text-transform:none;letter-spacing:.04em;color:var(--p-rox);text-shadow:none;font-size:clamp(20px,3vw,32px);line-height:1.1}
 .tela-titulo.lp .tt-titulo small:first-child{display:inline-block;padding-bottom:6px;background:linear-gradient(90deg,var(--p-ver),var(--p-lar),var(--p-ama),var(--p-vde),var(--p-azu),var(--p-rox)) bottom/100% 3px no-repeat}
-.tela-titulo.lp .tt-titulo .tt-temporada{display:block;margin-top:.35em;font-size:clamp(16px,2.2vw,24px);color:var(--p-ver)}
-.tela-titulo.lp .tt-start{box-shadow:0 4px 0 rgba(58,44,34,.35),0 0 0 4px var(--papel),0 10px 26px rgba(0,0,0,.45);position:fixed;left:50%;top:50%;z-index:5;transform:translate(-50%,-50%);white-space:nowrap;margin-top:0;padding:12px 22px;font-size:clamp(12px,1.5vw,16px);color:#fff;border:3px solid var(--grafite);border-radius:6px;text-shadow:2px 2px 0 rgba(0,0,0,.3);
+.tela-titulo.lp .tt-titulo .tt-temporada{display:inline-block;margin:0 0 0 .9em;vertical-align:baseline;font-size:clamp(16px,2.2vw,24px);color:var(--p-ver)}
+.tela-titulo.lp .tt-start{box-shadow:0 4px 0 rgba(58,44,34,.35),0 0 0 4px var(--papel),0 10px 26px rgba(0,0,0,.45);position:absolute;left:50%;top:79%;z-index:5;transform:translate(-50%,-50%);white-space:nowrap;line-height:normal;margin-top:0;padding:12px 22px;font-size:clamp(12px,1.5vw,16px);color:#fff;border:3px solid var(--grafite);border-radius:6px;text-shadow:2px 2px 0 rgba(0,0,0,.3);
   background:repeating-linear-gradient(120deg,rgba(255,255,255,.18) 0 2px,transparent 2px 7px),var(--p-vde);animation:ttPulsa 1.6s ease-in-out infinite}
 @keyframes ttPulsa{50%{opacity:.75;transform:translate(-50%,-50%) scale(.95)}}
 /* the colored-pencil look on the other screens (the screens get .lp and a frame from the small script after the footer) */
@@ -1201,13 +1206,40 @@ body:not(.kb) .caca-grid div.cur{outline:none}
   background:repeating-linear-gradient(118deg,rgba(226,102,155,.10) 0 2px,transparent 2px 9px),repeating-linear-gradient(28deg,rgba(63,111,196,.12) 0 2px,transparent 2px 11px),repeating-linear-gradient(72deg,rgba(242,197,61,.07) 0 1px,transparent 1px 7px),
     radial-gradient(ellipse at 18% 22%,rgba(138,91,184,.35),transparent 55%),radial-gradient(ellipse at 84% 78%,rgba(47,156,154,.32),transparent 55%),radial-gradient(ellipse at 80% 14%,rgba(238,138,44,.22),transparent 45%),radial-gradient(ellipse at 14% 86%,rgba(216,67,59,.22),transparent 45%),#1f1630}
 /* (v4.85) the gate after the game's own reload: dark, one short line */
-html.recarregando #portaoClique>*{visibility:hidden} /* (v4.85) no flash of the usual gate */
+html.recarregando #portaoClique,html.recarregando #telaTitulo,html.recarregando #telaCarregando{display:none!important} /* (v4.85) a reload: none of the opening screens (the gate's coloured background showed empty over the black) */
+html.recarregando body{background:#0d0d0f}
 html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 #telaRecarga .rc-aviso{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 8vw;text-align:center}
 #telaRecarga .rc-av-t{margin:0;font:400 clamp(15px,2.6vw,26px)/1.5 "Press Start 2P",system-ui,monospace;color:#f0a33a;letter-spacing:.03em}
 #telaRecarga .rc-av-s{margin:0;font:400 clamp(11px,1.6vw,16px)/1.7 "Press Start 2P",system-ui,monospace;color:#d98d2c}
 #telaRecarga .rc-av-c{margin:18px 0 0;font:500 15px/1.4 system-ui,sans-serif;color:#7d7262;animation:rcPisca 1.6s steps(2,end) infinite}
 @keyframes rcPisca{50%{opacity:.35}}
+/* (v4.85) THE RELOAD SCREENS: the screen that comes after the reload is shown before it and right at the start of the new
+   page (built from sessionStorage, before the game's code), with a "Você sabia?" tip and "Carregando" with a bar */
+#rcPrev{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*5);padding:calc(var(--u)*8) calc(var(--u)*10);box-sizing:border-box;text-align:center;cursor:pointer}
+#rcPrev .dt-quadro{gap:calc(var(--u)*3);width:min(100%,calc(var(--u)*230));min-height:calc(var(--u)*50);justify-content:center;padding:calc(var(--u)*7) calc(var(--u)*9);--b1:var(--p-rox);--b2:var(--p-lar);--b3:var(--p-tur);--c:var(--p-ros);--c2:var(--p-azu)}
+#rcPrev p{margin:0;max-width:100%}
+#rcPrev .dt-n{font-family:var(--f-display);font-size:calc(var(--u)*7);color:var(--p-rox);letter-spacing:.08em;text-shadow:2px 2px 0 rgba(58,44,34,.22)}
+#rcPrev .dt-t{font-family:var(--f-lapis);font-size:calc(var(--u)*13);line-height:1.05;color:var(--grafite);padding-bottom:calc(var(--u)*1.2);background:linear-gradient(90deg,var(--p-ver),var(--p-lar),var(--p-ama),var(--p-vde),var(--p-azu),var(--p-rox)) bottom/100% 3px no-repeat}
+#rcPrev .dt-s{font-family:var(--f-lapis);font-size:calc(var(--u)*7.5);color:var(--p-mar)}
+.rc-dica{max-width:calc(var(--u)*210);font-family:var(--f-lapis,"Patrick Hand",cursive);font-size:calc(var(--u)*6.4);line-height:1.25;color:#f3e6c8;text-shadow:1px 2px 0 rgba(0,0,0,.45);text-align:left}
+.rc-dica b{display:block;font-family:var(--f-display);font-weight:400;font-size:calc(var(--u)*3.4);letter-spacing:.06em;color:#f2c53d;margin-bottom:calc(var(--u)*1.6)}
+#diaTela .rc-dica{position:relative;z-index:2;margin-top:calc(var(--u)*4)}
+.rc-carga{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.8);min-height:calc(var(--u)*10)}
+.rc-carga-t{font-family:var(--f-lapis,"Patrick Hand",cursive);font-size:calc(var(--u)*5.6);color:#d8ccb0}
+.rc-carga-t i{font-style:normal;animation:rcPonto 1.2s infinite}.rc-carga-t i:nth-child(2){animation-delay:.2s}.rc-carga-t i:nth-child(3){animation-delay:.4s}
+@keyframes rcPonto{0%,60%,100%{opacity:.2}30%{opacity:1}}
+.rc-barra{display:block;width:calc(var(--u)*72);height:calc(var(--u)*2.6);border:2px solid rgba(246,234,208,.75);border-radius:calc(var(--u)*1.4);background:rgba(0,0,0,.28);overflow:hidden;box-sizing:border-box}
+.rc-barra>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#d8433b,#ee8a2c,#f2c53d,#4fa65a,#3f6fc4,#8a5bb8);transition:width .35s ease}
+.rc-cont{font-family:var(--f-lapis,"Patrick Hand",cursive);font-size:calc(var(--u)*6);color:#a9c4f2;animation:dtPisca 2.4s ease-in-out infinite}
+#rcPrev.sim{background:#0d0d0f;gap:clamp(14px,3vh,28px)}
+#rcPrev.sim .rc-aviso{position:static;padding:0}
+#rcPrev.sim .rc-dica{font:400 clamp(9px,1.25vw,13px)/1.9 "Press Start 2P",monospace;color:#c98230;text-shadow:none;max-width:min(80vw,760px)}
+#rcPrev.sim .rc-dica b{font:inherit;color:#f0a33a}
+#rcPrev.sim .rc-carga-t,#rcPrev.sim .rc-cont{font:400 clamp(9px,1.2vw,12px)/1.6 "Press Start 2P",monospace;color:#f0a33a}
+#rcPrev.sim .rc-barra{border-color:#f0a33a;border-radius:0}#rcPrev.sim .rc-barra>span{background:repeating-linear-gradient(90deg,#f0a33a 0 8px,transparent 8px 11px)}
+#rcPrev.final{background:#0d0d0f;justify-content:flex-end;align-items:flex-end}
+#rcPrev.final .rc-carga{opacity:.6;transform:scale(.8);transform-origin:right bottom}
 #telaRecarga{position:fixed;inset:0;z-index:2147482990;background:#0d0d0f;opacity:0;transition:opacity .3s;pointer-events:none}#telaRecarga.on{opacity:1;pointer-events:auto}#telaRecarga[hidden]{display:none}
 #portaoClique .pt-grade{display:grid;grid-template-columns:minmax(0,1fr) 6px minmax(0,1.25fr);gap:44px;align-items:center;width:100%;max-width:1040px;margin:auto}
 #portaoClique .pt-div{align-self:stretch;border-radius:3px;filter:url(#ptLapis);
@@ -1281,6 +1313,71 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 <button id="btnPausa" type="button" title="Diário (pausa o jogo)" aria-label="Abrir o diário e pausar o jogo" aria-pressed="false" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="10" rx=".8" fill="currentColor"/><rect x="3" y="1" width="1" height="10" fill="#0d0806" opacity=".45"/><rect x="5" y="3" width="4" height="1" fill="#0d0806" opacity=".55"/><rect x="5" y="5" width="3" height="1" fill="#0d0806" opacity=".55"/><rect x="9" y="7" width="2" height="3" fill="currentColor"/></svg></button>
 <button id="btnInv" type="button" title="Inventário (I)" aria-label="Abrir o inventário" aria-pressed="false" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="4" y="1" width="4" height="1" fill="currentColor"/><rect x="3" y="2" width="1" height="2" fill="currentColor"/><rect x="8" y="2" width="1" height="2" fill="currentColor"/><rect x="2" y="4" width="8" height="7" fill="currentColor"/><rect x="3" y="6" width="6" height="1" fill="#2a1a10"/><rect x="5" y="6" width="2" height="2" fill="#2a1a10"/></svg></button>
 <div id="telaRecarga" hidden></div>
+<script>
+/* (v4.85) the reload screens, before the game's code: tips, the preview of the next screen, "Carregando" and its bar */
+(function(){
+  var DICAS=[
+    'A hemácia não tem mitocôndria: ela vive só da glicólise.',
+    'O fluoreto trava a enolase. Por isso os tubos de coleta de glicemia têm fluoreto.',
+    'O cianeto não trava a glicólise: ele bloqueia a cadeia respiratória, dentro da mitocôndria.',
+    'Com arsenato no lugar do fosfato, a glicólise segue em frente, mas deixa de produzir o ATP da reação 7.',
+    'O iodoacetato bloqueia a gliceraldeído-3-fosfato desidrogenase, a enzima da reação 6.',
+    'A hexoquinase é inibida pelo próprio produto, a glicose-6-fosfato.',
+    'A fosfofrutocinase-1 é o principal ponto de controle da glicólise.',
+    'Muito ATP freia a fosfofrutocinase-1; o AMP faz o contrário e acelera a via.',
+    'A frutose-2,6-bisfosfato é o ativador mais potente da fosfofrutocinase-1.',
+    'A glicólise gasta 2 ATP e produz 4: o saldo é de 2 ATP por glicose.',
+    'Cada glicose rende 2 NADH na glicólise, na reação da gliceraldeído-3-fosfato desidrogenase.',
+    'Sem oxigênio, o piruvato vira lactato. Assim a célula recupera o NAD+ e a glicólise continua.',
+    'O 2,3-BPG sai de um desvio da glicólise e ajuda a hemoglobina a soltar o oxigênio nos tecidos.',
+    'A piruvato cinase é ativada pela frutose-1,6-bisfosfato, um aviso que vem do começo da via.',
+    'A glicocinase do fígado só trabalha forte quando a glicose do sangue está alta.',
+    'As dez reações da glicólise acontecem no citoplasma da célula.',
+    'A aldolase quebra a frutose-1,6-bisfosfato em duas trioses.',
+    'A triose-fosfato isomerase transforma a di-hidroxiacetona-fosfato em gliceraldeído-3-fosfato.',
+    'O lactato do músculo vai ao fígado e volta como glicose: é o ciclo de Cori.',
+    'Na bolsa de sangue, a adenina ajuda a hemácia a refazer o ATP e a durar mais.'];
+  window.RC_DICAS=DICAS;
+  // the next tip, without repeating until the list is over (kept in this browser)
+  window.rcDicaProxima=function(){var L=[];try{L=JSON.parse(localStorage.getItem('uninog-dicas')||'[]');}catch(e){}
+    if(!L.length){for(var i=0;i<DICAS.length;i++)L.push(i);for(var j=L.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1)),t=L[j];L[j]=L[k];L[k]=t;}}
+    var n=L.shift();try{localStorage.setItem('uninog-dicas',JSON.stringify(L));}catch(e){}return n;};
+  var alvo=0,mostra=0,tmr=null;
+  function u(){return Math.max(1.5,Math.min(innerWidth/384,(innerHeight-40)/224))*0.98;}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  window.rcPrevia=function(R){
+    var T=document.getElementById('telaRecarga');if(!T||!R)return;
+    var P=R.previa||{tipo:'final'},tipo=P.tipo||'final';
+    T.textContent='';var B=el('div',tipo==='sim'?'sim':tipo==='final'?'final':'lp');B.id='rcPrev';B.style.setProperty('--u',u().toFixed(3)+'px');
+    if(tipo==='sim'){var A=el('div','rc-aviso');A.appendChild(el('p','rc-av-t','O simulador foi desligado.'));A.appendChild(el('p','rc-av-s','Agora você já pode se afastar dele com segurança.'));B.appendChild(A);}
+    else if(tipo==='titulo'||tipo==='dia'){var Q=el('div','tm-quadro lp-quadro dt-quadro');Q.appendChild(el('div','tm-borda'));
+      ['tl','tr','bl','br'].forEach(function(k){Q.insertAdjacentHTML('beforeend','<svg class="tm-canto '+k+'" aria-hidden="true"><use href="#tmCanto"/></svg>');});
+      if(tipo==='dia')Q.appendChild(el('p','dt-s',P.fim||''));
+      else{var L=P.linhas||[];Q.appendChild(el('p','dt-n',L[0]||''));Q.appendChild(el('p','dt-t',L[1]||''));if(L[2])Q.appendChild(el('p','dt-s',L[2]));}
+      B.appendChild(Q);}
+    if(tipo!=='final'&&P.dica!=null&&DICAS[P.dica]){var D=el('div','rc-dica');D.appendChild(el('b',null,tipo==='sim'?'VOCÊ SABIA?':'✎ Você sabia?'));D.appendChild(document.createTextNode(DICAS[P.dica]));B.appendChild(D);}
+    var C=el('div','rc-carga');C.id='rcCarga';var ct=el('span','rc-carga-t',tipo==='sim'?'CARREGANDO':'Carregando');ct.insertAdjacentHTML('beforeend','<i>.</i><i>.</i><i>.</i>');
+    var br=el('span','rc-barra');br.appendChild(el('span'));C.appendChild(ct);C.appendChild(br);B.appendChild(C);
+    T.appendChild(B);T.hidden=false;T.classList.add('on');
+    alvo=Math.max(alvo,.12);if(!tmr)tmr=setInterval(passo,120);passo();};
+  // the bar: it goes to each stage's mark and creeps on slowly while it waits for the next one
+  function passo(){var b=document.querySelector('#rcCarga .rc-barra>span');if(!b){clearInterval(tmr);tmr=null;return;}
+    var teto=alvo>=1?1:Math.min(.97,alvo+.18);mostra=Math.max(mostra,Math.min(teto,mostra+(mostra<alvo?(alvo-mostra)*.35+.004:.004)));b.style.width=(mostra*100).toFixed(1)+'%';}
+  window.rcPreviaCarga=function(k){alvo=Math.max(alvo,k);passo();};
+  // ready: the bar fills, then "A · continuar" (or the keyboard's line) takes the place of "Carregando"
+  window.rcPreviaPronta=function(txt){var C=document.getElementById('rcCarga');alvo=1;mostra=1;passo();
+    setTimeout(function(){if(!C||!C.parentNode)return;var c=document.createElement('p');c.className='rc-cont';c.textContent=txt||'';C.parentNode.replaceChild(c,C);},txt==null?0:350);};
+  // a press while it loads counts (it goes on as soon as the game is ready)
+  window.__rcToque=false;
+  if(document.documentElement.classList.contains('recarregando')){
+    var R=null;try{R=JSON.parse(sessionStorage.getItem('uninog-recarga')||'null');}catch(e){}
+    if(R){window.rcPrevia(R);
+      var marca=function(e){if(e&&e.type==='keydown'&&/^(Shift|Control|Alt|Meta|Tab|CapsLock|F\d+)$/.test(e.key))return;window.__rcToque=true;};
+      addEventListener('keydown',marca,true);addEventListener('pointerdown',marca,true);
+      var solto=false;(function pad(){if(window.__rcFimEspera)return;var G=navigator.getGamepads?navigator.getGamepads():[],p=false;for(var i=0;i<G.length;i++)if(G[i]&&G[i].buttons.some(function(b){return b.pressed;}))p=true;if(!p)solto=true;else if(solto)window.__rcToque=true;requestAnimationFrame(pad);})();}
+  }
+})();
+</script>
 <div id="invTela" hidden role="dialog" aria-label="Inventário"><div class="inv-painel"><p class="inv-tit" id="invTit">INVENTÁRIO</p><div class="inv-grade" id="invGrade"></div><p class="inv-info" id="invInfo"></p><p class="inv-dica">I ou ESC para fechar</p></div></div>
 <button id="btnMusica" type="button" title="Volume da música e dos efeitos" aria-label="Volume da música e dos efeitos" aria-haspopup="true" aria-expanded="false">&#128266;</button>
 <div id="painelVolume" role="group" aria-label="Volume da música e dos efeitos">
@@ -1304,9 +1401,9 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 <div id="app">
 <div class="tela-titulo" id="telaTitulo" role="button" tabindex="0" aria-label="Tela inicial. Clique para começar." style="display:none;">
   <div class="tt-titulo tt-logo" aria-label="Uninogwarts"><span>U</span><span>n</span><span>i</span><span>n</span><span>o</span><span>g</span><span>w</span><span>a</span><span>r</span><span>t</span><span>s</span></div>
-  <img class="tt-ico" src="portao-de-senhas.jpg" width="1408" height="768" alt="" aria-hidden="true" draggable="false">
+  <div class="tt-palco"><img class="tt-ico" src="uninogwarts-capa.jpg" width="2560" height="1440" alt="" aria-hidden="true" draggable="false">
+  <div class="tt-start">▶ Press Start</div></div>
   <div class="tt-titulo"><small>O desafio bioquímico</small><small class="tt-temporada">Temporada 1</small></div>
-  <div class="tt-start">▶ Press Start</div>
 </div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1336,7 +1433,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 
 <div class="tela-menu tela-controles" id="telaControles" style="display:none;" role="dialog" aria-label="Como jogar">
   <div class="tm-quadro tm-topo"><div class="tm-borda"></div><svg class="tm-canto tl" aria-hidden="true"><use href="#tmCanto"/></svg><svg class="tm-canto tr" aria-hidden="true"><use href="#tmCanto"/></svg><svg class="tm-canto bl" aria-hidden="true"><use href="#tmCanto"/></svg><svg class="tm-canto br" aria-hidden="true"><use href="#tmCanto"/></svg>
-    <div class="tm-logo" aria-label="Como jogar"><span>C</span><span>o</span><span>m</span><span>o</span> <span>j</span><span>o</span><span>g</span><span>a</span><span>r</span></div><div class="tm-sub">Teclado, toque na tela ou <b>controle</b></div></div>
+    <div class="tm-logo" aria-label="Como jogar"><span>C</span><span>o</span><span>m</span><span>o</span> <span>j</span><span>o</span><span>g</span><span>a</span><span>r</span></div><div class="tm-sub">Teclado ou toque na tela</div></div>
   <div class="tm-quadro tc-corpo"><div class="tm-borda"></div><svg class="tm-canto tl" aria-hidden="true"><use href="#tmCanto"/></svg><svg class="tm-canto tr" aria-hidden="true"><use href="#tmCanto"/></svg><svg class="tm-canto bl" aria-hidden="true"><use href="#tmCanto"/></svg><svg class="tm-canto br" aria-hidden="true"><use href="#tmCanto"/></svg>
     <div class="tm-ajuda tc-ajuda" id="tcAjuda"></div></div>
   <div class="tc-pe"><button type="button" class="tc-pronto" id="btnControlesPronto"><span class="tm-cur">▶</span> Entendi, estou pronto!</button></div>
@@ -5834,14 +5931,14 @@ const zelObj={id:'zelador',name:'Seu Antônio (zelador)',get moving(){return !!j
     if(flags.tiagoQ===3){ // side quest: he picked up Tiago's notebook yesterday
       jan.wait=4;flags.tiagoQ=4;updatePauseExtra();
       return say([{who:me(),t:'Seu Antônio, o senhor recolheu um caderno laranja ontem, no 2º andar?'},
-        {who:W_,t:'Um cheio de adesivos? Recolhi, sim, '+gen('doutor','doutora')+'! Levei para a caixa de achados e perdidos da secretaria.'},
-        {who:W_,t:'Pede para a Dona Tati, lá no térreo. Ela guarda tudo direitinho.'}]);
+        {who:W_,t:'Aquele cheio de adesivos? Recolhi, sim. Largado no chão, como tudo o que vocês largam. Levei para os achados e perdidos da secretaria.'},
+        {who:W_,t:'Pede para a Dona Tati, lá no térreo. E da próxima vez, cuida das suas coisas.'}]);
     }
-    if(!janCleaning()){jan.wait=3;return say([{who:W_,t:'Com licença, '+gen('doutor','doutora')+'! Agora vou limpar '+JAN_SPOTS[jan.to].name+'.'}]);}
-    const l=[[{who:W_,t:'Cuidado, '+gen('doutor','doutora')+'! Acabei de passar o pano, está escorregadio.'}],
-      [{who:W_,t:'Dizem que a glicose dá energia, né? Pois eu gasto um monte esfregando esse castelo inteiro!'}],
-      [{who:W_,t:'Viu um gato preto por aí? É o Arsenato. Eu limpo este prédio há vinte anos, e ele já andava por aqui.'},
-       {who:W_,t:'Igualzinho, '+gen('doutor','doutora')+'. Não envelhece, não engorda, não deixa pegada no chão molhado. Eu é que não pergunto nada.'}]][(this.talk||0)%3]; // (this.talk starts undefined: the very first talk used to open an empty dialog and freeze)
+    if(!janCleaning()){jan.wait=3;return say([{who:W_,t:'Dá licença. Agora vou limpar '+JAN_SPOTS[jan.to].name+', e ninguém me ajuda.'}]);}
+    const l=[[{who:W_,t:'Ei! Não pisa aí, que acabei de passar o pano! Vocês nunca olham para o chão.'}],
+      [{who:W_,t:'Glicose dá energia, né? Pois eu gasto toda a minha limpando a sujeira que vocês deixam neste castelo.'}],
+      [{who:W_,t:'Viu um gato preto por aí? É o Arsenato. Vinte anos limpando este prédio, e o único que não me dá trabalho é ele.'},
+       {who:W_,t:'Não deixa pegada no chão molhado e não mexe no que não é dele. Bem diferente de certos alunos. Eu é que não pergunto nada.'}]][(this.talk||0)%3]; // (this.talk starts undefined: the very first talk used to open an empty dialog and freeze)
     this.talk=(this.talk||0)+1;say(l);
   }};
 const cartObj={id:'carrinho',name:'Carrinho de limpeza',
@@ -7672,10 +7769,10 @@ function bolsaRosa(o){
   zelObj._bolsa=function(){{
       jan.wait=5;const W_='SEU ANTÔNIO (ZELADOR)';
       return say([{who:me(),t:'Seu Antônio, o senhor viu uma bolsa de sangue no laboratório? A bolsa C, do professor Kiko.'},
-        {who:W_,t:'Bolsa de sangue? Ah, vi sim, '+gen('doutor','doutora')+'! Ontem à noite, limpando o laboratório, tinha uma bolsinha dessas em cima da bancada, perto da janela.'},
-        {who:W_,t:'Achei que alguém ia voltar para buscar e deixei lá. Hoje cedinho, às 6h, vi que ninguém tinha pegado e guardei na geladeira, junto com as outras.'},
+        {who:W_,t:'Bolsa de sangue? Vi, sim. Ontem à noite, largada em cima da bancada, perto da janela. Alguém esquece, e quem se vira sou eu.'},
+        {who:W_,t:'Não é meu serviço mexer nas coisas dos professores, então deixei lá. Hoje, às 6h, ninguém tinha voltado, e eu guardei na geladeira, junto com as outras.'},
         {who:me(),t:'Então ela passou a noite inteira fora da geladeira! Isso explica tudo.'},
-        {who:W_,t:'Fiz besteira, foi? Eu só quis ajudar...',run:()=>bolsaUpd(5)},
+        {who:W_,t:'E agora a culpa é minha, é? Eu só guardei o que esqueceram.',run:()=>bolsaUpd(5)},
         {who:me(),t:'Não, Seu Antônio! O senhor guardou bem na hora. Foi a bolsa que ficou esquecida na bancada. Vou contar para a professora Rosa.'}]);
     }
   };
@@ -12864,7 +12961,7 @@ function topicMenu(o,who,greet,topics){
   topicMenu(luc,'DONA LÚCIA (BIBLIOTECÁRIA)',()=>'Fale baixinho, que aqui é biblioteca. Pois não?',[
     {label:()=>'O caderno do Tiago',ok:()=>flags.tiagoQ===2&&tiagoSub()>=2,run(){return luc._tiagoAct.call(this);}},
     {label:()=>'O Manual de Hemoterapia',ok:()=>flags.bolsaQ===3,run(){return luc._menuNext.call(this);}}]);
-  topicMenu(zelObj,'SEU ANTÔNIO (ZELADOR)',()=>'Bom dia, '+gen('doutor','doutora')+'! Precisa de alguma coisa?',[
+  topicMenu(zelObj,'SEU ANTÔNIO (ZELADOR)',()=>'Que foi agora? Fala logo, que o chão não se limpa sozinho.',[
     {label:()=>'O caderno do Tiago',ok:()=>flags.tiagoQ===3,run(){return zelObj._tiagoAct.call(this);}},
     {label:()=>'A bolsa de sangue do Prof. Kiko',ok:()=>flags.bolsaQ===4,run(){return zelObj._bolsa.call(this);}}]);
   { // Tadeo: the sheet comes first only when it is the one thing to talk about
@@ -14647,13 +14744,26 @@ function loadGame(d,opt){ // opt.quiet: a new day or the bench (the world rebuil
   $('intro').hidden=true;startTime=performance.now();state='play';music.scene(scene);preloadPosters();
   updateObjective();updateScore();diaryCheck();
   if(opt&&opt.quiet)return;
-  // (v4.68) 3 s of a dark screen while the world settles in silence (the clock stands still): nobody appears out of nowhere
-  contEspera=3;contGm=gameMin;music.duck(0);const E_=$('contEscuro');E_.classList.remove('sai');E_.hidden=false;
-  contDepois=()=>{music.duck(isCor()?.12:1);E_.classList.add('sai');setTimeout(()=>{E_.hidden=true;E_.classList.remove('sai');},520);
-    banner={text:'JOGO CARREGADO',t:2.6};
-    say([{t:gen('Bem-vindo','Bem-vinda')+' de volta, '+nome1()+'! O jogo continua de onde parou: '+(semDia?'':diaNome()+', ')+hhmm(gameMinutes())+' no relógio da faculdade.'}]);};
+  // (v4.68) 3 s while the world settles in silence (the clock stands still): nobody appears out of nowhere
+  // (v4.85) under the reload's screen (day, place and hour, a tip, "Carregando" and its bar), not a dark one; no welcome line:
+  // the press that closes it lets on what was going on (a class, a night, the finale)
+  contEspera=3;contGm=gameMin;music.duck(0);
+  try{const n=diaN(),[sem,tit]=DIAS[n]||['',''];
+    window.rcPrevia({previa:{tipo:'titulo',linhas:[semDia?'UNINOGWARTS':'DIA '+n,LUGAR_NOME[scene]||tit,(semDia?'':sem+' · ')+hhmm(gameMinutes())],dica:window.rcDicaProxima()}});
+    window.rcPreviaCarga(.6);}
+  catch(e){console.error(e);const E_=$('contEscuro');E_.classList.remove('sai');E_.hidden=false;}
+  contDepois=()=>{const E_=$('contEscuro');
+    const fim=()=>{music.duck(isCor()?.12:1);if(!E_.hidden){E_.classList.add('sai');setTimeout(()=>{E_.hidden=true;E_.classList.remove('sai');},520);}
+      try{rcTiraVeu();}catch(_){}
+      const ret=contRetoma;contRetoma=null;
+      if(parado){state='play';tdCut=false;}
+      if(ret)setTimeout(()=>{try{ret();}catch(e){console.error(e);}},300);};
+    const parado=state==='play'&&!tdCut;if(parado){state='tdcut';tdCut=true;} // nobody walks under the screen
+    if(E_.hidden&&typeof rcEsperaToque==='function')rcEsperaToque(fim);else fim();};
 }
-var contEspera=0,contGm=0,contDepois=null;
+// the names of the places, as the doors show them
+const LUGAR_NOME={terreo:'TÉRREO',fora:'ENTRADA DA ESCOLA',andar1:'1º ANDAR',andar2:'2º ANDAR',sala101:'SALA 101',sala103:'SALA 103',sala201:'SALA 201',sala204:'SALA 204',salaAlx:'ALMOXARIFADO',salaAud:'AUDITÓRIO',salaBib:'BIBLIOTECA',salaCorredor:'CORREDOR DAS VELAS · 1',salaCorredor2:'CORREDOR DAS VELAS · 2',salaDiretor:'SALA DA DIRETORA',salaLab:'LABORATÓRIO',salaOculta:'SALA OCULTA',salaProf:'SALA DOS PROFESSORES',salaSec:'SECRETARIA'};
+var contEspera=0,contGm=0,contDepois=null,contRetoma=null;
 function autoTick(dt){
   if(saveFlash>0)saveFlash-=dt;
   if(!startTime||state==='boot'||state==='intro'||state==='finale'||(flags.finale))return;
@@ -17071,12 +17181,12 @@ diraReset();
   return dirA.act();};Object.defineProperty(mesa,'name',{get:()=>SCENES.salaDiretor.includes(dirA)?'Profa. Ana Carolina':'Mesa da diretora'});}} // (from in front of the desk the talk is with her)
 {const r0=reset;reset=function(){r0();if(typeof diraReset==='function')diraReset();};}
 {const l0=loadGame;loadGame=function(d,opt){const v=l0(d,opt);diraReset();
-  if(flags&&flags.noiteCp&&!(opt&&opt.quiet)){const cp=flags.noiteCp;setTimeout(()=>{try{noiteRetoma(cp);}catch(e){console.error(e);}},50);} // (v4.26) a save made during the night
+  if(flags&&flags.noiteCp&&!(opt&&opt.quiet)){const cp=flags.noiteCp;contRetoma=()=>noiteRetoma(cp);} // (v4.26) a save made during the night (v4.85: after the welcome)
   else if(!(opt&&opt.quiet))setTimeout(()=>{try{ // (v4.35) a game continued in the middle of a class: the player and the friend already seated, the class going on
     if(typeof adOn!=='function'||!adOn()||adCena||!flags.cracha||flags.graded||flags.timeUp)return;const d=diaN(),A=AD_DIA[d];
     if(!A||adFeita(d)||scene!==A.sc||gameMinutes()<A.min)return;
     dialog=null;$('dialog').hidden=true;banner=null;
-    if(adJaPrepara(d)){state='tdcut';tdCut=true;adGo();}}catch(e){console.error(e);}},60);
+    if(adJaPrepara(d)){state='tdcut';tdCut=true;contRetoma=()=>{state='tdcut';tdCut=true;adGo();};}}catch(e){console.error(e);}},60); // (v4.85: seated under the dark, the class goes on after the welcome)
   return v;};} // (opt: see "the days")
 {const u0=update;update=function(dt){u0(dt);diraTick(dt);};}
 
@@ -17960,6 +18070,8 @@ function diaTela(o){
     }else ps.push([P('dt-c',padOn?'A · continuar':'Toque na tela ou aperte uma tecla para continuar'),t0+3000]);
   }
   if(T_.dataset.tardio){const tard=[...T_.children].slice(+T_.dataset.tardio);tard.forEach(e=>{e.dataset.disp=e.style.display;e.style.display='none';});at(t0-60,()=>tard.forEach(e=>{e.style.display=e.dataset.disp||'';}));}
+  if(o.dica!=null&&window.RC_DICAS&&RC_DICAS[o.dica]){const D=document.createElement('div');D.className='rc-dica';D.innerHTML='<b>✎ Você sabia?</b>';D.appendChild(document.createTextNode(RC_DICAS[o.dica]));T0.appendChild(D);} // (v4.85) after a reload
+  if(o.ja)T0.style.transition='none'; // (v4.85) after a reload: there at once, under the reload screen
   T0.hidden=false;void T0.offsetWidth;
   try{ // (v4.72) the frame keeps one size for the whole screen: the biggest it will need (the night picture or the day's page)
     const u=parseFloat(getComputedStyle($('frame')).getPropertyValue('--u'))||1,h=()=>T_.getBoundingClientRect().height;
@@ -17969,7 +18081,7 @@ function diaTela(o){
       tard.forEach(e=>e.style.display='none');cedo.forEach(e=>e.style.display='');}
     T_.style.minHeight='calc(var(--u)*'+(hm/u).toFixed(2)+')';
   }catch(_){}
-  T0.classList.add('on');
+  T0.classList.add('on');if(o.ja){void T0.offsetWidth;T0.style.transition='';}
   ps.forEach(([p,ms])=>at(ms,()=>p.classList.add('on')));
   at(1500,()=>{if(o.atras)o.atras();}); // the screen is black by now
   const fecha=()=>{if(diaTelaFim!==fecha)return;diaTelaFim=null;diaTelaPronta=false;diaPular=null;tm.forEach(t=>t&&t.clear?t.clear():clearTimeout(t));T0.classList.remove('on');
@@ -19582,11 +19694,12 @@ function noiteRestaura(){
   try{n1Cache.clear();}catch(_){}try{HI_LAYERS.length=Math.min(HI_LAYERS.length,3);}catch(_){}nMask=null;nGlow=null; // (v4.27) the night's own drawings are freed
   if(N.n===2)flags.noite1=true;else if(N.n===4)flags.noite2=true;
 }
+function noiteTitulo(n){return n===2?['SALÃO PRINCIPAL','O jantar','Segunda-feira · '+NOITE_HORA[2]]:['CORREDORES','A ronda','Quarta-feira · '+NOITE_HORA[4]];}
 // the start: called by diaVirar (the next day's screen comes after the night)
 function noiteIni(n,depois){
   if(typeof rcNoite==='function'&&rcNoite(n))return; // (v4.85) the start of the night: a milestone (and, on the Xbox, a reload before it)
   state='tdcut';tdCut=true;keys.clear();tGo=null;player.moving=false;music.duck(.3);
-  const T=n===2?['SALÃO PRINCIPAL','O jantar','Segunda-feira · '+NOITE_HORA[2]]:['CORREDORES','A ronda','Quarta-feira · '+NOITE_HORA[4]];
+  const T=noiteTitulo(n);
   const tela=()=>diaTela({titulo:T,atras:()=>{try{(n===2?noite1Monta:noite2Monta)(depois);}catch(e){console.error(e);try{if(NOITE){NOITE.n=-1;noiteRestaura();}}catch(_){}NOITE=null;}},
     depois:()=>{if(!NOITE)return depois();state='tdcut';tdCut=true;if(n===4)noiteCpSalva(noiteEtapa||'a2');/* (v4.84) the dinner is never saved */if(n===4&&noiteEtapa)return noite2Retoma(noiteEtapa);(n===2?noite1:noite2)();}});
   if(n===4&&!noiteEtapa)return rondaRabisco(tela); // (v4.43) first the plan in scribbles (not when a saved round starts again)
@@ -20767,7 +20880,8 @@ function rcCalmoNaPorta(){return !tdCut&&!onArrive&&!NOITE&&!salvarBloqueado()&&
 {const uf0=updateFade;updateFade=function(dt){
   const f=fade,fase=f&&f.phase,de=scene;uf0(dt);
   if(fase==='out'&&fade&&fade.phase==='in'){ // the screen is dark, the new room set
-    if(rcQuerPorta(de)&&rcCalmoNaPorta()){marcoAgora=null;if(rcGravar(saveData()))return recarregar(de==='salaSim'||de==='simGlic'?'simulador':'porta',{lugar:(f&&f.to&&f.to.label)||''});}
+    if(rcQuerPorta(de)&&rcCalmoNaPorta()){marcoAgora=null;if(rcGravar(saveData())){const sim=de==='salaSim'||de==='simGlic',n=diaN(),[sem,tit]=DIAS[n]||['',''];
+      return recarregar(sim?'simulador':'porta',{previa:sim?{tipo:'sim'}:{tipo:'titulo',linhas:['DIA '+n,(f&&f.to&&f.to.label)||tit,sem+' · '+hhmm(gameMinutes())]}});}}
   }else if(fase==='in'&&!fade&&state==='play'){ // arrived, nothing waiting
     if(saveT>=PASSEIO_MIN&&rcCalmoNaPorta())saveGame();
   }};}
@@ -20783,11 +20897,15 @@ function recarregar(motivo,extra){
   if(rcIndo)return true;rcIndo=true;
   const f=rcFalhas();rcLS.set(RC_FALHA,JSON.stringify({n:(f.n||0)+1,t:Date.now()}));
   let mus=null;try{mus=music.agora();}catch(_){}
-  try{sessionStorage.setItem(RC_KEY,JSON.stringify(Object.assign({t:Date.now(),motivo,pad:!!padOn,musica:mus},extra||{})));}catch(_){}
+  const rec=Object.assign({t:Date.now(),motivo,pad:!!padOn,musica:mus},extra||{});
+  rec.previa=rec.previa||{tipo:'final'};
+  if(rec.previa.tipo!=='final')try{rec.previa.dica=window.rcDicaProxima();}catch(_){}
+  try{sessionStorage.setItem(RC_KEY,JSON.stringify(rec));}catch(_){}
   rcLS.set(RC_KEY,JSON.stringify({t:Date.now(),motivo}));
   state='tdcut';tdCut=true;keys.clear();try{music.duck(0);}catch(_){}
-  const E_=$('telaRecarga');if(E_){E_.hidden=false;E_.classList.add('on');}
-  setTimeout(()=>{try{location.replace(location.href.split('#')[0]);}catch(_){location.reload();}},350);
+  // the screen that comes after the reload is shown now: the browser holds it while the page reloads (no black)
+  try{window.rcPrevia(rec);}catch(_){const E_=$('telaRecarga');if(E_){E_.hidden=false;E_.classList.add('on');}}
+  setTimeout(()=>{try{location.replace(location.href.split('#')[0]);}catch(_){location.reload();}},450);
   return true;}
 // the start of a new day (every device): before the day's screen, the world of the new day is made and saved as a
 // milestone with what the screen says; the page reloads and the screen is shown then (its press brings the sound back)
@@ -20796,7 +20914,7 @@ function rcViradaAntes(n,pg,fim){
   if(noiteRestaurar){if(NOITE)fim=noiteFimTxt();const r=noiteRestaurar;noiteRestaurar=null;r();} // after a night: the day comes back first
   diaMuda(n);
   const tela={pg,fim};
-  if(salvarMarco({k:'dia',n,tela}))return recarregar('dia');
+  if(salvarMarco({k:'dia',n,tela}))return recarregar('dia',{previa:{tipo:'dia',fim}});
   diaTela({n,pg,fim,depois:()=>diaDepois(n)}); // could not save: the screen right here, the world is already made
   return true;}
 // the start of a night: a milestone always; on the Xbox, a reload before it (the dinner and the round start with the memory clean)
@@ -20805,17 +20923,17 @@ function rcNoite(n){
   if(rcNoiteVolta===n){rcNoiteVolta=0;return false;} // coming back from that reload, or a saved night starting again
   if(noiteEtapa)return false; // a round started again from a floor
   flags.noiteCp={n,etapa:null};salvarMarco({k:'noite',n,etapa:null});
-  if(ehXbox()&&rcPode0()&&saveRead())return recarregar('noite'); // (no minimum gap: the simulator's reload may have come just before; coming back is guarded by rcNoiteVolta)
+  if(ehXbox()&&rcPode0()&&saveRead())return recarregar('noite',{previa:n===2?{tipo:'titulo',linhas:noiteTitulo(n)}:{tipo:'espera'}}); // (no minimum gap: the simulator's reload may have come just before; coming back is guarded by rcNoiteVolta)
   return false;}
 {const nr0=noiteRetoma;noiteRetoma=function(cp){if(cp)rcNoiteVolta=cp.n;return nr0.apply(this,arguments);};}
 // the start of the finale: a milestone (Continue starts the finale again); on the Xbox, a reload before it
 {const fs0=finaleSoft;finaleSoft=function(lines){
   if(flags.finale||state==='finale')return fs0.apply(this,arguments);
   if(!flags.finaleCp){flags.finaleCp=true;salvarMarco({k:'final'});
-    if(ehXbox()&&rcPode())return recarregar('final');}
+    if(ehXbox()&&rcPode())return recarregar('final',{previa:{tipo:'final'}});}
   return fs0.apply(this,arguments);};}
 {const l1=loadGame;loadGame=function(d,opt){const v=l1(d,opt); // Continue on a save of the start of the finale: the finale starts again
-  if(flags&&flags.finaleCp&&!flags.finale&&!(opt&&opt.quiet))setTimeout(()=>{try{dialog=null;$('dialog').hidden=true;finaleSoft(SAIDA_TXT);}catch(e){console.error(e);}},3200);
+  if(flags&&flags.finaleCp&&!flags.finale&&!(opt&&opt.quiet))contRetoma=()=>{dialog=null;$('dialog').hidden=true;finaleSoft(SAIDA_TXT);}; // (after the welcome)
   return v;};}
 
 /* ---- coming back from a reload (called by the opening screens) ---- */
@@ -20824,29 +20942,50 @@ window.recargaPendente=()=>{let r=null;try{r=JSON.parse(sessionStorage.getItem(R
   if(!r||Date.now()-r.t>180000||!saveRead()){try{sessionStorage.removeItem(RC_KEY);}catch(_){}rcLS.del(RC_KEY);return null;}
   return r;};
 window.retomarRecarga=()=>{
-  const R=window.recargaPendente()||{};
+  const R=window.recargaPendente()||{},P=R.previa||{};
   try{sessionStorage.removeItem(RC_KEY);}catch(_){}rcLS.del(RC_KEY);
   const d=saveRead();if(!d)return location.reload();
   const m=d.marco||{k:'passeio'};
   if(R.pad){padOn=true;try{document.body.classList.add('gp');}catch(_){}} // the controller was in use: the screens say "A"
   try{music.continua(R.musica);}catch(_){}
-  let veu=1400; // the black of the reload goes once the screen under it is there
+  const solta=ms=>{try{window.rcPreviaPronta(null);}catch(_){}setTimeout(rcTiraVeu,ms);}; // ready, nothing to press here: the screen under it takes over
   try{
     loadGame(d,{quiet:true});
     if(m.k==='dia'){state='tdcut';tdCut=true;diaVirando=true;diaAtras(m.n);
-      if(m.tela)diaTela({n:m.n,pg:m.tela.pg,fim:m.tela.fim,depois:()=>diaDepois(m.n)});else{diaDepois(m.n);veu=300;}}
-    else if(m.k==='noite'&&flags.noiteCp){noiteRetoma(flags.noiteCp);}
-    else if(m.k==='final'&&flags.finaleCp){finaleSoft(SAIDA_TXT);}
-    else if(R.motivo==='simulador'){state='tdcut';tdCut=true;veu=0;rcAvisoSim();}
-    else if(R.motivo==='porta'){state='tdcut';tdCut=true;const n=diaN(),[sem,tit]=DIAS[n]||['',''];
-      diaTela({titulo:['DIA '+n,R.lugar||tit,sem+' · '+hhmm(gameMinutes())],depois:()=>{state='play';tdCut=false;}});}
-    else{state='play';veu=300;}
+      if(m.tela){diaTela({n:m.n,pg:m.tela.pg,fim:m.tela.fim,depois:()=>diaDepois(m.n),ja:true,dica:P.dica});solta(400);}else{diaDepois(m.n);solta(300);}}
+    else if(m.k==='noite'&&flags.noiteCp){
+      if(P.tipo==='titulo'){ // the night's title is this screen already: its world is made now, its press starts the night
+        rcSequestro=o=>{try{if(o.atras)o.atras();}catch(e){console.error(e);}rcEsperaToque(()=>{rcTiraVeu();setTimeout(()=>{if(o.depois)o.depois();},350);});};
+        noiteRetoma(flags.noiteCp);}
+      else{noiteRetoma(flags.noiteCp);solta(300);}}
+    else if(m.k==='final'&&flags.finaleCp){finaleSoft(SAIDA_TXT);solta(300);}
+    else if(P.tipo==='sim'||P.tipo==='titulo'){state='tdcut';tdCut=true;rcEsperaToque(()=>{rcTiraVeu();setTimeout(()=>{state='play';tdCut=false;},250);});}
+    else{state='play';solta(300);}
     try{music.scene(scene);}catch(_){}
-  }catch(e){console.error(e);veu=300;try{window.continuarJogo();}catch(_){location.reload();}}
-  if(veu)setTimeout(rcTiraVeu,veu);
+  }catch(e){console.error(e);rcTiraVeu();try{window.continuarJogo();}catch(_){location.reload();}}
   rcUlt=performance.now();rcIndo=false;
 };
-function rcTiraVeu(){const tr=$('telaRecarga');document.documentElement.classList.remove('recarregando');
+var rcSequestro=null; // (a screen of the game taken over by the reload screen: the night's title)
+{const dt0=diaTela;diaTela=function(o){if(rcSequestro&&o&&o.titulo&&!o.n){const f=rcSequestro;rcSequestro=null;return f(o);}return dt0.apply(this,arguments);};}
+// the reload screen waits for the press (one given while it loaded counts); the press also wakes the sound
+function rcEsperaToque(fim){
+  const tr=$('telaRecarga');window.__rcFimEspera=true;
+  try{window.rcPreviaPronta(padOn?'A · continuar':'Toque na tela ou aperte uma tecla para continuar');}catch(_){}
+  let feito=false,solto=false;const t0=performance.now();
+  const vai=e=>{if(feito)return;
+    if(e&&e.type==='keydown'&&/^(Shift|Control|Alt|Meta|Tab|CapsLock|F\d+)$/.test(e.key))return;
+    if(e&&performance.now()-t0<400)return;
+    if(e){e.preventDefault();e.stopImmediatePropagation();}
+    feito=true;window.removeEventListener('keydown',vai,true);if(tr)tr.removeEventListener('pointerdown',vai,true);
+    try{unlockAudio();}catch(_){}keys.clear();fim();};
+  if(window.__rcToque){window.__rcToque=false;setTimeout(()=>vai(),600);return;}
+  window.addEventListener('keydown',vai,true);if(tr)tr.addEventListener('pointerdown',vai,true);
+  (function pad(){if(feito)return;const G=navigator.getGamepads?navigator.getGamepads():[];let p=false;
+    for(const gp of G)if(gp&&gp.buttons.some(b=>b.pressed))p=true;
+    if(!p)solto=true;else if(solto&&performance.now()-t0>400){padOn=true;vai();return;}
+    requestAnimationFrame(pad);})();
+}
+function rcTiraVeu(){const tr=$('telaRecarga');window.__rcFimEspera=true;document.documentElement.classList.remove('recarregando');
   if(!tr)return;tr.classList.remove('on');setTimeout(()=>{tr.hidden=true;tr.textContent='';},400);}
 // the first press after a reload brings the sound back (any key, touch or click; the controller does it in its own code)
 ['keydown','pointerdown'].forEach(ev=>window.addEventListener(ev,()=>{try{unlockAudio();}catch(_){}},true));
@@ -20887,24 +21026,6 @@ function rcDeslTick(dt){
   if(simDesl.som===1&&T>=3.25){simDesl.som=2;try{tone(1400,.18,'sine',.02);}catch(_){}}
   if(T>=3.8){simDesl.ok=true;simDesl.fim();}
 }
-function rcAvisoSim(){ // after the reload: the black screen of a computer that was shut down
-  const tr=$('telaRecarga');if(!tr){rcTiraVeu();state='play';tdCut=false;return;}
-  tr.hidden=false;tr.classList.add('on');
-  tr.innerHTML='<div class="rc-aviso"><p class="rc-av-t">O simulador foi desligado.</p><p class="rc-av-s">Agora você já pode se afastar dele com segurança.</p><p class="rc-av-c"></p></div>';
-  const c=tr.querySelector('.rc-av-c');const txt=()=>{c.textContent=padOn?'A · continuar':'Toque na tela ou aperte uma tecla para continuar';};txt();
-  let feito=false,solto=false;const t0=performance.now();
-  const vai=e=>{if(feito||performance.now()-t0<700)return;
-    if(e&&e.type==='keydown'&&/^(Shift|Control|Alt|Meta|Tab|CapsLock|F\d+)$/.test(e.key))return;
-    if(e){e.preventDefault();e.stopImmediatePropagation();}
-    feito=true;window.removeEventListener('keydown',vai,true);tr.removeEventListener('pointerdown',vai,true);
-    try{unlockAudio();}catch(_){}keys.clear();rcTiraVeu();setTimeout(()=>{state='play';tdCut=false;},250);};
-  window.addEventListener('keydown',vai,true);tr.addEventListener('pointerdown',vai,true);
-  (function pad(){if(feito)return;const G=navigator.getGamepads?navigator.getGamepads():[];let p=false;
-    for(const gp of G)if(gp&&gp.buttons.some(b=>b.pressed))p=true;
-    if(!p)solto=true;else if(solto){if(!padOn){padOn=true;txt();}vai();return;}
-    requestAnimationFrame(pad);})();
-}
-
 
 /* ---- the measure of slowness (Xbox): seconds in a row under 20 frames per second while walking ---- */
 {const u0=update;update=function(dt){u0(dt);rcDeslTick(dt);
@@ -21129,13 +21250,12 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
      confirms (click, ENTER, space or A) before the title screen. It left the Options of the main menu. */
   var telaControles = document.getElementById('telaControles'), ctlPronto = false;
   function montarAjuda(a){
-    a.textContent = '';
-    [['Teclado', 'Setas ou W A S D: andar · ENTER: falar e examinar · ESC: sair da folha · I: inventário · M: tirar o som'],
-     ['Toque', 'Toque onde quer ir; toque numa pessoa ou coisa para ir até ela e falar']].forEach(function(l){
-      var p = document.createElement('div'), b = document.createElement('b'); b.textContent = l[0]; p.appendChild(b); p.appendChild(document.createTextNode(l[1])); a.appendChild(p); });
-    var gp = document.createElement('div'), gb = document.createElement('b'); gb.textContent = 'Controle'; gp.appendChild(gb);
-    var src = document.getElementById('intro-ctl'); if (src){ var cp = document.createElement('div'); cp.style.display = 'contents'; cp.innerHTML = src.innerHTML; gp.appendChild(cp); }
-    a.appendChild(gp);
+    // (v4.85) only the keyboard and the touch, side by side, one line per action (the controller's help is in the pause menu)
+    a.textContent = ''; a.classList.add('dois');
+    [['Teclado', ['Setas ou W A S D: andar', 'ENTER: falar e examinar', 'ESC: sair da folha', 'I: inventário', 'M: tirar o som']],
+     ['Toque', ['Toque onde quer ir', 'Toque numa pessoa ou coisa para ir até ela e falar']]].forEach(function(l){
+      var p = document.createElement('div'), b = document.createElement('b'), u = document.createElement('ul'); b.textContent = l[0]; p.appendChild(b);
+      l[1].forEach(function(t){ var li = document.createElement('li'); li.textContent = t; u.appendChild(li); }); p.appendChild(u); a.appendChild(p); });
   }
   function mostrarControles(){
     carregando.style.display = 'none'; titulo.style.display = 'none';
@@ -21383,9 +21503,12 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
     var tr = document.getElementById('telaRecarga'); if (tr){ tr.hidden = false; tr.classList.add('on'); }
     carregando.style.display = 'none'; titulo.style.display = 'none';
     try { if (window.fundosPreparar) window.fundosPreparar(); } catch (e) {}
-    var t0 = performance.now();
+    var t0 = performance.now(), carga = function(k){ try { if (window.rcPreviaCarga) window.rcPreviaCarga(k); } catch (e) {} };
+    carga(.45); // the game's code is in
     Promise.race([esperarFontes(), new Promise(function(r){ setTimeout(r, 1200); })]).then(function espera(){
+      carga(.7); // the letters
       if (window.atlasProntos && !window.atlasProntos() && performance.now() - t0 < 15000){ setTimeout(espera, 100); return; }
+      carga(.95); // the characters' pictures
       window.retomarRecarga();
     });
   } else abrirPortao(function(){
