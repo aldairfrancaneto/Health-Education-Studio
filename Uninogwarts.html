@@ -1201,10 +1201,13 @@ body:not(.kb) .caca-grid div.cur{outline:none}
   background:repeating-linear-gradient(118deg,rgba(226,102,155,.10) 0 2px,transparent 2px 9px),repeating-linear-gradient(28deg,rgba(63,111,196,.12) 0 2px,transparent 2px 11px),repeating-linear-gradient(72deg,rgba(242,197,61,.07) 0 1px,transparent 1px 7px),
     radial-gradient(ellipse at 18% 22%,rgba(138,91,184,.35),transparent 55%),radial-gradient(ellipse at 84% 78%,rgba(47,156,154,.32),transparent 55%),radial-gradient(ellipse at 80% 14%,rgba(238,138,44,.22),transparent 45%),radial-gradient(ellipse at 14% 86%,rgba(216,67,59,.22),transparent 45%),#1f1630}
 /* (v4.85) the gate after the game's own reload: dark, one short line */
-html.recarregando #portaoClique:not(.pt-recarga)>*{visibility:hidden} /* (v4.85) no flash of the usual gate */
-#portaoClique.pt-recarga{flex-direction:column;gap:14px;background:#0d0d0f}
-#portaoClique .pt-recarga-txt{font:400 clamp(16px,2.4vw,24px)/1.4 "Press Start 2P",system-ui,monospace;color:#f2d27a;letter-spacing:.04em}
-#portaoClique .pt-recarga-sub{font:500 15px/1.4 system-ui,sans-serif;color:#9a8f7c}
+html.recarregando #portaoClique>*{visibility:hidden} /* (v4.85) no flash of the usual gate */
+html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
+#telaRecarga .rc-aviso{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 8vw;text-align:center}
+#telaRecarga .rc-av-t{margin:0;font:400 clamp(15px,2.6vw,26px)/1.5 "Press Start 2P",system-ui,monospace;color:#f0a33a;letter-spacing:.03em}
+#telaRecarga .rc-av-s{margin:0;font:400 clamp(11px,1.6vw,16px)/1.7 "Press Start 2P",system-ui,monospace;color:#d98d2c}
+#telaRecarga .rc-av-c{margin:18px 0 0;font:500 15px/1.4 system-ui,sans-serif;color:#7d7262;animation:rcPisca 1.6s steps(2,end) infinite}
+@keyframes rcPisca{50%{opacity:.35}}
 #telaRecarga{position:fixed;inset:0;z-index:2147482990;background:#0d0d0f;opacity:0;transition:opacity .3s;pointer-events:none}#telaRecarga.on{opacity:1;pointer-events:auto}#telaRecarga[hidden]{display:none}
 #portaoClique .pt-grade{display:grid;grid-template-columns:minmax(0,1fr) 6px minmax(0,1.25fr);gap:44px;align-items:center;width:100%;max-width:1040px;margin:auto}
 #portaoClique .pt-div{align-self:stretch;border-radius:3px;filter:url(#ptLapis);
@@ -2389,7 +2392,9 @@ function plaque(cx,y,t,bgc,fg){
 
 /* ---------- audio ---------- */
 let ac=null,muted=false,fxVol=1; // fxVol: effects level set in the volume panel (1 = original loudness)
-function unlockAudio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}}
+function unlockAudio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+  else if(ac.state==='suspended'){try{ac.resume();}catch(e){}}
+  try{music.acorda();}catch(e){}} // (v4.85) after the game's own reload the first press wakes the sound
 function tone(f,d,type='square',v=.035,when=0){
   if(muted||!ac||fxVol<=0)return;
   v*=fxVol;
@@ -7190,7 +7195,7 @@ function mainChapter(){
 }
 const sideFamily=k=>({camila:'caca',dzBruno:'dz',viaEnt:'via'})[k]||k.replace(/\d+$/,'');
 function diaryCheck(){
-  const L=(curObj?[{k:'main:'+curObj,blue:false,fam:'main:'+mainChapter()}]:[]).concat(sideActive().map(e=>({k:'x:'+e.k,blue:!storyKey(e.k),fam:'x:'+sideFamily(e.k)})));
+  const L=(curObj?[{k:'main:'+curObj,blue:false,fam:'main:'+mainChapter()}]:[]).concat(sideActive().filter(e=>!/^diaFim/.test(e.k)).map(e=>({k:'x:'+e.k,blue:!storyKey(e.k),fam:'x:'+sideFamily(e.k)}))); // (v4.85) "Por hoje é só" is only the signal of the day's end, not a note
   let fresh=null;
   for(const e of L)if(!diaryKnown.has(e.k)){
     diaryKnown.add(e.k);diaryNew.add(e.k);
@@ -7210,7 +7215,7 @@ const PZ_PENS=['#d8433b','#2f9c9a','#8a5bb8','#3f6fc4','#c9701a','#3f8a3a','#b85
 var pzPage=0,pzOp=-1; // pzOp: the option row being changed (-1: the left menu has the keys)
 function pzEntradas(id){
   if(id==='prin'&&NOITE&&NOITE.n===4)return rondaDiario(); // (v4.43) during the round: the plan made in the common room
-  if(id==='prin')return (curObj?[{k:'main:'+curObj,t:curObj}]:[]).concat(sideActive().filter(e=>storyKey(e.k)).map(e=>({k:'x:'+e.k,t:e.t})));
+  if(id==='prin')return (curObj?[{k:'main:'+curObj,t:curObj}]:[]).concat(sideActive().filter(e=>storyKey(e.k)&&!/^diaFim/.test(e.k)).map(e=>({k:'x:'+e.k,t:e.t})));
   if(id==='sec')return sideActive().filter(e=>!storyKey(e.k)).map(e=>({k:'x:'+e.k,t:e.t}));
   const ptsOf=k=>SCORE_RULES.filter(r_=>r_.k===k).reduce((a,r_)=>a+(scoreGot.has(r_.k)?r_.pts:0),0);
   return sideDone().map(e=>({t:e.t,ok:true,pts:ptsOf(e.k)}));
@@ -9618,7 +9623,7 @@ function startEmp(){
     return say([{who:'SIMULADOR',t:'Novidade: o submarino agora sobe e desce. No fim da via, entre com ele no grande túnel.'}],go);}
   flags.empTun=true;
   say([{who:'SIMULADOR',t:'Agora é você quem puxa a glicose pela via, reação por reação.'},
-    {who:'SIMULADOR',t:'Em cada enzima, o carrinho para. Aperte ENTER e escolha a molécula que ela forma.'},{who:'SIMULADOR',t:'Se acertar, a molécula se transforma.'},
+    {who:'SIMULADOR',t:'Em cada enzima o submarino para. Aperte ENTER e escolha a molécula que ela forma.'},{who:'SIMULADOR',t:'Se acertar, a molécula se transforma.'},
     {who:'SIMULADOR',t:'Se errar, você volta ao início da via e corre de novo até a enzima em que errou.'},
     {who:'SIMULADOR',t:'O submarino também sobe e desce. No fim da via, entre com ele no grande túnel.'}],go);
 }
@@ -13638,7 +13643,7 @@ const MUSIC_ZONE={salaOculta:'oculta',salaCorredor:'oculta',salaCorredor2:'ocult
 const SCENE_ZONE={terreo:'terreo',salaLab:'terreo',andar1:'andar1',sala101:'andar1',sala103:'andar1',andar2:'andar2',sala201:'andar2',sala204:'andar2',salaOculta:'andar2',salaCorredor:'andar2',salaCorredor2:'andar2',salaSim:'terreo',simGlic:'terreo'};
 const music=(()=>{
   const FADE=.8; // seconds for a full fade
-  let els={},dir=0,cur=null,vol=.15,zone=null,duck=1,fast=0,held=false; // held (v4.40): the pause menu stops the track where it is; duck: multiplies the volume (dramatic moments)
+  let els={},dir=0,cur=null,vol=.15,zone=null,duck=1,fast=0,held=false,segue=null; // segue (v4.85): the track and second to go on from after a reload // held (v4.40): the pause menu stops the track where it is; duck: multiplies the volume (dramatic moments)
   const pos={terreo:0,andar1:0,andar2:0,oculta:0,sim:0,ronda:0}; // current track of each playlist
   const level=()=>muted?0:vol*duck;
   const track=z=>PLAYLISTS[z][pos[z]];
@@ -13660,7 +13665,7 @@ const music=(()=>{
   }
   function play(k){
     if(cur===k)return;
-    cur=k;if(held)return; // (v4.40) paused: it starts when the menu closes
+    cur=k;if(segue&&segue.cur===k){try{el(k).currentTime=segue.t;}catch(e){}}segue=null;if(held)return; // (v4.40) paused: it starts when the menu closes
     try{const p=el(k).play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
   }
   function preloadNext(){ // the next track of this zone and the current one of the other zone
@@ -13670,6 +13675,9 @@ const music=(()=>{
   return {
     scene(name){zone=(typeof NOITE!=='undefined'&&NOITE&&NOITE.n===4)?'ronda':MUSIC_ZONE[name]||SCENE_ZONE[name];if(!PLAYLISTS[zone])zone='terreo';play(track(zone));preloadNext();},
     stop(){cur=null;},
+    agora(){const a=cur&&els[cur];return {cur,t:a?a.currentTime:0,pos:Object.assign({},pos)};}, // (v4.85) for the reload
+    continua(s){if(!s)return;try{for(const z in s.pos)if(z in pos)pos[z]=s.pos[z];}catch(e){}if(s.cur)segue={cur:s.cur,t:+s.t||0};},
+    acorda(){if(held||!cur||!els[cur]||!els[cur].paused)return;try{const p=els[cur].play();if(p&&p.catch)p.catch(()=>{});}catch(e){}},
     special(k){zone=null;duck=1;fast=1.2;const a=el(k);a.loop=true;try{a.currentTime=0;}catch(e){}cur=null;play(k);}, // a track of its own, looping (not part of a floor playlist)
     duck(f){if(f!==duck){duck=f;fast=1.2;}}, // quick drop/return of the volume
     ducking(){return duck;},
@@ -14490,7 +14498,7 @@ function render(t){
       const stool=!!aulaAssento&&aulaAssento.mode==='stool'&&!player.moving; // (v3.31) on a lab stool: only the upper body shows
       if(fr){if(stool)fr.clipY=py_-8;splitHere(c=>drawHi(c,cv.width/W,fr,px_,py_));} // in high resolution
       else{const c=personSprite('player',flags.jaleco?'coat':'shirt',player.dir,f_,blinkAt(t,0),stool?20:undefined),spr={c:c.c,x:px_-8,y:py_-(stool?21:23)}; // (v4.35) on a stool: the whole back, sitting
-        const dyA=aulaAssento&&aulaAssento.mode==='aud'?5:stool?LAB_DY:0; // (v4.40) on a stool: up on the seatif(dyA)spr.y-=dyA;
+        const dyA=aulaAssento&&aulaAssento.mode==='aud'?5:stool?LAB_DY:0; if(stool)spr.y-=dyA; // (v4.40) on a stool: up on the seat (v4.85: this was inside the comment and never ran: the player sat on the floor)
         if(pfP)pfPos('player',px_,py_);hiQ.push(cc=>paperHi(cc,cv.width/W,spr,px_,py_-dyA,N1_ESCALA));} // (v4.36) during a class: smaller, like the classmates (v4.40: always, on paper)
       if(flags.chapeu)drawHat(px_,py_-23-(f_%2)+(fr?hatDy():0),player.dir);}
   }
@@ -18196,14 +18204,18 @@ function diaComeca(){diaVirando=false;state='play';tdCut=false;music.duck(1);ban
 function diaVirar(){
   if(diaVirando||diaFinal())return;
   diaVirando=true;state='tdcut';tdCut=true;keys.clear();tGo=null;music.duck(.3);
-  const n=diaN()+1,pg=diaPagina(n);
-  diaTela({n,pg,fim:diaVolta(),depois:()=>{if(typeof rcVirada==='function'&&rcVirada(n))return;diaDepois(n);},atras:()=>{ // (v4.85) the reload of the new day (all devices)
-    flags.dia=n;DIA_ROTINA.forEach(k=>{delete flags[k];});dia18=false;
-    flags.jaleco=false;try{$('slot-jaleco').classList.remove('got');}catch(_){} // (v3.86) every new day starts without the lab coat: it is back in the locker
-    diaMundo(diaIni(n).gm,true);diaIniFim();
-    diaAtras(n);
-    if(typeof salvarMarco==='function')salvarMarco({k:'dia',n}); // (v4.85) a milestone: the new day, the world ready, the class about to start
+  const n=diaN()+1,pg=diaPagina(n),fim=diaVolta();
+  if(typeof rcViradaAntes==='function'&&rcViradaAntes(n,pg,fim))return; // (v4.85) the reload comes first; the day's screen is shown after it
+  diaTela({n,pg,fim,depois:()=>diaDepois(n),atras:()=>{
+    diaMuda(n);
+    if(typeof salvarMarco==='function')salvarMarco({k:'dia',n,tela:{pg,fim}}); // (v4.85) a milestone: the new day, the world ready, the class about to start
   }});
+}
+function diaMuda(n){ // (v4.85) under the black: the new day's world
+  flags.dia=n;DIA_ROTINA.forEach(k=>{delete flags[k];});dia18=false;
+  flags.jaleco=false;try{$('slot-jaleco').classList.remove('got');}catch(_){} // (v3.86) every new day starts without the lab coat: it is back in the locker
+  diaMundo(diaIni(n).gm,true);diaIniFim();
+  diaAtras(n);
 }
 /* (v4.85) the two halves of a new day, also used when the game comes back from a reload at the start of the day */
 function diaAtras(n){ // under the black of the day's screen: the class already going on
@@ -18247,7 +18259,7 @@ function diaTick(dt){
     if(diaPode()&&!heSegura()&&sideActive().some(e=>e.k==='diaFim'+d)&&!viaSegura(false)&&!diaSecSegura(false)){
       if(d===2&&trilhaOn()){if(scene==='sala201'||state!=='play')return;if(scene==='andar2')return malvarFimDia2();} // (v2.99) Prof. Malvar sends the player off
       dia18=true;
-      return say([{t:'Por hoje é só! A '+DIAS[d][0].toLowerCase()+' chegou ao fim.'}],diaVirar);}}
+      return say([{t:'Algum tempo depois.'}],diaVirar);}} // (v4.85: was "Por hoje é só! A (day) chegou ao fim.")
   if(gameMinutes()>=diaFimMin()&&diaPode()&&!heSegura()&&!viaSegura(true)&&!diaSecSegura(true)){dia18=true;
     say([{t:'São '+horaFecha()+'. A faculdade está fechando: as luzes dos corredores começam a se apagar.'},{t:'Hora de ir para a sala comunal.'}],diaVirar);}
 }
@@ -19463,6 +19475,7 @@ function adObj(){
   if(!adOn()||adCena||!flags.cracha||flags.graded||flags.timeUp)return null;
   const d=diaN(),A=AD_DIA[d];if(!A||adFeita(d))return null;
   if(d===3&&!trAchou(9))return null; // Wednesday morning: the locker first
+  try{if(d>=2&&diaIni(d).sc===A.sc)return null;}catch(_){} // (v4.85) days 2 to 4 start inside the class: no "go to the class"
   return 'Vá para a aula de '+A.nome+' com '+A.dupla+', '+A.onde+', às '+A.hora;
 }
 {const uo=updateObjective;updateObjective=function(){uo.apply(this,arguments);try{const t=adObj();if(t)curObj=t;}catch(_){}};}
@@ -19598,13 +19611,14 @@ function noite2Retoma(etapa){ // after the night's screen: straight to the floor
   else if(etapa==='t'){vai('terreo',352,118,'down');n2T();}
   else noite2();
 }
+function noiteFimTxt(){return NOITE&&NOITE.n===2?'Depois do jantar, '+'você volta'+' para a sala comunal.':'Você e '+amigoNome()+' voltam para a sala comunal, sem fazer barulho.';}
 function noiteFim(){ // the next day's screen; under its black the day comes back (diaTela wrapper below)
   if(!NOITE||NOITE.acabou)return;NOITE.acabou=true;state='tdcut';tdCut=true;keys.clear();flags[NOITE.n===2?'noite1':'noite2']=true;flags.noiteCp=null; // (before the diary page of the next day is written)
   noiteRestaurar=noiteRestaura;NOITE.depois();
 }
 {const d0=diaTela;diaTela=function(o){
   if(noiteRestaurar&&o&&o.n){const r=noiteRestaurar;noiteRestaurar=null;const a=o.atras;
-    if(NOITE&&o.fim)o=Object.assign({},o,{fim:NOITE.n===2?'Depois do jantar, '+'você volta'+' para a sala comunal.':'Você e '+amigoNome()+' voltam para a sala comunal, sem fazer barulho.'});
+    if(NOITE&&o.fim)o=Object.assign({},o,{fim:noiteFimTxt()});
     o=Object.assign({},o,{atras:()=>{r();if(a)a();try{music.scene(scene);music.duck(.3);}catch(_){}}});}
   return d0(o);};}
 var noiteDv0=null,noiteEtapa=null; // (v4.26) the plain change of day, and the stage a saved night starts again from
@@ -20692,8 +20706,9 @@ ligaResult=function(){
      room for 10 minutes, the next calm moment saves (the old timer, as a safety net).
    - LEAVING: "Sair do jogo" saves when walking; otherwise the last save stands.
    THE INVISIBLE RELOAD (recarregar): the browser frees everything a page used only when the page is reloaded, so at
-   chosen moments the game saves, reloads itself and comes back without the opening screens (one press of a key or of
-   A brings back full screen and the sound). Where (every device: the Xbox's browser cannot be told apart): the start of each day; also before the
+   chosen moments the game saves, reloads itself and comes back without the opening screens, behind screens of the game
+   itself (the day's page, the night's title, a card with the place and the time, the simulator shutting down); the
+   press that closes them brings back the sound, and the music goes on from where it was (full screen only in Options). Where (every device: the Xbox's browser cannot be told apart): the start of each day; also before the
    nights, on the way out of the simulator, every 30 minutes, when the game measures that it got slow, and before the
    finale. Never two within 10 minutes (except the start of a day); switched off in the Options, and by itself when the
    game fails again right after a reload. */
@@ -20752,37 +20767,45 @@ function rcCalmoNaPorta(){return !tdCut&&!onArrive&&!NOITE&&!salvarBloqueado()&&
 {const uf0=updateFade;updateFade=function(dt){
   const f=fade,fase=f&&f.phase,de=scene;uf0(dt);
   if(fase==='out'&&fade&&fade.phase==='in'){ // the screen is dark, the new room set
-    if(rcQuerPorta(de)&&rcCalmoNaPorta()){marcoAgora=null;if(rcGravar(saveData()))return recarregar('porta');}
+    if(rcQuerPorta(de)&&rcCalmoNaPorta()){marcoAgora=null;if(rcGravar(saveData()))return recarregar(de==='salaSim'||de==='simGlic'?'simulador':'porta',{lugar:(f&&f.to&&f.to.label)||''});}
   }else if(fase==='in'&&!fade&&state==='play'){ // arrived, nothing waiting
     if(saveT>=PASSEIO_MIN&&rcCalmoNaPorta())saveGame();
   }};}
 
 /* ---- the reload ---- */
 function rcFalhas(){try{return JSON.parse(rcLS.get(RC_FALHA)||'{"n":0}');}catch(_){return {n:0};}}
-function rcPode(){return rcAutoOn()&&!rcIndo&&!!startTime&&!endTime&&rcFalhas().n<2&&!!saveRead();}
+function rcPode0(){return rcAutoOn()&&!rcIndo&&!!startTime&&!endTime&&rcFalhas().n<2;} // (the places that save right before the reload)
+function rcPode(){return rcPode0()&&!!saveRead();}
 function rcQuerPorta(de){ // on the Xbox: on the way out of the simulator, every 30 minutes, or when the game got slow
-  if(!ehXbox()||!rcPode())return false;const t=(performance.now()-rcUlt)/1000;if(t<600)return false;
+  if(!ehXbox()||!rcPode0())return false;const t=(performance.now()-rcUlt)/1000;if(t<600)return false;
   return de==='salaSim'||de==='simGlic'||t>=1800||rcLento>=20;}
-function recarregar(motivo){
+function recarregar(motivo,extra){
   if(rcIndo)return true;rcIndo=true;
   const f=rcFalhas();rcLS.set(RC_FALHA,JSON.stringify({n:(f.n||0)+1,t:Date.now()}));
-  try{sessionStorage.setItem(RC_KEY,JSON.stringify({t:Date.now(),motivo,fs:!!(document.fullscreenElement||document.webkitFullscreenElement)}));}catch(_){}
+  let mus=null;try{mus=music.agora();}catch(_){}
+  try{sessionStorage.setItem(RC_KEY,JSON.stringify(Object.assign({t:Date.now(),motivo,pad:!!padOn,musica:mus},extra||{})));}catch(_){}
   rcLS.set(RC_KEY,JSON.stringify({t:Date.now(),motivo}));
   state='tdcut';tdCut=true;keys.clear();try{music.duck(0);}catch(_){}
   const E_=$('telaRecarga');if(E_){E_.hidden=false;E_.classList.add('on');}
   setTimeout(()=>{try{location.replace(location.href.split('#')[0]);}catch(_){location.reload();}},350);
   return true;}
-// the start of a new day (every device): the milestone was saved under the day's screen; the reload comes when it closes
-function rcVirada(n){
-  if(!rcPode())return false;const d=saveRead();if(!d||!d.marco||d.marco.k!=='dia'||d.marco.n!==n)return false;
-  return recarregar('dia');}
+// the start of a new day (every device): before the day's screen, the world of the new day is made and saved as a
+// milestone with what the screen says; the page reloads and the screen is shown then (its press brings the sound back)
+function rcViradaAntes(n,pg,fim){
+  if(!rcPode0())return false; // (no save needed before: the milestone is written here)
+  if(noiteRestaurar){if(NOITE)fim=noiteFimTxt();const r=noiteRestaurar;noiteRestaurar=null;r();} // after a night: the day comes back first
+  diaMuda(n);
+  const tela={pg,fim};
+  if(salvarMarco({k:'dia',n,tela}))return recarregar('dia');
+  diaTela({n,pg,fim,depois:()=>diaDepois(n)}); // could not save: the screen right here, the world is already made
+  return true;}
 // the start of a night: a milestone always; on the Xbox, a reload before it (the dinner and the round start with the memory clean)
 let rcNoiteVolta=0;
 function rcNoite(n){
   if(rcNoiteVolta===n){rcNoiteVolta=0;return false;} // coming back from that reload, or a saved night starting again
   if(noiteEtapa)return false; // a round started again from a floor
   flags.noiteCp={n,etapa:null};salvarMarco({k:'noite',n,etapa:null});
-  if(ehXbox()&&rcPode())return recarregar('noite'); // (no minimum gap: the simulator's reload may have come just before; coming back is guarded by rcNoiteVolta)
+  if(ehXbox()&&rcPode0()&&saveRead())return recarregar('noite'); // (no minimum gap: the simulator's reload may have come just before; coming back is guarded by rcNoiteVolta)
   return false;}
 {const nr0=noiteRetoma;noiteRetoma=function(cp){if(cp)rcNoiteVolta=cp.n;return nr0.apply(this,arguments);};}
 // the start of the finale: a milestone (Continue starts the finale again); on the Xbox, a reload before it
@@ -20801,22 +20824,90 @@ window.recargaPendente=()=>{let r=null;try{r=JSON.parse(sessionStorage.getItem(R
   if(!r||Date.now()-r.t>180000||!saveRead()){try{sessionStorage.removeItem(RC_KEY);}catch(_){}rcLS.del(RC_KEY);return null;}
   return r;};
 window.retomarRecarga=()=>{
+  const R=window.recargaPendente()||{};
   try{sessionStorage.removeItem(RC_KEY);}catch(_){}rcLS.del(RC_KEY);
   const d=saveRead();if(!d)return location.reload();
-  unlockAudio();const m=d.marco||{k:'passeio'};
+  const m=d.marco||{k:'passeio'};
+  if(R.pad){padOn=true;try{document.body.classList.add('gp');}catch(_){}} // the controller was in use: the screens say "A"
+  try{music.continua(R.musica);}catch(_){}
+  let veu=1400; // the black of the reload goes once the screen under it is there
   try{
     loadGame(d,{quiet:true});
-    if(m.k==='dia'){state='tdcut';tdCut=true;diaAtras(m.n);diaDepois(m.n);}
+    if(m.k==='dia'){state='tdcut';tdCut=true;diaVirando=true;diaAtras(m.n);
+      if(m.tela)diaTela({n:m.n,pg:m.tela.pg,fim:m.tela.fim,depois:()=>diaDepois(m.n)});else{diaDepois(m.n);veu=300;}}
     else if(m.k==='noite'&&flags.noiteCp){noiteRetoma(flags.noiteCp);}
     else if(m.k==='final'&&flags.finaleCp){finaleSoft(SAIDA_TXT);}
-    else state='play';
+    else if(R.motivo==='simulador'){state='tdcut';tdCut=true;veu=0;rcAvisoSim();}
+    else if(R.motivo==='porta'){state='tdcut';tdCut=true;const n=diaN(),[sem,tit]=DIAS[n]||['',''];
+      diaTela({titulo:['DIA '+n,R.lugar||tit,sem+' · '+hhmm(gameMinutes())],depois:()=>{state='play';tdCut=false;}});}
+    else{state='play';veu=300;}
     try{music.scene(scene);}catch(_){}
-  }catch(e){console.error(e);try{window.continuarJogo();}catch(_){location.reload();}}
+  }catch(e){console.error(e);veu=300;try{window.continuarJogo();}catch(_){location.reload();}}
+  if(veu)setTimeout(rcTiraVeu,veu);
   rcUlt=performance.now();rcIndo=false;
 };
+function rcTiraVeu(){const tr=$('telaRecarga');document.documentElement.classList.remove('recarregando');
+  if(!tr)return;tr.classList.remove('on');setTimeout(()=>{tr.hidden=true;tr.textContent='';},400);}
+// the first press after a reload brings the sound back (any key, touch or click; the controller does it in its own code)
+['keydown','pointerdown'].forEach(ev=>window.addEventListener(ev,()=>{try{unlockAudio();}catch(_){}},true));
+
+/* ---- the simulator shuts down like a computer: before the reload, on its own screen; after it, "safe to leave" ---- */
+let simDesl=null;
+{const se0=simExit;simExit=function(){
+  if(simDesl)return;
+  if(simPage==='main'&&scene==='salaSim'&&rcQuerPorta('salaSim')){simDesl={t:0,fim:se0,som:0};try{tone(660,.08,'square',.035);}catch(_){}return;}
+  return se0.apply(this,arguments);};}
+{const ss0=simSelect;simSelect=function(){if(simDesl)return;return ss0.apply(this,arguments);};}
+{const dm0=drawSimMenu;drawSimMenu=function(t){if(!simDesl)return dm0(t);rcDesenhaDesl(simDesl.t);};}
+function rcDesenhaDesl(T){
+  g=fctx;
+  if(T<2.8){ // the shutdown window over the dimmed desktop
+    g.save();g.globalAlpha=Math.min(.6,T*2);r(0,0,W,H,'#0b1520');g.restore();
+    const x=97,y=70,w=190,h=84;simWindow(x,y,w,h,'DESLIGAR O SIMULADOR');
+    pxText('ENCERRANDO A SIMULAÇÃO...',x+w/2,y+17,'#7a2e3e','center');
+    const L=[['SALVANDO OS RESULTADOS',.35],['DESLIGANDO AS 10 ENZIMAS',.95],['ESVAZIANDO O CITOPLASMA',1.55]];
+    L.forEach(([tx,t0],i)=>{if(T<t0)return;const yy=y+30+i*9;pxText(tx,x+12,yy,'#2a1a10');
+      const ok=i<2?T>=L[i+1][1]:T>=2.2;pxText(ok?'OK':Math.floor(T*4)%2?'...':'..',x+w-12,yy,ok?'#2f7a3c':'#7a2e3e','right');});
+    const k=Math.max(0,Math.min(1,(T-.25)/2.1));
+    r(x+12,y+h-15,w-24,7,'#1d1612');r(x+13,y+h-14,w-26,5,'#d8ccb0');r(x+13,y+h-14,Math.round((w-26)*k),5,'#2d6fb5');
+    return;}
+  r(0,0,W,H,'#000000');
+  if(T<3.25){pxText('ATÉ A PRÓXIMA SIMULAÇÃO.',W/2,H/2-3,'#9aa2a9','center');return;}
+  // the old tube going off: the picture shrinks to a line, the line to a dot
+  const k1=Math.min(1,(T-3.25)/.15),k2=Math.max(0,Math.min(1,(T-3.4)/.15));
+  if(T<3.4){const hh=Math.max(2,Math.round(H*(1-k1)));r(0,Math.round((H-hh)/2),W,hh,'#dfe8f0');return;}
+  if(T<3.55){const ww=Math.max(2,Math.round(W*(1-k2)));r(Math.round((W-ww)/2),H/2-1,ww,2,'#ffffff');return;}
+  if(T<3.75){r(W/2-1,H/2-1,2,2,'#ffffff');}
+}
+function rcDeslTick(dt){
+  if(!simDesl)return;
+  if(simDesl.ok){if(scene!=='salaSim'&&!fade)simDesl=null;return;} // the reload did not come: back to the lab as usual
+  simDesl.t+=dt;const T=simDesl.t;
+  if(simDesl.som===0&&T>=2.8){simDesl.som=1;try{tone(523,.12,'square',.03);tone(392,.12,'square',.03,.13);tone(262,.22,'square',.03,.26);}catch(_){}}
+  if(simDesl.som===1&&T>=3.25){simDesl.som=2;try{tone(1400,.18,'sine',.02);}catch(_){}}
+  if(T>=3.8){simDesl.ok=true;simDesl.fim();}
+}
+function rcAvisoSim(){ // after the reload: the black screen of a computer that was shut down
+  const tr=$('telaRecarga');if(!tr){rcTiraVeu();state='play';tdCut=false;return;}
+  tr.hidden=false;tr.classList.add('on');
+  tr.innerHTML='<div class="rc-aviso"><p class="rc-av-t">O simulador foi desligado.</p><p class="rc-av-s">Agora você já pode se afastar dele com segurança.</p><p class="rc-av-c"></p></div>';
+  const c=tr.querySelector('.rc-av-c');const txt=()=>{c.textContent=padOn?'A · continuar':'Toque na tela ou aperte uma tecla para continuar';};txt();
+  let feito=false,solto=false;const t0=performance.now();
+  const vai=e=>{if(feito||performance.now()-t0<700)return;
+    if(e&&e.type==='keydown'&&/^(Shift|Control|Alt|Meta|Tab|CapsLock|F\d+)$/.test(e.key))return;
+    if(e){e.preventDefault();e.stopImmediatePropagation();}
+    feito=true;window.removeEventListener('keydown',vai,true);tr.removeEventListener('pointerdown',vai,true);
+    try{unlockAudio();}catch(_){}keys.clear();rcTiraVeu();setTimeout(()=>{state='play';tdCut=false;},250);};
+  window.addEventListener('keydown',vai,true);tr.addEventListener('pointerdown',vai,true);
+  (function pad(){if(feito)return;const G=navigator.getGamepads?navigator.getGamepads():[];let p=false;
+    for(const gp of G)if(gp&&gp.buttons.some(b=>b.pressed))p=true;
+    if(!p)solto=true;else if(solto){if(!padOn){padOn=true;txt();}vai();return;}
+    requestAnimationFrame(pad);})();
+}
+
 
 /* ---- the measure of slowness (Xbox): seconds in a row under 20 frames per second while walking ---- */
-{const u0=update;update=function(dt){u0(dt);
+{const u0=update;update=function(dt){u0(dt);rcDeslTick(dt);
   if(state==='play'&&dt>0&&dt<1){rcFps=rcFps*.95+(1/dt)*.05;if(rcFps<20)rcLento+=dt;else rcLento=Math.max(0,rcLento-dt*.5);}
   if(state==='play'||state==='dialog'){rcEstavel+=dt;if(rcEstavel>120&&rcFalhas().n){rcLS.set(RC_FALHA,'{"n":0}');}} // 2 minutes of play after a start: the reloads count again from zero
 };}
@@ -21270,11 +21361,7 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
       if (e && e.type === 'click') e.stopPropagation();
       feito = true;
       window.removeEventListener('keydown', abrir, true);
-      // o mesmo clique (ou tecla) também põe o jogo em tela cheia; pelo controle o navegador não deixa, e segue sem ela
-      if (e && !(document.fullscreenElement || document.webkitFullscreenElement)){
-        var tc = document.documentElement, pedir = tc.requestFullscreen || tc.webkitRequestFullscreen;
-        if (pedir){ try { var pr = pedir.call(tc); if (pr && pr.catch) pr.catch(function(){}); } catch(err){} }
-      }
+      // (v4.85) a tela cheia fica só nas Opções da pausa: o portão não a liga mais
       if (p.parentNode) p.parentNode.removeChild(p);
       seguir();
     }
@@ -21288,30 +21375,20 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
     })();
     try { p.focus({ preventScroll: true }); } catch(_){}
   }
-  /* (v4.85) back from the game's own reload (the new day, the Xbox's breathing room): the gate only says "continue",
-     the same press brings back full screen and the sound; no loading bar, title or menu: the game goes on */
+  /* (v4.85) back from the game's own reload (the new day, the night, the simulator, a breathing room): no gate, no
+     loading bar, title or menu; the game comes back behind its own screens, which ask for the press that wakes the sound */
   var recarga = window.recargaPendente ? window.recargaPendente() : null;
   if (recarga){
-    var pg = document.getElementById('portaoClique');
-    if (pg){ pg.textContent = ''; pg.classList.add('pt-recarga');
-      var tx = document.createElement('div'); tx.className = 'pt-recarga-txt';
-      tx.textContent = recarga.motivo === 'dia' ? '▶ Começar o dia' : '▶ Continuar';
-      var sub = document.createElement('div'); sub.className = 'pt-recarga-sub'; sub.textContent = 'Clique, toque ou pressione qualquer tecla (ou A no controle)';
-      pg.appendChild(tx); pg.appendChild(sub); }
-  }
-  abrirPortao(function(){
-    if (recarga){
-      var tr = document.getElementById('telaRecarga'); if (tr){ tr.hidden = false; tr.classList.add('on'); }
-      carregando.style.display = 'none'; titulo.style.display = 'none';
-      try { if (window.fundosPreparar) window.fundosPreparar(); } catch (e) {}
-      var t0 = performance.now();
-      Promise.race([esperarFontes(), new Promise(function(r){ setTimeout(r, 1200); })]).then(function espera(){
-        if (window.atlasProntos && !window.atlasProntos() && performance.now() - t0 < 15000){ setTimeout(espera, 100); return; }
-        window.retomarRecarga();
-        setTimeout(function(){ if (tr){ tr.classList.remove('on'); setTimeout(function(){ tr.hidden = true; }, 500); } }, 300);
-      });
-      return;
-    }
+    var pg = document.getElementById('portaoClique'); if (pg && pg.parentNode) pg.parentNode.removeChild(pg);
+    var tr = document.getElementById('telaRecarga'); if (tr){ tr.hidden = false; tr.classList.add('on'); }
+    carregando.style.display = 'none'; titulo.style.display = 'none';
+    try { if (window.fundosPreparar) window.fundosPreparar(); } catch (e) {}
+    var t0 = performance.now();
+    Promise.race([esperarFontes(), new Promise(function(r){ setTimeout(r, 1200); })]).then(function espera(){
+      if (window.atlasProntos && !window.atlasProntos() && performance.now() - t0 < 15000){ setTimeout(espera, 100); return; }
+      window.retomarRecarga();
+    });
+  } else abrirPortao(function(){
     Promise.race([esperarFontes(), new Promise(function(r){ setTimeout(r, 1200); })]).then(iniciar, iniciar);
   });
 })();
