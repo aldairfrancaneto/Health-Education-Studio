@@ -20693,13 +20693,13 @@ ligaResult=function(){
    - LEAVING: "Sair do jogo" saves when walking; otherwise the last save stands.
    THE INVISIBLE RELOAD (recarregar): the browser frees everything a page used only when the page is reloaded, so at
    chosen moments the game saves, reloads itself and comes back without the opening screens (one press of a key or of
-   A brings back full screen and the sound). Where: the start of each day (every device); on the Xbox also before the
+   A brings back full screen and the sound). Where (every device: the Xbox's browser cannot be told apart): the start of each day; also before the
    nights, on the way out of the simulator, every 30 minutes, when the game measures that it got slow, and before the
    finale. Never two within 10 minutes (except the start of a day); switched off in the Options, and by itself when the
    game fails again right after a reload. */
 const SAVE_ANT=SAVE_KEY+'-anterior',RC_KEY='uninog-recarga',RC_AUTO='uninog-recarga-auto',RC_FALHA='uninog-recarga-falhas';
 const rcLS={get(k){try{return localStorage.getItem(k);}catch(_){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(_){return false;}},del(k){try{localStorage.removeItem(k);}catch(_){}}};
-const ehXbox=()=>/xbox/i.test(navigator.userAgent)||rcLS.get('uninog-teste-xbox')==='1';
+const ehXbox=()=>true; // (v4.85, 12/dez) the extra reloads on every device: the Xbox's browser does not say it is an Xbox
 const rcAutoOn=()=>rcLS.get(RC_AUTO)!=='0';
 window.recargaAlterna=()=>{rcLS.set(RC_AUTO,rcAutoOn()?'0':'1');};
 window.recargaRotulo=()=>rcAutoOn()?'Ligada':'Desligada';
@@ -20782,14 +20782,14 @@ function rcNoite(n){
   if(rcNoiteVolta===n){rcNoiteVolta=0;return false;} // coming back from that reload, or a saved night starting again
   if(noiteEtapa)return false; // a round started again from a floor
   flags.noiteCp={n,etapa:null};salvarMarco({k:'noite',n,etapa:null});
-  if(ehXbox()&&rcPode()&&(performance.now()-rcUlt)/1000>=60)return recarregar('noite');
+  if(ehXbox()&&rcPode())return recarregar('noite'); // (no minimum gap: the simulator's reload may have come just before; coming back is guarded by rcNoiteVolta)
   return false;}
 {const nr0=noiteRetoma;noiteRetoma=function(cp){if(cp)rcNoiteVolta=cp.n;return nr0.apply(this,arguments);};}
 // the start of the finale: a milestone (Continue starts the finale again); on the Xbox, a reload before it
 {const fs0=finaleSoft;finaleSoft=function(lines){
   if(flags.finale||state==='finale')return fs0.apply(this,arguments);
   if(!flags.finaleCp){flags.finaleCp=true;salvarMarco({k:'final'});
-    if(ehXbox()&&rcPode()&&(performance.now()-rcUlt)/1000>=60)return recarregar('final');}
+    if(ehXbox()&&rcPode())return recarregar('final');}
   return fs0.apply(this,arguments);};}
 {const l1=loadGame;loadGame=function(d,opt){const v=l1(d,opt); // Continue on a save of the start of the finale: the finale starts again
   if(flags&&flags.finaleCp&&!flags.finale&&!(opt&&opt.quiet))setTimeout(()=>{try{dialog=null;$('dialog').hidden=true;finaleSoft(SAIDA_TXT);}catch(e){console.error(e);}},3200);
