@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<script>try{if(sessionStorage.getItem('uninog-recarga'))document.documentElement.classList.add('recarregando');}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Uninogwarts: O desafio bioquímico · Temporada 1</title>
@@ -123,6 +124,7 @@ kbd{font-family:var(--f-display);font-size:calc(var(--u)*3.2);color:var(--ink);b
 #dlg-next .gpb,.btn .gpb{font-size:1em}
 .gpb.x{background:#2d6fb5}
 .gpb.m{background:#d9a441;color:#1a1606}
+.gpb.v{background:#6b625a} /* (v4.84) View: the bag */
 .gpb i{font-style:normal;font-family:system-ui,sans-serif;font-weight:700;font-size:1.45em;line-height:1}
 /* Name screen with a controller (or on the Xbox): on-screen keyboard instead of the system one */
 .tn-teclado,.tn-dica{display:none;position:relative;z-index:1}
@@ -174,6 +176,10 @@ body.gp .tela-nome,body.xbox .tela-nome{gap:14px;padding-block:20px}
 .pz-misterio{flex:none;margin:0;text-align:right;font-size:clamp(13px,2.4vh,19px);line-height:1.05;color:#3f8a3a}
 .pz-op{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:clamp(18px,3.4vh,28px);padding:2px 8px;border:3px dashed transparent;border-radius:6px;color:var(--pen)}
 .pz-op.on{border-color:var(--pen)}
+/* (v4.84) THE "VOLTAR" BUTTONS: one look everywhere, discreet: small, no box, faded ink; the cursor (or the mouse) lights it */
+.volta-min{display:block;margin:10px auto 0;padding:2px 6px;background:none;border:0;border-bottom:2px dashed transparent;border-radius:0;font:inherit;font-size:15px;letter-spacing:.03em;opacity:.65;cursor:pointer;color:inherit}
+.volta-min:hover,.volta-min.sel,.volta-min.on{opacity:1;border-bottom-color:currentColor}
+.pz-op-volta{color:var(--grafite);border:0;border-bottom:2px dashed transparent;justify-content:center;font-size:clamp(15px,2.6vh,21px);margin-top:clamp(6px,1.6vh,14px)}
 .pz-op>span{display:inline-flex;align-items:center;gap:10px}
 .pz-btns{display:flex;gap:10px;margin-top:6px}
 .pz-btn{all:unset;cursor:pointer;font-family:var(--f-display);font-size:clamp(10px,1.3vw,13px);padding:9px 14px;border-radius:6px;color:#fff;background:var(--c)}
@@ -760,6 +766,8 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 .inv-vazio{color:#c9b994;text-align:center;font-size:14px;margin:6px 0 2px}
 .inv-dica{color:#8f7f63;text-align:center;font-size:11px;margin:12px 0 0}
 .modal-bar .mh,.inv-dica{display:none!important} /* (v4.72) no key hints written on the activities' screens */
+.inv-item.sel .inv-ic{outline:3px solid #f2d27a;outline-offset:2px;background:#4d3826}.inv-item.sel .inv-nome{color:#f2d27a} /* (v4.84) chosen with the arrows / d-pad */
+.inv-info{color:#efe3c8;text-align:center;font-size:14px;margin:12px 0 0;min-height:1.2em}
 .inv-item.clica{cursor:pointer}.inv-item.clica .inv-ic{border-color:#f2d27a;box-shadow:0 0 0 2px rgba(242,210,122,.25)}.inv-item.clica:hover .inv-ic,.inv-item.clica.sel .inv-ic{background:#4d3826}
 .inv-painel.folhas{width:min(94vw,540px)} /* (v4.70) the list of the sheets: wide panel, short lines in two groups */
 .inv-grade.so-folhas{display:block}
@@ -774,6 +782,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 .inv-fl .ok,.inv-leg .ok{color:#8fd694}.inv-fl .err,.inv-leg .err{color:#ff8a80}.inv-fl .nc,.inv-leg .nc{color:#8f7f63}
 .inv-leg{color:#a8987a;font-size:12px;text-align:center;margin:12px 0 0}
 .inv-volta{margin:10px auto 0;display:block;font-family:var(--f-display);font-size:11px;padding:7px 12px;border:2px solid #d9a441;border-radius:6px;background:#2a1f18;color:#e8bf3f;cursor:pointer}
+.inv-volta.volta-min{font-family:inherit;font-size:13px;color:#e8bf3f;padding:2px 6px;border:0;border-bottom:2px dashed transparent;border-radius:0;background:none} /* (v4.84) */
 /* (v3.56) fullscreen and volume only in the Options menu (it clicks these hidden buttons) */
 #btnTelaCheia,#btnMusica{display:none!important}
 #btnPausa svg{width:12px;height:12px;display:block}
@@ -1191,6 +1200,12 @@ body:not(.kb) .caca-grid div.cur{outline:none}
   overflow-y:auto;padding:34px 16px;box-sizing:border-box;
   background:repeating-linear-gradient(118deg,rgba(226,102,155,.10) 0 2px,transparent 2px 9px),repeating-linear-gradient(28deg,rgba(63,111,196,.12) 0 2px,transparent 2px 11px),repeating-linear-gradient(72deg,rgba(242,197,61,.07) 0 1px,transparent 1px 7px),
     radial-gradient(ellipse at 18% 22%,rgba(138,91,184,.35),transparent 55%),radial-gradient(ellipse at 84% 78%,rgba(47,156,154,.32),transparent 55%),radial-gradient(ellipse at 80% 14%,rgba(238,138,44,.22),transparent 45%),radial-gradient(ellipse at 14% 86%,rgba(216,67,59,.22),transparent 45%),#1f1630}
+/* (v4.85) the gate after the game's own reload: dark, one short line */
+html.recarregando #portaoClique:not(.pt-recarga)>*{visibility:hidden} /* (v4.85) no flash of the usual gate */
+#portaoClique.pt-recarga{flex-direction:column;gap:14px;background:#0d0d0f}
+#portaoClique .pt-recarga-txt{font:400 clamp(16px,2.4vw,24px)/1.4 "Press Start 2P",system-ui,monospace;color:#f2d27a;letter-spacing:.04em}
+#portaoClique .pt-recarga-sub{font:500 15px/1.4 system-ui,sans-serif;color:#9a8f7c}
+#telaRecarga{position:fixed;inset:0;z-index:2147482990;background:#0d0d0f;opacity:0;transition:opacity .3s;pointer-events:none}#telaRecarga.on{opacity:1;pointer-events:auto}#telaRecarga[hidden]{display:none}
 #portaoClique .pt-grade{display:grid;grid-template-columns:minmax(0,1fr) 6px minmax(0,1.25fr);gap:44px;align-items:center;width:100%;max-width:1040px;margin:auto}
 #portaoClique .pt-div{align-self:stretch;border-radius:3px;filter:url(#ptLapis);
   background:linear-gradient(180deg,transparent,var(--p-ver) 12%,var(--p-lar) 26%,var(--p-ama) 40%,var(--p-vde) 54%,var(--p-tur) 68%,var(--p-azu) 80%,var(--p-rox) 90%,transparent)}
@@ -1262,7 +1277,8 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 <button id="btnTelaCheia" type="button" title="Tela cheia" aria-label="Entrar em tela cheia"><span class="btn-tc-ico" aria-hidden="true">&#9974;</span></button>
 <button id="btnPausa" type="button" title="Diário (pausa o jogo)" aria-label="Abrir o diário e pausar o jogo" aria-pressed="false" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="10" rx=".8" fill="currentColor"/><rect x="3" y="1" width="1" height="10" fill="#0d0806" opacity=".45"/><rect x="5" y="3" width="4" height="1" fill="#0d0806" opacity=".55"/><rect x="5" y="5" width="3" height="1" fill="#0d0806" opacity=".55"/><rect x="9" y="7" width="2" height="3" fill="currentColor"/></svg></button>
 <button id="btnInv" type="button" title="Inventário (I)" aria-label="Abrir o inventário" aria-pressed="false" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="4" y="1" width="4" height="1" fill="currentColor"/><rect x="3" y="2" width="1" height="2" fill="currentColor"/><rect x="8" y="2" width="1" height="2" fill="currentColor"/><rect x="2" y="4" width="8" height="7" fill="currentColor"/><rect x="3" y="6" width="6" height="1" fill="#2a1a10"/><rect x="5" y="6" width="2" height="2" fill="#2a1a10"/></svg></button>
-<div id="invTela" hidden role="dialog" aria-label="Inventário"><div class="inv-painel"><p class="inv-tit" id="invTit">INVENTÁRIO</p><div class="inv-grade" id="invGrade"></div><p class="inv-dica">I ou ESC para fechar</p></div></div>
+<div id="telaRecarga" hidden></div>
+<div id="invTela" hidden role="dialog" aria-label="Inventário"><div class="inv-painel"><p class="inv-tit" id="invTit">INVENTÁRIO</p><div class="inv-grade" id="invGrade"></div><p class="inv-info" id="invInfo"></p><p class="inv-dica">I ou ESC para fechar</p></div></div>
 <button id="btnMusica" type="button" title="Volume da música e dos efeitos" aria-label="Volume da música e dos efeitos" aria-haspopup="true" aria-expanded="false">&#128266;</button>
 <div id="painelVolume" role="group" aria-label="Volume da música e dos efeitos">
   <div class="pv-bloco">
@@ -1471,7 +1487,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 4.83 &middot; Última atualização: 11 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 4.85 &middot; Última atualização: 12 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -2195,10 +2211,10 @@ function mk(w,h,read){window.__mkN=(window.__mkN||0)+1;const c=document.createEl
 /* (v4.25) if that happens, the scenes would stay black (only the PixelLab figures, drawn on the screen, would show):
    the game saves (when it can) and offers to reload, instead of going on with a black screen */
 setInterval(()=>{if(!window.__gfxPerdido||document.getElementById('gfxPerdido'))return;
-  try{if(typeof saveGame==='function')saveGame();}catch(_){}
+  let salvo=false;try{if(typeof saveGame==='function')salvo=saveGame()!==false;}catch(_){}
   const d=document.createElement('div');d.id='gfxPerdido';
   d.style.cssText='position:fixed;inset:0;z-index:2147483600;background:rgba(10,8,6,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#f4ecd8;font:600 20px system-ui;text-align:center;padding:24px';
-  d.innerHTML='<div>O navegador reiniciou os gráficos e os cenários sumiram.<br>O jogo foi salvo. Recarregue para continuar.</div>';
+  d.innerHTML='<div>O navegador reiniciou os gráficos e os cenários sumiram.<br>'+(salvo?'O jogo foi salvo.':'Fica valendo o último salvamento automático.')+' Recarregue para continuar.</div>';
   const b=document.createElement('button');b.textContent='▶ Recarregar o jogo';b.style.cssText='font:700 20px system-ui;padding:12px 22px;border-radius:10px;border:0;background:#d9a441;color:#2a1a10;cursor:pointer';
   b.onclick=()=>location.reload();d.appendChild(b);document.body.appendChild(d);},1000);
 const T2_EXT=96+224,T2_EXR={terreo:[372,694],andar1:[376,694],andar2:[388,694]}; // the three floors go 320 px further down, right of the stairs (the new area, brought over from the season 2 build)
@@ -3567,7 +3583,7 @@ add({id:'bancoMarina',name:'Banco',cx:124,top:138,base:159,solid:{x:96,y:144,w:5
 // left out of the table and only her head and torso are drawn, right against the table top (her legs go under it)
 const marinaSaiu=()=>!!flags&&(!!flags.seated||flags.marinaVai===diaN()||flags.marina101===diaN()
   ||(!flags.diaAntigo&&diaN()>=2&&typeof adOn==='function'&&adOn())); // (v3.63) she took her backpack to class (v4.40: from Tuesday on she is never at the ground-floor study table: her day is the class, lunch and the 2nd floor)
-add({id:'marinaBag',deco:true,cx:490,top:100,base:112,solid:{x:486,y:108,w:9,h:4},key:()=>marinaSaiu()?1:0,draw:()=>{if(!marinaSaiu())drawMarinaBag();}});
+add({id:'marinaBag',deco:true,cx:490,top:100,base:112,get solid(){return marinaSaiu()?{x:-99,y:-99,w:0,h:0}:{x:486,y:108,w:9,h:4};},get noShadow(){return marinaSaiu();},key:()=>marinaSaiu()?1:0,draw:()=>{if(!marinaSaiu())drawMarinaBag();}});
 const marinaT=add({id:'marina',name:'Marina',cx:445,top:72,base:121,oy:104,noShadow:true,solid:{x:440,y:92,w:10,h:4},
   sprite:t=>{if(marinaSaiu())return null;const c=marinaSeated(t);return {c:c.c,x:437,y:72};},
   act:()=>{
@@ -7190,7 +7206,7 @@ function syncDiaryDot(){ // the button pulses only for new missions not read yet
   pauseBtnEl().dataset.novo=L.some(k=>k.startsWith('main:'))?'gold':L.length?'blue':'';
 }
 const pauseBtnEl=()=>document.getElementById('btnPausa');
-const PZ_PENS=['#d8433b','#2f9c9a','#8a5bb8','#3f6fc4','#c9701a','#3f8a3a'],PZ_LISTA={prin:'Desafios principais',sec:'Desafios secundários',feito:'Concluídos'};
+const PZ_PENS=['#d8433b','#2f9c9a','#8a5bb8','#3f6fc4','#c9701a','#3f8a3a','#b8507a'],PZ_LISTA={prin:'Desafios principais',sec:'Desafios secundários',feito:'Concluídos'};
 var pzPage=0,pzOp=-1; // pzOp: the option row being changed (-1: the left menu has the keys)
 function pzEntradas(id){
   if(id==='prin'&&NOITE&&NOITE.n===4)return rondaDiario(); // (v4.43) during the round: the plan made in the common room
@@ -7231,8 +7247,8 @@ function pzPager(n){
     b.addEventListener('click',e=>{e.stopPropagation();pauseSide(d);});return b;};
   w.append(seta(-1,'◀','Página anterior'),'Página '+(pzPage+1)+' de '+n,seta(1,'▶','Próxima página'));
 }
-const pzOpLin=()=>[['Música',$('pvPct').textContent,'pvMenos','pvMais'],['Efeitos',$('pvPctEf').textContent,'pvMenosEf','pvMaisEf'],['Tela cheia',fsEl()?'Ligada':'Desligada','btnTelaCheia','btnTelaCheia'],['Medidor de desempenho',window.medidorOn&&window.medidorOn()?'Ligado':'Desligado',()=>window.medidorAlterna(),()=>window.medidorAlterna()],['Gráficos',window.grafRotulo(),()=>window.grafMuda(-1),()=>window.grafMuda(1)]]; // (v4.72) the meter that was on F9
-function pzOpMuda(i,d){const L=pzOpLin()[i],a=d<0?L[2]:L[3];sfx.blip();if(typeof a==='function')a();else $(a).click();setTimeout(()=>{if(state==='pause')renderDiary();},i===2?350:0);}
+const pzOpLin=()=>[['Música',$('pvPct').textContent,'pvMenos','pvMais'],['Efeitos',$('pvPctEf').textContent,'pvMenosEf','pvMaisEf'],['Tela cheia',fsEl()?'Ligada':'Desligada','btnTelaCheia','btnTelaCheia'],['Medidor de desempenho',window.medidorOn&&window.medidorOn()?'Ligado':'Desligado',()=>window.medidorAlterna(),()=>window.medidorAlterna()],['Gráficos',window.grafRotulo(),()=>window.grafMuda(-1),()=>window.grafMuda(1)],['Recarga automática',window.recargaRotulo(),()=>window.recargaAlterna(),()=>window.recargaAlterna()]]; // (v4.72) the meter that was on F9
+function pzOpMuda(i,d){if(i>=pzOpLin().length)return;const L=pzOpLin()[i],a=d<0?L[2]:L[3];sfx.blip();if(typeof a==='function')a();else $(a).click();setTimeout(()=>{if(state==='pause')renderDiary();},i===2?350:0);}
 function renderDiary(){
   const id=(pauseItems()[pauseSel]||{}).id,box=$('pz-lista'),pct=missPct(scoreGot),lst=!!PZ_LISTA[id],dono=jogHist()?'Diário de '+jogHist().split(/\s+/)[0]:'Meu diário';
   $('pz-tit').textContent=PZ_LISTA[id]||{opcoes:'Opções',sair:'Sair do jogo'}[id]||dono;
@@ -7247,6 +7263,8 @@ function renderDiary(){
       const n=document.createElement('span'),v=document.createElement('span'),seta=(q,t)=>{const b=document.createElement('button');b.type='button';b.className='pz-seta';b.textContent=t;b.setAttribute('aria-label',l[0]+(q<0?': menos':': mais'));
         b.addEventListener('click',e=>{e.stopPropagation();pzOpMuda(i,q);});return b;};
       n.textContent=l[0];v.append(seta(-1,'◀'),l[1],seta(1,'▶'));d.append(n,v);box.appendChild(d);});
+    if(pzOp>=0){const k=pzOpLin().length,d=document.createElement('button');d.type='button';d.className='pz-op pz-op-volta volta-min'+(pzOp===k?' on':''); // (v4.84) back to the pause menu (A on this line, or X anywhere)
+      d.textContent='← Voltar';d.addEventListener('click',e=>{e.stopPropagation();pzOp=-1;sfx.blip();renderDiary();});box.appendChild(d);}
     return;}
   if(id==='sair'){box.appendChild(pzNo({m:'!',t:pauseSairTxt()},0));
     const w=document.createElement('div');w.className='pz-btns';
@@ -9057,6 +9075,7 @@ function drawSimMenu(t){
   g=fctx;
   const its=simItems();if(simSel>=its.length)simSel=0;
   if(simPage==='estado'){
+    r(170,198,44,14,'#1d2226');r(171,199,42,12,'#2c3a4a');r(171,199,42,1,'#46576b');pxText('VOLTAR',192,202,'#b9c2c8','center'); // (v4.84) here the button goes back to the first screen
     const x=8,y=66,w=368,h=126;simWindow(x,y,w,h,'REGULAÇÃO DA VIA');
     pxText('1º PERCORRA A VIA',102,y+15,'#7a2e3e','center');
     pxText('2º REGULE A VIA',282,y+15,'#7a2e3e','center');
@@ -13758,10 +13777,13 @@ function onKey(e){
   if(state==='boot')return;
   if(state==='inv'){e.preventDefault&&e.preventDefault();if(e.repeat&&!/^(Arrow|Key[WS]$)/.test(e.code))return;const en=e.code==='Enter'||e.code==='NumpadEnter'; // (v4.37) the inventory
     if(invFl){const n=invFolhasN().length;if(e.code==='Escape'||e.code==='Backspace'){invFl=null;invMonta();return;}
-      if(/^(ArrowUp|KeyW)$/.test(e.code)){invFl.sel=(invFl.sel+n-1)%n;invMonta();return;}if(/^(ArrowDown|KeyS)$/.test(e.code)){invFl.sel=(invFl.sel+1)%n;invMonta();return;}
-      if(en){invFolhaAbre();return;}if(e.code==='KeyI')invFecha();return;}
-    if(en&&invFolhasN().length){invFl={sel:0};invMonta();return;}
-    if(e.code==='Escape'||e.code==='KeyI'||en)invFecha();return;}
+      if(/^(ArrowUp|KeyW)$/.test(e.code)){invFl.sel=(invFl.sel+n)%(n+1);invMonta();return;}if(/^(ArrowDown|KeyS)$/.test(e.code)){invFl.sel=(invFl.sel+1)%(n+1);invMonta();return;} // (v4.84) one more line: "← VOLTAR"
+      if(en){if(invFl.sel>=n){invFl=null;invMonta();return;}invFolhaAbre();return;}if(e.code==='KeyI')invFecha();return;}
+    const IT=[...$('invGrade').querySelectorAll('.inv-item')],dv={ArrowLeft:-1,KeyA:-1,ArrowRight:1,KeyD:1}[e.code],dh={ArrowUp:-1,KeyW:-1,ArrowDown:1,KeyS:1}[e.code]; // (v4.84) the arrows (or the d-pad) walk the icons
+    if((dv||dh)&&IT.length){const cols=Math.max(1,IT.filter(x=>x.offsetTop===IT[0].offsetTop).length),i=Math.max(0,Math.min(IT.length-1,invSel+(dv||dh*cols)));
+      if(i!==invSel){invSel=i;invMarca();try{sfx.blip();}catch(_){}}return;}
+    if(en){const it=IT[invSel];if(it&&it.classList.contains('clica')){invFl={sel:0};invMonta();}else if(!IT.length)invFecha();return;}
+    if(e.code==='Escape'||e.code==='KeyI')invFecha();return;}
   if(e.code==='KeyI'&&!e.repeat&&(state==='play')){invAbre();return;}
   if(state==='finale'){if((e.code==='Enter'||e.code==='NumpadEnter')&&!e.repeat&&agFase){e.preventDefault&&e.preventDefault();agSegue();return;} // the letter: Enter goes on to the credits, whenever the player wants
     if((e.code==='Enter'||e.code==='NumpadEnter')&&!e.repeat&&!$('btn-ag').hidden){e.preventDefault&&e.preventDefault();$('btn-ag').click();}return;} // opening screens own the keyboard (the name field needs W/A/S/D/M)
@@ -13997,7 +14019,8 @@ let tLabel=null; // where the "ENTER · NAME" label was drawn (world coordinates
    A = ENTER, X = ESC in sheets, review, word search, poster and pause (and space on the name keyboard),
    Y = Z (zooms the poster; deletes on the name keyboard), B does nothing (on the Xbox it left full screen), Menu (≡) = pause menu (or start/confirm on the opening screens), left stick or d-pad = arrows.
    Presses go through the same handler as the keyboard. */
-const PAD_BTN={0:'Enter',2:'KeyX',3:'KeyZ',9:'Menu', // B (1) is switched off: on the Xbox it kept leaving full screen
+const PAD_BTN={0:'Enter',2:'KeyX',3:'KeyZ',8:'KeyI',9:'Menu', // (v4.84) View (⧉) = the bag (inventory)
+ // B (1) is switched off: on the Xbox it kept leaving full screen
  12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'};
 const padHeld={};let padOn=false,padBAt=0;
 if('gamepadInputEmulation' in navigator)try{navigator.gamepadInputEmulation='gamepad';}catch(e){} // old Edge on Xbox: no mouse cursor
@@ -14013,7 +14036,8 @@ function padKey(code,repeat){
     return;
   }
   if(code==='KeyX'&&state==='play'&&(scene==='salaSim'||scene==='simGlic'))code='Escape';
-  if(code==='KeyX'&&['quiz','review','caca','poster','laudo','pause','duelo','segredo','gulosa','traca','manual','byte','prancheta','quadro','dz','emp','regl'].includes(state))code='Escape'; // X: leave the sheet, back, close
+  if(code==='KeyX'&&['quiz','review','caca','poster','laudo','pause','inv','duelo','segredo','gulosa','traca','manual','byte','prancheta','quadro','dz','emp','regl'].includes(state))code='Escape'; // X: leave the sheet, back, close
+  if(code==='KeyI'){if(state==='inv')invFecha();else if(state==='pause'||PAUSA_DE.has(state))invAbre();return;} // (v4.84) View: the bag, from wherever the bag button works
   if(code==='Menu'){
     if(state==='pause')closePause();
     else if(state==='intro'||state==='end')onEnter();
@@ -14066,7 +14090,8 @@ const CTL_HELP='<svg viewBox="0 0 120 80" aria-hidden="true">'
   +'<li><span class="gpb a">A</span>Falar, examinar, confirmar</li>'
   +'<li><span class="gpb x">X</span>Sair da folha, voltar, fechar</li>'
   +'<li><span class="gpb y">Y</span>Ampliar o cartaz</li>'
-  +'<li><span class="gpb m"><i>≡</i></span>Pausa: diário de missões</li></ul>';
+  +'<li><span class="gpb m"><i>≡</i></span>Pausa: diário de missões</li>'
+  +'<li><span class="gpb v"><i>⧉</i></span>Inventário (a mochila)</li></ul>'; // (v4.84)
 $('intro-ctl').innerHTML=CTL_HELP;
 
 /* ---------- pause menu ----------
@@ -14129,7 +14154,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(state=
 // back to the opening screens
 function pauseSairTxt(){
   return pauseCalm()?'Sair do jogo e fechar a aba? Ele fica salvo neste navegador.':'Sair e fechar a aba? Fica valendo o último salvamento automático.';}
-const pauseCalm=()=>pauseBack==='play'&&!tdCut&&!fade&&scene!=='salaSim'&&scene!=='simGlic'&&!(flags.graded&&!flags.pass);
+const pauseCalm=()=>!salvarBloqueado()&&pauseBack==='play'&&!tdCut&&!fade&&scene!=='salaSim'&&scene!=='simGlic'&&!(flags.graded&&!flags.pass);
 function pauseSair(){
   if(startTime&&!endTime&&pauseCalm())saveGame();
   muted=true;music.vol=music.vol;state='boot';pauseEl.hidden=true;
@@ -14157,7 +14182,9 @@ function syncPauseBtn(){const off=state==='boot'||state==='intro'||pausaAbertura
    game still marks; a new object puts a dot on the bag until it is opened. The clock stands still while it is open. */
 const INV_NOME={jaleco:'Jaleco',cracha:'Crachá',folhas:'Folhas',caderno:'Caderno',adesivo:'Glicose de Ouro',prata:'Glicose de Prata',bronze:'Glicose de Bronze',lupa:'Lupa de Cristal',trofeu:'Troféu',enigma:'Fichas',bolsas:'Bolsas',
   convite:'Convite',distintivo:'Distintivo',ligafolhas:'Folhas da Liga',chave:'Chave',chapeu:'Chapéu'};
-let invVolta=null;
+let invVolta=null,invSel=0; // (v4.84) the icon chosen with the arrows
+function invMarca(){const IT=[...$('invGrade').querySelectorAll('.inv-item')],inf=$('invInfo');invSel=Math.max(0,Math.min(invSel,IT.length-1));
+  IT.forEach((x,i)=>x.classList.toggle('sel',i===invSel));const it=IT[invSel];if(inf)inf.textContent=invFl||!it?'':(it.title||'')+(it.classList.contains('clica')?' (A ou ENTER para abrir)':'');if(it)it.scrollIntoView({block:'nearest'});}
 function invMonta(){
   const G=$('invGrade');G.textContent='';
   const S=[...document.querySelectorAll('.hud .inv .slot.got')];
@@ -14189,13 +14216,15 @@ function invFolhasMonta(){ // (v4.70) short list in two groups: number, enzyme, 
     box.appendChild(b);});
   G.appendChild(box);
   const lg=document.createElement('p');lg.className='inv-leg';lg.innerHTML='Letra: a que você marcou · <span class="ok">✓</span> certa · <span class="err">✗</span> errada · <span class="nc">–</span> não conferida';G.appendChild(lg);
-  const v=document.createElement('button');v.type='button';v.className='inv-volta';v.textContent='← VOLTAR';v.addEventListener('click',e=>{e.stopPropagation();invFl=null;invMonta();});G.appendChild(v);
+  const v=document.createElement('button');v.type='button';v.className='inv-volta volta-min'+(invFl.sel>=L.length?' sel':'');v.textContent='← Voltar';v.addEventListener('click',e=>{e.stopPropagation();invFl=null;invMonta();});G.appendChild(v);
   const s=box.querySelector('.sel');if(s)s.scrollIntoView({block:'nearest'});
 }
 function invFolhaAbre(){const sel=invFl.sel,n=invFolhasN()[sel];if(n==null||invVolta!=='play')return;invFl=null;invFecha();openQuiz(n);quiz.inv=sel+1;renderQuiz();}
 {const c0=closeQuiz;closeQuiz=function(...a){const v=quiz&&quiz.inv;c0.apply(this,a);if(v&&state==='play'){invAbre();invFl={sel:v-1};invMonta();}};} // back to the list in the bag
 {const m0=invMonta;invMonta=function(){
-  if(invFl)return invFolhasMonta();
+  if(invFl){const f=$('invInfo');if(f)f.textContent='';return invFolhasMonta();}
+  try{m1();}finally{invMarca();}};
+  const m1=function(){
   const G0=$('invGrade');G0.classList.remove('so-folhas');G0.parentNode.classList.remove('folhas'); // (v4.70) back to the grid of the bag
   $('invTit').textContent='INVENTÁRIO';m0();
   if(!invFolhasN().length)return;
@@ -14209,7 +14238,7 @@ function invFolhaAbre(){const sel=invFl.sel,n=invFolhasN()[sel];if(n==null||invV
 function invAbre(){
   if(state==='pause')closePause();
   if(!PAUSA_DE.has(state))return;
-  invVolta=state;state='inv';keys.clear();invMonta();$('invTela').hidden=false;$('btnInv').classList.remove('novo');$('btnInv').setAttribute('aria-pressed','true'); // (v4.72) lit while open, like the pause button
+  invVolta=state;state='inv';keys.clear();invSel=0;invMonta();$('invTela').hidden=false;$('btnInv').classList.remove('novo');$('btnInv').setAttribute('aria-pressed','true'); // (v4.72) lit while open, like the pause button
   try{tone(520,.06,'square',.03);}catch(_){}
 }
 function invFecha(){if(state!=='inv')return;invFl=null;$('invTela').hidden=true;$('btnInv').setAttribute('aria-pressed','false');state=invVolta||'play';invVolta=null;try{tone(392,.06,'square',.03);}catch(_){}}
@@ -14218,7 +14247,7 @@ $('invTela').addEventListener('click',e=>{if(e.target.id==='invTela')invFecha();
 new MutationObserver(ms=>{for(const m of ms)if(m.target.classList&&m.target.classList.contains('got')&&!(m.oldValue||'').includes('got')&&state!=='boot'&&state!=='intro')$('btnInv').classList.add('novo');})
   .observe(document.querySelector('.hud .inv'),{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
 function pauseMove(d){
-  if(pzOp>=0){const n_=pzOpLin().length;pzOp=(pzOp+d+n_)%n_;sfx.blip();return renderDiary();}
+  if(pzOp>=0){const n_=pzOpLin().length+1;pzOp=(pzOp+d+n_)%n_;sfx.blip();return renderDiary();}
   const n=pauseItems().length;pauseSel=(pauseSel+d+n)%n;pzPage=0;sfx.blip();renderPause();
 }
 function pauseSide(d){ // ◀ ▶: the pages of a list, or the option being changed
@@ -14236,6 +14265,7 @@ function pauseSelect(){
     if(state==='dialog'){dialog=null;$('dialog').hidden=true;$('laudo-mini').hidden=true;$('dlg-choices').textContent='';state='play';} // (v3.40) paused in the middle of a line: it closes with the activity (what it grants is given before the line)
     if(scene==='simGlic')simBack();else simExit();}
   else if(it.id==='opcoes'&&pzOp<0){pzOp=0;sfx.blip();renderDiary();}
+  else if(it.id==='opcoes'&&pzOp>=pzOpLin().length){pzOp=-1;sfx.blip();renderDiary();} // (v4.84) the line "Voltar ao menu"
   else if(it.id==='sair')pauseSair();
 }
 function pauseBackKey(){if(pzOp>=0){pzOp=-1;renderDiary();}else closePause();}
@@ -14536,7 +14566,7 @@ reset();state='boot';
    to continue it or to start over with a new character. It saves only at a calm moment (walking around: not in a
    dialog, a sheet or the simulator); if the 5 minutes run out mid-dialog, it saves as soon as the player is free.
    A game over, "jogar de novo"/"reiniciar" and the 100% thank-you erase the save. */
-const SAVE_KEY='uninogwarts-save-v1',SAVE_EVERY=300,SLOTS=['jaleco','cracha','folhas','caderno','adesivo','prata','bronze','lupa','trofeu','bolsas','enigma','convite','distintivo','chapeu'];
+const SAVE_KEY='uninogwarts-save-v1',SAVE_EVERY=600,SLOTS=['jaleco','cracha','folhas','caderno','adesivo','prata','bronze','lupa','trofeu','bolsas','enigma','convite','distintivo','chapeu'];
 // whether an inventory slot is lit, from the story's state (the blood bags follow their mission's step, not a flag)
 const slotOn=k=>(k==='adesivo'||k==='prata'||k==='bronze')&&flags.lupa?false:k==='prata'?!!(flags.prata||flags.regEnt):k==='bronze'?!!(flags.bronze||flags.bolsaQ===7):k==='bolsas'?(flags.bolsaQ||0)>=2&&flags.bolsaQ<=6:k==='folhas'?!!(flags.held&&flags.held.length):!!flags[k];
 let saveT=0,saveFlash=0;
@@ -14548,9 +14578,35 @@ function saveData(){ // everything a save holds (also used to rebuild the world 
     gameMin,flags,inspected:[...inspected],provas,caca:caca?{grid:caca.grid,found:caca.found}:null,
     score,scoreGot:[...scoreGot],dk:[...diaryKnown],df:[...diaryFam],ended:!!endTime};
 }
+/* (v4.84) moments when the game is NEVER saved (a save there would load into a scene that cannot start again):
+   - the classes of the professors: from 10 game minutes before the class of the day until it is over (the class waits
+     for the player, so this holds in any room), while seated or in the class scene, Kiko's practical class, and the
+     first minute after a class ends;
+   - the nights (the dinner and the round: the round keeps its own checkpoints by floor) and the summary screens
+     before them; the screens between the days (what happened, the plan for the next day);
+   - Larissa's trap and the confrontation with Tadeo in the old lab, and the finale.
+   A save asked for at such a moment waits: it is made at the first calm moment after it (saveT). */
+var aulaFimT=-1e9; // var: aulaEnd may run before this line (reset)
+function salvarBloqueado(){
+  try{
+    if(!flags)return true;
+    if(flags.finale||state==='finale'||state==='tdDuel'||state==='duelo')return true;
+    if(typeof NOITE!=='undefined'&&NOITE)return true;
+    if((typeof diaTelaOn!=='undefined'&&diaTelaOn)||(typeof diaVirando!=='undefined'&&diaVirando))return true;
+    if((typeof tdOc!=='undefined'&&tdOc)||flags.tdTrap)return true;
+    if((typeof adCena!=='undefined'&&adCena)||(typeof aulaAssento!=='undefined'&&aulaAssento)||(typeof aulaOn!=='undefined'&&aulaOn&&scene==='salaLab'))return true; // (Kiko's practical class: only with the player in the lab)
+    if(flags.seated&&!flags.graded)return true;
+    if(performance.now()-aulaFimT<60000)return true;
+    if(typeof adOn==='function'&&adOn()&&typeof AD_DIA!=='undefined'){const d=diaN(),A=AD_DIA[d];
+      if(A&&!adFeita(d)&&gameMinutes()>=A.min-10)return true;}
+  }catch(_){return false;}
+  return false;
+}
 function saveGame(){
+  if(salvarBloqueado()){saveT=SAVE_EVERY;return false;} // (v4.84) later, at the first calm moment allowed
   const d=saveData();
   try{localStorage.setItem(SAVE_KEY,JSON.stringify(d));saveFlash=2.4;}catch(e){}
+  return true;
 }
 function loadGame(d,opt){ // opt.quiet: a new day or the bench (the world rebuilt, no "welcome back")
   reset();
@@ -14675,7 +14731,8 @@ function saidaSaem(){ // the five run out of the old lab to watch the professors
     tdLater(1.2,()=>{finaleSoft(SAIDA_TXT);});});
 }
 function finale(){
-  flags.finale=true;saveClear();state='finale';keys.clear();sfx.open();
+  flags.finale=true;state='finale'; // (v4.85) the save of the start of the finale stays until the curtain closes (fimCortina)
+  keys.clear();sfx.open();
   const tudo=allDone();
   $('ag-tag').textContent=tudo?'✦ 100% DO JOGO COMPLETO ✦':'✦ HISTÓRIA CONCLUÍDA ✦';
   $('ag-titulo').textContent='Obrigado, '+nome1()+'!';
@@ -14932,6 +14989,7 @@ function curtainClose(){
   setTimeout(()=>{$('agradecimento').hidden=true;creditsStart();},3600);
 }
 function fimCortina(){ // the very end: "Continua na próxima temporada..." and JOGAR DE NOVO
+  try{saveClear();}catch(_){} // (v4.85) the game is over: the save of the finale goes
   const c=$('cortina');c.classList.add('fecha');[392,349,330,294,262].forEach((f,i)=>tone(f,.5,'triangle',.03,i*.35));
   setTimeout(()=>{$('agradecimento').hidden=true;c.classList.add('texto');
     setTimeout(()=>{const b=$('btn-ag');b.hidden=false;c.appendChild(b);b.focus({preventScroll:true});},2700);},2900);
@@ -16803,7 +16861,7 @@ function aulaStart(force){
 }
 function aulaEnd(){
   aulaOn=false;lunchQ=[];
-  const vis=scene==='salaLab';
+  const vis=scene==='salaLab';if(vis)aulaFimT=performance.now(); // (v4.84) no save in the minute after the class
   Object.values(aulaAlu||{}).forEach(o=>{const L=SCENES.salaLab,i=L.indexOf(o);if(i<0)return;L.splice(i,1);
     if(vis)lunchVai(o.key,o.key,o.outfit,o.nome,o.blink,'salaLab',o.sx,o.sy,[[192,o.sy],[192,224]]);}); // (v4.40) along the aisle of its own row to the middle, then out
   if(tdWhere(kido)==='salaLab'){const x=kido.x,y=kido.y;wOff(kido);if(vis)lunchVai('kido','kido','coat',kido.name,1.1,'salaLab',x,y,[[192,156],[192,224]]);}
@@ -18139,15 +18197,23 @@ function diaVirar(){
   if(diaVirando||diaFinal())return;
   diaVirando=true;state='tdcut';tdCut=true;keys.clear();tGo=null;music.duck(.3);
   const n=diaN()+1,pg=diaPagina(n);
-  diaTela({n,pg,fim:diaVolta(),depois:()=>{diaComeca();if(adCena&&adCena.d===n&&!adCena.i){state='tdcut';tdCut=true;sinoMagico();setTimeout(()=>{if(adCena&&adCena.d===n)adGo();},1300);}},atras:()=>{
+  diaTela({n,pg,fim:diaVolta(),depois:()=>{if(typeof rcVirada==='function'&&rcVirada(n))return;diaDepois(n);},atras:()=>{ // (v4.85) the reload of the new day (all devices)
     flags.dia=n;DIA_ROTINA.forEach(k=>{delete flags[k];});dia18=false;
     flags.jaleco=false;try{$('slot-jaleco').classList.remove('got');}catch(_){} // (v3.86) every new day starts without the lab coat: it is back in the locker
-    diaMundo(diaIni(n).gm,true);diaIniFim();saveGame();
-    if(n===3&&adOn()&&!adFeita(3)){ // (v3.88) in the lab, in the middle of the class: with the lab coat on (the one exception), the class at the benches
-      flags.jaleco=true;try{$('slot-jaleco').classList.add('got');}catch(_){}
-      try{aulaStart(true);}catch(_){}}
-    if(adOn()&&AD_DIA[n]&&diaIni(n).sc===AD_DIA[n].sc&&!adFeita(n))adJaPrepara(n); // (v3.86) the class is already going on
+    diaMundo(diaIni(n).gm,true);diaIniFim();
+    diaAtras(n);
+    if(typeof salvarMarco==='function')salvarMarco({k:'dia',n}); // (v4.85) a milestone: the new day, the world ready, the class about to start
   }});
+}
+/* (v4.85) the two halves of a new day, also used when the game comes back from a reload at the start of the day */
+function diaAtras(n){ // under the black of the day's screen: the class already going on
+  if(n===3&&adOn()&&!adFeita(3)){ // (v3.88) in the lab, in the middle of the class: with the lab coat on (the one exception), the class at the benches
+    flags.jaleco=true;try{$('slot-jaleco').classList.add('got');}catch(_){}
+    try{aulaStart(true);}catch(_){}}
+  if(adOn()&&AD_DIA[n]&&diaIni(n).sc===AD_DIA[n].sc&&!adFeita(n))adJaPrepara(n); // (v3.86) the class is already going on
+}
+function diaDepois(n){ // the screen gone: the bell, and the class starts
+  diaComeca();if(adCena&&adCena.d===n&&!adCena.i){state='tdcut';tdCut=true;sinoMagico();setTimeout(()=>{if(adCena&&adCena.d===n)adGo();},1300);}
 }
 // 18h00 on days 1 to 3: the school closes
 let diaFimChk=0,diaSecAviso=0;
@@ -18841,6 +18907,30 @@ for(const [o,W] of [[aldair,'PROF. NETO'],[heloisa,'PROFA. ROSA']]){const a0=o.a
         {t:'Só conversar',fn:()=>a0.call(this)}])}]);}
     return a0.apply(this,arguments);};}
 
+/* (v4.84) ONE MENU OF SUBJECTS (option A of 12/dez): when Prof. Neto or Profa. Rosa has more than one thing pending
+   with the player (the talk about the lost sheets, sheets to hand in, the pathway, the regulation, Malvar's sheets,
+   the blood bags), "Pois não?" lists them all, plus "Nada, obrigado". What is not chosen stays for the next talk.
+   With one subject (or none) the talk goes on exactly as before. In class (seated) nothing changes. */
+function profAssuntos(o){
+  const neto=o===aldair,W=neto?'PROF. NETO':'PROFA. ROSA',T=[];
+  if(!flags||flags.seated||flags.graded)return T;
+  if(!flags.profs&&folhasOn())T.push({t:'As minhas folhas sumiram...',fn:()=>profSay(o,sheetsTalk(W),()=>{flags.profs=true;updateObjective();})});
+  if(parcialOn()&&aEntregar().length){const k=aEntregar().length;T.push({t:k===1?'Entregar a folha que já respondi':'Entregar as '+k+' folhas que já respondi',fn:()=>entregaParcial(W)});}
+  if(neto){
+    if(viaEntrega())T.push({t:'Contar que percorri a via no simulador',fn:()=>netoVia()});
+    else if(regEntrega())T.push({t:'Contar que acelerei e freei a via',fn:()=>netoReg()});
+    else if(regOferta())T.push({t:'Perguntar o que fazer depois do simulador',fn:()=>netoRegOferta()});
+    if(flags.lgG===3)T.push({t:'Pedir as folhas do Prof. Malvar',fn:()=>ligaNeto(o)});
+  }else{const q=flags.bolsaQ||0;if(q===2||q===5)T.push({t:'Sobre as bolsas de sangue do Prof. Kiko',fn:()=>bolsaRosa(o)});}
+  return T;
+}
+for(const o of [aldair,heloisa]){const a0=o.act;
+  o.act=function(){
+    const T=profAssuntos(this);
+    if(T.length<2)return a0.apply(this,arguments);
+    this.wait=Math.max(this.wait||0,6);if(!this.sat)this.dir=faceTo(this,player);
+    return say([{who:this===aldair?'PROF. NETO':'PROFA. ROSA',t:'Pois não, '+nome1()+'?',choices:T.concat([{t:gen('Nada, obrigado','Nada, obrigada'),fn:()=>{}}])}]);
+  };}
 /* ---------- (v3.02) one class a day, taught by a different pair of professors ----------
    The four days only (never an old save, never online). Each day has one compulsory class: a short scene with the
    pair in front of the class, then 3 questions of 4 options (the adventure friend may help, as on the sheets). The
@@ -19093,7 +19183,7 @@ function adFim(){
     if(A.plateia&&!livreDia())adLater(14,()=>{if(!lunchOn&&!aulaOn)alunosVoltam();}); // (v4.10) days 2-3: livreTick spreads them through the school // (v3.05) back down to Sala 101: the walk from the auditorium takes a while
     adCena=null;tdCut=false;state='play';keys.clear();aulaLevanta(); // (v3.31) up from the seat
     if(d===1)amRecT=99; // (v4.35) the friend brings the simulator right away (amRecTick)
-    updateObjective();try{saveGame();}catch(_){}
+    updateObjective();aulaFimT=performance.now();saveT=SAVE_EVERY; // (v4.84) saved a minute after the class, not at its end
   });
 }
 function adTick(){
@@ -19210,7 +19300,7 @@ function marinaVaiStart(){
   const o=marinaNpc(445,86,'down');SCENES.terreo.push(o);
   marinaAnda={o,sc:'terreo',d:0,wait:1.4}; // a moment to pack up before walking
 }
-function marinaSenta(){flags.marina101=diaN();try{saveGame();}catch(_){}}
+function marinaSenta(){flags.marina101=diaN();saveT=SAVE_EVERY;} // (v4.84) saved later, never at the start of the class
 function marinaAndaTick(dt){
   if(marinaEmPe)return; // (v4.02) standing by the player in the class cut: she sits only after Prof. Rosa asks
   if(!flags||flags.marinaVai!==diaN()||flags.marina101===diaN()){if(marinaAnda){marinaTira(marinaAnda.o);marinaAnda=null;}return;}
@@ -19481,10 +19571,11 @@ function noiteRestaura(){
 }
 // the start: called by diaVirar (the next day's screen comes after the night)
 function noiteIni(n,depois){
+  if(typeof rcNoite==='function'&&rcNoite(n))return; // (v4.85) the start of the night: a milestone (and, on the Xbox, a reload before it)
   state='tdcut';tdCut=true;keys.clear();tGo=null;player.moving=false;music.duck(.3);
   const T=n===2?['SALÃO PRINCIPAL','O jantar','Segunda-feira · '+NOITE_HORA[2]]:['CORREDORES','A ronda','Quarta-feira · '+NOITE_HORA[4]];
   const tela=()=>diaTela({titulo:T,atras:()=>{try{(n===2?noite1Monta:noite2Monta)(depois);}catch(e){console.error(e);try{if(NOITE){NOITE.n=-1;noiteRestaura();}}catch(_){}NOITE=null;}},
-    depois:()=>{if(!NOITE)return depois();state='tdcut';tdCut=true;noiteCpSalva(n===2?'jantar':noiteEtapa||'a2');if(n===4&&noiteEtapa)return noite2Retoma(noiteEtapa);(n===2?noite1:noite2)();}});
+    depois:()=>{if(!NOITE)return depois();state='tdcut';tdCut=true;if(n===4)noiteCpSalva(noiteEtapa||'a2');/* (v4.84) the dinner is never saved */if(n===4&&noiteEtapa)return noite2Retoma(noiteEtapa);(n===2?noite1:noite2)();}});
   if(n===4&&!noiteEtapa)return rondaRabisco(tela); // (v4.43) first the plan in scribbles (not when a saved round starts again)
   tela();
 }
@@ -19571,7 +19662,7 @@ function noiteUpdate(dt){
   if(NOITE.usa&&NOITE.usa(o))return;
   if(NOITE.pode&&NOITE.pode(o))return i0.apply(this,arguments);
   say([{t:NOITE.naoMexe||'Melhor não mexer em nada. Qualquer barulho pode chamar atenção.'}]);};}
-{const s0=saveGame;saveGame=function(){if(NOITE)return;return s0.apply(this,arguments);};}
+{const s0=saveGame;saveGame=function(){if(NOITE)return false;return s0.apply(this,arguments);};}
 {const c0=camFocus;camFocus=function(){return NOITE&&NOITE.cam?NOITE.cam:c0.apply(this,arguments);};}
 {const l0=diaLuz;diaLuz=function(){if(NOITE)return;return l0.apply(this,arguments);};}
 {const a0=abordDraw;abordDraw=function(){if(NOITE)noiteLuz();a0();};} // (the night's light under the balloons)
@@ -20590,6 +20681,146 @@ ligaResult=function(){
   if(tdCorteCam){if(scene==='andar2'&&(dialog||state==='dialog'||state==='tdcut'))return tdCorteCam;tdCorteCam=null;}
   return c0.apply(this,arguments);};}
 
+/* ---------- (v4.85) THE SAVE RULE: "the game only saves where it knows how to start again" ----------
+   Three kinds of save, all in the same format (saveData), one place for the current save and one for the one before:
+   - MILESTONES (salvarMarco): the start of each day (the world ready, the class about to start), the start of a night
+     (before the dinner's or the round's screen; the round keeps its checkpoints by floor), the start of the finale.
+     A milestone says how to start again (d.marco); it is saved even where the ordinary save is not allowed.
+   - WALKING (passeio): at a change of room (the screen dark at a door or the stairs), at most one every 3 minutes, only
+     when nothing is going on (salvarBloqueado: no class, scene, night, day screen, the trap, the finale...). Something
+     big that just ended (a class, a hand-in) asks for one at the next calm moment (saveT=SAVE_EVERY). With no change of
+     room for 10 minutes, the next calm moment saves (the old timer, as a safety net).
+   - LEAVING: "Sair do jogo" saves when walking; otherwise the last save stands.
+   THE INVISIBLE RELOAD (recarregar): the browser frees everything a page used only when the page is reloaded, so at
+   chosen moments the game saves, reloads itself and comes back without the opening screens (one press of a key or of
+   A brings back full screen and the sound). Where: the start of each day (every device); on the Xbox also before the
+   nights, on the way out of the simulator, every 30 minutes, when the game measures that it got slow, and before the
+   finale. Never two within 10 minutes (except the start of a day); switched off in the Options, and by itself when the
+   game fails again right after a reload. */
+const SAVE_ANT=SAVE_KEY+'-anterior',RC_KEY='uninog-recarga',RC_AUTO='uninog-recarga-auto',RC_FALHA='uninog-recarga-falhas';
+const rcLS={get(k){try{return localStorage.getItem(k);}catch(_){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(_){return false;}},del(k){try{localStorage.removeItem(k);}catch(_){}}};
+const ehXbox=()=>/xbox/i.test(navigator.userAgent)||rcLS.get('uninog-teste-xbox')==='1';
+const rcAutoOn=()=>rcLS.get(RC_AUTO)!=='0';
+window.recargaAlterna=()=>{rcLS.set(RC_AUTO,rcAutoOn()?'0':'1');};
+window.recargaRotulo=()=>rcAutoOn()?'Ligada':'Desligada';
+let rcUlt=performance.now(),rcLento=0,rcFps=60,rcEstavel=0,marcoAgora=null,rcIndo=false;
+
+/* ---- what a save holds besides the story: the talks already had, the fresh ink of the diary, the milestone ---- */
+function rcConversas(){const T={},vistos=new Set();
+  const pega=o=>{if(!o||typeof o!=='object'||!o.id||vistos.has(o))return;vistos.add(o);
+    const t={};if(typeof o.talk==='number'&&o.talk)t.talk=o.talk;if(typeof o.talkCount==='number'&&o.talkCount)t.talkCount=o.talkCount;
+    if(Object.keys(t).length)T[o.id]=t;};
+  for(const k in SCENES)for(const o of SCENES[k])pega(o);
+  for(const o of [aldair,heloisa,typeof pedro!=='undefined'?pedro:null,typeof jan!=='undefined'?jan:null])pega(o);
+  return T;}
+function rcConversasVoltam(T){if(!T)return;
+  const acha=id=>{for(const k in SCENES){const o=SCENES[k].find(q=>q&&q.id===id);if(o)return o;}
+    for(const o of [aldair,heloisa,typeof pedro!=='undefined'?pedro:null,typeof jan!=='undefined'?jan:null])if(o&&o.id===id)return o;return null;};
+  for(const id in T){const o=acha(id);if(o)Object.assign(o,T[id]);}}
+{const sd0=saveData;saveData=function(){const d=sd0();
+  try{d.talks=rcConversas();d.dn=[...diaryNew];d.dl=[...diaryLoud];}catch(_){}
+  d.marco=marcoAgora;return d;};}
+{const l0=loadGame;loadGame=function(d,opt){const v=l0(d,opt);
+  try{rcConversasVoltam(d.talks);if(Array.isArray(d.dn))d.dn.forEach(k=>diaryNew.add(k));if(Array.isArray(d.dl))d.dl.forEach(k=>diaryLoud.add(k));syncDiaryDot();}catch(_){}
+  return v;};}
+
+/* ---- writing: the current save goes to the place of the one before; what is written is read back ---- */
+function rcGravar(d){
+  try{const ant=localStorage.getItem(SAVE_KEY);const s=JSON.stringify(d);
+    if(ant&&ant!==s)localStorage.setItem(SAVE_ANT,ant);
+    localStorage.setItem(SAVE_KEY,s);
+    if(localStorage.getItem(SAVE_KEY)!==s)return false;
+    saveFlash=2.4;saveT=0;return true;}catch(e){return false;}}
+saveGame=function(){ // (replaces the layers before: the blocked moments, the nights)
+  if(salvarBloqueado()||NOITE){saveT=Math.max(saveT,SAVE_EVERY);return false;}
+  marcoAgora=null;return rcGravar(saveData());};
+function salvarMarco(m){ // a milestone: saved even where the ordinary save is not allowed (the game knows how to start there)
+  marcoAgora=m||null;try{return rcGravar(saveData());}finally{marcoAgora=null;}}
+noiteCpSalva=function(etapa){ // the round's checkpoints by floor (v4.26), now through the two places
+  if(!NOITE)return;flags.noiteCp={n:NOITE.n,etapa};salvarMarco({k:'noite',n:NOITE.n,etapa});};
+// reading: the current save, or the one before when the current one does not open
+{const rd=t=>{try{const d=JSON.parse(t||'null');return d&&d.v===1&&d.flags?d:null;}catch(e){return null;}};
+  saveRead=function(){return rd(rcLS.get(SAVE_KEY))||rd(rcLS.get(SAVE_ANT));};
+  const sc0=saveClear;saveClear=function(){sc0();rcLS.del(SAVE_ANT);};
+  window.continuarJogo=()=>{const d=saveRead();if(!d)return;unlockAudio();
+    try{loadGame(d);}catch(e){console.error(e);const a=rd(rcLS.get(SAVE_ANT));
+      if(a&&JSON.stringify(a)!==JSON.stringify(d)){rcLS.set(SAVE_KEY,JSON.stringify(a));rcLS.del(SAVE_ANT);}else saveClear();location.reload();}};}
+
+/* ---- walking: a save at a change of room ---- */
+const PASSEIO_MIN=180;
+function rcCalmoNaPorta(){return !tdCut&&!onArrive&&!NOITE&&!salvarBloqueado()&&scene!=='salaSim'&&scene!=='simGlic'&&!!startTime&&!endTime&&!(flags&&flags.finale);}
+{const uf0=updateFade;updateFade=function(dt){
+  const f=fade,fase=f&&f.phase,de=scene;uf0(dt);
+  if(fase==='out'&&fade&&fade.phase==='in'){ // the screen is dark, the new room set
+    if(rcQuerPorta(de)&&rcCalmoNaPorta()){marcoAgora=null;if(rcGravar(saveData()))return recarregar('porta');}
+  }else if(fase==='in'&&!fade&&state==='play'){ // arrived, nothing waiting
+    if(saveT>=PASSEIO_MIN&&rcCalmoNaPorta())saveGame();
+  }};}
+
+/* ---- the reload ---- */
+function rcFalhas(){try{return JSON.parse(rcLS.get(RC_FALHA)||'{"n":0}');}catch(_){return {n:0};}}
+function rcPode(){return rcAutoOn()&&!rcIndo&&!!startTime&&!endTime&&rcFalhas().n<2&&!!saveRead();}
+function rcQuerPorta(de){ // on the Xbox: on the way out of the simulator, every 30 minutes, or when the game got slow
+  if(!ehXbox()||!rcPode())return false;const t=(performance.now()-rcUlt)/1000;if(t<600)return false;
+  return de==='salaSim'||de==='simGlic'||t>=1800||rcLento>=20;}
+function recarregar(motivo){
+  if(rcIndo)return true;rcIndo=true;
+  const f=rcFalhas();rcLS.set(RC_FALHA,JSON.stringify({n:(f.n||0)+1,t:Date.now()}));
+  try{sessionStorage.setItem(RC_KEY,JSON.stringify({t:Date.now(),motivo,fs:!!(document.fullscreenElement||document.webkitFullscreenElement)}));}catch(_){}
+  rcLS.set(RC_KEY,JSON.stringify({t:Date.now(),motivo}));
+  state='tdcut';tdCut=true;keys.clear();try{music.duck(0);}catch(_){}
+  const E_=$('telaRecarga');if(E_){E_.hidden=false;E_.classList.add('on');}
+  setTimeout(()=>{try{location.replace(location.href.split('#')[0]);}catch(_){location.reload();}},350);
+  return true;}
+// the start of a new day (every device): the milestone was saved under the day's screen; the reload comes when it closes
+function rcVirada(n){
+  if(!rcPode())return false;const d=saveRead();if(!d||!d.marco||d.marco.k!=='dia'||d.marco.n!==n)return false;
+  return recarregar('dia');}
+// the start of a night: a milestone always; on the Xbox, a reload before it (the dinner and the round start with the memory clean)
+let rcNoiteVolta=0;
+function rcNoite(n){
+  if(rcNoiteVolta===n){rcNoiteVolta=0;return false;} // coming back from that reload, or a saved night starting again
+  if(noiteEtapa)return false; // a round started again from a floor
+  flags.noiteCp={n,etapa:null};salvarMarco({k:'noite',n,etapa:null});
+  if(ehXbox()&&rcPode()&&(performance.now()-rcUlt)/1000>=60)return recarregar('noite');
+  return false;}
+{const nr0=noiteRetoma;noiteRetoma=function(cp){if(cp)rcNoiteVolta=cp.n;return nr0.apply(this,arguments);};}
+// the start of the finale: a milestone (Continue starts the finale again); on the Xbox, a reload before it
+{const fs0=finaleSoft;finaleSoft=function(lines){
+  if(flags.finale||state==='finale')return fs0.apply(this,arguments);
+  if(!flags.finaleCp){flags.finaleCp=true;salvarMarco({k:'final'});
+    if(ehXbox()&&rcPode()&&(performance.now()-rcUlt)/1000>=60)return recarregar('final');}
+  return fs0.apply(this,arguments);};}
+{const l1=loadGame;loadGame=function(d,opt){const v=l1(d,opt); // Continue on a save of the start of the finale: the finale starts again
+  if(flags&&flags.finaleCp&&!flags.finale&&!(opt&&opt.quiet))setTimeout(()=>{try{dialog=null;$('dialog').hidden=true;finaleSoft(SAIDA_TXT);}catch(e){console.error(e);}},3200);
+  return v;};}
+
+/* ---- coming back from a reload (called by the opening screens) ---- */
+window.recargaPendente=()=>{let r=null;try{r=JSON.parse(sessionStorage.getItem(RC_KEY)||'null');}catch(_){}
+  if(!r)try{r=JSON.parse(rcLS.get(RC_KEY)||'null');}catch(_){}
+  if(!r||Date.now()-r.t>180000||!saveRead()){try{sessionStorage.removeItem(RC_KEY);}catch(_){}rcLS.del(RC_KEY);return null;}
+  return r;};
+window.retomarRecarga=()=>{
+  try{sessionStorage.removeItem(RC_KEY);}catch(_){}rcLS.del(RC_KEY);
+  const d=saveRead();if(!d)return location.reload();
+  unlockAudio();const m=d.marco||{k:'passeio'};
+  try{
+    loadGame(d,{quiet:true});
+    if(m.k==='dia'){state='tdcut';tdCut=true;diaAtras(m.n);diaDepois(m.n);}
+    else if(m.k==='noite'&&flags.noiteCp){noiteRetoma(flags.noiteCp);}
+    else if(m.k==='final'&&flags.finaleCp){finaleSoft(SAIDA_TXT);}
+    else state='play';
+    try{music.scene(scene);}catch(_){}
+  }catch(e){console.error(e);try{window.continuarJogo();}catch(_){location.reload();}}
+  rcUlt=performance.now();rcIndo=false;
+};
+
+/* ---- the measure of slowness (Xbox): seconds in a row under 20 frames per second while walking ---- */
+{const u0=update;update=function(dt){u0(dt);
+  if(state==='play'&&dt>0&&dt<1){rcFps=rcFps*.95+(1/dt)*.05;if(rcFps<20)rcLento+=dt;else rcLento=Math.max(0,rcLento-dt*.5);}
+  if(state==='play'||state==='dialog'){rcEstavel+=dt;if(rcEstavel>120&&rcFalhas().n){rcLS.set(RC_FALHA,'{"n":0}');}} // 2 minutes of play after a start: the reloads count again from zero
+};}
+/* the end of the game's code: Phaser starts the frames, and the closure opened in 000-inicio.js closes */
 window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
 })();
 
@@ -20808,7 +21039,7 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
   var telaControles = document.getElementById('telaControles'), ctlPronto = false;
   function montarAjuda(a){
     a.textContent = '';
-    [['Teclado', 'Setas ou W A S D: andar · ENTER: falar e examinar · ESC: sair da folha · M: tirar o som'],
+    [['Teclado', 'Setas ou W A S D: andar · ENTER: falar e examinar · ESC: sair da folha · I: inventário · M: tirar o som'],
      ['Toque', 'Toque onde quer ir; toque numa pessoa ou coisa para ir até ela e falar']].forEach(function(l){
       var p = document.createElement('div'), b = document.createElement('b'); b.textContent = l[0]; p.appendChild(b); p.appendChild(document.createTextNode(l[1])); a.appendChild(p); });
     var gp = document.createElement('div'), gb = document.createElement('b'); gb.textContent = 'Controle'; gp.appendChild(gb);
@@ -21057,7 +21288,30 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
     })();
     try { p.focus({ preventScroll: true }); } catch(_){}
   }
+  /* (v4.85) back from the game's own reload (the new day, the Xbox's breathing room): the gate only says "continue",
+     the same press brings back full screen and the sound; no loading bar, title or menu: the game goes on */
+  var recarga = window.recargaPendente ? window.recargaPendente() : null;
+  if (recarga){
+    var pg = document.getElementById('portaoClique');
+    if (pg){ pg.textContent = ''; pg.classList.add('pt-recarga');
+      var tx = document.createElement('div'); tx.className = 'pt-recarga-txt';
+      tx.textContent = recarga.motivo === 'dia' ? '▶ Começar o dia' : '▶ Continuar';
+      var sub = document.createElement('div'); sub.className = 'pt-recarga-sub'; sub.textContent = 'Clique, toque ou pressione qualquer tecla (ou A no controle)';
+      pg.appendChild(tx); pg.appendChild(sub); }
+  }
   abrirPortao(function(){
+    if (recarga){
+      var tr = document.getElementById('telaRecarga'); if (tr){ tr.hidden = false; tr.classList.add('on'); }
+      carregando.style.display = 'none'; titulo.style.display = 'none';
+      try { if (window.fundosPreparar) window.fundosPreparar(); } catch (e) {}
+      var t0 = performance.now();
+      Promise.race([esperarFontes(), new Promise(function(r){ setTimeout(r, 1200); })]).then(function espera(){
+        if (window.atlasProntos && !window.atlasProntos() && performance.now() - t0 < 15000){ setTimeout(espera, 100); return; }
+        window.retomarRecarga();
+        setTimeout(function(){ if (tr){ tr.classList.remove('on'); setTimeout(function(){ tr.hidden = true; }, 500); } }, 300);
+      });
+      return;
+    }
     Promise.race([esperarFontes(), new Promise(function(r){ setTimeout(r, 1200); })]).then(iniciar, iniciar);
   });
 })();
