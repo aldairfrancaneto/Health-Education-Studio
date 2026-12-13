@@ -734,6 +734,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 #regl-msg{flex:1 1 260px;font-family:var(--f-display);font-size:10px;line-height:1.7;color:#7a522f}#regl-msg.err{color:#b3261e}
 #dz-list .ctx{display:block;font-size:.8em;color:#7a522f}
 .sg-row button.m.on{background:#2a1c16;color:#f3ead2;border-color:#2a1c16}
+.sg-row button.m.fixo{background:#6b5a4c;border-color:#6b5a4c;border-style:dashed;cursor:not-allowed} /* (v4.85) fitted from the start: it does not come out */
 .sg-row button.cur{outline:2px solid #2d6fb5;outline-offset:1px}
 #dz-ok.kb{outline:3px solid #2a1c16;outline-offset:2px}
 #emp{background:rgba(16,10,8,.8)} /* (v3.13) pushing the glucose: which molecule comes out */
@@ -6877,7 +6878,8 @@ function renderQuiz(){
   if(quiz.inv&&!shown&&!lg&&a){const cv_=flags.camVisto||{};msg.className=cv_[quiz.n]?(a.ok?'ok':'err'):'';
     msg.textContent=cv_[quiz.n]?(a.ok?'A monitora Camila conferiu: resposta certa.':'A monitora Camila conferiu: resposta errada.'):((flags.entregue||[]).includes(quiz.n)?'Folha já entregue aos professores. ':'')+'Ninguém conferiu esta resposta ainda.';} // (v4.68)
   $('quiz-fb').hidden=!shown;
-  $('quiz-back').classList.toggle('kb',quiz.sel===4&&!a&&!rev);
+  $('quiz-back').classList.toggle('kb',!quiz.foco&&quiz.sel===4&&!a&&!rev);
+  $('quiz-ok').classList.toggle('kb',quiz.foco==='quiz-ok'); // (v4.85) the button the d-pad is on
   if(shown){$('quiz-fb-who').textContent='COMENTÁRIO · '+(lg?'PROF. MALVAR':q.who);$('quiz-fb-t').textContent=lg?(a&&a.ok?q.ok:q.bad):q.fb;}
   $('quiz-back').hidden=!!a||rev;
   $('quiz-ok').textContent=rev?'VOLTAR À LISTA':a?'FECHAR':'CONFIRMAR RESPOSTA';
@@ -6903,15 +6905,35 @@ function fitQuiz(force){ // the sheet fills the box it has: as wide as reads wel
 addEventListener('resize',()=>fitQuiz());
 function quizPick(i){
   if(!quiz||ansOf(quiz.n)||flags.review)return;
-  quiz.sel=i;renderQuiz();sfx.blip();
+  quiz.foco=null;quiz.sel=i;renderQuiz();sfx.blip();
   (i===4?$('quiz-back'):quizOpts.children[i]).scrollIntoView({block:'nearest'});
 }
 function quizMove(d){ // A, B, C, D and then the DEIXAR PARA DEPOIS button (a controller reaches it with the d-pad)
   if(!quiz||ansOf(quiz.n)||flags.review)return;
   quizPick(quiz.sel<0?(d>0?0:4):(quiz.sel+d+5)%5);
 }
+/* (v4.85) the d-pad (or the arrows) moves freely over everything that can be chosen on the sheet: the four options, the friend's
+   help, the crystal magnifier, DEIXAR PARA DEPOIS and CONFIRMAR, by where they are on the screen */
+const QZ_BTNS=['quiz-amigo-btn','quiz-lupa-btn','quiz-back','quiz-ok'];
+function quizNav(dy,dx){
+  if(!quiz)return;
+  const vis=e=>e&&!e.hidden&&!e.disabled&&e.offsetParent!==null&&e.getBoundingClientRect().width>0;
+  const E=[...quizOpts.children].map((b,i)=>({b,k:i})).filter(q=>vis(q.b)).concat(QZ_BTNS.map(id=>({b:$(id),id})).filter(q=>vis(q.b)));
+  if(!E.length)return;
+  const SID={4:'quiz-back',5:'quiz-amigo-btn',6:'quiz-lupa-btn'};
+  let i=E.findIndex(q=>quiz.foco?q.id===quiz.foco:SID[quiz.sel]?q.id===SID[quiz.sel]:q.k===quiz.sel);
+  if(i<0){i=E.findIndex(q=>q.k!=null);if(i<0)i=0;quizVai(E[i]);return;}
+  const j=navEspacial(E.map(q=>q.b.getBoundingClientRect()),i,dx,dy);if(j!==i)quizVai(E[j]);
+}
+function quizVai(q){
+  if(q.k!=null){quiz.foco=null;quizPick(q.k);return;}
+  const IDS={'quiz-back':4,'quiz-amigo-btn':5,'quiz-lupa-btn':6}; // the friend's help and the magnifier keep their own marks (5 and 6)
+  if(IDS[q.id]!=null&&!ansOf(quiz.n)&&!flags.review){quiz.foco=null;quizPick(IDS[q.id]);return;}
+  quiz.foco=q.id;sfx.blip();renderQuiz();try{q.b.scrollIntoView({block:'nearest'});}catch(_){}
+}
 function quizEnter(){
   if(!quiz)return;
+  if(quiz.foco&&quiz.foco!=='quiz-ok'){const b=$(quiz.foco);if(b&&!b.hidden&&!b.disabled){b.click();return;}}
   if(quiz.sel===4&&!ansOf(quiz.n)&&!flags.review){closeQuiz();return;}
   if(ansOf(quiz.n)||flags.review){closeQuiz();return;}
   if(quiz.sel<0){$('quiz-msg').textContent='Escolha uma alternativa antes de confirmar.';sfx.bump();return;}
@@ -7373,7 +7395,7 @@ function pzPager(n){
     b.addEventListener('click',e=>{e.stopPropagation();pauseSide(d);});return b;};
   w.append(seta(-1,'◀','Página anterior'),'Página '+(pzPage+1)+' de '+n,seta(1,'▶','Próxima página'));
 }
-const pzOpLin=()=>[['Música',$('pvPct').textContent,'pvMenos','pvMais'],['Efeitos',$('pvPctEf').textContent,'pvMenosEf','pvMaisEf'],['Modo controle',window.ctlRotulo(),()=>window.ctlAlterna(),()=>window.ctlAlterna()],['Medidor de desempenho',window.medidorOn&&window.medidorOn()?'Ligado':'Desligado',()=>window.medidorAlterna(),()=>window.medidorAlterna()],['Gráficos',window.grafRotulo(),()=>window.grafMuda(-1),()=>window.grafMuda(1)],['Recarga automática',window.recargaRotulo(),()=>window.recargaAlterna(),()=>window.recargaAlterna()]]; // (v4.72) the meter that was on F9
+const pzOpLin=()=>[['Música',$('pvPct').textContent,'pvMenos','pvMais'],['Efeitos',$('pvPctEf').textContent,'pvMenosEf','pvMaisEf'],['Medidor de desempenho',window.medidorOn&&window.medidorOn()?'Ligado':'Desligado',()=>window.medidorAlterna(),()=>window.medidorAlterna()],['Gráficos',window.grafRotulo(),()=>window.grafMuda(-1),()=>window.grafMuda(1)],['Recarga automática',window.recargaRotulo(),()=>window.recargaAlterna(),()=>window.recargaAlterna()]]; // (v4.72) the meter that was on F9
 function pzOpMuda(i,d){if(i>=pzOpLin().length)return;const L=pzOpLin()[i],a=d<0?L[2]:L[3];sfx.blip();if(typeof a==='function')a();else $(a).click();setTimeout(()=>{if(state==='pause')renderDiary();},0);}
 function renderDiary(){
   const id=(pauseItems()[pauseSel]||{}).id,box=$('pz-lista'),pct=missPct(scoreGot),lst=!!PZ_LISTA[id],dono=jogHist()?'Diário de '+jogHist().split(/\s+/)[0]:'Meu diário';
@@ -7873,6 +7895,9 @@ function renderDuel(){
 }
 function duelBar(){const f=Math.max(0,duel.t/DUEL_T);$('duelo-bar').style.width=(f*100)+'%';$('duelo-timer').classList.toggle('low',f<.3);}
 function duelMove(d){if(!duel||duel.done||duel.lock>0)return;duel.sel=(duel.sel+d+4)%4;sfx.blip();renderDuel();} // only A-D: there is no giving up during the 25 s
+function duelNav(dy,dx){if(!duel||duel.done||duel.lock>0)return; // (v4.85) the d-pad by where the options are on the screen
+  const B=[...$('duelo-opts').children];if(B.length<2)return duelMove(dy||dx);
+  const j=navEspacial(B.map(b=>b.getBoundingClientRect()),duel.sel,dx,dy);if(j!==duel.sel){duel.sel=j;sfx.blip();renderDuel();}}
 function duelEnter(){if(!duel)return;if(duel.done)closeDuel();else duelPick(duel.sel);}
 function duelPick(k){
   if(!duel||duel.done||duel.lock>0)return;
@@ -9271,12 +9296,12 @@ const DZ_FASES=[
    ctx:{1:'Músculo: a reação 1 é feita pela hexocinase.',3:'',10:''},
    dica:'No sprint, o ATP do músculo cai e o AMP sobe. E a reação 3 manda um aviso para a reação 10.',
    ok:'No sprint, o AMP e o ADP altos sinalizam baixo estado energético e ativam a fosfofrutocinase-1; a frutose-1,6-bisfosfato formada na reação 3 ativa a piruvato-cinase por proação.'},
-  {tit:'DEPOIS DO ALMOÇO',e1:'gk',base:{1:1,3:.5,10:.5},fixo:{3:[['ATP','-']]},tray:DZ_MOLS.filter(m=>m!=='AMP'&&m!=='ADP'),meta:'min',alvo:.9,metaHud:'FLUXO MÍNIMO 90%',
-   txt:'Uma hora depois do almoço. A insulina está alta e o fígado tem energia de sobra: o ATP alto já está inibindo a fosfofrutocinase-1.',
-   mt:'Mesmo assim, acelere a via. Depois da refeição, o AMP e o ADP estão baixos: não há fichas deles.',
-   ctx:{1:'Fígado: a reação 1 é feita pela glicocinase.',3:'Já na célula: ATP alto (inibe).',10:''},
-   dica:'Qual é o ativador mais potente da fosfofrutocinase-1? Ele reduz a inibição causada pelo ATP.',
-   ok:'A frutose-2,6-bisfosfato é o ativador mais potente da fosfofrutocinase-1: aumenta a afinidade pela frutose-6-fosfato e reduz a inibição pelo ATP. A via anda mesmo com ATP alto.'},
+  {tit:'DEPOIS DO ALMOÇO',e1:'gk',base:{1:1,3:.5,10:.5},fixo:{3:[['ATP','-']],10:[['ATP','-']]},ativa:[3,10],tray:DZ_MOLS.filter(m=>m!=='AMP'&&m!=='ADP'),meta:'min',alvo:.9,metaHud:'FAÇA A VIA ANDAR APESAR DO ATP', // (v4.85) the ATP sits on both enzymes it inhibits: the goal is an activator on each of them, reaction 1 empty
+   txt:'Uma hora depois do almoço. A insulina está alta e o fígado tem energia de sobra: o ATP alto já está encaixado nas reações 3 e 10, freando as duas, e não sai de lá.',
+   mt:'Mesmo assim, faça a via andar. Pense no que pode vencer a freada do ATP e em que enzima cada ficha tem efeito de verdade. Depois da refeição, o AMP e o ADP estão baixos: não há fichas deles.',
+   ctx:{1:'Fígado: a reação 1 é feita pela glicocinase.',3:'Já na célula: ATP alto (inibe).',10:'Já na célula: ATP alto (inibe).'},
+   dica:'Qual é o ativador mais potente da fosfofrutocinase-1? E qual produto da reação 3 avisa a reação 10 para acelerar?',
+   ok:'A frutose-2,6-bisfosfato é o ativador mais potente da fosfofrutocinase-1: aumenta a afinidade pela frutose-6-fosfato e reduz a inibição pelo ATP. A via anda mesmo com ATP alto. Na piruvato-cinase, a frutose-1,6-bisfosfato formada na reação 3 ativa a enzima por proação e também vence a inibição pelo ATP.'},
   {tit:'PROTEJA O CÉREBRO',e1:'gk',base:{1:.45,3:.5,10:.5},fixo:{},tray:DZ_MOLS,meta:'max',alvo:.3,metaHud:'REAÇÕES 3 E 10 NO MÁXIMO 30%',
    txt:'Jejum da noite inteira. O glucagon está alto, e o cérebro depende da glicose que o fígado manda para o sangue. Aqui, a glicólise do fígado precisa andar devagar.',
    mt:'Freie a via: a fosfofrutocinase-1 e a piruvato-cinase precisam ser inibidas.',
@@ -9288,6 +9313,7 @@ function dzRows(F){return [[1,F.e1],[3,'pfk'],[10,'pk']];}
 function openDz(){
   const f=Math.max(1,Math.min(3,flags.dzFase||1))-1;
   dz={f,pick:dzPrev&&dzPrev.f===f?JSON.parse(JSON.stringify(dzPrev.pick)):{1:[],3:[],10:[]},row:0,col:0,msg:'',err:false}; // (v4.58) the chips of the last try stay
+  {const F=DZ_FASES[f];for(const n in F.fixo)if(dz.pick[n])dz.pick[n]=dz.pick[n].filter(m=>!F.fixo[n].some(q=>q[0]===m));} // (an older try may hold a copy of a fixed molecule)
   $('dz-aluno').textContent=gen('ALUNO: ','ALUNA: ')+(jogHist()||'—');
   keys.clear();state='dz';dzEl.hidden=false;renderDz();fitDz();tone(523,.08,'square',.04);
 }
@@ -9305,8 +9331,9 @@ function renderDz(){
     const sp=document.createElement('span');sp.textContent='Reação '+n+': '+ENZ_NAME[key];
     if(F.ctx[n]){const c=document.createElement('small');c.className='ctx';c.textContent=F.ctx[n];sp.appendChild(c);}
     d.appendChild(sp);
+    const fixos=(F.fixo[n]||[]).map(q=>q[0]); // (v4.85) a molecule already in the cell (phase 2: the high ATP on reaction 3) shows fitted and stays
     F.tray.forEach((mol,ci)=>{const b=document.createElement('button');b.type='button';
-      b.className='m'+(dz.pick[n].includes(mol)?' on':'')+(ri===dz.row&&ci===dz.col?' cur':'');b.textContent=MOL_BTN[mol];
+      b.className='m'+(dz.pick[n].includes(mol)||fixos.includes(mol)?' on':'')+(fixos.includes(mol)?' fixo':'')+(ri===dz.row&&ci===dz.col?' cur':'');b.textContent=MOL_BTN[mol];
       b.addEventListener('click',e=>{e.stopPropagation();dz.row=ri;dz.col=ci;dzToggle();});d.appendChild(b);});
     list.appendChild(d);
   });
@@ -9322,9 +9349,10 @@ function fitDz(){
 addEventListener('resize',fitDz);
 function dzToggle(){
   const F=DZ_FASES[dz.f],n=dzRows(F)[dz.row][0],mol=F.tray[dz.col],L=dz.pick[n];
-  const i=L.indexOf(mol);dz.err=false;dz.msg='';
-  if(i>=0){L.splice(i,1);sfx.blip();}
-  else if(L.length>=2){dz.err=true;dz.msg='Cada sítio alostérico aceita no máximo 2 moléculas.';sfx.bump();}
+  const i=L.indexOf(mol);dz.err=false;dz.msg='';const fixos=(F.fixo[n]||[]).map(q=>q[0]);
+  if(fixos.includes(mol)){dz.err=true;dz.msg='O '+MOL_BTN[mol]+' já está encaixado aqui e não pode ser retirado.';sfx.bump();}
+  else if(i>=0){L.splice(i,1);sfx.blip();}
+  else if(L.length+fixos.length>=2){dz.err=true;dz.msg='Cada sítio alostérico aceita no máximo 2 moléculas.';sfx.bump();}
   else{L.push(mol);tone(660,.05,'square',.04);}
   renderDz();
 }
@@ -9385,7 +9413,7 @@ function dzResult(){
   const R=rideSt,F=DZ_FASES[R.fase],T=R.tun,o=n=>T[n].open,flux=pct(rideFlux());
   // (v4.14) any wrong fitting loses the phase, even next to a right one: a molecule that works against the goal or does not bind that enzyme
   const errados=dzErrados(F,T);
-  const ok=!errados.length&&(F.meta==='min'?Math.min(o(1),o(3),o(10))>=F.alvo:(o(3)<=F.alvo&&o(10)<=F.alvo));
+  const ok=!errados.length&&(F.ativa?F.ativa.every(n=>T[n].mols.some(m=>m[1]==='+')):F.meta==='min'?Math.min(o(1),o(3),o(10))>=F.alvo:(o(3)<=F.alvo&&o(10)<=F.alvo));
   const L=[{who:'SIMULADOR',t:'Fim da corrida. Fluxo da via: '+flux+'%.'}];
   const tries=flags.dzTries||(flags.dzTries=[0,0,0]);
   if(ok){dzPrev=null;
@@ -9398,7 +9426,8 @@ function dzResult(){
     const P=[];
     for(const [n] of dzRows(F)){const t=T[n],en=ENZ_TXT[t.key];
       for(const m of t.mols)if(m[1]==='x')P.push(t.key==='gk'&&m[0]==='G6P'?GK_NOTA:molCap(m[0])+molV(m[0],' não regula',' não regulam')+' a '+en+'.'); // (v4.59) the glucokinase note
-      if(F.meta==='min'&&t.open<F.alvo){const inh=t.mols.filter(m=>m[1]==='-');
+      if(F.ativa){if(F.ativa.includes(n)&&!t.mols.some(m=>m[1]==='+'))P.push('A '+en+' continua freada pelo ATP.');}
+      else if(F.meta==='min'&&t.open<F.alvo){const inh=t.mols.filter(m=>m[1]==='-');
         P.push('A '+en+' ficou em '+pct(t.open)+'%'+(inh.length?': '+inh.map(m=>MOL_TXT[m[0]]).join(' e ')+(inh.length>1||MOL_PL[inh[0][0]]?' inibem':' inibe')+' esta enzima.':', sem nenhum ativador.'));}
       if(F.meta==='max'&&n!==1&&t.open>F.alvo){const act=t.mols.filter(m=>m[1]==='+');
         P.push('A '+en+' ainda está em '+pct(t.open)+'%'+(act.length?': '+act.map(m=>MOL_TXT[m[0]]).join(' e ')+(act.length>1||MOL_PL[act[0][0]]?' ativam':' ativa')+' esta enzima, o contrário do que o fígado precisa agora.':': falta um inibidor.'));}
@@ -13909,7 +13938,7 @@ function onKey(e){
   if(state==='boot')return;
   if(state==='inv'){e.preventDefault&&e.preventDefault();if(e.repeat&&!/^(Arrow|Key[WS]$)/.test(e.code))return;const en=e.code==='Enter'||e.code==='NumpadEnter'; // (v4.37) the inventory
     if(invFl){const n=invFolhasN().length;if(e.code==='Escape'||e.code==='Backspace'){invFl=null;invMonta();return;}
-      if(/^(ArrowUp|KeyW)$/.test(e.code)){invFl.sel=(invFl.sel+n)%(n+1);invMonta();return;}if(/^(ArrowDown|KeyS)$/.test(e.code)){invFl.sel=(invFl.sel+1)%(n+1);invMonta();return;} // (v4.84) one more line: "← VOLTAR"
+      if(/^(ArrowUp|KeyW|ArrowLeft|KeyA)$/.test(e.code)){invFl.sel=(invFl.sel+n)%(n+1);invMonta();return;}if(/^(ArrowDown|KeyS|ArrowRight|KeyD)$/.test(e.code)){invFl.sel=(invFl.sel+1)%(n+1);invMonta();return;} // (v4.84) one more line: "← VOLTAR"
       if(en){if(invFl.sel>=n){invFl=null;invMonta();return;}invFolhaAbre();return;}if(e.code==='KeyI')invFecha();return;}
     const IT=[...$('invGrade').querySelectorAll('.inv-item')],dv={ArrowLeft:-1,KeyA:-1,ArrowRight:1,KeyD:1}[e.code],dh={ArrowUp:-1,KeyW:-1,ArrowDown:1,KeyS:1}[e.code]; // (v4.84) the arrows (or the d-pad) walk the icons
     if((dv||dh)&&IT.length){const cols=Math.max(1,IT.filter(x=>x.offsetTop===IT[0].offsetTop).length),i=Math.max(0,Math.min(IT.length-1,invSel+(dv||dh*cols)));
@@ -13969,8 +13998,10 @@ function onKey(e){
     const k=e.key.length===1?LETTERS.indexOf(e.key.toUpperCase()):-1;
     if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(!e.repeat)quizEnter();}
     else if(e.code==='Escape'){e.preventDefault();closeQuiz();}
-    else if(e.code==='KeyW'||e.code==='ArrowUp'){e.preventDefault();quizMove(-1);}
-    else if(e.code==='KeyS'||e.code==='ArrowDown'){e.preventDefault();quizMove(1);}
+    else if(e.code==='KeyW'||e.code==='ArrowUp'){e.preventDefault();quizNav(-1,0);}
+    else if(e.code==='KeyS'||e.code==='ArrowDown'){e.preventDefault();quizNav(1,0);}
+    else if(e.code==='ArrowLeft'){e.preventDefault();quizNav(0,-1);} // (v4.85) all four directions (A and D stay letters for the options)
+    else if(e.code==='ArrowRight'){e.preventDefault();quizNav(0,1);}
     else if(e.code==='KeyH'&&!e.repeat){e.preventDefault();ajUsar();}
     else if(e.code==='KeyL'&&!e.repeat){e.preventDefault();lupaUsar();} // (v4.68) the crystal magnifier // (v3.00) ask the adventure friend
     else if(k>=0&&!e.repeat){quizPick(k);} // A, B, C or D marks that option
@@ -13991,8 +14022,10 @@ function onKey(e){
     const k=e.key&&e.key.length===1?LETTERS.indexOf(e.key.toUpperCase()):-1;
     if(e.code==='Enter'||e.code==='NumpadEnter'){if(!e.repeat)duelEnter();}
     else if(e.code==='Escape'){if(!e.repeat)closeDuel();}
-    else if(e.code==='KeyW'||e.code==='ArrowUp')duelMove(-1);
-    else if(e.code==='KeyS'||e.code==='ArrowDown')duelMove(1);
+    else if(e.code==='KeyW'||e.code==='ArrowUp')duelNav(-1,0);
+    else if(e.code==='KeyS'||e.code==='ArrowDown')duelNav(1,0);
+    else if(e.code==='ArrowLeft')duelNav(0,-1); // (v4.85) all four directions
+    else if(e.code==='ArrowRight')duelNav(0,1);
     else if(k>=0&&!e.repeat)duelPick(k);
     return;
   }
@@ -14023,8 +14056,8 @@ function onKey(e){
     else if(e.code==='KeyD'||e.code==='ArrowRight'){e.preventDefault();reviewMove(0,1,0);}
     return;
   }
-  if(state==='dialog'&&dialogChoices()&&(e.code==='KeyW'||e.code==='ArrowUp'||e.code==='KeyS'||e.code==='ArrowDown')){
-    e.preventDefault();moveChoice(e.code==='KeyW'||e.code==='ArrowUp'?-1:1);return;
+  if(state==='dialog'&&dialogChoices()&&(e.code==='KeyW'||e.code==='ArrowUp'||e.code==='KeyS'||e.code==='ArrowDown'||e.code==='ArrowLeft'||e.code==='ArrowRight')){ // (v4.85) left/right too
+    e.preventDefault();moveChoice(e.code==='KeyW'||e.code==='ArrowUp'||e.code==='ArrowLeft'?-1:1);return;
   }
   if(state==='laudo'){
     if(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Escape'){e.preventDefault();if(!e.repeat)closeLaudo();}
@@ -14203,7 +14236,7 @@ function padMode(){
   if(window.telaNomePad)window.telaNomePad('show'); // name screen already open: switch to the on-screen keyboard
   padVolta();
 }
-if(ctlPref()){ctlEmula(true);try{padMode();}catch(_){padOn=true;document.body.classList.add('gp');}}
+
 function pollPad(){
   const list=navigator.getGamepads?navigator.getGamepads():[];
   let gp=null;for(const p of list)if(p&&p.connected){gp=p;break;}
@@ -14213,7 +14246,7 @@ function pollPad(){
   const ax=gp.axes[0]||0,ay=gp.axes[1]||0;
   if(ax<-.5)want.ArrowLeft=1;if(ax>.5)want.ArrowRight=1;if(ay<-.5)want.ArrowUp=1;if(ay>.5)want.ArrowDown=1;
   const any=Object.keys(want).length;
-  if(any){padVolta();if(!padOn&&ctlPref())padMode();}
+  if(any){padVolta();if(!padOn){ctlEmula(true);padMode();}} // (v4.85) automatic again: the option is gone
   for(const c in want){
     const h=padHeld[c];
     if(!h){padHeld[c]={next:now+380};if(c==='Escape')padBAt=now;unlockAudio();padKey(c,false);}
@@ -20745,14 +20778,14 @@ const FAGO=(()=>{
   const img=el.querySelector('.fg-img'),bal=el.querySelector('.fg-bal'),tx=el.querySelector('.fg-t');
   const um=L=>L[(Math.random()*L.length)|0];
   /* ---------- the lines ---------- */
-  const APRES='Bzzt! Sou o Fago. O Prof. Malvar me programou para barrar quem não merece a Liga.';
+  const APRES='Bzzt! Sou o Fago. O fundador da Liga me programou para barrar quem não merece a Liga.';
   const FASE=['Músculo em plena corrida... Quero ver se você sabe o que ele pede.',
     'Fígado depois do almoço, ATP lá em cima. Acelerar isso? Boa sorte. Bzzt!',
     'Jejum, e o cérebro está com fome. Eu adoro ver carrinho caindo nesta fase.'];
   const LISTA=['Escolha com cuidado. Ou não. Eu adoro uma queda.','Hmm... essa enzima tem cara de armadilha.',
     'Duas fichas no máximo. Nem pense em trapacear.','Pensando muito? Meu processador já teria terminado.'];
   const LARGA=['Lá vai! Bzzt!','Segure firme. Ou não.','Vamos ver até onde esse carrinho chega...'];
-  const RISO=['HA-HA-HA! Saiu da pista! Bzzt-bzzt!','Que queda linda! Vou gravar e mostrar ao Malvar!','Bzzt-ha-ha! Algum encaixe aí está podre!'];
+  const RISO=['HA-HA-HA! Saiu da pista! Bzzt-bzzt!','Que queda linda! Vou gravar e mostrar ao fundador da Liga!','Bzzt-ha-ha! Algum encaixe aí está podre!'];
   const MOL={ // what the molecule is, never whether it is right (2)
     ATP:'ATP... a moeda de energia, cheia de fosfatos. Bzzt.',
     ADP:'ADP: um ATP que já gastou um fosfato. Cansadinho.',
@@ -21050,7 +21083,7 @@ function rcEsperaToque(fim){
   window.addEventListener('keydown',vai,true);if(tr)tr.addEventListener('pointerdown',vai,true);
   (function pad(){if(feito)return;const G=navigator.getGamepads?navigator.getGamepads():[];let p=false;
     for(const gp of G)if(gp&&gp.buttons.some(b=>b.pressed))p=true;
-    if(!p)solto=true;else if(solto&&performance.now()-t0>400){if(ctlPref())padOn=true;vai();return;}
+    if(!p)solto=true;else if(solto&&performance.now()-t0>400){padOn=true;vai();return;}
     requestAnimationFrame(pad);})();
 }
 function rcTiraVeu(){const tr=$('telaRecarga');window.__rcFimEspera=true;document.documentElement.classList.remove('recarregando');
@@ -21375,7 +21408,7 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
         fn: function(){ tmFechar(); window.continuarJogo(); }},
       {t: 'Novo jogo', ico: '🎒', pt: 'Novo jogo', pd: 'Sozinho, com um amigo de aventura do jogo. Começa às 7h30, na entrada da faculdade.', ps: d ? 'O jogo salvo neste navegador será apagado.' : '',
         fn: function(){ if (d) tmAbrir(tmConfirmaNovo(d)); else { tmFechar(); pedirPersonagem(); } }},
-      {t: 'Opções', ico: '⚙️', pt: 'Opções', pd: 'Volume da música e dos efeitos e modo controle.',
+      {t: 'Opções', ico: '⚙️', pt: 'Opções', pd: 'Volume da música e dos efeitos.',
         fn: function(){ tmAbrir(tmOpcoes()); }}]};
   }
   function tmConfirmaNovo(d){
@@ -21390,8 +21423,6 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
         lr: function(k){ tmClique(k < 0 ? 'pvMenos' : 'pvMais'); }},
       {t: 'Efeitos', ico: '🔔', pt: 'Volume dos efeitos', pd: 'Use ◀ ▶ (ou toque nas setas) para mudar o volume dos sons do jogo.', val: function(){ return tmTxt('pvPctEf'); },
         lr: function(k){ tmClique(k < 0 ? 'pvMenosEf' : 'pvMaisEf'); bipLoad(660, 0, .05, 'square', .05); }},
-      {t: 'Modo controle', ico: '🎮', pt: 'Modo controle', pd: 'Ligado, as telas mostram os botões do controle.', val: function(){ return window.ctlRotulo ? window.ctlRotulo() : 'Desligado'; },
-        lr: function(){ if (window.ctlAlterna) window.ctlAlterna(); tmRender(); }},
       {t: 'Voltar', ico: '↩', pt: 'Voltar', pd: 'Volta ao menu principal.', fn: tmVoltar}]};
   }
   function tmPainelDe(it, cor){
