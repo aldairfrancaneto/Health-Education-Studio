@@ -9913,7 +9913,7 @@ function openEmp(){
   const box=$('emp-ops');box.textContent='';
   ops.forEach((k,i)=>{const bt=document.createElement('button');bt.type='button';bt.className='emp-op';bt.innerHTML=empSVG(k);{const nm=document.createElement('span');nm.className='emp-nome';nm.textContent=empNome(k);bt.appendChild(nm);} // (v3.18) the name under each structure
     bt.setAttribute('aria-label',empNome(k));
-    bt.addEventListener('click',e=>{e.stopPropagation();if(!emp)return;if(emp.sel===i)return;emp.sel=i;sfx.blip();renderEmp(); // (v4.88) a click only chooses: confirming is only with CONFIRMAR (or Enter)});box.appendChild(bt);});
+    bt.addEventListener('click',e=>{e.stopPropagation();if(!emp)return;if(emp.sel===i)return;emp.sel=i;sfx.blip();renderEmp(); /* (v4.88) a click only chooses: confirming is only with CONFIRMAR (or Enter) */});box.appendChild(bt);});
   keys.clear();state='emp';empEl.hidden=false;renderEmp();tone(523,.08,'square',.04);
 }
 function renderEmp(){
@@ -10005,7 +10005,7 @@ function drawEmp(t){
   // the screen
   const anel=(x,y,w,h,t,c)=>{r(x,y,w,t,c);r(x,y+h-t,w,t,c);r(x,y+t,t,h-2*t,c);r(x+w-t,y+t,t,h-2*t,c);}; // (v4.88) the frame only as a border: the screen is see-through
   anel(mox,moy,MW_,MH_,1,'#1d1612');anel(mox+1,moy+1,MW_-2,MH_-2,2,'#4a5055');r(mox+1,moy+1,MW_-2,1,'#7b8186');
-  r(mox+3,moy+3,MW_-6,MH_-6,'rgba(11,8,6,.3)'); // (v4.88) the screen's black 70% see-throughpx(mox+MW_-4,moy+MH_-2,'#5aa865');
+  r(mox+3,moy+3,MW_-6,MH_-6,'rgba(11,8,6,.3)'); /* (v4.88) the screen's black 70% see-through */px(mox+MW_-4,moy+MH_-2,'#5aa865');
   if(!hide){ // the molecule on the screen, drawn on the screen canvas at full resolution: the same picture as in the sheet
     const im=EMP_IMG[i];
     if(im.complete&&im.naturalWidth){ // (v4.68) framed: the picture's empty margins cut off, the molecule as large as the screen allows, centred
