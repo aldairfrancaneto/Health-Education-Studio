@@ -519,8 +519,13 @@ body.gp .tela-enredo .ctl-help{display:flex}
 #diaTela .dt-pag .dt-tinta{color:var(--p-rox);text-shadow:0 0 calc(var(--u)*2) rgba(150,110,255,.45);font-style:italic}
 @keyframes dtPisca{50%{opacity:.45}}
 /* (v4.16) the night between two days: the faculty seen from outside, in colored pencil */
-#diaTela .dt-noite{width:min(100%,calc(var(--u)*200));aspect-ratio:640/280;height:auto;border:3px solid var(--grafite,#3a2c22);border-radius:calc(var(--u)*2) calc(var(--u)*4) calc(var(--u)*2) calc(var(--u)*5);box-shadow:2px 3px 0 rgba(58,44,34,.25);transform:rotate(-.6deg);opacity:0;transition:opacity 1s ease}
+#diaTela .dt-noite{width:min(100%,calc(var(--u)*170));aspect-ratio:640/280;height:auto;border:3px solid var(--grafite,#3a2c22);border-radius:calc(var(--u)*2) calc(var(--u)*4) calc(var(--u)*2) calc(var(--u)*5);box-shadow:2px 3px 0 rgba(58,44,34,.25);transform:rotate(-.6deg);opacity:0;transition:opacity 1s ease}
 #diaTela .dt-noite.on{opacity:1}
+#diaTela .dt-troca{display:grid;max-width:100%} /* (v4.88) the night's line and the day's title share one place: one fades out, the other in */
+#diaTela .dt-troca>div{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2)}
+#diaTela .dt-troca>.dt-fimb{justify-content:flex-start}
+#diaTela .dt-ontem{font-family:var(--f-lapis);font-size:calc(var(--u)*6.2);line-height:1.2;color:var(--grafite);max-width:calc(var(--u)*190)}
+#diaTela .dt-ontem b{color:var(--p-ver);font-weight:400}
 /* (v4.15) the diary of the day writes itself, letter by letter, with stickers of the day, and turns the page */
 #diaTela .dt-livro{display:grid;margin:calc(var(--u)*1) 0 0;max-width:100%;perspective:calc(var(--u)*400);opacity:0;transition:opacity .8s ease}
 #diaTela .dt-livro.on{opacity:1}
@@ -1246,6 +1251,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 #rcPrev .dt-n{font-family:var(--f-display);font-size:calc(var(--u)*7);color:var(--p-rox);letter-spacing:.08em;text-shadow:2px 2px 0 rgba(58,44,34,.22)}
 #rcPrev .dt-t{font-family:var(--f-lapis);font-size:calc(var(--u)*13);line-height:1.05;color:var(--grafite);padding-bottom:calc(var(--u)*1.2);background:linear-gradient(90deg,var(--p-ver),var(--p-lar),var(--p-ama),var(--p-vde),var(--p-azu),var(--p-rox)) bottom/100% 3px no-repeat}
 #rcPrev .dt-s{font-family:var(--f-lapis);font-size:calc(var(--u)*7.5);color:var(--p-mar)}
+#rcPrev .dt-noite{width:min(100%,calc(var(--u)*170));aspect-ratio:640/280;height:auto;border:3px solid var(--grafite,#3a2c22);border-radius:calc(var(--u)*2) calc(var(--u)*4) calc(var(--u)*2) calc(var(--u)*5);box-shadow:2px 3px 0 rgba(58,44,34,.25);transform:rotate(-.6deg)} /* (v4.88) the night on the reload screen of a new day */
 .rc-dica{max-width:calc(var(--u)*210);font-family:var(--f-lapis,"Patrick Hand",cursive);font-size:calc(var(--u)*6.4);line-height:1.25;color:#f3e6c8;text-shadow:1px 2px 0 rgba(0,0,0,.45);text-align:left}
 .rc-dica b{display:block;font-family:var(--f-display);font-weight:400;font-size:calc(var(--u)*3.4);letter-spacing:.06em;color:#f2c53d;margin-bottom:calc(var(--u)*1.6)}
 #diaTela .rc-dica{position:relative;z-index:2;margin-top:calc(var(--u)*4)}
@@ -1386,6 +1392,74 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
   var alvo=0,mostra=0,tmr=null;
   function u(){return Math.max(1.5,Math.min(innerWidth/384,(innerHeight-40)/224))*0.98;}
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  /* (v4.88) the night between two days, in colored pencil (moved here from the game: the reload screen draws it too) */
+  window.noiteCena=function(cv,op){op=op||{};const modo=op.modo||"tudo",tone=op.som||function(){};
+  const c=cv.getContext('2d'),Wn=640,Hn=280,GR=240,mk=()=>{const k=document.createElement('canvas');k.width=Wn;k.height=Hn;return k;};
+  const rnd=seed=>()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+  const hatch=(g,clip,col,a,ang,gap,lw,R)=>{g.save();g.beginPath();clip(g);g.clip();g.strokeStyle=col;g.globalAlpha=a;g.lineWidth=lw;g.lineCap='round';
+    const L=Wn+Hn,dx=Math.cos(ang),dy=Math.sin(ang);
+    for(let k=-L;k<L;k+=gap*(.7+R()*.6)){const cx=Wn/2-dy*k,cy=Hn/2+dx*k;g.beginPath();g.moveTo(cx-dx*L+R()*3,cy-dy*L+R()*3);g.lineTo(cx+dx*L+R()*3,cy+dy*L+R()*3);g.stroke();}
+    g.restore();};
+  const band=(y0,y1)=>g=>g.rect(0,y0,Wn,y1-y0);
+  // the skies
+  const ceu=(seed,B,gp=5.5)=>{const k=mk(),g=k.getContext('2d'),R=rnd(seed);for(const [y0,y1,col,a,ang] of B){hatch(g,band(y0,y1),col,a,ang,gp,1.6,R);hatch(g,band(y0,y1),col,a*.6,ang+.9,gp*1.4,1.2,R);}return k;};
+  const dusk=ceu(11,[[0,90,'#8a5bb8',.55,-.5],[70,170,'#e2669b',.5,-.45],[150,GR,'#ee8a2c',.6,-.4]]);
+  const night=ceu(23,[[0,150,'#1a2350',.95,-.5],[0,90,'#3a2c5e',.5,.4],[110,GR,'#3f6fc4',.8,-.45]],4);
+  const dawn=ceu(37,[[0,100,'#8fb7e8',.55,-.5],[80,180,'#f2a0b8',.5,-.45],[160,GR,'#f2c53d',.65,-.4]]);
+  // the faculty: main block, two towers, roofs, the ground
+  const shapes=[g=>g.rect(220,110,200,130),g=>g.rect(160,80,60,160),g=>g.rect(420,92,60,148),
+    g=>{g.moveTo(208,112);g.lineTo(320,58);g.lineTo(432,112);g.closePath();},g=>{g.moveTo(150,82);g.lineTo(190,26);g.lineTo(230,82);g.closePath();},
+    g=>{g.moveTo(410,94);g.lineTo(450,44);g.lineTo(490,94);g.closePath();}];
+  const casa=mk();{const g=casa.getContext('2d'),R=rnd(53);
+    for(const sh of shapes)hatch(g,sh,'#5a3d6e',.42,.7,6.5,1.3,R); // (v4.35) a light, loose scribble
+    for(const sh of shapes.slice(3))hatch(g,sh,'#7a2e3e',.38,.2,6.5,1.3,R); // the roofs, a touch of red
+    g.strokeStyle='#1d1612';g.lineWidth=1.8;g.lineJoin='round';for(const [dx,dy,a] of [[0,0,.8],[1.4,-1,.45]]){g.save();g.translate(dx,dy);g.globalAlpha=a;for(const sh of shapes){g.beginPath();sh(g);g.stroke();}g.restore();} // a wobbly outline, drawn twice by hand
+    g.globalAlpha=1;hatch(g,gg=>{gg.moveTo(300,240);gg.lineTo(300,212);gg.arc(320,212,20,Math.PI,0);gg.lineTo(340,240);gg.closePath();},'#1d1612',.8,.9,4,1.5,R); // the door
+    hatch(g,band(GR,Hn),'#2f5a3a',.7,-.3,6,1.5,R);
+    g.strokeStyle='#1d1612';g.lineWidth=2;g.beginPath();g.moveTo(0,GR);for(let x=0;x<=Wn;x+=16)g.lineTo(x,GR+Math.sin(x*.07)*1.5);g.stroke();}
+  // the windows: [x, y, w, h], the common room's (top of the left tower) last
+  const JN=[[180,96,18,24],[250,140,18,22],[304,140,18,22],[372,140,18,22],[250,190,18,22],[372,190,18,22],[180,160,18,22],[440,150,18,22]]; // (v4.35) eight windows
+  const Rw=rnd(71),ordem=JN.slice(1).map((j,i)=>({i:i+1,t:1.5+Rw()*2.6})),apaga=[{i:0,t:5.5}].concat(ordem),off={};apaga.forEach(a=>off[a.i]=a.t);
+  const jan=[];{const R=rnd(89);for(let i=0;i<JN.length;i++){const [x,y,w,h]=JN[i],k=document.createElement('canvas');k.width=w+8;k.height=h+8;const g=k.getContext('2d');
+    g.fillStyle='rgba(242,197,61,.85)';g.fillRect(4,4,w,h);
+    g.strokeStyle='#1d1612';g.lineWidth=1.6;g.strokeRect(4,4,w,h);g.beginPath();g.moveTo(4+w/2,4);g.lineTo(4+w/2,4+h);g.moveTo(4,4+h/2);g.lineTo(4+w,4+h/2);g.stroke();jan.push(k);}}
+  const janOff=[];{const R=rnd(97);for(const [x,y,w,h] of JN){const k=document.createElement('canvas');k.width=w+8;k.height=h+8;const g=k.getContext('2d');
+    g.fillStyle='rgba(29,42,74,.8)';g.fillRect(4,4,w,h);g.strokeStyle='#1d1612';g.lineWidth=1.6;g.strokeRect(4,4,w,h);g.beginPath();g.moveTo(4+w/2,4);g.lineTo(4+w/2,4+h);g.moveTo(4,4+h/2);g.lineTo(4+w,4+h/2);g.stroke();janOff.push(k);}}
+  const sol=document.createElement('canvas');sol.width=sol.height=64;{const g=sol.getContext('2d'),R=rnd(113);
+    hatch(g,gg=>gg.arc(32,32,26,0,7),'#ee8a2c',1,.5,1.8,1.6,R);hatch(g,gg=>gg.arc(32,32,26,0,7),'#f2c53d',.6,-.6,2.6,1.3,R);
+    g.strokeStyle='#d8433b';g.lineWidth=2;g.beginPath();g.arc(32,32,26,0,7);g.stroke();}
+  // the moon and the stars
+  const lua=document.createElement('canvas');lua.width=lua.height=64;{const g=lua.getContext('2d'),R=rnd(101);
+    hatch(g,gg=>gg.arc(32,32,24,0,7),'#fff3c4',1,.5,1.8,1.6,R);hatch(g,gg=>gg.arc(32,32,24,0,7),'#f2c53d',.35,-.6,3.2,1.2,R);
+    g.fillStyle='rgba(201,164,99,.55)';for(const [x,y,r_] of [[24,26,4],[38,36,5],[30,42,3]]){g.beginPath();g.arc(x,y,r_,0,7);g.fill();}
+    g.strokeStyle='#c9a463';g.lineWidth=2;g.beginPath();g.arc(32,32,24,0,7);g.stroke();}
+  const Rs=rnd(131),EST=[];for(let i=0;i<14;i++)EST.push({x:Rs()*Wn,y:8+Rs()*150,t:1.2+Rs()*1.8,ph:Rs()*6,r:2+Rs()*2.5});
+  const sm=(a,b,t)=>{const x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x);};
+  let raf=0,vivo=true,t0=performance.now()-((modo==='amanhece'?3.4:0)+(op.desde||0))*1000,plim=false;
+  const quadro=()=>{const t=(performance.now()-t0)/1000;
+    c.globalAlpha=1;c.fillStyle='#f6ead0';c.fillRect(0,0,Wn,Hn);
+    const nA=modo==='amanhece'?1:sm(.2,2.2,t),dA=modo==='noite'?0:sm(4.4,6.2,t);
+    c.drawImage(dusk,0,0);c.globalAlpha=nA*(1-dA);c.drawImage(night,0,0);c.globalAlpha=dA;c.drawImage(dawn,0,0);
+    // the sun at dawn, behind the faculty
+    if(dA>0){c.globalAlpha=dA;const sy=GR+10-26*dA;c.drawImage(sol,560-32,sy-32);
+      if(!plim&&dA>.5){plim=true;try{tone(784,.4,'sine',.02);tone(988,.5,'sine',.016,.18);tone(1175,.6,'sine',.012,.36);}catch(_){}}}
+    // the stars
+    const sA=(modo==='amanhece'?1:sm(1.2,3,t))*(modo==='noite'?1:1-sm(4.4,5.6,t));
+    if(sA>0){c.strokeStyle='#fff8d8';c.lineWidth=1.6;c.lineCap='round';
+      for(const e of EST){const a=sA*sm(e.t,e.t+.6,t)*(.65+.35*Math.sin(t*3+e.ph));if(a<=0)continue;c.globalAlpha=a;
+        c.beginPath();c.moveTo(e.x-e.r,e.y);c.lineTo(e.x+e.r,e.y);c.moveTo(e.x,e.y-e.r);c.lineTo(e.x,e.y+e.r);c.stroke();}}
+    // the moon, up an arc
+    const mA=(modo==='amanhece'?1:sm(.3,1.2,t))*(modo==='noite'?1:1-sm(4.8,6,t));
+    if(mA>0){const p=sm(.3,4.4,Math.min(t,4.4)),mx=470+40*p,my=230-170*Math.sin(p*Math.PI/2);c.globalAlpha=mA;c.drawImage(lua,mx-32,my-32);}
+    c.globalAlpha=1;c.drawImage(casa,0,0);
+    for(let i=0;i<JN.length;i++){const [x,y]=JN[i],aceso=modo==='amanhece'?false:t<off[i];
+      if(aceso){if(nA>.2){c.globalAlpha=.25*nA;c.fillStyle='#f2c53d';c.beginPath();c.arc(x+9,y+11,22,0,7);c.fill();}c.globalAlpha=1;c.drawImage(jan[i],x-4,y-4);}
+      else{c.globalAlpha=1;c.drawImage(janOff[i],x-4,y-4);}}
+    c.globalAlpha=1;
+    if(vivo)raf=requestAnimationFrame(quadro);};
+  quadro();
+  return {stop(){vivo=false;cancelAnimationFrame(raf);}};
+};
   window.rcPrevia=function(R){
     var T=document.getElementById('telaRecarga');if(!T||!R)return;
     var P=R.previa||{tipo:'final'},tipo=P.tipo||'final';
@@ -1393,7 +1467,10 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
     if(tipo==='sim'){var A=el('div','rc-aviso');A.appendChild(el('p','rc-av-t','O simulador foi desligado.'));A.appendChild(el('p','rc-av-s','Agora você já pode se afastar dele com segurança.'));B.appendChild(A);}
     else if(tipo==='titulo'||tipo==='dia'){var Q=el('div','tm-quadro lp-quadro dt-quadro');Q.appendChild(el('div','tm-borda'));
       ['tl','tr','bl','br'].forEach(function(k){Q.insertAdjacentHTML('beforeend','<svg class="tm-canto '+k+'" aria-hidden="true"><use href="#tmCanto"/></svg>');});
-      if(tipo==='dia')Q.appendChild(el('p','dt-s',P.fim||''));
+      if(tipo==='dia'){ // (v4.88) the faculty goes to sleep while the game reloads (after the reload it carries on from where it was)
+        var cvN=document.createElement('canvas');cvN.className='dt-noite on';cvN.width=640;cvN.height=280;Q.appendChild(cvN);
+        try{if(window.__rcCena)window.__rcCena.stop();window.__rcCena=window.noiteCena(cvN,{modo:'noite',desde:R.t?Math.max(0,(Date.now()-R.t)/1000):0});}catch(e){}
+        Q.appendChild(el('p','dt-s',P.fim||''));}
       else{var L=P.linhas||[];Q.appendChild(el('p','dt-n',L[0]||''));Q.appendChild(el('p','dt-t',L[1]||''));if(L[2])Q.appendChild(el('p','dt-s',L[2]));}
       B.appendChild(Q);}
     if(tipo!=='final'&&P.dica!=null&&DICAS[P.dica]){var D=el('div','rc-dica');D.appendChild(el('b',null,tipo==='sim'?'VOCÊ SABIA?':'✎ Você sabia?'));D.appendChild(document.createTextNode(DICAS[P.dica]));B.appendChild(D);}
@@ -9799,6 +9876,7 @@ function startEmp(){
 function empTick(){
   const R=rideSt,now=performance.now()/1000;
   if(R.tor&&now>R.tor.until)R.tor=null;
+  if(R.boom){player.x=R.boom.px;player.moving=false;}
   if(R.cloud){player.x=R.cloud.px;const s_=now-R.cloud.t0;
     if(!R.cloud.swap&&s_>=.45){R.cloud.swap=true;R.stage++;tone(784,.09,'square',.04);setTimeout(()=>tone(1046,.12,'square',.04),90);
       R.toast={t:EMP_CURTO[R.stage]+(EMP_FX[R.stage]?' · '+EMP_FX[R.stage]:''),until:now+4};}
@@ -9810,7 +9888,7 @@ function empTick(){
     player.x-=subFrente()-(TUN_X-1);
     if(!R.tunAviso||now-R.tunAviso>6){R.tunAviso=now;tone(196,.1,'square',.03);R.toast={t:'O submarino não cabe assim: suba ou desça até a entrada do túnel.',until:now+4};}}
 }
-const empNaPorta=()=>{const R=rideSt;return !!R&&!R.cloud&&R.stage<10&&player.x>=empLim()-1;};
+const empNaPorta=()=>{const R=rideSt;return !!R&&!R.cloud&&!R.boom&&R.stage<10&&player.x>=empLim()-1;};
 function empEnter(){if(empNaPorta())openEmp();}
 // the sheet: what goes in, and three structures to choose from
 var emp=null;const empEl=$('emp');
@@ -9835,7 +9913,7 @@ function openEmp(){
   const box=$('emp-ops');box.textContent='';
   ops.forEach((k,i)=>{const bt=document.createElement('button');bt.type='button';bt.className='emp-op';bt.innerHTML=empSVG(k);{const nm=document.createElement('span');nm.className='emp-nome';nm.textContent=empNome(k);bt.appendChild(nm);} // (v3.18) the name under each structure
     bt.setAttribute('aria-label',empNome(k));
-    bt.addEventListener('click',e=>{e.stopPropagation();if(!emp)return;if(emp.sel===i)return empConfirm();emp.sel=i;sfx.blip();renderEmp();});box.appendChild(bt);});
+    bt.addEventListener('click',e=>{e.stopPropagation();if(!emp)return;if(emp.sel===i)return;emp.sel=i;sfx.blip();renderEmp(); // (v4.88) a click only chooses: confirming is only with CONFIRMAR (or Enter)});box.appendChild(bt);});
   keys.clear();state='emp';empEl.hidden=false;renderEmp();tone(523,.08,'square',.04);
 }
 function renderEmp(){
@@ -9858,10 +9936,15 @@ function empConfirm(){
   closeEmp(false);
   if(ok){R.cloud={t0:now,px:player.x,swap:false};tone(90,.3,'sawtooth',.05);tone(60,.4,'square',.05,.05);return;}
   // (v3.27) wrong: the enzyme rejects it, the friend makes fun of the choice, and everything starts again from the glucose
-  R.shake=now;R.tor=null;tone(196,.15,'square',.05);setTimeout(()=>tone(147,.25,'square',.05),160);
-  const volta=()=>{const t0=performance.now()/1000;R.cloud=null;player.x=84;player.dir='right';keys.clear(); // (v3.31) back to the start, but the molecule stays the last right one: run straight back to the enzyme
-    R.torNext=t0+30;R.toast={t:'Estrutura errada: volte até a '+GLIC_ENZ[R.stage+1].toLowerCase()+' e tente de novo.',until:t0+5};};
-  return volta(); // (v4.68) no friend in the submarine: no remark
+  R.shake=now;R.tor=null;
+  // (v4.88) the submarine explodes: a flash, a fireball, pieces of the hull and smoke; a new one comes out at the start
+  R.boom={t0:now,px:player.x};keys.clear();
+  try{tone(70,.55,'sawtooth',.07);tone(45,.7,'square',.06,.04);for(let k=0;k<6;k++)tone(120+Math.random()*260,.05,'square',.025,.12+k*.07);}catch(_){}
+  const volta=()=>{const t0=performance.now()/1000;R.cloud=null;R.boom=null;R.novo=t0;player.x=84;player.dir='right';keys.clear(); // (v3.31) back to the start, but the molecule stays the last right one: run straight back to the enzyme
+    R.torNext=t0+30;R.toast={t:'O submarino explodiu! Volte até a '+GLIC_ENZ[R.stage+1].toLowerCase()+' e tente de novo.',until:t0+5};
+    try{tone(523,.07,'triangle',.03);tone(659,.09,'triangle',.03,.08);}catch(_){}};
+  setTimeout(()=>{if(rideSt===R&&R.boom)volta();},1600);
+  return; // (v4.68) no friend in the submarine: no remark
   const J=EMP_CRITICA[amigoAv]||EMP_CRITICA.f;let k=(Math.random()*J.length)|0;if(k===R.criLast)k=(k+1)%J.length;R.criLast=k;
   say([{who:String(amigoNome()).toUpperCase(),t:J[k]}],volta);
 }
@@ -9904,7 +9987,7 @@ function empBox(im){let b=EMP_BOX.get(im);if(b)return b;
 function drawEmp(t){
   const R=rideSt,now=performance.now()/1000;g=fctx;
   const C=R.cloud,s_=C?now-C.t0:9,hide=C&&s_>.12&&s_<.62;
-  const i=R.stage,w=empW(i),sh=R.shake&&now-R.shake<.4?Math.round(Math.sin((now-R.shake)*60)*2):0;
+  const i=R.stage,w=empW(i),sh=R.shake&&now-R.shake<(R.boom?.9:.4)?Math.round(Math.sin((now-R.shake)*60)*(R.boom?4:2)):0;
   const Y=RIDE_Y,cx0=empCartX()+sh,ccx=cx0+EMP_CW/2,top=Y-12,bob=player.moving&&Math.floor(t*10)%2?1:0;
   // (v4.68) a yellow submarine floats along the pathway (no rail, no riders); the screen with the molecule hangs
   // below it on a chain. It faces the way it goes; the propeller turns and leaves bubbles while it moves.
@@ -9913,13 +9996,16 @@ function drawEmp(t){
   const dS=(R.amDir||'right')==='left'?-1:1,fl=Math.round(Math.sin(t*2.2)*1.5);
   const MW_=60,MH_=38,mox=Math.round(ccx-MW_/2),moy=Y-6+fl+Math.round(R.subDy||0),my=moy; // the screen (my: its top), down where the rail was: under the enzymes' plates (v4.72: 25% bigger; up and down with the player)
   empTunel(false);
-  const hx=Math.round(ccx),hy=moy-17,HL=24; // the hull: centre and half length
+  const hx=Math.round(ccx),hy=moy-17,HL=24;
+  if(R.boom){empBoom(now-R.boom.t0,hx,hy,moy+MH_/2);empTunel(true);R.portaRc=null;return;} // (v4.88) the explosion instead of the submarine
+  if(R.novo&&now-R.novo<.9&&Math.floor((now-R.novo)*10)%2){empTunel(true);R.portaRc=null;return;} // the new submarine blinks in // the hull: centre and half length
   // the chain: links from the hull's belly to the screen's top (it sways a little)
   for(let k=0,yy=hy+8;yy<moy-1;k++,yy+=3){const sw=Math.round(Math.sin(t*2.2+yy*.2)*.6);r(hx-1+sw,yy,2,2,k%2?'#9aa2a9':'#5d646a');px(hx-1+sw,yy,'#c9d0d6');}
   r(hx-3,moy-2,6,2,'#2c3236'); // the clamp on the screen
   // the screen
-  r(mox,moy,MW_,MH_,'#1d1612');r(mox+1,moy+1,MW_-2,MH_-2,'#4a5055');r(mox+1,moy+1,MW_-2,1,'#7b8186');
-  r(mox+3,moy+3,MW_-6,MH_-6,'#0b0806');px(mox+MW_-4,moy+MH_-2,'#5aa865');
+  const anel=(x,y,w,h,t,c)=>{r(x,y,w,t,c);r(x,y+h-t,w,t,c);r(x,y+t,t,h-2*t,c);r(x+w-t,y+t,t,h-2*t,c);}; // (v4.88) the frame only as a border: the screen is see-through
+  anel(mox,moy,MW_,MH_,1,'#1d1612');anel(mox+1,moy+1,MW_-2,MH_-2,2,'#4a5055');r(mox+1,moy+1,MW_-2,1,'#7b8186');
+  r(mox+3,moy+3,MW_-6,MH_-6,'rgba(11,8,6,.3)'); // (v4.88) the screen's black 70% see-throughpx(mox+MW_-4,moy+MH_-2,'#5aa865');
   if(!hide){ // the molecule on the screen, drawn on the screen canvas at full resolution: the same picture as in the sheet
     const im=EMP_IMG[i];
     if(im.complete&&im.naturalWidth){ // (v4.68) framed: the picture's empty margins cut off, the molecule as large as the screen allows, centred
@@ -9955,6 +10041,22 @@ function drawEmp(t){
   if(empNaPorta()&&state==='play'){const k2='ESCOLHER A MOLÉCULA',tw=pxW(k2)+8,lx=Math.min(camX+W-tw-2,mox+MW_+4),ly=moy+6; // (v4.68) next to the screen
     R.portaRc={x:lx,y:ly,w:tw,h:10};r(lx,ly,tw,10,'#1d1612');r(lx,ly,tw,1,'#f2c94c');pxText(k2,lx+4,ly+3,'#efe3c8');}
   else R.portaRc=null;
+}
+// (v4.88) the explosion of the submarine (a wrong structure): flash, fireball, pieces of the yellow hull and of the screen, smoke
+function empBoom(s,hx,hy,my){
+  const cy=Math.round((hy+my)/2);
+  if(s<.12){g.globalAlpha=1-s/.12;pxEllipse(hx,cy,40,30,'#fff6c8');g.globalAlpha=1;}
+  if(s<1.1){const k=Math.min(1,s/.3),f=s>.6?Math.max(0,1-(s-.6)/.5):1;g.globalAlpha=f;
+    for(let j=0;j<12;j++){const a=j*2.39,d=(6+(j%4)*5)*k,rr=Math.round((5+(j%3)*3)*k*(1-s*.3));if(rr<1)continue;
+      const x=Math.round(hx+Math.cos(a)*d*1.5),y=Math.round(cy+Math.sin(a)*d);
+      pxEllipse(x,y,rr+1,rr+1,'#5a1a10');pxEllipse(x,y,rr,rr,j%3===0?'#ffe36e':j%3===1?'#ef8a2c':'#d8433b');if(rr>3)pxEllipse(x-1,y-1,Math.round(rr/2),Math.round(rr/2),'#fff1a8');}
+    g.globalAlpha=1;}
+  for(let j=0;j<14;j++){const a=-Math.PI/2+(j-6.5)*.38,v=40+(j*37%5)*14,x=Math.round(hx+Math.cos(a)*v*s),y=Math.round(cy+Math.sin(a)*v*s+70*s*s);
+    if(s>1.5)break;const c=j%4===3?'#4a5055':j%4===2?'#7fd4ff':'#f2c94c';r(x,y,j%3?3:2,j%2?2:3,'#1d1612');r(x,y,j%3?2:1,1,c);}
+  if(s>.3&&s<1.6){const f=s<1.2?1:Math.max(0,1-(s-1.2)/.4);g.globalAlpha=.75*f;
+    for(let j=0;j<7;j++){const x=Math.round(hx+(j-3)*7+Math.sin(s*3+j)*2),y=Math.round(cy-(s-.3)*(18+j*3)),rr=Math.round(3+(s-.3)*5+(j%3));
+      pxEllipse(x,y,rr,rr,j%2?'#7b8186':'#5d646a');}
+    g.globalAlpha=1;}
 }
 /* (v4.72) THE TUNNEL at the end of the pathway (instead of the finish line): a big closed pipe; its mouth is a little
    above the submarine's usual height, so the player raises (or lowers) the submarine until it fits, and goes in. The
@@ -18136,51 +18238,25 @@ function diaTela(o){
   else if(o.titulo){ // (v3.91) a cut to a class, in the style of the day screen: place, class, day and time
     const [a,b,c]=o.titulo;ps.push([P('dt-n',a),t0],[P('dt-t',b),t0+700],[P('dt-s',c),t0+1400]);
     ps.push([P('dt-c',padOn?'A · continuar':'Toque na tela ou aperte uma tecla para continuar'),t0+3000]);}
-  else{
-    if(o.fim&&o.n){ // (v4.16) the night: the faculty seen from outside, in colored pencil (moon, stars, windows going dark, dawn)
-      const cvN=document.createElement('canvas');cvN.className='dt-noite';cvN.width=640;cvN.height=280;T_.appendChild(cvN);
-      const f=P('dt-s',o.fim),cena=noiteCena(cvN);tm.push({clear:()=>cena.stop()});
-      ps.push([cvN,200],[f,700]);t0=NOITE_MS+900;T_.dataset.tardio=T_.children.length; // (v4.35) what comes after the castle waits, out of the layout
-      at(t0-900,()=>{cvN.classList.remove('on');f.classList.remove('on');setTimeout(()=>{cena.stop();if(cvN.parentNode)cvN.remove();if(f.parentNode)f.remove();},1100);});}
-    else if(o.fim){const f=P('dt-s',o.fim);ps.push([f,400]);t0=3400;at(t0-900,()=>{f.classList.remove('on');setTimeout(()=>{if(f.parentNode)f.remove();},1200);});}
-    const [sem,tit]=DIAS[o.n];
-    ps.push([P('dt-n','DIA '+o.n),t0],[P('dt-t',tit),t0+700],[P('dt-s',sem+' · '+diaIni(o.n).hora),t0+1400]);
-    if(o.pg){ // (v4.15) the diary writes itself: yesterday's page (with stickers), the page turns, today's page and the silver ink
-      const livro=document.createElement('div');livro.className='dt-livro';T_.appendChild(livro);
-      const pag=cls=>{const d=document.createElement('div');d.className='dt-pag '+cls;livro.appendChild(d);return d;};
-      const A=pag('a'),B=pag('b'),LE=[[],[]];
-      const linha=(d,i,rot,txt,cls)=>{const p=document.createElement('p');if(cls)p.className=cls;d.appendChild(p);
-        const esc=(el,t)=>{for(const ch of t){const sp=document.createElement('span');sp.className='le';sp.textContent=ch;el.appendChild(sp);LE[i].push(sp);}};
-        if(rot){const b=document.createElement('b');p.appendChild(b);esc(b,rot+' ');}esc(p,txt);};
-      linha(A,0,o.pg.rotOntem,o.pg.ontem);
-      const ad=document.createElement('div');ad.className='dt-adesivos';A.appendChild(ad);
-      const AD=(o.pg.ic||[]).map((k,i)=>{const e=document.createElement('div');e.className='dt-adesivo';e.style.setProperty('--r',(i%2?5:-6)+'deg');e.innerHTML=diaAdesivo(k);ad.appendChild(e);return e;});
-      linha(B,1,o.pg.rotHoje,o.pg.hoje);if(o.pg.tinta)linha(B,1,'',o.pg.tinta,'dt-tinta');
-      const txC=padOn?'A · continuar':'Toque na tela ou aperte uma tecla para continuar',txV=padOn?'A · virar a página':'Toque na tela ou aperte uma tecla para virar a página';
-      const cont=P('dt-c',txC);
-      let fase=0,tmE=null;
-      const pronto=()=>{fase=9;cont.textContent=txC;cont.classList.add('on');diaTelaPronta=true;};
-      // (v4.40) yesterday's page waits for the player: the page only turns with a key or a touch
-      const espera=()=>{if(fase===9)return;fase=2;cont.textContent=txV;cont.classList.add('on');};
-      const escreve=(L,j,fim)=>{if(fase===9)return;if(j>=L.length)return fim();const sp=L[j];sp.classList.add('on');
-        if(j%14===0&&sp.textContent.trim())try{sfx.pencil();}catch(_){}
-        tmE=setTimeout(()=>escreve(L,j+1,fim),/[.,!?:;]/.test(sp.textContent)?80:sp.textContent===' '?6:11);};
-      const cola=(j,fim)=>{if(fase===9)return;if(j>=AD.length)return fim();AD[j].classList.add('on');try{tone(880+j*120,.06,'triangle',.03);}catch(_){}tmE=setTimeout(()=>cola(j+1,fim),320);};
-      const vira=fim=>{if(fase===9)return;fase=3;cont.classList.remove('on');B.classList.add('on');A.classList.add('vira');try{tone(300,.25,'sine',.02);tone(520,.18,'sine',.015,.15);}catch(_){}tmE=setTimeout(fim,1150);};
-      const paginaB=()=>vira(()=>escreve(LE[1],0,()=>{tmE=setTimeout(pronto,500);}));
-      // a key: while a page writes itself, the whole page at once; on yesterday's finished page, it turns
-      diaPular=()=>{
-        if(fase===1){clearTimeout(tmE);LE[0].forEach(x=>x.classList.add('on'));AD.forEach(x=>x.classList.add('on'));espera();return true;}
-        if(fase===2){paginaB();return true;}
-        if(fase===3){clearTimeout(tmE);LE[1].forEach(x=>x.classList.add('on'));B.classList.add('on');A.classList.add('vira');pronto();return true;}
-        return false;};
-      at(t0+2300,()=>{livro.classList.add('on');fase=1;
-        tmE=setTimeout(()=>escreve(LE[0],0,()=>cola(0,()=>{tmE=setTimeout(espera,300);})),700);});
-      tm.push({clear:()=>clearTimeout(tmE)});
-    }else ps.push([P('dt-c',padOn?'A · continuar':'Toque na tela ou aperte uma tecla para continuar'),t0+3000]);
+  else{ // (v4.88) the day screen: the faculty from night to dawn, the day's title and one line about yesterday (the two-page diary is gone)
+    const cvN=document.createElement('canvas');cvN.className='dt-noite';cvN.width=640;cvN.height=280;T_.appendChild(cvN);
+    const cena=noiteCena(cvN,{modo:o.ja?'amanhece':'tudo'});tm.push({clear:()=>cena.stop()});ps.push([cvN,o.ja?0:200]);
+    const box=document.createElement('div');box.className='dt-troca';T_.appendChild(box);
+    const Q=(cls,txt,pai)=>{const p=document.createElement('p');p.className=cls;p.textContent=txt;pai.appendChild(p);return p;};
+    let tT=o.ja?2600:700,fimP=null;
+    if(!o.ja&&o.fim){const fb=document.createElement('div');fb.className='dt-fimb';box.appendChild(fb);fimP=Q('dt-s',o.fim,fb);ps.push([fimP,700]);tT=NOITE_MS-300;at(tT-1000,()=>fimP.classList.remove('on'));}
+    const db=document.createElement('div');box.appendChild(db);
+    const [sem,tit]=DIAS[o.n],L=[[Q('dt-n','DIA '+o.n,db),tT],[Q('dt-t',tit,db),tT+500],[Q('dt-s',sem+' · '+diaIni(o.n).hora,db),tT+1000]];
+    if(o.pg&&o.pg.ontem){const p=document.createElement('p');p.className='dt-ontem';const b=document.createElement('b');b.textContent=(o.pg.rotOntem||'Ontem.')+' ';p.append(b,document.createTextNode(o.pg.ontem));db.appendChild(p);L.push([p,tT+1600]);}
+    L.push([Q('dt-c',padOn?'A · continuar':'Toque na tela ou aperte uma tecla para continuar',db),tT+2400]);
+    L.forEach(x=>ps.push(x));
+    at(tT+2400,()=>{diaTelaPronta=true;});
+    const ini=performance.now();
+    diaPular=()=>{if(diaTelaPronta||performance.now()-ini<1700)return false; // (a key: everything at once; never before the world under it is ready)
+      if(fimP)fimP.classList.remove('on');cvN.classList.add('on');L.forEach(([p])=>p.classList.add('on'));diaTelaPronta=true;return true;};
   }
   if(T_.dataset.tardio){const tard=[...T_.children].slice(+T_.dataset.tardio);tard.forEach(e=>{e.dataset.disp=e.style.display;e.style.display='none';});at(t0-60,()=>tard.forEach(e=>{e.style.display=e.dataset.disp||'';}));}
-  if(o.dica!=null&&window.RC_DICAS&&RC_DICAS[o.dica]){const D=document.createElement('div');D.className='rc-dica';D.innerHTML='<b>✎ Você sabia?</b>';D.appendChild(document.createTextNode(RC_DICAS[o.dica]));T0.appendChild(D);} // (v4.85) after a reload
+  if(!o.n&&o.dica!=null&&window.RC_DICAS&&RC_DICAS[o.dica]){const D=document.createElement('div');D.className='rc-dica';D.innerHTML='<b>✎ Você sabia?</b>';D.appendChild(document.createTextNode(RC_DICAS[o.dica]));T0.appendChild(D);} // (v4.85) after a reload
   if(o.ja)T0.style.transition='none'; // (v4.85) after a reload: there at once, under the reload screen
   T0.hidden=false;void T0.offsetWidth;
   try{ // (v4.72) the frame keeps one size for the whole screen: the biggest it will need (the night picture or the day's page)
@@ -18198,7 +18274,7 @@ function diaTela(o){
     setTimeout(()=>{if(ger!==diaTelaGer)return;T0.hidden=true;T0.textContent='';diaTelaOn=false;if(o.depois)o.depois();},1400);};
   diaTelaFim=fecha;
   if(o.espera)at(3600,fecha);
-  else if(!o.pg)at(t0+3000,()=>{diaTelaPronta=true;}); // (v3.02: the page of the diary stays open until the player goes on; v4.15: with a page, once it is written)
+  else if(!o.pg&&!o.n)at(t0+3000,()=>{diaTelaPronta=true;}); // (v3.02: the page of the diary stays open until the player goes on; v4.15: with a page, once it is written)
 }
 
 /* (v4.16) the night scene of the day screen: drawn on a canvas with pencil hatching (fixed random seeds, so the strokes
@@ -18328,73 +18404,7 @@ function rondaRabisco(depois){
   setTimeout(()=>{if(ger===diaTelaGer)mostra(0);},700);
 }
 const NOITE_MS=6500;
-function noiteCena(cv){
-  const c=cv.getContext('2d'),Wn=640,Hn=280,GR=240,mk=()=>{const k=document.createElement('canvas');k.width=Wn;k.height=Hn;return k;};
-  const rnd=seed=>()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
-  const hatch=(g,clip,col,a,ang,gap,lw,R)=>{g.save();g.beginPath();clip(g);g.clip();g.strokeStyle=col;g.globalAlpha=a;g.lineWidth=lw;g.lineCap='round';
-    const L=Wn+Hn,dx=Math.cos(ang),dy=Math.sin(ang);
-    for(let k=-L;k<L;k+=gap*(.7+R()*.6)){const cx=Wn/2-dy*k,cy=Hn/2+dx*k;g.beginPath();g.moveTo(cx-dx*L+R()*3,cy-dy*L+R()*3);g.lineTo(cx+dx*L+R()*3,cy+dy*L+R()*3);g.stroke();}
-    g.restore();};
-  const band=(y0,y1)=>g=>g.rect(0,y0,Wn,y1-y0);
-  // the skies
-  const ceu=(seed,B,gp=5.5)=>{const k=mk(),g=k.getContext('2d'),R=rnd(seed);for(const [y0,y1,col,a,ang] of B){hatch(g,band(y0,y1),col,a,ang,gp,1.6,R);hatch(g,band(y0,y1),col,a*.6,ang+.9,gp*1.4,1.2,R);}return k;};
-  const dusk=ceu(11,[[0,90,'#8a5bb8',.55,-.5],[70,170,'#e2669b',.5,-.45],[150,GR,'#ee8a2c',.6,-.4]]);
-  const night=ceu(23,[[0,150,'#1a2350',.95,-.5],[0,90,'#3a2c5e',.5,.4],[110,GR,'#3f6fc4',.8,-.45]],4);
-  const dawn=ceu(37,[[0,100,'#8fb7e8',.55,-.5],[80,180,'#f2a0b8',.5,-.45],[160,GR,'#f2c53d',.65,-.4]]);
-  // the faculty: main block, two towers, roofs, the ground
-  const shapes=[g=>g.rect(220,110,200,130),g=>g.rect(160,80,60,160),g=>g.rect(420,92,60,148),
-    g=>{g.moveTo(208,112);g.lineTo(320,58);g.lineTo(432,112);g.closePath();},g=>{g.moveTo(150,82);g.lineTo(190,26);g.lineTo(230,82);g.closePath();},
-    g=>{g.moveTo(410,94);g.lineTo(450,44);g.lineTo(490,94);g.closePath();}];
-  const casa=mk();{const g=casa.getContext('2d'),R=rnd(53);
-    for(const sh of shapes)hatch(g,sh,'#5a3d6e',.42,.7,6.5,1.3,R); // (v4.35) a light, loose scribble
-    for(const sh of shapes.slice(3))hatch(g,sh,'#7a2e3e',.38,.2,6.5,1.3,R); // the roofs, a touch of red
-    g.strokeStyle='#1d1612';g.lineWidth=1.8;g.lineJoin='round';for(const [dx,dy,a] of [[0,0,.8],[1.4,-1,.45]]){g.save();g.translate(dx,dy);g.globalAlpha=a;for(const sh of shapes){g.beginPath();sh(g);g.stroke();}g.restore();} // a wobbly outline, drawn twice by hand
-    g.globalAlpha=1;hatch(g,gg=>{gg.moveTo(300,240);gg.lineTo(300,212);gg.arc(320,212,20,Math.PI,0);gg.lineTo(340,240);gg.closePath();},'#1d1612',.8,.9,4,1.5,R); // the door
-    hatch(g,band(GR,Hn),'#2f5a3a',.7,-.3,6,1.5,R);
-    g.strokeStyle='#1d1612';g.lineWidth=2;g.beginPath();g.moveTo(0,GR);for(let x=0;x<=Wn;x+=16)g.lineTo(x,GR+Math.sin(x*.07)*1.5);g.stroke();}
-  // the windows: [x, y, w, h], the common room's (top of the left tower) last
-  const JN=[[180,96,18,24],[250,140,18,22],[304,140,18,22],[372,140,18,22],[250,190,18,22],[372,190,18,22],[180,160,18,22],[440,150,18,22]]; // (v4.35) eight windows
-  const Rw=rnd(71),ordem=JN.slice(1).map((j,i)=>({i:i+1,t:1.5+Rw()*2.6})),apaga=[{i:0,t:5.5}].concat(ordem),off={};apaga.forEach(a=>off[a.i]=a.t);
-  const jan=[];{const R=rnd(89);for(let i=0;i<JN.length;i++){const [x,y,w,h]=JN[i],k=document.createElement('canvas');k.width=w+8;k.height=h+8;const g=k.getContext('2d');
-    g.fillStyle='rgba(242,197,61,.85)';g.fillRect(4,4,w,h);
-    g.strokeStyle='#1d1612';g.lineWidth=1.6;g.strokeRect(4,4,w,h);g.beginPath();g.moveTo(4+w/2,4);g.lineTo(4+w/2,4+h);g.moveTo(4,4+h/2);g.lineTo(4+w,4+h/2);g.stroke();jan.push(k);}}
-  const janOff=[];{const R=rnd(97);for(const [x,y,w,h] of JN){const k=document.createElement('canvas');k.width=w+8;k.height=h+8;const g=k.getContext('2d');
-    g.fillStyle='rgba(29,42,74,.8)';g.fillRect(4,4,w,h);g.strokeStyle='#1d1612';g.lineWidth=1.6;g.strokeRect(4,4,w,h);g.beginPath();g.moveTo(4+w/2,4);g.lineTo(4+w/2,4+h);g.moveTo(4,4+h/2);g.lineTo(4+w,4+h/2);g.stroke();janOff.push(k);}}
-  const sol=document.createElement('canvas');sol.width=sol.height=64;{const g=sol.getContext('2d'),R=rnd(113);
-    hatch(g,gg=>gg.arc(32,32,26,0,7),'#ee8a2c',1,.5,1.8,1.6,R);hatch(g,gg=>gg.arc(32,32,26,0,7),'#f2c53d',.6,-.6,2.6,1.3,R);
-    g.strokeStyle='#d8433b';g.lineWidth=2;g.beginPath();g.arc(32,32,26,0,7);g.stroke();}
-  // the moon and the stars
-  const lua=document.createElement('canvas');lua.width=lua.height=64;{const g=lua.getContext('2d'),R=rnd(101);
-    hatch(g,gg=>gg.arc(32,32,24,0,7),'#fff3c4',1,.5,1.8,1.6,R);hatch(g,gg=>gg.arc(32,32,24,0,7),'#f2c53d',.35,-.6,3.2,1.2,R);
-    g.fillStyle='rgba(201,164,99,.55)';for(const [x,y,r_] of [[24,26,4],[38,36,5],[30,42,3]]){g.beginPath();g.arc(x,y,r_,0,7);g.fill();}
-    g.strokeStyle='#c9a463';g.lineWidth=2;g.beginPath();g.arc(32,32,24,0,7);g.stroke();}
-  const Rs=rnd(131),EST=[];for(let i=0;i<14;i++)EST.push({x:Rs()*Wn,y:8+Rs()*150,t:1.2+Rs()*1.8,ph:Rs()*6,r:2+Rs()*2.5});
-  const sm=(a,b,t)=>{const x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x);};
-  let raf=0,vivo=true,t0=performance.now(),plim=false;
-  const quadro=()=>{const t=(performance.now()-t0)/1000;
-    c.globalAlpha=1;c.fillStyle='#f6ead0';c.fillRect(0,0,Wn,Hn);
-    const nA=sm(.2,2.2,t),dA=sm(4.4,6.2,t);
-    c.drawImage(dusk,0,0);c.globalAlpha=nA*(1-dA);c.drawImage(night,0,0);c.globalAlpha=dA;c.drawImage(dawn,0,0);
-    // the sun at dawn, behind the faculty
-    if(dA>0){c.globalAlpha=dA;const sy=GR+10-26*dA;c.drawImage(sol,560-32,sy-32);
-      if(!plim&&dA>.5){plim=true;try{tone(784,.4,'sine',.02);tone(988,.5,'sine',.016,.18);tone(1175,.6,'sine',.012,.36);}catch(_){}}}
-    // the stars
-    const sA=sm(1.2,3,t)*(1-sm(4.4,5.6,t));
-    if(sA>0){c.strokeStyle='#fff8d8';c.lineWidth=1.6;c.lineCap='round';
-      for(const e of EST){const a=sA*sm(e.t,e.t+.6,t)*(.65+.35*Math.sin(t*3+e.ph));if(a<=0)continue;c.globalAlpha=a;
-        c.beginPath();c.moveTo(e.x-e.r,e.y);c.lineTo(e.x+e.r,e.y);c.moveTo(e.x,e.y-e.r);c.lineTo(e.x,e.y+e.r);c.stroke();}}
-    // the moon, up an arc
-    const mA=sm(.3,1.2,t)*(1-sm(4.8,6,t));
-    if(mA>0){const p=sm(.3,4.4,t),mx=470+40*p,my=230-170*Math.sin(p*Math.PI/2);c.globalAlpha=mA;c.drawImage(lua,mx-32,my-32);}
-    c.globalAlpha=1;c.drawImage(casa,0,0);
-    for(let i=0;i<JN.length;i++){const [x,y]=JN[i],aceso=t<off[i];
-      if(aceso){if(nA>.2){c.globalAlpha=.25*nA;c.fillStyle='#f2c53d';c.beginPath();c.arc(x+9,y+11,22,0,7);c.fill();}c.globalAlpha=1;c.drawImage(jan[i],x-4,y-4);}
-      else{c.globalAlpha=1;c.drawImage(janOff[i],x-4,y-4);}}
-    c.globalAlpha=1;
-    if(vivo)raf=requestAnimationFrame(quadro);};
-  quadro();
-  return {stop(){vivo=false;cancelAnimationFrame(raf);}};
-}
+function noiteCena(cv,op){return window.noiteCena(cv,Object.assign({som:(...a)=>{try{tone(...a);}catch(_){}}},op||{}));} // (v4.88) the drawing lives before the game's code: the reload screen draws it too
 let diaPular=null; // (v4.15) a key while the diary is still writing itself: everything at once (a second key goes on)
 function diaTelaKey(){if(diaTelaOn&&!diaTelaPronta&&diaPular&&diaPular())return;if(diaTelaOn&&diaTelaPronta&&diaTelaFim)diaTelaFim();}
 // the stickers of the day: the inventory's own pictures, or a small drawing of their own
@@ -19898,6 +19908,11 @@ function noiteUpdate(dt){
   if(!NOITE.livre)return;const o=nearest();if(!o)return;
   if(NOITE.usa&&NOITE.usa(o))return;
   if(NOITE.pode&&NOITE.pode(o))return i0.apply(this,arguments);
+  // (v4.88) a door or a flight of stairs out of the way: the friend says so (the narrator's line is for the furniture)
+  if(/^(Sala\b|Salão|Almoxarifado|Auditório|Biblioteca|Entrada|Escada|Laboratório multidisciplinar|Secretaria|Banheiro|Porta)/.test(o.name||'')){
+    const AND=['terreo','andar1','andar2'],m=/^Escada para o (térreo|1º andar|2º andar)/.exec(o.name||''),alvo=m?{'térreo':'terreo','1º andar':'andar1','2º andar':'andar2'}[m[1]]:null;
+    const cima=alvo&&AND.indexOf(alvo)>AND.indexOf(scene)&&AND.indexOf(scene)>=0;
+    say([{who:NOITE.naoSaiW||nAmigoW(),t:NOITE.n===4&&cima?'(baixinho) Lá em cima ainda está a luz do Prof. Malvar. Melhor não voltar.':NOITE.naoSai||'(baixinho) Por aí não.'}]);return;}
   say([{t:NOITE.naoMexe||'Melhor não mexer em nada. Qualquer barulho pode chamar atenção.'}]);};}
 {const s0=saveGame;saveGame=function(){if(NOITE)return false;return s0.apply(this,arguments);};}
 {const c0=camFocus;camFocus=function(){return NOITE&&NOITE.cam?NOITE.cam:c0.apply(this,arguments);};}
@@ -20965,7 +20980,7 @@ ligaResult=function(){
    itself (the day's page, the night's title, a card with the place and the time, the simulator shutting down); the
    press that closes them brings back the sound, and the music goes on from where it was (full screen only in Options). Where (every device: the Xbox's browser cannot be told apart): the start of each day; also before the
    nights, on the way out of the simulator, every 30 minutes, when the game measures that it got slow, and before the
-   finale. Never two within 10 minutes (except the start of a day); switched off in the Options, and by itself when the
+   finale. (v4.88: no minimum gap between two reloads any more.) Switched off in the Options, and by itself when the
    game fails again right after a reload. */
 const SAVE_ANT=SAVE_KEY+'-anterior',RC_KEY='uninog-recarga',RC_AUTO='uninog-recarga-auto',RC_FALHA='uninog-recarga-falhas';
 const rcLS={get(k){try{return localStorage.getItem(k);}catch(_){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(_){return false;}},del(k){try{localStorage.removeItem(k);}catch(_){}}};
@@ -21033,7 +21048,7 @@ function rcFalhas(){try{return JSON.parse(rcLS.get(RC_FALHA)||'{"n":0}');}catch(
 function rcPode0(){return rcAutoOn()&&!rcIndo&&!!startTime&&!endTime&&rcFalhas().n<2;} // (the places that save right before the reload)
 function rcPode(){return rcPode0()&&!!saveRead();}
 function rcQuerPorta(de){ // on the Xbox: on the way out of the simulator, every 30 minutes, or when the game got slow
-  if(!ehXbox()||!rcPode0())return false;const t=(performance.now()-rcUlt)/1000;if(t<600)return false;
+  if(!ehXbox()||!rcPode0())return false;const t=(performance.now()-rcUlt)/1000; // (v4.88) no minimum gap any more: the reload is quick
   return de==='salaSim'||de==='simGlic'||t>=1800||rcLento>=20;}
 function recarregar(motivo,extra){
   if(rcIndo)return true;rcIndo=true;
@@ -21150,7 +21165,7 @@ function rcEsperaToque(fim){
     if(!p)solto=true;else if(solto&&performance.now()-t0>400){padOn=true;vai();return;}
     requestAnimationFrame(pad);})();
 }
-function rcTiraVeu(){const tr=$('telaRecarga');window.__rcFimEspera=true;document.documentElement.classList.remove('recarregando');
+function rcTiraVeu(){const tr=$('telaRecarga');setTimeout(()=>{try{if(window.__rcCena){window.__rcCena.stop();window.__rcCena=null;}}catch(_){}},1800);window.__rcFimEspera=true;document.documentElement.classList.remove('recarregando');
   if(!tr)return;tr.classList.remove('on');setTimeout(()=>{tr.hidden=true;tr.textContent='';},400);}
 // the first press after a reload brings the sound back (any key, touch or click; the controller does it in its own code)
 ['keydown','pointerdown'].forEach(ev=>window.addEventListener(ev,()=>{try{unlockAudio();}catch(_){}},true));
@@ -21336,7 +21351,7 @@ function avanca(){if(!st)return;if(completa())return;
   if(st.fase==='intro'){if(st.fila.length){diz(st.fila.shift());}else{pergunta();}botoes();return;}
   if(st.fase==='fim'){if(st.fila.length)proxFim();else fecha();}}
 function abre(k,fim){const D=RET_DADOS[k];st={k,D,fim,fase:'intro',sel:-1,foco:'ok',erros:0,expr:{},fala:null,
-    ord:[0,1,2].sort(()=>Math.random()-.5)};
+    ord:[0,1,2].sort(()=>Math.random()-.5),ab:performance.now()};
   quadros();$g('gm-cartao').hidden=true;keys.clear();state='galeria';root.hidden=false;
   const ja=flags.retVisto&&flags.retVisto[k];flags.retVisto=Object.assign({},flags.retVisto,{[k]:1});
   st.fila=ja?[]:D.intro.slice(1);diz(ja?D.volta:D.intro[0]);botoes();st.raf=requestAnimationFrame(anima);}
@@ -21354,11 +21369,11 @@ function nav(dx,dy){if(!st)return;const sem=st.fase!=='perg';
 function enter(){if(!st)return;if(st.digit&&st.fase!=='perg'){completa();return;}
   const f=st.foco;if(st.fase==='perg'){if(f[0]==='a')return escolhe(+f[1]);if(f==='sai')return sai();if(f==='ok')return confirma();return;}
   if(f==='sai')return sai();avanca();}
-function key(c){if(!st)return;
+function key(c){if(!st||performance.now()-st.ab<400)return; // (v4.88) the press that opened the screen does not finish the first line
   if(c==='Escape')return sai();
   if(c==='Enter'||c==='Space'||c==='NumpadEnter')return enter();
   const d={ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0],ArrowUp:[0,-1],KeyW:[0,-1],ArrowDown:[0,1],KeyS:[0,1]}[c];if(d)nav(d[0],d[1]);}
-$g('gm-bal').addEventListener('click',()=>{if(st&&st.fase!=='perg')avanca();else completa();});
+$g('gm-bal').addEventListener('click',()=>{if(!st||performance.now()-st.ab<400)return;if(st.fase!=='perg')avanca();else completa();});
 $g('gm-bSai').addEventListener('click',sai);
 $g('gm-bOk').addEventListener('click',()=>{if(!st)return;if(st.fase==='perg')confirma();else{completa();avanca();}});
 for(const id of ['gm-bSai','gm-bOk'])$g(id).addEventListener('mousedown',e=>e.preventDefault());
