@@ -4621,6 +4621,45 @@ body{
     else ONL.sock.emit('aluno:entrar', { codigo:ONL.codigo, nome:ONL.nome, token:ONL.token }, fim);
   }
 
+  /* ---------- professor no Desafio online: os botões de saída viram "✕ Fechar a sala", com confirmação ---------- */
+  const ONL_SAIDAS = '#onlTela .onl-sair, #chalTrocarModo, #lesChalTrocarModo, #orgChalTrocarModo, #repChalTrocarModo, #btTrocar';
+  function onlProfNaSala(){ return ONL.papel === 'prof' && !!ONL.codigo; }
+  function onlBotaoSaida(b){ return b.dataset.rotulo != null || /Sair da sala|Trocar modo/.test(b.textContent); }
+  setInterval(function(){
+    const prof = onlProfNaSala();
+    document.querySelectorAll(ONL_SAIDAS).forEach(function(b){
+      if (prof && onlBotaoSaida(b) && b.textContent !== '✕ Fechar a sala'){ b.dataset.rotulo = b.textContent; b.textContent = '✕ Fechar a sala'; }
+      else if (!prof && b.dataset.rotulo != null){ b.textContent = b.dataset.rotulo; delete b.dataset.rotulo; }
+    });
+  }, 300);
+  document.addEventListener('click', function(e){
+    const b = e.target.closest && e.target.closest(ONL_SAIDAS);
+    if (!b || b.disabled || !onlProfNaSala() || !onlBotaoSaida(b)) return;
+    e.preventDefault(); e.stopPropagation();
+    onlConfirmarFechar();
+  }, true);
+  function onlConfirmarFechar(){
+    if (document.getElementById('onlFecharOv')) return;
+    const ov = document.createElement('div');
+    ov.id = 'onlFecharOv';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.75);font-family:system-ui,sans-serif';
+    const botao = 'font:inherit;font-size:18px;font-weight:800;padding:12px 22px;border-radius:12px;cursor:pointer;border:2px solid ';
+    ov.innerHTML = '<div style="max-width:460px;background:#fbf7ee;color:#2b2433;border-radius:18px;padding:26px 28px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.5)">' +
+      '<h2 style="margin:0 0 10px;font-size:26px;color:#2b2433">Fechar a sala?</h2>' +
+      '<p style="margin:0 0 20px;font-size:18px;line-height:1.45;color:#2b2433">Todos os celulares serão desconectados, e o código da sala deixará de valer.</p>' +
+      '<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">' +
+      '<button type="button" data-r="nao" style="' + botao + '#cfc4b1;background:#fff;color:#2b2433">Cancelar</button>' +
+      '<button type="button" data-r="sim" style="' + botao + '#8f3a31;background:#8f3a31;color:#fff">Fechar a sala</button></div></div>';
+    ov.addEventListener('click', function(e){
+      const r = e.target.dataset && e.target.dataset.r; if (!r) return;
+      e.stopPropagation();
+      ov.remove();
+      if (r === 'sim') onlSair();
+    });
+    (document.fullscreenElement || document.body).appendChild(ov);
+    if (ov.parentNode === document.documentElement) document.body.appendChild(ov);
+  }
+
   function onlSair(msg){
     const sk = ONL.sock;
     if (sk){

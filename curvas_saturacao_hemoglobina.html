@@ -7,6 +7,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>html.aguarda-fontes body>*{visibility:hidden}</style>
+<script>
+/* fontes primeiro: o conteúdo fica escondido (no máximo 1,2 s) até as fontes do Google chegarem, para o texto não trocar de fonte na frente do jogador */
+(function(){
+  var h=document.documentElement;h.classList.add('aguarda-fontes');
+  function libera(){h.classList.remove('aguarda-fontes');}
+  function esperar(){
+    try{
+      var v={},ps=[];
+      document.fonts.forEach(function(f){
+        var fam=f.family.replace(/["']/g,''),w=String(f.weight).split(' ')[0],k=fam+'|'+w+'|'+f.style;
+        if(v[k])return;v[k]=1;ps.push(document.fonts.load(f.style+' '+w+' 16px "'+fam+'"','AaÁãÇçÉéÕõ09'));
+      });
+      return Promise.all(ps);
+    }catch(e){return Promise.resolve();}
+  }
+  Promise.race([esperar(),new Promise(function(r){setTimeout(r,1200);})]).then(libera,libera);
+})();
+</script>
 <style>
   :root{
     --paper:#eef3f8;--panel:#fff;--grid:#e0eaf3;--ink:#16293b;--ink-soft:#57697a;
