@@ -1732,7 +1732,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 4.90 &middot; Última atualização: 15 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 4.91 &middot; Última atualização: 15 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -14328,7 +14328,10 @@ function touchSteer(dt){
   if(!tGo)return null;
   if(tGo.sc!==scene||state!=='play'||keys.size){tGo=null;return null;}
   if(tGo.o){const o=tGo.o,z=o.zone; // arrived where one talks to it: talk/inspect (as ENTER would)
-    if(player.x>=z.x&&player.x<=z.x+z.w&&player.y>=z.y&&player.y<=z.y+z.h){tGo=null;tDrag=null;inspected.add(o.id);sfx.blip();o.act();return null;}}
+    if(player.x>=z.x&&player.x<=z.x+z.w&&player.y>=z.y&&player.y<=z.y+z.h){tGo=null;tDrag=null;
+      /* (v4.91) at night the touch goes through interact() too, so the night's rules (doors closed, a whisper of the friend) hold */
+      if(typeof NOITE!=='undefined'&&NOITE){const n0=nearest;nearest=()=>o;try{interact();}finally{nearest=n0;}return null;}
+      inspected.add(o.id);sfx.blip();o.act();return null;}}
   if(empOn()){ // (v4.73) the submarine: the finger points where the submarine itself goes (its middle), not the hidden player
     const R=rideSt,sx=player.x-EMP_ROPE-EMP_CW/2,sy=(subTopo(R)+subBase(R))/2,dx=tGo.x-sx,dy=tGo.y-sy;
     if(Math.abs(dx)<1.5&&Math.abs(dy)<1.5){if(!tDrag)tGo=null;return null;}
@@ -20486,7 +20489,8 @@ function noite2Monta(depois){
   NOITE.porta=[386,bP.y+36];
   // the wet footprints on the ground floor, from the corridor to the player's restroom
   const pe=[];{let x=402,y=150;while(y<NOITE.porta[1]-6){pe.push([x+(pe.length%2?3:-3),y]);y+=12;}for(let x2=398;x2>NOITE.porta[0]+2;x2-=10)pe.push([x2,NOITE.porta[1]+(pe.length%2?3:-3)]);}
-  SCENES.terreo.push({id:'n2_pegadas',name:'',deco:true,noShadow:true,cx:400,top:0,base:-1,zone:{x:-99,y:-99,w:0,h:0},draw:()=>{if(NOITE&&NOITE.n===4&&/^(t_ini|ret_harden)$/.test(NOITE.fase))return;for(const [x,y] of pe){r(x-1,y,3,2,'rgba(140,180,220,.6)');px(x,y-1,'rgba(170,210,240,.55)');}}});
+  const pegEsc=()=>false; /* (v4.91) the footprints are on the ground floor from the start of the round (before: only after Harden, and a drawing kept empty hid them) */
+  SCENES.terreo.push({id:'n2_pegadas',name:'',deco:true,noShadow:true,cx:400,top:0,base:-1,zone:{x:-99,y:-99,w:0,h:0},key:()=>pegEsc()?'0':'1',draw:()=>{if(pegEsc())return;for(const [x,y] of pe){r(x-1,y,3,2,'rgba(140,180,220,.6)');px(x,y-1,'rgba(170,210,240,.55)');}}});
   // Arsenato, Malvar's black cat: in the dark only the eyes show
   SCENES.andar2.push({id:'n2_gato',name:'',deco:true,noShadow:true,cx:0,top:0,get base(){const G=NOITE&&NOITE.gato;return G?G.y:-9;},zone:{x:-99,y:-99,w:0,h:0},
     hiDraw:(c,k,t)=>{const G=NOITE&&NOITE.gato;if(!G||!G.on)return; // (v4.30) the whole cat, painted like by day; in the dark only the eyes show
@@ -20506,6 +20510,7 @@ function noite2Monta(depois){
     if(/^mesa2_\d$/.test(id)&&N.fase==='a2_esc'){n2Mesa(o);return true;}
     if(id==='dirMesa'&&N.fase==='dir'){n2Livro();return true;}
     if(/^banheiro[MF]_terreo$/.test(id)&&N.fase==='t'&&id!=='banheiro'+N.kP.toUpperCase()+'_terreo'){say([{who:nAmigoW(),t:N.naoSai}]);return true;}
+    if(/_cab\d$/.test(id)&&/^Cabine fechada/.test(o.name)){say([{t:'A porta está emperrada. Lá dentro, silêncio total.'}]);return true;} /* (v4.91) at night nobody is inside */
     if(/_cab\d$/.test(id)&&(N.fase==='a1_cab'||N.fase==='t_cab')){if(/^Cabine fechada/.test(o.name))return false;n2Cabine(o);return true;}
     return false;};
   NOITE.pode=o=>{const N=NOITE,id=o.id||'';
@@ -20619,7 +20624,7 @@ function n2Mesa(o){
       {f:[{who:A,t:'(baixinho) Olha lá embaixo, no fim do corredor: a porta da sala da Diretora está entreaberta. E não tem luz lá dentro.'},
         {who:me(),t:'(baixinho) Ela anota tudo o que acontece na faculdade. Pode ter alguma coisa sobre as minhas folhas.'},
         {who:A,t:'(baixinho) Rápido, então. Antes que o Prof. Malvar saia da biblioteca.'}]},
-      {fn:()=>retChama('krebs',()=>{N.cenas=['andar2','salaDiretor'];N.naoSai='(baixinho) Antes de descer, a sala da Diretora. É rápido.';n2Livre('a2_dir','ENTRE NA SALA DA DIRETORA');})}
+      {fn:()=>retChama('krebs',()=>{N.cenas=['andar2','salaDiretor'];N.naoSai='(baixinho) Antes de descer, a sala da Diretora. É rápido.';n2DirAviso(()=>n2Livre('a2_dir','ENTRE NA SALA DA DIRETORA'));})}
     ]);});
 }
 /* --- (v4.31) the headmaster's office, in the dark: the Book of Occurrences --- */
@@ -21284,9 +21289,11 @@ const RET_DADOS={
     alt:['3 NADH, 1 FADH₂, 1 GTP e 2 CO₂','2 NADH, 2 FADH₂, 1 GTP e 2 CO₂','3 NADH, 1 FADH₂, 2 ATP e 3 CO₂'],
     dica:['krebs','Conte as desidrogenases: três passam elétrons ao NAD⁺ e só uma ao FAD.'],
     fim:[['krebs','Isso mesmo! Agora, o que eu vi: há pouco, um vulto encapuzado passou por este corredor, rente à parede.'],
-      ['krebs','Resmungava sozinho: "Lorde... Ciá..." O resto se perdeu dentro do capuz.'],
-      ['krebs','Depois desceu a escada sem fazer barulho nenhum. Tomem cuidado lá embaixo.']],
-    diario:'Krebs viu um vulto encapuzado no 2º andar, resmungando "Lorde... Ciá...".'},
+      ['krebs','Resmungava sozinho uma palavra só: "Lorde..." O resto se perdeu dentro do capuz.'],
+      ['krebs','Depois desceu a escada sem fazer barulho nenhum. No 1º andar, Embden e Meyerhof também devem ter visto.'],
+      ['krebs','Perguntem a eles. Só não esperem que os dois concordem em alguma coisa.']],
+    rev:['krebs','De novo por aqui? Eu repito tudo: a pergunta, a resposta e o que eu vi.'],
+    diario:'Krebs viu um vulto encapuzado no 2º andar, resmungando "Lorde...".'},
   em:{quem:['embden','meyerhof'],nome:{embden:'RETRATO DE EMBDEN',meyerhof:'RETRATO DE MEYERHOF'},
     intro:[['embden','Psiu! Aqui, aqui! Gustav Embden, às suas ordens.'],
       ['meyerhof','E Otto Meyerhof, Nobel de 1922. Estudei como o músculo transforma glicose em ácido lático.'],
@@ -21297,11 +21304,12 @@ const RET_DADOS={
     alt:['2 ATP, 2 NADH e 2 piruvatos','4 ATP, 2 NADH e 2 piruvatos','2 ATP, 4 NADH e 2 lactatos'],
     dica:['meyerhof','Formam-se 4 ATP... mas a via gastou alguns no começo.'],
     fim:[['embden','Muito bem! Agora escutem: um vulto encapuzado passou por aqui também.'],
-      ['meyerhof','Ele cochichava: "O Lorde Ci... não perde a hora."'],
-      ['embden','Não, não! Ele disse "Lorde... Ciá..."! Eu ouvi primeiro.'],
+      ['meyerhof','Ele cochichava um nome. Começava com "Ci..."'],
+      ['embden','E terminava com "...á"! Eu ouvi primeiro.'],
       ['meyerhof','Ouviu nada. Você estava cochilando.'],
-      ['embden','Seja como for, ele desceu para o térreo muito antes do Prof. Malvar.']],
-    diario:'Embden e Meyerhof ouviram o vulto encapuzado: "O Lorde Ci... não perde a hora."'},
+      ['embden','Seja como for, ele desceu para o térreo muito antes do Prof. Malvar. O Harden fica lá embaixo: ele tem ouvido de químico.']],
+    rev:['meyerhof','Voltaram para ouvir de novo? Pois bem: a pergunta, a resposta e o que nós vimos.'],
+    diario:'Embden e Meyerhof ouviram o vulto cochichar um nome: "Ci..." ou "...á".'},
   harden:{quem:['harden'],nome:{harden:'RETRATO DE HARDEN'},
     intro:[['harden','Psiu! Venham cá, antes que a luz das velas saia do laboratório.'],
       ['harden','Arthur Harden, Nobel de Química de 1929. Estudando a fermentação, identifiquei a frutose-1,6-bisfosfato, um intermediário da glicólise.'],
@@ -21311,9 +21319,11 @@ const RET_DADOS={
     alt:['Fosfato inorgânico','ATP','Glicose-6-fosfato'],
     dica:['harden','Fui eu que descobri: o extrato de levedura parava de fermentar... e voltava quando eu punha um sal simples.'],
     fim:[['harden','Exatamente! Agora, o que eu vi: quando o sino bateu as onze, um vulto encapuzado passou por aqui, apressado.'],
-      ['harden','Repetia baixinho: "O Lorde Ci... não perde a hora."'],
-      ['harden','Pelo jeito, os fantasmas não são os únicos sem horário nesta faculdade. Vão, e com cuidado.']],
-    diario:'Harden viu o vulto encapuzado passar apressado pelo térreo, quando o sino bateu as onze.'}
+      ['harden','Repetia baixinho: "... não perde a hora."'],
+      ['harden','Krebs ouviu "Lorde". Embden e Meyerhof brigaram entre "Ci" e "á". Pois juntem as partes: "Lorde Ciá..."'],
+      ['harden','E esse tal Lorde não perde a hora. Vão, e com cuidado.']],
+    rev:['harden','Esqueceram algum detalhe? Eu repito: a pergunta, a resposta e o que eu vi.'],
+    diario:'Harden viu o vulto passar apressado pelo térreo, às onze, repetindo: "... não perde a hora."'}
 };
 const RET_ORDEM=['krebs','em','harden'];
 const retFeito=k=>!!(flags.retMad&&flags.retMad[k]);
@@ -21324,7 +21334,9 @@ const css=document.createElement('style');css.textContent=`
 #galeria .gm-palco{container-type:inline-size;position:relative;aspect-ratio:16/9;width:min(98vw,calc((100vh - 24px)*16/9));overflow:hidden;
   background:radial-gradient(circle at 2% 18%,rgba(255,190,90,.30),transparent 16%),radial-gradient(circle at 35% 18%,rgba(255,190,90,.26),transparent 16%),
   radial-gradient(ellipse at 22% 45%,rgba(255,200,120,.10),transparent 42%),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='20'%3E%3Crect width='36' height='20' fill='%233a302b'/%3E%3Crect x='19' y='11' width='16' height='8' fill='%23352b26'/%3E%3Crect x='1' y='1' width='16' height='8' fill='%233f342e'/%3E%3Cpath d='M0 .5H36M0 10.5H36M.5 0V10M18.5 0V10M9.5 10V20M27.5 10V20' stroke='%231a1311' stroke-width='1.2'/%3E%3C/svg%3E") 0 0/9cqw 5cqw,#3a302b;
+  linear-gradient(to top,#1e120a 0,#2e1c10 1.2cqw,#3a2414 1.4cqw,#3a2414 12cqw,#5a3d24 12cqw,#6e4c2e 12.6cqw,#2a1a10 12.6cqw,#2a1a10 13.2cqw,transparent 13.2cqw), /* (v4.91) the dark wood below, as in the corridors */
+  repeating-linear-gradient(90deg,transparent 0 9cqw,rgba(0,0,0,.35) 9cqw 9.3cqw) 0 100%/100% 12cqw no-repeat, /* the wood's panels */
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Crect width='48' height='24' fill='%23625e5a'/%3E%3Crect x='1' y='1' width='22' height='10' fill='%236c6864'/%3E%3Crect x='25' y='1' width='22' height='10' fill='%23676360'/%3E%3Crect x='13' y='13' width='22' height='10' fill='%236a6662'/%3E%3Crect x='-11' y='13' width='22' height='10' fill='%23646059'/%3E%3Crect x='37' y='13' width='22' height='10' fill='%23646059'/%3E%3C/svg%3E") 0 0/12cqw 6cqw,#625e5a; /* the grey stone of the corridors' walls, at night */
   border:3px solid #0d0806;box-shadow:inset 0 0 6cqw rgba(0,0,0,.85)}
 #galeria .gm-vela{position:absolute;top:13%;width:1.4cqw;height:4cqw;background:#f4e3c8;box-shadow:0 .4cqw 0 #a8862a}
 #galeria .gm-vela::before{content:"";position:absolute;left:.25cqw;top:-1.6cqw;width:.9cqw;height:1.4cqw;background:#ffd35a;border-radius:50% 50% 40% 40%;box-shadow:0 0 1.6cqw .6cqw rgba(255,190,80,.55);animation:gmChama .5s steps(2) infinite}
@@ -21356,10 +21368,10 @@ root.innerHTML='<div class="gm-palco"><i class="gm-vela" style="left:1.2%"></i><
   '<div class="gm-quadros" id="gm-quadros"></div>'+
   '<div class="gm-bal" id="gm-bal" aria-live="polite"><b id="gm-nome"></b><span id="gm-txt"></span></div>'+
   '<div class="gm-cartao" id="gm-cartao" hidden><p class="gm-perg" id="gm-perg"></p><div class="gm-alts" id="gm-alts"></div></div>'+
-  '<div class="gm-pe"><button class="tr-btn" id="gm-bSai" type="button">PENSAR DEPOIS</button><button class="tr-btn tr-pri" id="gm-bOk" type="button">CONTINUAR</button></div></div>';
+  '<div class="gm-pe"><button class="tr-btn" id="gm-bOuv" type="button" hidden>OUVIR DE NOVO</button><button class="tr-btn" id="gm-bSai" type="button">PENSAR DEPOIS</button><button class="tr-btn tr-pri" id="gm-bOk" type="button">CONTINUAR</button></div></div>';
 (document.getElementById('traca').parentNode||document.body).appendChild(root);
 const $g=id=>document.getElementById(id);
-let st=null,timers=[];const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
+let st=null,timers=[];const ERROS={}; /* (v4.91) the wrong answers of each portrait, kept between visits (the hint comes back) */const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
 const IMGS={};
 function quadros(){const Q=$g('gm-quadros');Q.innerHTML='';IMGS.el={};
   for(const w of st.D.quem){const d=document.createElement('div');d.className='gm-q';const im=document.createElement('img');im.alt=st.D.nome[w];im.src=RET_IMG[w].normal;
@@ -21376,8 +21388,8 @@ function diz(L,expr){const [w,t]=L;st.fala=w;st.expr={};if(expr)st.expr[w]=expr;
   const sp=$g('gm-txt');clearInterval(st.tw);st.txt=t;let n=0;st.digit=true;sp.textContent='';
   st.tw=setInterval(()=>{n+=2;sp.textContent=t.slice(0,n);if(n%6===0)try{tone(300+Math.random()*200,.02,'square',.012);}catch(_){}if(n>=t.length){clearInterval(st.tw);st.digit=false;}},28);}
 function completa(){if(st&&st.digit){clearInterval(st.tw);$g('gm-txt').textContent=st.txt;st.digit=false;return true;}return false;}
-function botoes(){const sai=$g('gm-bSai'),ok=$g('gm-bOk');
-  sai.hidden=st.fase==='fim';ok.textContent=st.fase==='perg'?'CONFIRMAR':'CONTINUAR';ok.disabled=st.fase==='perg'&&st.sel<0;
+function botoes(){const sai=$g('gm-bSai'),ok=$g('gm-bOk'),ouv=$g('gm-bOuv');
+  sai.hidden=st.fase==='fim'||/^rev/.test(st.fase);ouv.hidden=st.fase!=='volta';ouv.classList.toggle('tr-kb',st.foco==='ouv');ok.textContent=st.fase==='perg'?'CONFIRMAR':'CONTINUAR';ok.disabled=st.fase==='perg'&&st.sel<0;
   document.querySelectorAll('#gm-alts .gm-alt').forEach((b,i)=>{b.classList.toggle('sel',i===st.sel);b.classList.toggle('kb',st.foco==='a'+i);});
   sai.classList.toggle('tr-kb',st.foco==='sai');ok.classList.toggle('tr-kb',st.foco==='ok');}
 function pergunta(){st.fase='perg';st.sel=-1;st.foco='a0';const C=$g('gm-cartao');C.hidden=false;$g('gm-perg').textContent=st.D.perg;
@@ -21390,24 +21402,36 @@ function confirma(){if(!st||st.fase!=='perg'||st.sel<0)return;
   if(st.ord[st.sel]===0){st.fase='fim';$g('gm-cartao').hidden=true;flags.retMad=Object.assign({},flags.retMad,{[st.k]:1});
     [392,523,659,784].forEach((f,j)=>{try{tone(f,.12,'triangle',.05,j*.1);}catch(_){}});
     st.fila=st.D.fim.slice();for(const w of st.D.quem)st.expr[w]='contente';proxFim();st.foco='ok';botoes();return;}
-  st.erros++;try{sfx.bump();}catch(_){}const b=$g('gm-alts').children[st.sel];if(b){b.classList.add('gm-errou');later(400,()=>b.classList.remove('gm-errou'));}
+  st.erros++;ERROS[st.k]=st.erros;try{sfx.bump();}catch(_){}const b=$g('gm-alts').children[st.sel];if(b){b.classList.add('gm-errou');later(400,()=>b.classList.remove('gm-errou'));}
   if(st.erros===1)diz([st.D.quem[0],'Psiu! Pense de novo.'],'psiu');else diz(st.D.dica,'psiu');
   st.sel=-1;st.foco='a0';botoes();}
 function proxFim(){const L=st.fila.shift();diz(L,'contente');for(const w of st.D.quem)st.expr[w]='contente';st.expr[L[0]]='normal';}
 function avanca(){if(!st)return;if(completa())return;
+  if(st.fase==='volta'){pergunta();if(st.erros>=2)diz(st.D.dica,'psiu');return;} // (v4.91) straight to the question; the hint, if it was already given
+  if(st.fase==='rev0'){revResposta();botoes();return;}
+  if(st.fase==='revp'){$g('gm-cartao').hidden=true;st.fase='fim';st.fila=st.D.fim.slice();proxFim();botoes();return;}
   if(st.fase==='intro'){if(st.fila.length){diz(st.fila.shift());}else{pergunta();}botoes();return;}
   if(st.fase==='fim'){if(st.fila.length)proxFim();else fecha();}}
-function abre(k,fim){const D=RET_DADOS[k];st={k,D,fim,fase:'intro',sel:-1,foco:'ok',erros:0,expr:{},fala:null,
+function abre(k,fim,rev){const D=RET_DADOS[k];st={k,D,fim,fase:'intro',sel:-1,foco:'ok',erros:ERROS[k]||0,expr:{},fala:null,
     ord:[0,1,2].sort(()=>Math.random()-.5),ab:performance.now()};
   quadros();$g('gm-cartao').hidden=true;keys.clear();state='galeria';root.hidden=false;
   const ja=flags.retVisto&&flags.retVisto[k];flags.retVisto=Object.assign({},flags.retVisto,{[k]:1});
-  st.fila=ja?[]:D.intro.slice(1);diz(ja?D.volta:D.intro[0]);botoes();st.raf=requestAnimationFrame(anima);}
+  if(rev){st.fase='rev0';st.fila=[];for(const w of D.quem)st.expr[w]='contente';diz(D.rev,'contente');}
+  else if(ja){st.fase='volta';st.fila=[];diz(D.volta);} // (v4.91) back again: OUVIR DE NOVO repeats the whole introduction
+  else{st.fila=D.intro.slice(1);diz(D.intro[0]);}
+  botoes();st.raf=requestAnimationFrame(anima);}
+function ouvir(){if(!st||st.fase!=='volta')return;completa();st.fase='intro';st.fila=st.D.intro.slice(1);st.foco='ok';diz(st.D.intro[0]);botoes();}
+function revResposta(){st.fase='revp';const C=$g('gm-cartao');C.hidden=false;$g('gm-perg').textContent=st.D.perg;const A=$g('gm-alts');A.innerHTML='';
+  st.ord.forEach(k=>{const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.disabled=true;b.className='gm-alt'+(k===0?' sel':'');b.style.opacity=k===0?'1':'.45';
+    b.textContent=(k===0?'✓ ':'')+st.D.alt[k].replace(/(\d) /g,'$1\u00a0');A.appendChild(b);});
+  diz([st.D.quem[0],'A resposta certa: '+st.D.alt[0]+'.'],'contente');}
 function some(){if(!st)return;clearInterval(st.tw);cancelAnimationFrame(st.raf);timers.forEach(clearTimeout);timers=[];root.hidden=true;}
 function fecha(){const s=st;some();st=null;state='play';keys.clear();if(s&&s.fase==='fim'&&s.fim)s.fim();}
 function sai(){if(!st)return;if(st.fase==='fim')return avanca();some();st=null;state='play';keys.clear();
   try{say([{who:nAmigoW(),t:'(baixinho) Pense com calma. Mas sem ele, a gente não sai daqui.'}]);}catch(_){}}
 /* 4 directions: the three answers in a row, the two buttons below */
 function nav(dx,dy){if(!st)return;const sem=st.fase!=='perg';
+  if(st.fase==='volta'){const O=['ouv','sai','ok'];let i=O.indexOf(st.foco);if(i<0)i=2;if(dx)st.foco=O[Math.max(0,Math.min(2,i+dx))];try{tone(520,.03,'square',.02);}catch(_){}botoes();return;}
   if(sem){st.foco=st.fase==='fim'?'ok':dx<0?'sai':dx>0?'ok':st.foco;botoes();return;}
   const f=st.foco;
   if(f[0]==='a'){const i=+f[1];if(dy>0)st.foco=st.sel>=0?'ok':'sai';else if(dx)st.foco='a'+Math.max(0,Math.min(2,i+dx));}
@@ -21415,15 +21439,15 @@ function nav(dx,dy){if(!st)return;const sem=st.fase!=='perg';
   try{tone(520,.03,'square',.02);}catch(_){}botoes();}
 function enter(){if(!st)return;if(st.digit&&st.fase!=='perg'){completa();return;}
   const f=st.foco;if(st.fase==='perg'){if(f[0]==='a')return escolhe(+f[1]);if(f==='sai')return sai();if(f==='ok')return confirma();return;}
-  if(f==='sai')return sai();avanca();}
+  if(f==='ouv')return ouvir();if(f==='sai')return sai();avanca();}
 function key(c){if(!st||performance.now()-st.ab<400)return; // (v4.88) the press that opened the screen does not finish the first line
   if(c==='Escape')return sai();
   if(c==='Enter'||c==='Space'||c==='NumpadEnter')return enter();
   const d={ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0],ArrowUp:[0,-1],KeyW:[0,-1],ArrowDown:[0,1],KeyS:[0,1]}[c];if(d)nav(d[0],d[1]);}
 $g('gm-bal').addEventListener('click',()=>{if(!st||performance.now()-st.ab<400)return;if(st.fase!=='perg')avanca();else completa();});
-$g('gm-bSai').addEventListener('click',sai);
+$g('gm-bSai').addEventListener('click',sai);$g('gm-bOuv').addEventListener('click',ouvir);
 $g('gm-bOk').addEventListener('click',()=>{if(!st)return;if(st.fase==='perg')confirma();else{completa();avanca();}});
-for(const id of ['gm-bSai','gm-bOk'])$g(id).addEventListener('mousedown',e=>e.preventDefault());
+for(const id of ['gm-bSai','gm-bOk','gm-bOuv'])$g(id).addEventListener('mousedown',e=>e.preventDefault());
 return {abre,key,aberto:()=>!!st};
 })();
 
@@ -21433,16 +21457,54 @@ function retChama(k,depois){const N=NOITE;if(!N)return depois();if(retFeito(k))r
   const O=RET_ONDE[k],D=RET_DADOS[k],cen0=N.cenas,ns0=N.naoSai,A=nAmigoW();
   N.ret={k,depois:()=>{N.ret=null;N.cenas=cen0;N.naoSai=ns0;depois();}};N.cenas=[O.sc];
   N.naoSai='(baixinho) Espera! Aquele retrato está chamando a gente.';
-  try{tone(880,.06,'sine',.02);tone(660,.08,'sine',.02,.09);}catch(_){}
-  say([{who:D.nome[D.quem[0]],t:'Psiu! Venha cá!'},
-    {who:A,t:k==='krebs'?'(baixinho) O retrato... ele falou com a gente?!':k==='em'?'(baixinho) Mais retratos acordados. E esses estão brilhando.':'(baixinho) Outro retrato chamando. Vamos, antes que o Prof. Malvar saia do laboratório.'}],
-    ()=>n2Livre('ret_'+k,'FALE COM O RETRATO'));}
+  const amigoDiz=()=>say([{who:A,t:k==='krebs'?'(baixinho) O retrato... ele falou com a gente?!':k==='em'?'(baixinho) Embden e Meyerhof! Os dois de quem o Krebs falou.':'(baixinho) O Harden, o do ouvido de químico! Vamos, antes que o Prof. Malvar saia do laboratório.'}],
+    ()=>n2Livre('ret_'+k,'FALE COM O RETRATO'));
+  retCena(k,()=>say([{who:D.nome[D.quem[0]],t:'Psiu! Venha cá!'}],()=>retCenaVolta(amigoDiz)));}
+/* (v4.91) the call as a short film scene: the camera glides to the portrait, closes in, the rest of the corridor goes darker,
+   and the face of who calls shows in a small frame; after the "Psiu!" the camera glides back to the player */
+let retCn=null;
+{const css=document.createElement('style');css.textContent=`
+#frame.rc-zoom{overflow:hidden}
+#game.rc-z{transition:transform .7s ease-in-out}
+#rc-janela{position:absolute;right:3%;top:5%;z-index:30;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 8px 6px;
+  background:#2a1a10;border:4px solid #c99a3c;box-shadow:0 0 0 3px #0d0806,0 0 26px rgba(255,200,110,.55);opacity:0;transform:scale(.85);transition:opacity .35s,transform .35s;pointer-events:none}
+#rc-janela.on{opacity:1;transform:none}
+#rc-janela .rc-car{display:flex;gap:6px}
+#rc-janela img{width:clamp(64px,11vw,128px);height:auto;image-rendering:pixelated;background:#3a302b}
+#rc-janela b{font:clamp(8px,1.1vw,12px) var(--f-display,monospace);color:#ffd56a;letter-spacing:.06em;white-space:nowrap}`;document.head.appendChild(css);}
+function retCenaPasso(){const c=retCn;if(!c)return;const N=NOITE;if(!N){retCenaFim();return;}
+  const t=Math.max(0,Math.min(1,(performance.now()-c.t0)/c.dur)),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  N.cam=[c.de[0]+(c.para[0]-c.de[0])*e,c.de[1]+(c.para[1]-c.de[1])*e];
+  if(c.quem&&c.janela){const fala=!!(dialog&&state==='dialog'&&dialog.shown<((dialog.lines[dialog.i]||{}).t||'').length);
+    c.janela.querySelectorAll('img').forEach((im,i)=>{const w=c.quem[i],ef=fala&&i===0&&Math.floor(performance.now()/140)%2?'fala':'normal';if(im.dataset.e!==ef){im.dataset.e=ef;im.src=RET_IMG[w][ef];}});}
+  if(t>=1&&c.fim){const f=c.fim;c.fim=null;f();}
+  c.raf=requestAnimationFrame(retCenaPasso);}
+function retCena(k,depois){const N=NOITE,O=RET_ONDE[k],D=RET_DADOS[k];state='tdcut';tdCut=true;keys.clear();
+  const de=camFocus(),para=[O.cx,Math.min(120,player.y)];
+  retCn={de,para,t0:performance.now(),dur:900,quem:D.quem,esc0:N.escuro,janela:null,fim:()=>{
+    try{const cv_=$('game'),fr=$('frame');const cx=Math.max(0,Math.min(SCENE_W[scene]-W,Math.round(para[0]-W/2)));
+      cv_.style.transformOrigin=((O.cx-cx)/W*100).toFixed(1)+'% '+((30-camY)/H*100).toFixed(1)+'%';
+      fr.classList.add('rc-zoom');cv_.classList.add('rc-z');cv_.style.transform='scale(1.35)';}catch(_){}
+    N.escuro=()=>.95; // the rest darker; the portrait keeps its glow
+    try{const j=document.createElement('div');j.id='rc-janela';j.innerHTML='<div class="rc-car">'+D.quem.map(w=>'<img alt="" src="'+RET_IMG[w].normal+'">').join('')+'</div><b>'+D.nome[D.quem[0]]+'</b>';
+      $('frame').appendChild(j);retCn.janela=j;requestAnimationFrame(()=>j.classList.add('on'));}catch(_){}
+    try{tone(880,.06,'sine',.02);tone(660,.08,'sine',.02,.09);}catch(_){}
+    setTimeout(()=>{if(retCn)depois();},650);}};
+  retCn.raf=requestAnimationFrame(retCenaPasso);}
+function retCenaVolta(depois){const c=retCn,N=NOITE;if(!c||!N){retCenaFim();return depois();}
+  state='tdcut';tdCut=true;try{const cv_=$('game');cv_.style.transform='';}catch(_){}
+  if(c.janela){c.janela.classList.remove('on');}N.escuro=c.esc0;
+  c.de=N.cam||c.para;c.para=[player.x,player.y];c.t0=performance.now()+350;c.dur=800;
+  c.fim=()=>{retCenaFim();state='play';tdCut=false;depois();};}
+function retCenaFim(){const c=retCn;retCn=null;if(c){cancelAnimationFrame(c.raf);if(c.janela)c.janela.remove();if(NOITE&&c.esc0)NOITE.escuro=c.esc0;}
+  if(NOITE)NOITE.cam=null;try{const cv_=$('game');cv_.style.transform='';cv_.style.transformOrigin='';cv_.classList.remove('rc-z');$('frame').classList.remove('rc-zoom');}catch(_){}}
 {const m0=noite2Monta;noite2Monta=function(){const r=m0.apply(this,arguments);const N=NOITE;if(!N)return r;
   const l0=N.luzes,u0=N.usa;
   N.luzes=()=>{const R=l0();const q=N.ret&&RET_ONDE[N.ret.k];
     if(q&&q.sc===scene){const t=performance.now()/1000;R.push({x:q.cx,y:26,r:34,a:.55+.3*Math.sin(t*3),cor:'rgba(255,210,110,.22)'});}return R;};
   N.usa=o=>{const q=N.ret&&RET_ONDE[N.ret.k];
     if(q&&q.sc===scene&&q.ids.includes(o.id||'')){RET_M.abre(N.ret.k,()=>{const d=N.ret&&N.ret.depois;if(d)d();});return true;}
+    if(N.n===4)for(const k of RET_ORDEM)if(retFeito(k)&&RET_ONDE[k].sc===scene&&RET_ONDE[k].ids.includes(o.id||'')){RET_M.abre(k,null,true);return true;} // (v4.91) on the round, after the right answer: all of it again
     return u0(o);};
   return r;};}
 // 1st floor: out of the restroom, back into the corridor, Embden and Meyerhof wake up
@@ -21452,8 +21514,24 @@ function retChama(k,depois){const N=NOITE;if(!N)return depois();if(retFeito(k))r
   return r;};}
 // the diary: what the portraits told, page by page
 {const d0=rondaDiario;rondaDiario=function(){const L=d0.apply(this,arguments);
-  const R=RET_ORDEM.filter(retFeito);if(R.length)L.push({m:'✦',t:'Os retratos da madrugada: '+R.map(k=>RET_DADOS[k].diario).join(' ')});
+  const R=RET_ORDEM.filter(retFeito);if(R.length)L.push({m:'✦',t:'Os retratos da madrugada: '+R.map(k=>RET_DADOS[k].diario).join(' ')+(R.length===RET_ORDEM.length?' Juntando as partes: "Lorde Ciá..." Ele não perde a hora.':'')});
   return L;};}
+
+/* (v4.91) after Krebs, back to the headmaster's office: the friend reminds, the camera shows the door ajar and comes back;
+   the gap of the door glows until they go in */
+function camGlide(para,dur,fim){const N=NOITE;if(!N)return fim();const de=N.cam||camFocus(),t0=performance.now();
+  const f=()=>{if(!NOITE){return fim();}const t=Math.min(1,(performance.now()-t0)/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    NOITE.cam=[de[0]+(para[0]-de[0])*e,de[1]+(para[1]-de[1])*e];if(t<1)requestAnimationFrame(f);else fim();};requestAnimationFrame(f);}
+function n2DirAviso(depois){const N=NOITE,A=nAmigoW(),P=SCENES.andar2.find(o=>o.id==='dirPortaCorr');
+  if(!N||!P||scene!=='andar2')return depois();
+  state='tdcut';tdCut=true;keys.clear();N.dirBrilho=true;
+  say([{who:A,t:'(baixinho) Agora, a sala da Diretora. A porta ainda está entreaberta.'}],()=>{state='tdcut';tdCut=true;
+    camGlide([P.cx,P.oy],900,()=>setTimeout(()=>camGlide([player.x,player.y],800,()=>{if(NOITE)NOITE.cam=null;state='play';tdCut=false;depois();}),900));});}
+{const m0=noite2Monta;noite2Monta=function(){const r=m0.apply(this,arguments);const N=NOITE;if(!N)return r;const l0=N.luzes;
+  N.luzes=()=>{const R=l0();if(N.dirBrilho&&N.fase!=='dir'&&scene==='andar2'&&!(N.cenas||[]).every(c=>c!=='salaDiretor')){const P=SCENES.andar2.find(o=>o.id==='dirPortaCorr');
+      if(P){const t=performance.now()/1000;R.push({x:P.cx,y:P.oy,r:26,a:.5+.25*Math.sin(t*3),cor:'rgba(255,220,140,.18)'});}}
+    if(N.fase==='dir')N.dirBrilho=false;return R;};
+  return r;};}
 /* (v4.88) Day 1, first time on the ground floor (the talk with Marina): Bruno and Larissa are not there yet.
    They come into the ground floor, to their usual lanes, only once the player has left it for the first time. */
 const T1_OCULTOS=['larissa','bruno'].map(k=>SCENES.terreo.find(o=>o.id===k)).filter(Boolean);
