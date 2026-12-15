@@ -1732,7 +1732,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 4.89 &middot; Última atualização: 15 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 4.90 &middot; Última atualização: 15 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -10865,6 +10865,8 @@ const PAGS=[
    ['Então a bolsa velha não serve?','Serve, mas a hemácia precisa de algumas horas no corpo para refazer o 2,3-BPG. Os professores adoram essa pergunta na prova!']]}];
 let st=null,cur={t:'p',i:0},raf=0,falaT=null,timers=[];
 const fa={mood:'ok',fala:0};
+const VOLTA='De volta? Que bom! Eu estava cochilando na lombada. Pode reler o que quiser e me perguntar de novo.'; // (v4.90) the reread
+const abreFala=n=>n===0&&st&&st.rev?VOLTA:PAGS[n].abre;
 const later=(ms,fn)=>{timers.push(setTimeout(fn,ms));};
 function ui(){const P=PAGS[st.pg];
   $t('mn-tit').textContent=P.tit;$t('mn-txt').innerHTML=P.txt.map(s=>'<p>'+s+'</p>').join('');$t('mn-pgn').textContent='— '+(st.pg+1)+' de '+PAGS.length+' —';
@@ -10878,7 +10880,7 @@ function ui(){const P=PAGS[st.pg];
   for(const id of ['mn-bAnt','mn-bSai','mn-bProx'])$t(id).classList.toggle('tr-kb',cur.t==='btn'&&cur.id===id);}
 function pergunta(i){if(!st)return;const P=PAGS[st.pg];st.lidas[st.pg+'_'+i]=true;tone(620,.06,'square',.03);fala(P.perg[i][1],'feliz');ui();}
 function vira(d){if(!st)return;const n=st.pg+d;if(n<0||n>=PAGS.length)return;st.pg=n;if(n===PAGS.length-1)st.fim=true;
-  tone(d>0?440:392,.08,'triangle',.04);cur={t:'p',i:0};ui();fala(PAGS[n].abre,'ok');}
+  tone(d>0?440:392,.08,'triangle',.04);cur={t:'p',i:0};ui();fala(abreFala(n),'ok');}
 function tick(t){
   if(!st)return;
   g.clearRect(0,0,320,200);g.drawImage(TRACA_M.livro,0,0);
@@ -10902,11 +10904,11 @@ function key(code){
   if(code==='PageDown')return vira(1);if(code==='PageUp')return vira(-1);
   if(code==='Escape')fecha();}
 let depois=null;
-function abre(fim){
-  depois=fim||null;st={pg:0,lidas:{},fim:false};cur={t:'p',i:0};fa.mood='ok';$t('mn-balT').textContent='';
+function abre(fim,rev){ // rev (v4.90): read again, after the quest's reading
+  depois=fim||null;st={pg:0,lidas:{},fim:false,rev:!!rev};cur={t:'p',i:0};fa.mood='ok';$t('mn-balT').textContent='';
   keys.clear();state='manual';root.hidden=false;ui();
   cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);tone(330,.12,'triangle',.04);
-  later(400,()=>{if(st)fala(PAGS[0].abre,'ok');});}
+  later(400,()=>{if(st)fala(abreFala(0),'ok');});}
 function some(){st=null;root.hidden=true;cancelAnimationFrame(raf);clearInterval(falaT);timers.forEach(clearTimeout);timers=[];}
 function fecha(){
   if(state!=='manual')return;
@@ -16733,6 +16735,9 @@ const manualMesa=()=>SCENES.salaBib.find(o=>o.id==='bibMesa2');
     r(x,y,14,6,'#5a1a1a');r(x,y,14,1,'#a12a22');r(x+1,y+1,12,4,'#8a2424');r(x,y+5,14,1,'#efe3c8');r(x+13,y+1,1,5,'#efe3c8'); // cover, pages
     r(x+6,y+1,2,4,'#f4f6f4');r(x+5,y+2,4,2,'#f4f6f4');r(x+2,y+1,1,4,'#c99a3c');}; // the white cross, the spine's gilt
   M.act=function(){
+    if(flags.bolsaManual)return say([{t:'Sobre a mesa de leitura, o "Manual de Hemoterapia". A fita ainda marca o capítulo das bolsas de sangue. O que quer fazer?',choices:[ // (v4.90) read again, any day
+      {t:'Reler o manual',fn:()=>setTimeout(()=>MANUAL_M.abre(()=>say([{t:'Você fecha o manual com cuidado e o deixa sobre a mesa.'}]),true),0)},
+      {t:'Agora não',fn:()=>{}}]}]);
     if(flags.bolsaQ!==3)return say([{t:'Outra mesa de leitura. Sobre o tampo, um livro grosso de capa vermelha com uma cruz branca: "Manual de Hemoterapia". Só para consulta.'}]);
     if(!flags.bolsaLucia)return say([{t:'Sobre a mesa de leitura, um livro grosso de capa vermelha. Os livros da biblioteca ficam com a Dona Lúcia: melhor perguntar a ela antes.'}]); // (v4.35) first the librarian
     // (v4.68) read as a book, with Dona Rubra (no narrator)
@@ -18480,7 +18485,7 @@ function diaVirar(){
   }});
 }
 function diaMuda(n){ // (v4.85) under the black: the new day's world
-  flags.dia=n;DIA_ROTINA.forEach(k=>{delete flags[k];});dia18=false;
+  flags.dia=n;DIA_ROTINA.forEach(k=>{delete flags[k];});dia18=false;delete flags.rcPend; // (v4.90) a new day: a pending reload is dropped
   flags.jaleco=false;try{$('slot-jaleco').classList.remove('got');}catch(_){} // (v3.86) every new day starts without the lab coat: it is back in the locker
   diaMundo(diaIni(n).gm,true);diaIniFim();
   diaAtras(n);
@@ -21073,8 +21078,10 @@ function rcCalmoNaPorta(){return !tdCut&&!onArrive&&!NOITE&&!salvarBloqueado()&&
 {const uf0=updateFade;updateFade=function(dt){
   const f=fade,fase=f&&f.phase,de=scene;uf0(dt);
   if(fase==='out'&&fade&&fade.phase==='in'){ // the screen is dark, the new room set
-    if(rcQuerPorta(de)&&rcCalmoNaPorta()){marcoAgora=null;const esc=rcEscadaDia1(de);if(esc)flags.rcEscada=true; // (v4.89)
-      if(!rcGravar(saveData())){if(esc)flags.rcEscada=false;}else{const sim=de==='salaSim'||de==='simGlic',n=diaN(),[sem,tit]=DIAS[n]||['',''];
+    const quer=rcQuerPorta(de),mot=quer?rcMotivoPorta(de):null;
+    if(quer&&!rcCalmoNaPorta()){if(mot&&!flags.rcPend)flags.rcPend=mot;} // (v4.90) not now (no save here): pending, for the next change of room that can save
+    else if(quer){marcoAgora=null;const ant=[flags.rcEscada,flags.rcBib,flags.rcPend];rcPendFeita(mot); // (v4.89) the marks go into the save
+      if(!rcGravar(saveData())){[flags.rcEscada,flags.rcBib,flags.rcPend]=ant;}else{const sim=de==='salaSim'||de==='simGlic',n=diaN(),[sem,tit]=DIAS[n]||['',''];
       return recarregar(sim?'simulador':'porta',{previa:sim?{tipo:'sim'}:{tipo:'titulo',linhas:['DIA '+n,(f&&f.to&&f.to.label)||tit,sem+' · '+hhmm(gameMinutes())]}});}}
   }else if(fase==='in'&&!fade&&state==='play'){ // arrived, nothing waiting
     if(saveT>=PASSEIO_MIN&&rcCalmoNaPorta())saveGame();
@@ -21086,11 +21093,18 @@ function rcPode0(){return rcAutoOn()&&!rcIndo&&!!startTime&&!endTime&&rcFalhas()
 function rcPode(){return rcPode0()&&!!saveRead();}
 function rcQuerPorta(de){ // on the Xbox: on the way out of the simulator, every 30 minutes, or when the game got slow
   if(!ehXbox()||!rcPode0())return false;const t=(performance.now()-rcUlt)/1000; // (v4.88) no minimum gap any more: the reload is quick
-  return de==='salaSim'||de==='simGlic'||t>=1800||rcLento>=20||rcEscadaDia1(de);}
+  return de==='salaSim'||de==='simGlic'||t>=1800||rcLento>=20||!!rcMotivoPorta(de)||!!(flags&&flags.rcPend);}
 // (v4.89) day 1: the first climb from the ground floor to the 1st floor reloads behind the "1º ANDAR" card, with the screen
 // already dark, before the 1st floor is seen (it took the place of the reload at the end of the first talk with Marina;
 // a save that had that one, flags.rcMarina, does not get this one too)
 function rcEscadaDia1(de){return de==='terreo'&&scene==='andar1'&&!!flags&&!flags.rcEscada&&!flags.rcMarina&&diaN()===1&&!NOITE;}
+// (v4.90) the blood bags quest: the first entry into the library after Profa. Rosa asked for the Manual de Hemoterapia
+function rcBiblioteca(de){return de==='andar2'&&scene==='salaBib'&&!!flags&&flags.bolsaQ===3&&!flags.bolsaManual&&!flags.rcBib&&!NOITE;}
+function rcMotivoPorta(de){return rcEscadaDia1(de)?'escada':rcBiblioteca(de)?'bib':null;}
+/* (v4.90) PENDING: when one of these reloads comes where the game cannot save (the class, the 10 minutes before it, right
+   after it, a scene), flags.rcPend keeps it, and the next change of room that can save makes it (behind that room's card).
+   Any reload of the game does the job (the pending one is dropped on the way back), and so does a new day. */
+function rcPendFeita(mot){for(const k of [mot,flags.rcPend]){if(k==='escada')flags.rcEscada=true;if(k==='bib')flags.rcBib=true;}delete flags.rcPend;}
 function recarregar(motivo,extra){
   if(rcIndo)return true;rcIndo=true;
   const f=rcFalhas();rcLS.set(RC_FALHA,JSON.stringify({n:(f.n||0)+1,t:Date.now()}));
@@ -21171,7 +21185,7 @@ window.retomarRecarga=()=>{
   try{music.continua(R.musica);}catch(_){}
   const solta=ms=>{try{window.rcPreviaPronta(null);}catch(_){}setTimeout(rcTiraVeu,ms);}; // ready, nothing to press here: the screen under it takes over
   try{
-    loadGame(d,{quiet:true});
+    loadGame(d,{quiet:true});if(flags.rcPend)rcPendFeita(null); // (v4.90) this reload did the pending one's job
     if(m.k==='dia'){state='tdcut';tdCut=true;diaVirando=true;diaAtras(m.n);
       if(m.tela){diaTela({n:m.n,pg:m.tela.pg,fim:m.tela.fim,depois:()=>diaDepois(m.n),ja:true,dica:P.dica});solta(400);}else{diaDepois(m.n);solta(300);}}
     else if(m.k==='noite'&&flags.noiteCp){
