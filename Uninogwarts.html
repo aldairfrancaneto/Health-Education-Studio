@@ -412,7 +412,7 @@ body.gp .tela-nome,body.xbox .tela-nome{gap:14px;padding-block:20px}
 @media (prefers-reduced-motion:reduce){.te-marca{animation:none}}
 @media (max-width:700px){.te-diario{flex-direction:column;gap:18px;transform:none;font-size:clamp(16px,4.6vw,22px)}.te-foto{margin-top:6px}.te-foto canvas{width:min(70vw,32vh,300px)}}
 @media (min-width:701px) and (max-aspect-ratio:3/2){.te-diario{font-size:clamp(17px,min(2.6vw,3.7vh),40px)}.te-foto canvas{width:clamp(200px,min(42vw,56vh),680px)}} /* squarer screens: taller page */
-@media (max-height:420px){.te-foto{display:none}} /* very low screens (phone on its side): the diary text matters more than the photo */
+@media (max-height:420px){.te-foto canvas{width:min(30vw,48vh)}.te-foto{padding:6px 6px 3px}} /* (v4.88) very low screens (phone on its side): the photo stays, smaller, beside the text */
 @media (max-height:520px){.te-foto figcaption{display:none}.tela-enredo{padding-block:44px 46px}}
 .tela-enredo .ctl-help{display:none;font-size:21px}
 body.gp .tela-enredo .ctl-help{display:flex}
