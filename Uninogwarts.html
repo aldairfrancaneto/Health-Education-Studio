@@ -413,7 +413,7 @@ body.gp .tela-nome,body.xbox .tela-nome{gap:14px;padding-block:20px}
 @media (max-width:700px){.te-diario{flex-direction:column;gap:18px;transform:none;font-size:clamp(16px,4.6vw,22px)}.te-foto{margin-top:6px}.te-foto canvas{width:min(70vw,32vh,300px)}}
 @media (min-width:701px) and (max-aspect-ratio:3/2){.te-diario{font-size:clamp(17px,min(2.6vw,3.7vh),40px)}.te-foto canvas{width:clamp(200px,min(42vw,56vh),680px)}} /* squarer screens: taller page */
 @media (max-height:420px){.te-foto canvas{width:min(30vw,48vh)}.te-foto{padding:6px 6px 3px}} /* (v4.88) very low screens (phone on its side): the photo stays, smaller, beside the text */
-@media (max-height:520px){.te-foto figcaption{display:none}.tela-enredo{padding-block:44px 46px}}
+@media (max-height:520px){.te-foto figcaption{font-size:.7em;margin-top:2px}.tela-enredo{padding-block:44px 46px}} /* (v4.88) the caption stays, smaller */
 .tela-enredo .ctl-help{display:none;font-size:21px}
 body.gp .tela-enredo .ctl-help{display:flex}
 @media (max-width:600px),(max-height:520px){.tela-enredo{padding:24px 16px;gap:10px}}
@@ -883,6 +883,14 @@ body:not(.kb) .caca-grid div.cur{outline:none}
   .lp .tp-pele{padding:0 6px;gap:7px}.lp .tp-cor{width:22px;height:22px}.lp .tp-dica{display:none}
   .lp .tn-btn{font-size:11px;padding:7px 14px}.lp .tn-campo{padding:7px 10px;font-size:12px}.lp .dup-codigo{font-size:22px;padding:2px 12px}.lp .dup-txt{font-size:16px}
   .tela-enredo.lp{padding-top:40px;padding-bottom:30px;gap:6px}}
+/* (v4.88) the diary page on every screen: room for the frame's corners at the sides, and on a tablet standing up
+   the photo goes above the text (as on a phone), so the header and the lines are not squeezed */
+@media (max-width:1100px),(max-height:520px){.tela-enredo{padding-left:30px;padding-right:30px}}
+@media (min-width:701px) and (orientation:portrait){.te-diario{flex-direction:column;gap:22px;transform:none;font-size:clamp(18px,2.9vw,30px)}.te-foto canvas{width:min(62vw,36vh,560px)}}
+.te-cab{white-space:nowrap}
+.tela-enredo .tn-btn{white-space:nowrap}
+@media (max-width:420px){.tela-enredo .tn-btn{font-size:12px;padding:.9em 1.2em}}
+@media (max-width:700px),(min-width:701px) and (orientation:portrait){.te-foto{margin-bottom:10px}} /* the tilted caption clear of the header */
 
 /* telas de clique em área inteira: sem o contorno de foco do navegador (o foco é dado por código,
    para que qualquer tecla avance; o contorno aparecia como uma linha solta acima do rodapé) */
