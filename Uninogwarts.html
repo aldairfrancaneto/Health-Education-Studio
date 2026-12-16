@@ -1149,6 +1149,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 #prancheta .pc-slot .pc-linha{display:inline-flex;align-items:flex-start;gap:.5cqw}
 #prancheta .pc-slot .pc-num{position:static!important;flex:none;margin-top:.2cqw;width:1.8cqw!important;height:1.8cqw!important;border:1px solid #5a4a3a;border-radius:50%;font-size:1.25cqw!important;display:flex;align-items:center;justify-content:center;color:#5a4a3a;transform:none!important}
 #prancheta .pc-sesq .pc-t{text-align:right}.pc-sdir .pc-t{text-align:left}
+#prancheta .pc-scen .pc-t{text-align:center} /* (v4.93) the blank on the arrow */
 #prancheta .pc-fundo{background:#fbfaf4;box-shadow:0 0 0 .35cqw #fbfaf4}
 #prancheta .pc-leg{justify-content:space-between;gap:1cqw;font-size:1.5cqw;color:#4a4a5a}.pc-leg span{display:flex;align-items:center;gap:.6cqw}.pc-leg i{display:inline-block;width:2.8cqw;height:.6cqw}
 #prancheta .pc-setas path.pc-via{stroke-width:2.2}
@@ -11217,7 +11218,7 @@ const W=320,H=200;
 const pct=(x,y,w,h)=>'left:'+(x/W*100)+'%;top:'+(y/H*100)+'%;width:'+(w/W*100)+'%;height:'+(h/H*100)+'%';
 /* a metabolic map: two coloured pathways close to the middle, the enzyme names on the OUTER side of each arrow,
    the glutathione ring between the two arrows (it links the peroxidase and the reductase directly) */
-const AL=90,AR=122;                       // the arrows: left pathway (oxidative), right pathway (reducing)
+const AL=62,AR=150;                       // the arrows: left pathway (oxidative), right pathway (reducing) (v4.93: two columns apart, as in the professor's draft)
 const Y={cab:40,M0:58,S0:85,M1:112,S1:139,M2:166};
 const COR={ox:'#b3261e',red:'#1f7a43',gsh:'#6a3a9a'};
 const MOL=[ // [side, row, text, small]
@@ -11225,12 +11226,14 @@ const MOL=[ // [side, row, text, small]
   ['d','M0','Glicose-6-fosfato',''],['d','M1','NADPH',''],['d','M2','NADP⁺','']];
 const NOME={SOD:['Superóxido-','dismutase'],G6PD:['Glicose-6-fosfato-','desidrogenase'],GR:['Glutationa-','redutase'],GPx:['Glutationa-','peroxidase']}; // every name in two lines
 const SLOTS={S1:['e','S0',1],S2:['d','S0',2],S3:['d','S1',3],S4:['e','S1',4]};
-const SLOTBOX={e:[22,AL-26],d:[AR+4,190-AR-4]};  // [x, width]: left of the left arrow, right of the right arrow
+const SLOTBOX={e:[AL-40,80],d:[AR-40,80]};  // [x, width]: centred on each arrow (v4.93: the blank sits on the arrow)
+const NUMX={e:29,d:182};                   // (v4.93) the blanks' numbers, outside the two columns
 const LISTA={x:198,y:58,w:100,h:130},BAL={x:201,y:5,w:104}; // the balloon beside her face; the list right under it
-let html='<div class="pc-el pc-cab pc-ataque" style="'+pct(22,Y.cab-7,AL+4-22,12)+';justify-content:flex-end;text-align:right"><span class="pc-fundo">A AGRESSÃO<br>OXIDATIVA</span></div>'+
-  '<div class="pc-el pc-cab pc-abast" style="'+pct(AR-4,Y.cab-7,190-AR+4,12)+';justify-content:flex-start;text-align:left"><span class="pc-fundo">A DEFESA<br>REDUTORA</span></div>';
-for(const [lado,row,t,sm] of MOL)html+='<div class="pc-el pc-mol '+(lado==='e'?'pc-mesq':'pc-mdir')+'" style="'+(lado==='e'?pct(22,Y[row]-5,AL+5-22,10):pct(AR-5,Y[row]-5,190-AR+5,10))+'"><div class="pc-fundo">'+t+(sm?'<small>'+sm+'</small>':'')+'</div></div>';
-for(const id in SLOTS){const [lado,row]=SLOTS[id],[x,w]=SLOTBOX[lado];html+='<div class="pc-el pc-slot '+(lado==='e'?'pc-sesq':'pc-sdir')+'" id="pc-'+id+'" style="'+pct(x,Y[row]-7,w,14)+'"></div>';}
+let html='<div class="pc-el pc-cab pc-ataque" style="'+pct(AL-45,Y.cab-5,90,10)+'"><span class="pc-fundo">A AGRESSÃO OXIDATIVA</span></div>'+
+  '<div class="pc-el pc-cab pc-abast" style="'+pct(AR-45,Y.cab-5,90,10)+'"><span class="pc-fundo">A DEFESA REDUTORA</span></div>';
+for(const [lado,row,t,sm] of MOL)html+='<div class="pc-el pc-mol" style="'+pct((lado==='e'?AL:AR)-45,Y[row]-5,90,10)+'"><div class="pc-fundo">'+t+(sm?'<small>'+sm+'</small>':'')+'</div></div>';
+for(const id in SLOTS){const [lado,row,num]=SLOTS[id],[x,w]=SLOTBOX[lado];html+='<div class="pc-el pc-slot pc-scen" id="pc-'+id+'" style="'+pct(x,Y[row]-7,w,14)+'"></div>'+
+  '<div class="pc-el pc-slot" style="'+pct(NUMX[lado]-4,Y[row]-4,8,8)+'"><span class="pc-num">'+num+'</span></div>';}
 html+='<div class="pc-lista" id="pc-lista" style="'+pct(LISTA.x,LISTA.y,LISTA.w,LISTA.h)+'"></div>'+
   '<div class="pc-fb" id="pc-fb" hidden style="'+pct(LISTA.x+2,LISTA.y+4,LISTA.w-4,LISTA.h-4)+'"><b>O QUE VOCÊ APRENDEU</b>Sem mitocôndrias, a hemácia só tem a via das pentoses-fosfato para fazer NADPH. Sem NADPH, a glutationa não é reciclada, o peróxido se acumula e a membrana se rompe: hemólise.</div>'+
   '<div class="pc-bal" id="pc-bal" style="left:'+(BAL.x/W*100)+'%;top:'+(BAL.y/H*100)+'%;width:'+(BAL.w/W*100)+'%"><b>DONA PRANCHETA</b><span id="pc-balT"></span></div>'+
@@ -11240,18 +11243,19 @@ const seta=(x,y1,y2,c)=>'<path class="pc-via" style="stroke:'+c+'" d="M'+x+' '+y
 let sv='';
 sv+=seta(AL,Y.M0+7,Y.M1-6,COR.ox)+seta(AL,Y.M1+7,Y.M2-6,COR.ox);
 sv+=seta(AR,Y.M0+6,Y.M1-6,COR.red)+seta(AR,Y.M1+6,Y.M2-6,COR.red);
-// the glutathione ring between the two arrows, at the height of the peroxidase and the reductase
-const RX=(AL+AR)/2,RY=Y.S1,ra=(AR-AL)/2-3,rb=9;
-sv+='<path class="pc-anel" d="M'+(RX+ra)+' '+(RY-2)+'A'+ra+' '+rb+' 0 0 0 '+(RX-ra)+' '+(RY-2)+'"/><polygon class="pc-anel" points="'+(RX-ra-3)+','+(RY-6)+' '+(RX-ra)+','+(RY-0.5)+' '+(RX-ra+3)+','+(RY-6)+'"/>';
-sv+='<path class="pc-anel" d="M'+(RX-ra)+' '+(RY+2)+'A'+ra+' '+rb+' 0 0 0 '+(RX+ra)+' '+(RY+2)+'"/><polygon class="pc-anel" points="'+(RX+ra-3)+','+(RY+6)+' '+(RX+ra)+','+(RY+0.5)+' '+(RX+ra+3)+','+(RY+6)+'"/>';
-sv+='<text class="pc-anel" x="'+RX+'" y="'+(RY-rb-2.5)+'" text-anchor="middle">GSH</text><text class="pc-anel" x="'+RX+'" y="'+(RY+rb+7)+'" text-anchor="middle">GSSG</text>';
+// (v4.93) the glutathione: one cycle beside each arrow, at the height of the peroxidase (GSH → GSSG, on the right of the
+// red arrow) and of the reductase (GSSG → GSH, on the left of the green arrow); each curve leaves and comes back to its arrow
+const ciclo=(x,dx,de,para)=>{const y1=Y.M1+14,y2=Y.M2-12,b=x+dx*34,x0=x+dx*3;
+  return '<path class="pc-anel" d="M'+x0+' '+y1+'C'+b+' '+y1+' '+b+' '+y2+' '+(x0+dx*3)+' '+y2+'"/><polygon class="pc-anel" points="'+(x0+dx*7)+','+(y2-3.2)+' '+x0+','+y2+' '+(x0+dx*7)+','+(y2+3.2)+'"/>'+
+    '<text class="pc-anel" x="'+(x+dx*9)+'" y="'+(y1-2.5)+'" text-anchor="'+(dx>0?'start':'end')+'">'+de+'</text><text class="pc-anel" x="'+(x+dx*9)+'" y="'+(y2+7.5)+'" text-anchor="'+(dx>0?'start':'end')+'">'+para+'</text>';};
+sv+=ciclo(AL,1,'GSH','GSSG')+ciclo(AR,-1,'GSSG','GSH');
 html='<svg class="pc-setas" viewBox="0 0 320 200" preserveAspectRatio="none">'+sv+'</svg>'+html;
 $p('pc-ui').innerHTML=html;
 
 function desenhaSlots(){
   for(const id in SLOTS){const k=SEQ.find(q=>ENZ[q].s===id),i=SEQ.indexOf(k),got=i<st.n,prox=!st.ok&&i===st.n;
-    const el=$p('pc-'+id);el.className='pc-el pc-slot '+(SLOTS[id][0]==='e'?'pc-sesq':'pc-sdir')+(got?' pc-got':'')+(prox?' pc-prox':'')+(st.novo===i?' pc-novo':'');
-    el.innerHTML='<span class="pc-linha pc-fundo"><span class="pc-num">'+SLOTS[id][2]+'</span><span class="pc-t">'+NOME[k][0]+'<br>'+NOME[k][1]+' <small>('+k+')</small></span></span>';}}
+    const el=$p('pc-'+id);el.className='pc-el pc-slot pc-scen'+(got?' pc-got':'')+(prox?' pc-prox':'')+(st.novo===i?' pc-novo':'');
+    el.innerHTML='<span class="pc-linha pc-fundo"><span class="pc-t">'+NOME[k][0]+'<br>'+NOME[k][1]+' <small>('+k+')</small></span></span>';}}
 function desenhaLista(){
   $p('pc-lista').hidden=st.ok;$p('pc-fb').hidden=!st.ok;if(st.ok)return;
   $p('pc-lista').innerHTML='';
@@ -11265,7 +11269,7 @@ function ui(){desenhaSlots();desenhaLista();
 let lapis=null; // the magic pencil: where it is writing and since when
 function usa(i){if(!st||st.ok)return;const k=ORD[i];if(SEQ.indexOf(k)<st.n)return;
   if(k===SEQ[st.n]){st.novo=st.n;st.n++;later(750,()=>{if(st){st.novo=-1;ui();}});
-    const [lado,row]=SLOTS[ENZ[k].s];lapis={x:lado==='e'?SLOTBOX.e[0]+6:SLOTBOX.d[0]+6,y:Y[row],t:performance.now()};rabisco();fala(...LINHA.certo[k]);
+    const [lado,row]=SLOTS[ENZ[k].s];lapis={x:(lado==='e'?AL:AR)-18,y:Y[row],t:performance.now()};rabisco();fala(...LINHA.certo[k]);
     if(st.n===4){st.ok=true;cur={t:'btn',id:'pc-bOk'};later(3400,()=>{if(st)fala(...LINHA.fim);});[392,523,659,784].forEach((f,j)=>tone(f,.12,'triangle',.05,.9+j*.1));}
     else{const nx=ORD.findIndex(q=>SEQ.indexOf(q)>=st.n);cur={t:'enz',i:nx};}}
   else{sfx.bump();fala(...LINHA.erro[st.n][k]);ui();const b=$p('pc-lista').children[i];b.classList.add('pc-treme');later(650,()=>b.classList.remove('pc-treme'));return;}
