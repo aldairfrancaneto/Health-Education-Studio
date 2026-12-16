@@ -1733,7 +1733,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 4.93 &middot; Última atualização: 16 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 4.94 &middot; Última atualização: 16 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -15518,7 +15518,7 @@ window.jogoSalvo=()=>{const d=saveRead();if(!d)return null;
   return {nome:d.jogador,avatar:d.avatar,pele:d.pele,hora:(fd.dia!=null?'Dia '+fd.dia+', ':'')+hhmm(fd.dia>=4&&!fd.diaAntigo?m0:livre?Math.min(fd.dia===2&&!fd.diaAntigo&&trilhaOn()?20*60:18*60,m0):Math.min(END_MIN,m0)),pct:missPct(new Set(d.scoreGot||[])),
     quando:p2(dt.getDate())+'/'+p2(dt.getMonth()+1)+', às '+p2(dt.getHours())+'h'+p2(dt.getMinutes())};};
 window.continuarJogo=()=>{const d=saveRead();if(!d)return;unlockAudio();try{loadGame(d);}catch(e){console.error(e);saveClear();location.reload();}};
-window.apagarJogoSalvo=saveClear;
+window.apagarJogoSalvo=()=>saveClear(); // (v4.94) looked up when called: the saveClear of 104 also deletes the backup save (it was the old one, and a reload brought the previous game back)
 // called by the opening screens once the player has typed a name
 // thumbnail for the character screen (g: 'm' boy, 'f' girl), facing down in everyday clothes
 window.miniaturaPersonagem=(cv,av,blink,sk)=>{
@@ -15532,6 +15532,7 @@ window.miniaturaPersonagem=(cv,av,blink,sk)=>{
 };
 window.registrarPersonagem=(av,sk)=>{avatar=AVATARS.includes(av)?av:'m';genero=avGirl(avatar)?'f':'m';if(sk!=null)pele=sk;};
 window.registrarJogador=n=>{
+  try{saveClear();}catch(_){} // (v4.94) a new game: no save of an earlier game may be left behind (nor its backup)
   jogador=String(n||'').trim().slice(0,32);
   $('te-dono').textContent=jogador?'Diário de '+jogador.split(/\s+/)[0]:'Meu diário';
   state='intro';$('intro').hidden=false;fitIntro();$('btn-start').focus({preventScroll:true});
