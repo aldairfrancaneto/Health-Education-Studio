@@ -1732,7 +1732,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 4.91 &middot; Última atualização: 15 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 4.92 &middot; Última atualização: 15 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -5341,8 +5341,8 @@ const malvar=add({id:'malvar',name:'Prof. Malvar (Poções)',cx:262,top:76,base:
   act(){
     if(!flags.malvarQ)return malvarFirst(); // the first meeting comes before anything else
     if(flags.alost===6&&!flags.fundador){
-      if(flags.dzDone||!flags.diaAntigo)return malvarReveal(); // (the four days: the revelation comes before Bruno's challenge)
-      if(!flags.malvarConvite){flags.malvarConvite=true;setMood('malvar','smug',5);
+      if(fundPronto())return malvarReveal(); // (v4.92) the four days: only after the challenge AND Bruno's clue (Wednesday)
+      if(flags.diaAntigo&&!flags.malvarConvite){flags.malvarConvite=true;setMood('malvar','smug',5);
         return say([{who:MW,t:flags.jaleco?'...Esse selo no bolso do seu jaleco. Hm.':'...Esse selo aparecendo na sua mochila. Hm.'},
           {who:MW,t:'Um convite não faz ninguém membro de coisa nenhuma. Quem passou pelas portas ainda precisa provar que sabe frear e acelerar a via.'},
           {who:MW,t:'Volte quando tiver vencido o desafio do simulador. Aí, talvez, conversemos.'}]);}
@@ -5383,6 +5383,10 @@ function malvarWrong(){
     {who:MW,t:'A GAPDH aceita o arsenato no lugar do fosfato. O produto se desfaz sozinho, e o ATP da reação 7 nunca chega a nascer.'},
     {who:MW,t:'Leia antes de entrar na minha sala.'}]);
 }
+/* (v4.92) the order of the Liga on Wednesday: Larissa → Bruno (the challenge) → the simulator → Bruno (the badge and Larissa's clue)
+   → Dona Tati (the list) → Malvar. Old saves (diaAntigo): as before, after the challenge */
+function fundPronto(){return !!flags&&(flags.diaAntigo?!!flags.dzDone:!!flags.dzReward);}
+function listaPronta(){return !!flags&&(!!flags.diaAntigo||!!flags.dzReward);}
 function malvarReveal(){
   setMood('malvar','normal',30);music.duck(MUS_DRAMA); // (v4.72) drama: the music drops, back when the talk ends
   say([{who:MW,t:'Pare aí.'},
@@ -5397,7 +5401,9 @@ function malvarReveal(){
     {t:flags.jaleco?'O professor olha para o diário na sua mão. Por um instante, a tinta brilha mais forte.':'O professor olha para a sua mochila, onde está o diário. Por um instante, a tinta brilha através do tecido.'},
     {who:MW,t:'...E esse diário. Fazia muitos anos que eu não o via. Ele escolhe o dono. Não me pergunte como.'},
     {who:MW,t:'A Larissa sabe que as páginas são minhas e guarda o segredo. Ótima aluna. Melhor assim. Nem uma palavra, '+nome1()+'.'},
-    ...(flags.dzDone?[{who:MW,t:'E diga ao Bruno que ele pode escrever o seu nome no livro. Ele sabe qual.',run:()=>{flags.brunoAuth=true;}}]
+    ...(flags.dzDone&&!flags.diaAntigo&&!diaMin(4)?[{who:MW,t:'E diga ao Bruno que ele pode escrever o seu nome no Livro dos Convites. Ele sabe qual.',run:()=>{flags.brunoAuth=true;}}, // (v4.92) Wednesday: the book comes out tomorrow
+        {who:MW,t:'Mas o livro só sai do cofre amanhã cedo, no dia da reunião. Amanhã, leve o recado a ele.'}]
+      :flags.dzDone?[{who:MW,t:'E diga ao Bruno que ele pode escrever o seu nome no livro. Ele sabe qual.',run:()=>{flags.brunoAuth=true;}}]
       :[{who:MW,t:'Mas falta o último teste: o Desafio da Liga, no simulador do laboratório. Só depois dele eu autorizo a sua entrada na Liga.'}, // (v4.43) Bruno's challenge not won yet
         {who:MW,t:'Quando vencer as três fases, peça ao Bruno para escrever o seu nome no livro. Ele sabe qual.',run:()=>{flags.brunoAuth=true;}}]),
     {who:MW,t:'Hoje, no fim do dia. Não se atrase. Detesto atrasos quase tanto quanto detesto quem decora sem entender.',
@@ -7323,14 +7329,14 @@ function sideNeeds(o){
   const tn=tdNeeds(o);if(tn!=null)return tn;
   if(ligaNeeds(o))return true; // Prof. Malvar's fructose and galactose challenges
   if(flags.alost){ // the room that is not there
-    if(o.id==='secretaria'&&flags.alost===6&&!flags.fundador&&!flags.listaVi)return true; // the list of teachers (Larissa's clue)
+    if(o.id==='secretaria'&&flags.alost===6&&!flags.fundador&&!flags.listaVi&&listaPronta())return true; // the list of teachers (Larissa's clue)
     if(o.id==='locker42')return flags.alost===1||flags.alost===3;
     if(FICHA_AT[o.id]&&flags.alost===2&&!fichaSet()[FICHA_AT[o.id]]&&diaMin(2))return true; // (v4.40) no "return false": Bruna holds a card AND is a step of Tiago's notebook
     if(o.id==='paredeSecreta')return (flags.alost===4||flags.alost===5)&&!flags.secretOpen;
     if(o.n&&/^portaFerro/.test(o.id))return diaMin(3)&&flags.alost===5&&o.n===(flags.portas||0)+1&&corOpen()===o.num-1;
     if(o.id==='mesaPaginas')return flags.alost===5;
   }
-  if(o.id==='malvar')return flags.alost===6&&(!!flags.dzDone||!flags.diaAntigo)&&!flags.fundador; // the revelation: only in his room, after the Liga challenge
+  if(o.id==='malvar')return flags.alost===6&&fundPronto()&&!flags.fundador; // the revelation: only in his room, after the Liga challenge
   if(o.id==='bruno')return flags.alost===6&&(!flags.dzOn||(!!flags.dzDone&&!flags.dzReward));
   if(o.id==='simulador')return (!!flags.dzOn&&!flags.dzDone)||(!!flags.viaTip&&!viaCompleta())||(!!flags.regTip&&!regCompleta());
   if(sideMarker(o))return true; // next step of Tiago's notebook
@@ -7364,7 +7370,7 @@ function markKind(o){
   if(main||tdNeeds(o)||sideMarker(o))return 'vai';
   const q=flags.bolsaQ||0;
   if((o.id==='tiago'&&!flags.tiagoQ)||(o.id==='camila'&&!flags.cacaTold&&!flags.cacaDica)||(o.id==='kido'&&!q)||(o.id==='gabriel'&&!flags.duelOn&&flags.tiagoQ===6)
-    ||(o.id==='malvar'&&!!flags.malvarQ&&!flags.lgG&&diaMin(3)&&!(flags.alost===6&&(flags.dzDone||!flags.diaAntigo)&&!flags.fundador)))return 'extra';
+    ||(o.id==='malvar'&&!!flags.malvarQ&&!flags.lgG&&diaMin(3)&&!(flags.alost===6&&fundPronto()&&!flags.fundador)))return 'extra';
   return 'vai';
 }
 const viaEntrega=()=>!!flags.viaTip&&viaCompleta()&&!flags.viaEnt;
@@ -7396,11 +7402,12 @@ function sideActive(){ // accepted and not finished yet: {k: key (a new key = a 
   if(a===3)add_('alost3','Bilhete anônimo: ponha as 10 fichas em ordem (armário 42)');
   if(a===4)add_('alost4','Bilhete anônimo: caminhe três vezes diante da parede sem porta');
   if(a===5)add_('alost5',!diaMin(3)&&!(flags.portas||0)?'Corredor das velas: alguém ronda o corredor. Volte na quarta para atravessar as portas':corOpen()>=10?'Laboratório antigo: veja as folhas sobre a mesa':'Corredor das velas: atravesse as portas até o fim');
-  if(a===6&&!flags.fundador)add_('fundador',(flags.listaVi?'O fundador da Liga: você leu a lista de professores da secretaria. Qual nome combina com "E. M."? Vá falar com ele'
-      :'O fundador da Liga: as iniciais "E. M." estão nos livros do laboratório antigo e na última página do seu diário. A Larissa disse que ele ainda dá aula aqui, em outra matéria. Veja os nomes dos professores na secretaria, no térreo')
+  if(a===6&&!flags.fundador&&listaPronta())add_('fundador'+(flags.listaVi?'2':''),(flags.listaVi?'O fundador da Liga: você leu a lista de professores da secretaria. Qual nome combina com "E. M."? Vá falar com ele'
+      :flags.diaAntigo?'O fundador da Liga: as iniciais "E. M." estão nos livros do laboratório antigo e na última página do seu diário. A Larissa disse que ele ainda dá aula aqui, em outra matéria. Veja os nomes dos professores na secretaria, no térreo'
+      :'O fundador da Liga: veja os nomes dos professores com a Dona Tati, na secretaria (térreo)')
       +(flags.malvarConvite&&flags.diaAntigo?'. (Alguém só fala com quem vencer o Desafio da Liga, no simulador.)':''));
-  if(flags.dzOn&&!flags.dzDone)add_('dz'+flags.dzFase,'Desafio da Liga: vença a fase '+flags.dzFase+' de 3 no simulador do laboratório');
-  if(flags.dzDone&&!flags.dzReward)add_('dzBruno','Desafio da Liga: conte ao Bruno que você venceu');
+  if(flags.dzOn&&!flags.dzDone)add_('dz'+flags.dzFase,'Desafio da Liga: vença as três fases no computador do laboratório (fase '+flags.dzFase+' de 3)');
+  if(flags.dzDone&&!flags.dzReward)add_('dzBruno','Desafio da Liga: conte ao Bruno, no térreo, que você venceu');
   const bq=flags.bolsaQ||0;
   if(bq>=1&&bq<=6)add_('bolsa'+bq,'Bolsas de sangue: '+['','busque as bolsas na geladeira do laboratório (térreo), de jaleco',
     'leve o laudo à Profa. Rosa, '+rosaOnde()+(flags.profsIn||profNaSala()?'':' (ela chega às 7h47)'),
@@ -7410,7 +7417,8 @@ function sideActive(){ // accepted and not finished yet: {k: key (a new key = a 
     'volte ao Prof. Kiko, '+kikoOnde()+', com a explicação'][bq]);
   if(flags.duelOn&&!flags.duelWin)add_('duel','Duelo Relâmpago: acerte '+DUEL_WIN+' de '+DUEL_N+' contra o Gabriel, no 2º andar');
   const td=flags.td||0;
-  if(td===3&&flags.brunoAuth&&!(flags.recadoCedo&&!diaMin(4)))add_('recado','Leve ao Bruno, no térreo, o recado do Prof. Malvar: ele pode escrever o seu nome no livro'+(flags.dzReward?'':' (e conte que você venceu o desafio)'));
+  if(td===3&&flags.brunoAuth&&(flags.dzReward||flags.diaAntigo)){if(diaMin(4))add_('recado','Leve ao Bruno, no térreo, o recado do Prof. Malvar: ele pode escrever o seu nome no livro'); // (v4.92) Wednesday: only a note for tomorrow
+    else add_('recadoAm','Amanhã cedo: leve ao Bruno o recado do Prof. Malvar. O Livro dos Convites só sai do cofre no dia da reunião');}
   if(td===4&&flags.tdAdia)add_('tdAdia','O Nome Embaralhado: a Larissa está em frente à biblioteca, no 2º andar, esperando a sua resposta');
   else if(td===4&&!flags.tdFurto){const tf=flags.tdTarefa||0;
     add_('tdLab'+tf+(flags.tdLabVi?'v':''),tf===1?'A Larissa pediu para renovar a reserva do simulador: assine com a Dona Tati, na secretaria do térreo'
@@ -7666,7 +7674,7 @@ const tiagoSem=()=>gameMinutes()>=14*60; // his seminar is over
 const QUEST_NEXT={1:'gabriel',2:'lucia',3:'zelador',4:'secretaria',5:'tiago'};
 function tdNeeds(o){ // "O Nome Embaralhado": the next steps (null: not this quest's business)
   const td=flags.td||0,c=flags.tdC||{};
-  if(o.id==='bruno'&&td===3&&flags.brunoAuth&&flags.dzReward)return diaMin(4)||!flags.recadoCedo;
+  if(o.id==='bruno'&&td===3&&flags.brunoAuth&&flags.dzReward)return diaMin(4); // (v4.92) the message only on Thursday
   if(td===4&&flags.tdAdia&&o.id==='larissa')return true;
   if(td===4&&!flags.tdFurto){const tf=flags.tdTarefa||0;
     if(o.id==='larissa'&&!tf)return true;
@@ -10294,7 +10302,8 @@ function ocPages(){
     {who:LW,t:'Eu sei de quem são.',run:()=>setMood('larissa','smug',8)},
     {who:me(),t:'E...?'},
     {who:LW,t:'E não sou eu quem vai contar. Algumas respostas a Liga não entrega: a gente encontra.'},
-    {who:LW,t:'Uma dica, só uma: ele ainda dá aula aqui, só que não de Bioquímica. E assina tudo só com as iniciais. Veja os nomes dos professores na secretaria.'},
+    {who:LW,t:flags.diaAntigo?'Uma dica, só uma: ele ainda dá aula aqui, só que não de Bioquímica. E assina tudo só com as iniciais. Veja os nomes dos professores na secretaria.'
+      :'Isso fica para depois da segunda parte do desafio.'}, // (v4.92) the clue now comes from Bruno, after the challenge
     {who:LW,t:'E quem descobre sozinho quem ele é... ouve dele a história inteira da Liga. Poucos ouviram. Eu ouvi.',run:()=>setMood('larissa','smug',6)},
     {t:'Você abre o diário na última página. Lá estão, a lápis, quase apagadas: E. M. As mesmas iniciais dos livros. A tinta em volta delas brilha de leve.',run:()=>setMood('player','surprised',4)},
     {who:me(),t:'O meu diário... já foi de alguém da Liga? Eu preciso descobrir quem é esse E. M.'},
@@ -11754,7 +11763,7 @@ $('sg-amigo-btn').addEventListener('click',e=>{e.stopPropagation();sgAjUsar();})
   });
   wrap(find('larissa'),function(){
     if(flags.alost===6&&this.talk%2===0){face(this);this.talk++;
-      if(!flags.fundador)return say([{who:LW,t:['Já descobriu de quem são as iniciais? Veja os nomes dos professores com a Dona Tati, na secretaria.',
+      if(!flags.fundador)return say([{who:LW,t:[!flags.diaAntigo&&!flags.dzReward?'A segunda parte é com o Bruno. Depois do desafio, ele te passa o meu recado.':!flags.diaAntigo&&!flags.listaVi?'O Bruno já te passou o meu recado? Comece pela Dona Tati, na secretaria.':'Já descobriu de quem são as iniciais? Veja os nomes dos professores com a Dona Tati, na secretaria.',
         'E. M. ... Não olhe para mim. Mas repare em quem nunca acende a luz da própria sala.',
         'Ele está mais perto do que você imagina. E sabe que você tem o diário.'][(this.emH=(this.emH||0)+1)%3]}]);
       return say([{who:LW,t:'Shhh. O que acontece na sala fica na sala.'}]);}
@@ -11836,7 +11845,10 @@ function brunoVisitTick(dt){
         {who:BW,t:'As três?! Até a do jejum? Essa derruba muita gente, porque é a única em que você precisa frear a via.'},
         {who:BW,t:'Toma: o distintivo de monitor do simulador. Quem tem um desses ajuda a montar o desafio dos calouros do ano que vem.'},
         {t:'Você ganhou: DISTINTIVO DE MONITOR DO SIMULADOR',item:'distintivo',run:()=>{flags.dzReward=true;updatePauseExtra();}},
-        {who:BW,t:'(baixinho) Bem-vindo de verdade, colega. Agora você é um dos nossos.'.replace('Bem-vindo',gen('Bem-vindo','Bem-vinda'))}]);}
+        {who:BW,t:'(baixinho) Bem-vindo de verdade, colega. Agora você é um dos nossos.'.replace('Bem-vindo',gen('Bem-vindo','Bem-vinda'))}]
+        .concat(flags.diaAntigo||flags.fundador?[]:[ // (v4.92) Larissa's clue, kept for after the challenge
+        {who:BW,t:'(baixinho) E a Larissa me pediu para te contar, só depois do desafio, sobre o tal E. M.: ele ainda dá aula aqui, só que não de Bioquímica. E assina tudo só com as iniciais.'},
+        {who:BW,t:'Veja os nomes dos professores com a Dona Tati, na secretaria. O resto é com você.',run:()=>updatePauseExtra()}]));}
     say([{who:BW,t:'E aí, colega! '+TIPS[this.rem++%TIPS.length]}]);
   };
 }
@@ -13059,7 +13071,7 @@ function tdLoad(){ // a saved game: everybody where this step wants them
   const face=o=>{if('meet' in o)stopChat(o);o.wait=4;if(!(o.sitting>0))o.dir=faceTo(o,player);};
   wrap(tdFind('bruno'),function(){
     const td=flags.td||0;
-    if(td===3&&flags.brunoAuth&&flags.dzReward){if(!diaMin(4)){tdRecadoCedo(this);return;}tdRecado(this);return;}
+    if(td===3&&flags.brunoAuth&&flags.dzReward){if(!diaMin(4)){face(this);setMood('bruno','happy',5);say([{who:BW_,t:'O fundador te recebeu? Então amanhã é o grande dia!'}]);return;}tdRecado(this);return;} // (v4.92) the message only on Thursday
     if(td===5&&!tdC().ouvido){face(this);setMood('bruno','worried',10);
       return say([{who:BW_,t:'Era o caderno de registros do simulador, não o livro! Eu só fui escrever o seu nome. Só isso.'},
         {who:BW_,t:'E nem adianta querer resolver no braço. Calouro não tem varinha: só no 2º ano. E eu sou da turma B, só tenho Bioquímica à tarde.'},
@@ -13128,7 +13140,7 @@ function tdLoad(){ // a saved game: everybody where this step wants them
       {who:me(),t:'Nada, não. '+gen('Obrigado','Obrigada')+', Dona Tati!',run:()=>{tdC().cracha=true;updatePauseExtra();}}]);
   });
   wrap(malvar,function(){
-    if(flags.alost===6&&flags.dzDone&&!flags.fundador)return false; // the revelation first
+    if(flags.alost===6&&fundPronto()&&!flags.fundador)return false; // the revelation first
     if((flags.td||0)>=3&&tdVelasMin()!=null&&gameMinutes()>=tdVelasMin()+3&&!flags.tdVelas){flags.tdVelas=true;setMood('malvar','angry',5);
       return say([{who:MW,t:'Sumiram três velas do meu armário. Se eu descobrir quem foi, vai desejar ter sido o arsenato.'}]);}
     return false;
@@ -13158,11 +13170,11 @@ function topicMenu(o,who,greet,topics){
   topicMenu(tati,'DONA TATI',()=>'Pois não? Em que posso ajudar?',[
     {label:()=>'O caderno do Tiago, nos achados e perdidos',ok:()=>flags.tiagoQ===4,run(){return tati._preTd.call(this);}},
     {label:()=>'O registro do crachá de monitor',ok:()=>flags.td===5&&!tdC().cracha,run(){return tati._menuNext.call(this);}},
-    {label:()=>flags.listaVi?'Ver de novo a lista dos professores':'A lista de professores',ok:()=>flags.alost===6&&!flags.fundador||(flags.alost>=6&&!!flags.listaVi),run(){return tatiLista();}}, // (v4.68) again, as often as wanted
+    {label:()=>flags.listaVi?'Ver de novo a lista dos professores':'A lista de professores',ok:()=>flags.alost===6&&!flags.fundador&&listaPronta()||(flags.alost>=6&&!!flags.listaVi),run(){return tatiLista();}}, // (v4.68) again, as often as wanted
     {label:()=>'A reserva do simulador',ok:()=>flags.td===4&&flags.tdTarefa===1&&!flags.tdFurto,run(){return tdReserva();}}]);
   { // the list of teachers: Larissa's clue about "E. M."; alone, it opens straight away
     const t0=tati.act;
-    tati.act=function(){const res=flags.td===4&&flags.tdTarefa===1&&!flags.tdFurto,lista=flags.alost===6&&!flags.fundador&&!flags.listaVi,outro=flags.tiagoQ===4||(flags.td===5&&!tdC().cracha);
+    tati.act=function(){const res=flags.td===4&&flags.tdTarefa===1&&!flags.tdFurto,lista=flags.alost===6&&!flags.fundador&&!flags.listaVi&&listaPronta(),outro=flags.tiagoQ===4||(flags.td===5&&!tdC().cracha);
       const deNovo=flags.alost>=6&&!!flags.listaVi; // (v4.68) the list can be read again: alone, a small menu (the list or the usual talk)
       if(deNovo&&!outro&&!res){const me_=this;if('meet' in this)stopChat(this);this.wait=Math.max(this.wait||0,6);if(!(this.sitting>0))this.dir=faceTo(this,player);
         return say([{who:'DONA TATI',t:'Pois não? Em que posso ajudar?',choices:[{t:'Ver de novo a lista dos professores',fn:()=>tatiLista()},{t:'Só passei para dar um oi',fn:()=>t0.call(me_)}]}]);}
@@ -18246,7 +18258,7 @@ function diaActive(add_,L){
   const rec=k=>!!(flags.amRec||{})[k]; // (v3.89) single player: only after the friend brought it and the player said yes
   if(!a&&flags.cracha&&(d>=2||(trilhaOn()?trilhaDiaOk(1):answered()===QUIZ_N))&&rec('lab'))add_('diaLab','Passe no laboratório do térreo: dizem que lá sempre acontece alguma coisa');
   if(a===1)add_('diaArm','A garota de jaleco falou do "lugar que tem o seu nome". O seu armário, no térreo?');
-  if(a===6&&!flags.dzOn&&!flags.dzDone)add_('dz0','Desafio da Liga: fale com o Bruno!');
+  if(a===6&&!flags.dzOn&&!flags.dzDone)add_('dz0','Desafio da Liga: o Bruno espera vocês no corredor do 2º andar, perto da parede sem porta'); // (v4.92)
   if(flags.fundador&&(flags.td||0)<3)add_('diaTd','Volte ao 2º andar');
   // (v3.89) Tiago, Prof. Kiko and Gabriel come to the player with their offers; the simulator comes from the friend
   if(d>=4||!flags.cracha||(trilhaOn()?!trilhaDiaOk(d):answered()<QUIZ_N))return; // (v2.99: the trail: only the sheets of today and before)
@@ -18552,7 +18564,7 @@ const heTransito=sc=>HE_TRANSITO.includes(sc)||(typeof isCor==='function'&&isCor
 function heOn(){return !!startTime&&!!flags&&!flags.diaAntigo&&diaN()<=3&&typeof trilhaOn==='function'&&trilhaOn()&&gameMinutes()>=diaFimMin();}
 function hePend(){ // what is still open: accepted and not finished (not the steps that only open on a later day)
   const d=diaN();
-  return sideActive().filter(e=>!/^diaFim/.test(e.k)&&!(e.k==='alost2'&&!diaMin(2))&&!(e.k==='alost5'&&!diaMin(3)&&!(flags.portas||0)));
+  return sideActive().filter(e=>!/^diaFim/.test(e.k)&&!(e.k==='alost2'&&!diaMin(2))&&!(e.k==='alost5'&&!diaMin(3)&&!(flags.portas||0))&&e.k!=='recadoAm'); // (v4.92) tomorrow's message does not hold Wednesday
 }
 function heSegura(){if(!heOn())return false;if(flags.heOk===diaN())return false;return flags.he===diaN()||(diaN()===1&&!(viaCompleta()&&regCompleta()))||hePend().length>0;}
 // steps whose place has no "!" of its own: where the player has to go [scene, object id]
@@ -21553,6 +21565,14 @@ const t1Esconde=()=>!!flags&&!flags.t1Saiu&&!flags.saiu101&&!flags.diaAntigo&&di
   L[i]=Object.assign({},lines[i]);delete L[i].choices;
   L.push({who:me(),t:c.t});
   return s0.call(this,L.concat(lines.slice(i+1)),()=>{try{c.fn&&c.fn();}finally{if(cb&&!dialog)cb();}});};}
+
+/* (v4.92) Thursday, out of the class: the friend remembers Malvar's message (Bruno writes the names only today) */
+setInterval(()=>{try{
+  if(!startTime||!flags||flags.diaAntigo||flags.recLembra||typeof NOITE!=='undefined'&&NOITE)return;
+  if(diaN()!==4||!adFeita(4)||state!=='play'||dialog||scene==='sala101')return;
+  if((flags.td||0)!==3||!flags.brunoAuth||!flags.dzReward)return;
+  flags.recLembra=true;say([{who:String(amigoNome()||'').toUpperCase(),t:'(baixinho) O recado do Prof. Malvar! O Bruno deve estar no térreo, perto do laboratório.'}]);
+}catch(_){}},1000);
 /* the end of the game's code: Phaser starts the frames, and the closure opened in 000-inicio.js closes */
 window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
 })();
