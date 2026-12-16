@@ -1733,7 +1733,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 4.94 &middot; Última atualização: 16 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 4.96 &middot; Última atualização: 16 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -18318,7 +18318,7 @@ function diaTela(o){
   }
   if(T_.dataset.tardio){const tard=[...T_.children].slice(+T_.dataset.tardio);tard.forEach(e=>{e.dataset.disp=e.style.display;e.style.display='none';});at(t0-60,()=>tard.forEach(e=>{e.style.display=e.dataset.disp||'';}));}
   if(!o.n&&o.dica!=null&&window.RC_DICAS&&RC_DICAS[o.dica]){const D=document.createElement('div');D.className='rc-dica';D.innerHTML='<b>✎ Você sabia?</b>';D.appendChild(document.createTextNode(RC_DICAS[o.dica]));T0.appendChild(D);} // (v4.85) after a reload
-  if(o.ja)T0.style.transition='none'; // (v4.85) after a reload: there at once, under the reload screen
+  if(o.ja||o.opaca)T0.style.transition='none'; // (v4.95) o.opaca: out of the diary page, the day 1 screen is there at once (the corridor never shows) // (v4.85) after a reload: there at once, under the reload screen
   T0.hidden=false;void T0.offsetWidth;
   try{ // (v4.72) the frame keeps one size for the whole screen: the biggest it will need (the night picture or the day's page)
     const u=parseFloat(getComputedStyle($('frame')).getPropertyValue('--u'))||1,h=()=>T_.getBoundingClientRect().height;
@@ -18328,7 +18328,7 @@ function diaTela(o){
       tard.forEach(e=>e.style.display='none');cedo.forEach(e=>e.style.display='');}
     T_.style.minHeight='calc(var(--u)*'+(hm/u).toFixed(2)+')';
   }catch(_){}
-  T0.classList.add('on');if(o.ja){void T0.offsetWidth;T0.style.transition='';}
+  T0.classList.add('on');if(o.ja||o.opaca){void T0.offsetWidth;T0.style.transition='';}
   ps.forEach(([p,ms])=>at(ms,()=>p.classList.add('on')));
   at(1500,()=>{if(o.atras)o.atras();}); // the screen is black by now
   const fecha=()=>{if(diaTelaFim!==fecha)return;diaTelaFim=null;diaTelaPronta=false;diaPular=null;tm.forEach(t=>t&&t.clear?t.clear():clearTimeout(t));T0.classList.remove('on');
@@ -18742,8 +18742,8 @@ function diaLuz(){
   if(!startTime||state!=='play'||flags.dia!==1||gameMin>=1||flags.marina||flags.cracha)return;
   state='tdcut';tdCut=true;keys.clear();tGo=null;
   if(amIntroOn()){amIntro={seat:null};buddy.sc=null;amLast.sc=scene;} // (v3.57) out of sight until the bench: never seen behind the player before the day screen
-  if(amIntro)diaTela({n:1,atras:()=>{if(!amIntroPrep()){amIntro=null;amLast.sc=null;}},depois:amIntroStart}); // (v3.55) alone: the friend waits on the bench by the stairs
-  else diaTela({n:1,depois:diaComeca});
+  if(amIntro)diaTela({n:1,opaca:true,atras:()=>{if(!amIntroPrep()){amIntro=null;amLast.sc=null;}},depois:amIntroStart}); // (v3.55) alone: the friend waits on the bench by the stairs
+  else diaTela({n:1,opaca:true,depois:diaComeca});
 };}
 
 /* ---------- (v2.99) the trail of crumpled sheets ----------
@@ -21187,8 +21187,14 @@ window.__gfxCaiu=()=>{if(gfxQueda||rcIndo||window.__saindo)return;gfxQueda=true;
 function gfxRecarrega(){
   if(rcIndo||window.__saindo)return;
   if(document.hidden){const v=()=>{if(document.hidden)return;removeEventListener('visibilitychange',v);gfxRecarrega();};addEventListener('visibilitychange',v);return;} // the console in the background: when it comes back
-  try{if(startTime&&!endTime&&state==='play'&&!salvarBloqueado()){marcoAgora=null;rcGravar(saveData());}}catch(_){}
-  if(!startTime||endTime||!saveRead()){try{location.reload();}catch(_){}return;} // nothing to bring back: the page again
+  /* (v4.95) the game cannot save now (the diary page, the day's screen, a scene): it waits for the first moment it can, saves
+     and then reloads. Before, it reloaded at once: a new game with no save of its own went back to the start (or, with an
+     older save left, opened the previous game) */
+  if(endTime){try{location.reload();}catch(_){}return;}
+  if(!startTime||!saveRead()){gfxQueda=false;return;} /* (v4.95, the user's decision) the very start of a new game (diary page, day 1 screen, before any save): no reload at all */
+  if(state!=='play'||salvarBloqueado()||tdCut){setTimeout(gfxRecarrega,500);return;}
+  try{marcoAgora=null;rcGravar(saveData());}catch(_){}
+  if(!saveRead()){try{location.reload();}catch(_){}return;} // nothing to bring back: the page again
   const n=diaN(),[sem,tit]=DIAS[n]||['',''];
   recarregar('graficos',{previa:{tipo:'titulo',linhas:['DIA '+n,LUGAR_NOME[scene]||tit,sem+' · '+hhmm(gameMinutes())]}});
 }
@@ -21578,6 +21584,121 @@ setInterval(()=>{try{
   if((flags.td||0)!==3||!flags.brunoAuth||!flags.dzReward)return;
   flags.recLembra=true;say([{who:String(amigoNome()||'').toUpperCase(),t:'(baixinho) O recado do Prof. Malvar! O Bruno deve estar no térreo, perto do laboratório.'}]);
 }catch(_){}},1000);
+/* ---------- (v4.96) GAME OVER BY THE CLOCK: days 1 to 3 ----------
+   The user's rule (16/dez): if the day reaches its closing time (18h; 20h on Tuesday) with any mission still open (of the
+   story or a secondary one the player accepted), it is game over. It takes the place of the overtime of v4.13 (the
+   clock held at 18h while the friend led the player to what was missing).
+   - The friend warns twice, in their own way, only while something is open: 2 hours and 30 minutes before closing.
+   - At closing time Prof. Malvar comes and sends the students to the common room; the friend laments; then the
+     GAME OVER screen says what was missing, with "Recomeçar o dia" and "Voltar ao menu principal".
+   - The start of each day is kept (DIA_KEY): both buttons, and Continue in the menu, open the start of that day.
+   Steps that only open on a later day never count (hePend), nor a mission that cannot move today (no green "!"). */
+const DIA_KEY=SAVE_KEY+'-inicio-do-dia';
+let goHora=null; // the game over by the clock, while it lasts: {P}
+function goOn(){return !!startTime&&!endTime&&!!flags&&!flags.diaAntigo&&diaN()<=3&&typeof trilhaOn==='function'&&trilhaOn()&&!NOITE;}
+function goPend(){ // what is open now and could still move today
+  let P=hePend().slice();
+  if(diaN()===1&&!(viaCompleta()&&regCompleta())&&!P.some(e=>/via|reg/i.test(e.k)))P.push({k:'via1',t:!viaCompleta()?'Percorrer a via, no simulador do laboratório':'Regular a via, com o Prof. Neto'});
+  if(!P.length)return [];
+  let A=[];try{A=heAlvos();}catch(_){}
+  if(!A.length&&!P.some(e=>HE_SEM_MARCA[e.k]||e.k==='via1'))return []; // nothing can move today: it waits for tomorrow
+  return P;
+}
+heOn=function(){return false;}; // the overtime of v4.13 is off: no clock held, no friend leading the way
+
+/* ---- the start of the day, kept ---- */
+{const sm0=salvarMarco;salvarMarco=function(m){const ok=sm0.apply(this,arguments);
+  try{if(ok&&m&&m.k==='dia'){const s=rcLS.get(SAVE_KEY);if(s)rcLS.set(DIA_KEY,s);}}catch(_){}
+  return ok;};}
+{const sc1=saveClear;saveClear=function(){sc1();rcLS.del(DIA_KEY);};}
+const goDiaSalvo=()=>{try{const d=JSON.parse(rcLS.get(DIA_KEY)||'null');return d&&d.v===1&&d.flags?d:null;}catch(_){return null;}};
+// day 1 has no milestone of its own: its start is kept at the first calm moment after the first talk with Marina
+setInterval(()=>{try{
+  if(!goOn()||diaN()!==1||!flags.marina||goHora)return;
+  const d=goDiaSalvo();if(d&&d.jogador===jogador&&(d.flags.dia||1)===1)return;
+  if(state!=='play'||fade||tdCut||dialog||salvarBloqueado())return;
+  marcoAgora=null;if(rcGravar(saveData())){const s=rcLS.get(SAVE_KEY);if(s)rcLS.set(DIA_KEY,s);}
+}catch(_){}},1500);
+{const sg0=saveGame;saveGame=function(){if(goHora)return false;return sg0.apply(this,arguments);};} // (the moment of the game over is never saved)
+
+/* ---- the friend's lines ---- */
+const GO_FALA={
+  m:{a1:'Faltam duas horas para a faculdade fechar, e ainda falta "#". Coragem, dá tempo!',a2:'Só meia hora! Ainda falta "#". É agora ou nunca!',fim:'A gente não terminou... Mas da próxima vez, eu sei que a gente consegue.'},
+  f:{a1:'Pelas minhas contas, faltam duas horas para fechar, e ainda temos "#" na lista.',a2:'Meia hora! Às % a faculdade fecha, e "#" ainda não foi feito. Corre!',fim:'Eu avisei que o tempo estava acabando... Da próxima vez, a gente se organiza melhor.'},
+  r:{a1:'Duas horas para fechar, e ainda falta "#". Se a gente não terminar, nada de jantar!',a2:'Meia hora! Ainda falta "#"! Eu não quero ver o Prof. Malvar bravo...',fim:'Sem missão e sem jantar... Que dia horrível.'},
+  g:{a1:'Faltam duas horas e ainda tem "#". Vamos acabar com isso antes do relógio!',a2:'Meia hora! Ainda falta "#". Corre, corre!',fim:'Perdemos para o relógio. Isso não vai acontecer de novo!'},
+  d:{a1:'Duas horas para fechar, e "#" continua lá. Não vou deixar ninguém dizer que a gente falhou.',a2:'Meia hora. Ainda falta "#". Se o Malvar pegar a gente aqui, vai ser vergonhoso.',fim:'Francamente... deixar coisa pela metade. Que vergonha.'},
+  p:{a1:'Faltam duas horas para fechar e ainda falta "#". Imagina a fofoca se a gente não terminar...',a2:'Meia hora! Ainda falta "#". Se o Malvar pegar a gente aqui, a faculdade inteira vai saber!',fim:'Pronto, a faculdade fechou e a gente não terminou. Amanhã todo mundo vai saber...'}};
+const goF=()=>GO_FALA[amigoAv]||GO_FALA.m;
+const goTxt=(s,P)=>s.replace('#',heTxt(P[0])).replace('%',horaFecha());
+
+/* ---- the two warnings ---- */
+setInterval(()=>{try{
+  if(!goOn()||goHora||!diaPode())return;
+  const m=gameMinutes(),fim=diaFimMin(),d=diaN(),av=flags.goAviso||(flags.goAviso={});
+  const k=m>=fim-30?2:m>=fim-120?1:0;if(!k||(av[d]||0)>=k)return;
+  const P=goPend();av[d]=k;if(!P.length)return;
+  say([{who:heW(),t:goTxt(goF()['a'+k],P)}]);
+}catch(_){}},1000);
+
+/* ---- closing time ---- */
+{const dt0=diaTick;diaTick=function(dt){
+  if(goHora)return;
+  if(goOn()&&!diaVirando&&!dia18&&gameMinutes()>=diaFimMin()&&diaPode()){const P=goPend();if(P.length)return goComeca(P);}
+  return dt0.apply(this,arguments);};}
+function goComeca(P){
+  goHora={P};dia18=true;state='tdcut';tdCut=true;keys.clear();tGo=null;player.moving=false;
+  try{const s=rcLS.get(DIA_KEY);if(s){rcLS.set(SAVE_KEY,s);rcLS.del(SAVE_ANT);}}catch(_){} // Continue (even after closing the browser here) opens the start of the day
+  let M=objects.find(o=>o.id==='malvar'&&o.x!=null&&!(o.sitting>0));
+  const lado=player.x>(camX+W/2)?-1:1,alvo=[Math.round(player.x+lado*18),Math.round(player.y)];
+  const fala=()=>{if(M)M.dir=faceTo(M,player);player.dir=faceTo(player,M||{x:alvo[0],y:alvo[1]});
+    say([{who:MW,t:'São '+horaFecha()+'. A faculdade está fechando.'},
+      {who:MW,t:'O que vocês ainda fazem nos corredores? Para a sala comunal. Agora.'},
+      {who:MW,t:'E o que ficou pela metade... fica pela metade.'},
+      {who:heW(),t:goF().fim}],goTela);};
+  try{
+    if(!M){const x0=lado>0?Math.min(camX+W+12,player.x+W*.6):Math.max(camX-12,player.x-W*.6);
+      M=tdNpc('goMalvar','Prof. Malvar (Poções)','malvar','coat',Math.round(x0),Math.round(player.y),lado>0?'left':'right',1.7);objects.push(M);}
+    else{if('meet' in M)stopChat(M);M.wait=99;M.tx=null;}
+    tdMove(M,[alvo],40,fala);
+  }catch(e){console.error(e);fala();}
+}
+function goTela(){
+  const P=goHora.P;state='end';keys.clear();
+  try{music.stop();}catch(_){}[392,330,262,196].forEach((f,i)=>{try{tone(f,.3,'triangle',.06,i*.22);}catch(_){}});
+  const E_=$('end');E_.classList.add('lose');E_.classList.add('go-hora');
+  $('end-tag').textContent='GAME OVER';$('end-title').textContent='A faculdade fechou';
+  const L=P.slice(0,3).map(e=>heTxt(e));
+  $('end-text').textContent='Era '+diaNome()+', '+horaFecha()+', e ainda faltava'+(L.length>1?'m':'')+': '+L.join('; ')+(P.length>3?'; e mais '+(P.length-3)+'.':'.');
+  $('btn-again').innerHTML=keyLabel()+' · RECOMEÇAR O DIA';$('btn-restart').textContent='VOLTAR AO MENU PRINCIPAL';$('btn-restart').hidden=false;
+  endSel=0;syncEndBtns();
+  setTimeout(()=>{E_.hidden=false;$('btn-again').focus({preventScroll:true});},500);
+}
+{const s0=syncEndBtns;syncEndBtns=function(){s0();if(goHora)$('btn-again').closest('.end-btns').classList.add('kb');};}
+{const m0=endMove;endMove=function(){if(goHora){if($('end').hidden)return;endSel=1-endSel;sfx.blip();syncEndBtns();return;}return m0.apply(this,arguments);};}
+{const a0=endAction;endAction=function(){if(goHora)return endSel===1?goMenu():goRecomeca();return a0.apply(this,arguments);};}
+function goVolta(){ // the save becomes the start of the day (or, with no start kept, the same day two and a half hours before closing)
+  const s=rcLS.get(DIA_KEY);
+  if(s){rcLS.set(SAVE_KEY,s);rcLS.del(SAVE_ANT);return goDiaSalvo();}
+  const d=saveData();d.gameMin=Math.max(0,diaFimMin()-START_MIN-150);d.marco=null;
+  try{d.flags=JSON.parse(JSON.stringify(flags));if(d.flags.goAviso)delete d.flags.goAviso[diaN()];}catch(_){}
+  rcLS.set(SAVE_KEY,JSON.stringify(d));rcLS.del(SAVE_ANT);return d;}
+function goMenu(){try{goVolta();}catch(_){}$('end').hidden=true;try{location.reload();}catch(_){}}
+function goRecomeca(){
+  let d=null;try{d=goVolta();}catch(_){}
+  $('end').hidden=true;
+  if(!d){try{location.reload();}catch(_){}return;}
+  const m=d.marco,n=(d.flags&&d.flags.dia)||diaN(),[sem,tit]=DIAS[n]||['',''];
+  const gm=START_MIN+Math.floor(d.gameMin||0);
+  goHora=null;rcIndo=false;
+  recarregar('gameover',{previa:m&&m.k==='dia'?{tipo:'dia',fim:m.tela&&m.tela.fim}:{tipo:'titulo',linhas:['DIA '+n,tit,sem+' · '+hhmm(gm)]}});
+}
+
+/* ---- the entrance: no going home early with something still open ---- */
+{const E=SCENES.terreo.find(o=>o.id==='entrada');if(E){const e1=E.act;E.act=function(){
+  if(goOn()&&!diaFinal()&&gameMinutes()>=diaTardeMin()){const P=goPend();
+    if(P.length)return say([{t:'A porta de entrada da faculdade.'},{who:heW(),t:'Ir embora agora? Ainda falta "'+heTxt(P[0])+'". A faculdade fecha às '+horaFecha()+'.'}]);}
+  return e1.call(this);};}}
 /* the end of the game's code: Phaser starts the frames, and the closure opened in 000-inicio.js closes */
 window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
 })();
