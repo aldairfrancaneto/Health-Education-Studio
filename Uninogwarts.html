@@ -1733,7 +1733,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 4.96 &middot; Última atualização: 16 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 4.97 &middot; Última atualização: 16 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -2639,7 +2639,8 @@ function tone(f,d,type='square',v=.035,when=0){
   o.connect(gn).connect(ac.destination);o.start(t);o.stop(t+d+.02);
 }
 const sfx={
-  blip:()=>tone(520+Math.random()*80,.03,'square',.015),
+  // (v4.97) the dialog voice: louder (like the class voices) and a little longer, each syllable a bit higher or lower
+  blip:()=>tone(500+Math.random()*140,.04,'square',.026),
   item:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.12,'square',.04,i*.08)),
   bump:()=>tone(110,.06,'triangle',.05),
   coin:()=>[988,1319].forEach((f,i)=>tone(f,i?.22:.07,'square',.035,i*.07)),
@@ -6565,7 +6566,7 @@ function horaTxt(t,who){
 function startLine(){
   {const L0=dialog.lines[dialog.i],tx=horaTxt(L0.t,L0.who);if(tx!==L0.t)dialog.lines[dialog.i]=Object.assign({},L0,{t:tx});}
   const L=dialog.lines[dialog.i];
-  dialog.shown=0;
+  dialog.shown=0;dialog.vozN=2; // (v4.97) the first letter of a line already speaks
   $('dlg-who').textContent=L.who||'';
   $('dialog').classList.toggle('item',!!L.item);
   try{retratoLinha(L);}catch(_){$('dialog').classList.remove('face');}
@@ -14663,8 +14664,12 @@ function update(dt){
     if(dialog.shown<L.t.length){
       const before=Math.floor(dialog.shown);
       dialog.shown=Math.min(L.t.length,dialog.shown+dt*1000/TINTA_MS);
-      if(Math.floor(dialog.shown)!==before){
-        if(Math.floor(dialog.shown)%3===0)vozDe(L.who);
+      const now=Math.floor(dialog.shown);
+      if(now!==before){
+        /* (v4.97) the voice counts the letters that came out (not spaces), one sound every 3: with slow frames
+           several letters come out at once and no sound is lost; at most one sound per frame */
+        for(let k=before;k<now;k++)if(/\S/.test(L.t[k]))dialog.vozN=(dialog.vozN||0)+1;
+        if(dialog.vozN>=3){dialog.vozN%=3;vozDe(L.who);}
         renderDialog();
       }
     }
