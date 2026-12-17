@@ -18377,7 +18377,7 @@ function diaActive(add_,L){
   if(flags.fundador&&(flags.td||0)<3)add_('diaTd','Volte ao 2º andar');
   // (v3.89) Tiago, Prof. Kiko and Gabriel come to the player with their offers; the simulator comes from the friend
   if(d>=4||!flags.cracha||(trilhaOn()?!trilhaDiaOk(d):answered()<QUIZ_N))return; // (v2.99: the trail: only the sheets of today and before)
-  const depois=k=>(k==='alost2'&&!diaMin(2))||(k==='alost5'&&!diaMin(3)&&!(flags.portas||0));
+  const depois=k=>(k==='alost2'&&!diaMin(2))||(k==='alost5'&&!diaMin(3)&&!(flags.portas||0))||k==='recadoAm'; // (v5.02) tomorrow's message does not hold Wednesday here either
   if(!L.some(e=>storyKey(e.k)&&!depois(e.k))&&!(typeof amRecHist==='function'&&amRecHist()))add_('diaFim'+d,'Por hoje é só! Hora de ir para a sala comunal'); // (v3.89) nor while the friend still has a story step to bring
 }
 function diaKiko(terca,quinta,quarta){const d=diaN();return d===1?terca.replace('amanhã','na quarta').replace('Amanhã','Na quarta'):d===2?terca:d===3?(gameMinutes()>=aulaIni()?quinta:quarta||null):quinta;} // (v3.04) Wednesday: the class is at 9h00
