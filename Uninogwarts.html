@@ -21000,6 +21000,7 @@ const FAGO=(()=>{
 #fago.menu .fg-bal::after{right:auto;left:10%}
 #fago .fg-bal.vazio{visibility:hidden}
 #fago.menu .fg-img{pointer-events:auto;cursor:pointer}
+#fago.sobre .fg-bal{pointer-events:none} /* (v5.01) squeezed over the enzyme sheet: clicks go through to the sheet */
 @keyframes fgFlut{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes fgTreme{0%{transform:translate(-2px,1px)}100%{transform:translate(2px,-1px)}}
 @keyframes fgInjeta{0%{transform:scaleY(.8) translateY(10%)}100%{transform:scaleY(1.08)}}
@@ -21058,8 +21059,12 @@ const FAGO=(()=>{
       let o=1;try{o=tunShown(pouso.n,performance.now()/1000);}catch(_){}
       const G_=tunGeo(pouso.n,o),cx=(G_.x0+G_.x1)/2-camX;L=sx(cx)-(el.offsetWidth-iw/2);T=sy(G_.top+3)-el.offsetHeight;}
     else{const sh=state==='regl'&&document.querySelector('#regl .sheet');
-      if(sh){const q=sh.getBoundingClientRect();L=q.right-el.offsetWidth;T=q.bottom+10;} // below the list, never over the molecules
+      if(sh){const q=sh.getBoundingClientRect(),lado=innerWidth-q.right-24;
+        if(lado>=170){const ww=Math.min(w,Math.round(lado));bal.style.width=ww+'px';fixaBalao(ww,fs);L=q.right+12;T=q.bottom-el.offsetHeight;} // (v5.01) beside the sheet, its foot level with the sheet's foot
+        else{L=q.right-el.offsetWidth;T=q.bottom+10;if(T+el.offsetHeight>innerHeight-4)L=q.left+8;}} // below the list, never over the molecules; (v5.01) no room below: at the left corner, away from the PRONTO button
       else{L=b.right-u*6-el.offsetWidth;T=b.top+u*26;}}
+    const fw=el.offsetWidth,fh=el.offsetHeight,L0=L,T0=T; // (v5.01) never out of the screen: whatever the place, the whole Fago stays in view
+    L=Math.max(4,Math.min(L,innerWidth-fw-4));T=Math.max(4,Math.min(T,innerHeight-fh-4));el.classList.toggle('sobre',T!==T0||L!==L0);
     el.style.left=Math.round(L)+'px';el.style.top=Math.round(T)+'px';}
   function cara(){const falando=performance.now()<ate&&Math.floor(performance.now()/140)%2===0;
     const k=mood==='base'&&falando?'fala':mood;const src=FAGO_IMG[k]||FAGO_IMG.base;if(img.getAttribute('src')!==src)img.setAttribute('src',src);}
