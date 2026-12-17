@@ -6460,6 +6460,7 @@ function catDecide(){ // when idle, on the floor where he is
 }
 function catUpdate(dt){
   if(!startTime||state==='boot'||state==='intro')return;
+  if(gatoGuia()){try{gatoTick(dt);}catch(e){console.error(e);}return;} // (v5.05) the stubborn cat leads the player
   if(tdCatPin()){cat.moving=false;cat.path=[];cat.goal=null;cat.slide=null;cat.floorT=0;cat.roomT=99;if(cat.mode!=='stare')cat.mode='sit';cat.modeT=9;return;} // he waits at the tapestry
   if(state!=='pause'){cat.floorT+=frameRaw;cat.roomT-=frameRaw;}
   const seen=scene===cat.sc;
@@ -7491,10 +7492,11 @@ function sideActive(){ // accepted and not finished yet: {k: key (a new key = a 
   else if(td===4&&flags.tdTarefa===2&&!flags.tdLarBye)add_('tdLab2','Avise a Larissa, no laboratório do térreo, que a reserva foi renovada');
   if(td===4&&flags.tdFurto&&flags.tdLarBye)add_('tdVelas','A Larissa subiu para acender as velas da sala oculta. Ela disse que já volta');
   if(td===5){const c=tdC(),n=tdClues(),ck=(k,t)=>(c[k]?'✓ ':'☐ ')+t;
-    add_('nome'+(10+n*2+(flags.tdSlip?1:0)),'O Nome Embaralhado: junte as provas de quem levou o Livro dos Convites antes da reunião do fim do dia (pistas: '+n+' de 5)\n'+[
+    add_('nome'+(10+n*2+(flags.tdSlip?1:0))+(flags.tdGato?'g'+flags.tdGato:''),'O Nome Embaralhado: junte as provas de quem levou o Livro dos Convites antes da reunião do fim do dia (pistas: '+n+' de 5)\n'+[
       ck('selo','O selo copiado no convite (a Larissa já viu)'),
       ck('cracha','Pergunte à Dona Tati, na secretaria do térreo, onde o crachá de monitor foi usado hoje'),
-      ck('esconderijo','Siga o gato Arsenato no 2º andar e veja o que há atrás da tapeçaria, perto da escada'),
+      ck('esconderijo',c.esconderijo?'O que o Arsenato queria mostrar':flags.tdGato===2?'O Arsenato arranhou alguma coisa e ficou esperando você. Veja o que é'
+        :flags.tdGato?'O Arsenato não sai do seu pé. O que ele quer?':'Uma pista que ainda não apareceu'), // (v5.05) no spoiler
       ck('ouvido','Pergunte ao Bruno, no térreo, o que ele ouviu perto da parede'),
       ck('deslize',flags.tdSlip?'Conte à Larissa a frase que o Tadeo deixou escapar':'Converse com o Tadeo, no 2º andar, sobre o livro que sumiu, e preste atenção no que ele diz')].join('\n')
       +(n>=5?'\n→ Leve as cinco pistas à Larissa, no 2º andar':''));}
@@ -7747,7 +7749,7 @@ function tdNeeds(o){ // "O Nome Embaralhado": the next steps (null: not this que
     if(o.id==='bruno')return !c.ouvido;
     if(o.id==='secretaria')return !c.cracha;
     if(o.id==='tadeo')return !flags.tdSlip;
-    if(o.id==='tapecaria')return !c.esconderijo;
+    if(o.id==='tapecaria')return flags.tdGato===2&&!c.esconderijo;
     if(o.id==='larissa')return (!!flags.tdSlip&&!c.deslize)||tdClues()>=5;
   }
   if(td===6){
@@ -12155,8 +12157,8 @@ function tdSync(force){
   else if(td===4&&flags.tdLarSai){if(lw&&lw!==scene&&!tdMoving(larissa))wOff(larissa);} // upstairs until she comes back (tdLarReady)
   else if(td===6||oc)tdGo(larissa,null,null,force);                       // hidden in the old lab
   else if(flags.alost===6&&(!lw||(TD_POS[lw]||[0,0])[1]>0))tdGo(larissa,'andar2',{laneL:[334,470,96]},force); // home: in front of the library
-  // the cat waits at the tapestry while the hiding place is still a secret
-  if(td===5&&!tdC().esconderijo&&typeof cat!=='undefined'&&!cat.slide&&!tdCatPin()){
+  // the cat waits at the tapestry while the hiding place is still a secret (v5.05: only after he led the player there)
+  if(td===5&&flags.tdGato===2&&!tdC().esconderijo&&typeof cat!=='undefined'&&!cat.slide&&!tdCatPin()){
     const sit=()=>{catPlace('andar2');Object.assign(cat,{x:480,y:74,goal:null,slide:null,path:[],mode:'sit',modeT:9,face:-1});catSync();};
     if(cat.sc!=='andar2'){
       if(force)sit();
@@ -12192,7 +12194,7 @@ function tdGlintGo(){
 const tdMusicBase=()=>isCor(scene)?.12:1; // the normal level where the player is (the candle corridors stay low)
 var MUS_DRAMA=.12; // (v4.72) ONE level for every important talk (the story's and Malvar's), back to tdMusicBase() when it ends
 const tdAfter=(t,fn)=>{if(tdClock>=t)fn();else tdWait={t,fn};}; // a scene that waits for somebody to be able to get there
-const tdCatPin=()=>!!flags&&flags.td===5&&!tdC().esconderijo&&cat.sc==='andar2'&&Math.abs(cat.x-480)<6&&Math.abs(cat.y-74)<6;
+const tdCatPin=()=>!!flags&&flags.td===5&&flags.tdGato===2&&!tdC().esconderijo&&cat.sc==='andar2'&&Math.abs(cat.x-480)<6&&Math.abs(cat.y-74)<6;
 
 /* ---------- chapter 3: the confession, on the 2nd floor right after Malvar's revelation ---------- */
 function tdConfissao(walked){
@@ -13170,6 +13172,8 @@ function tdReset(){
 }
 function tdLoad(){ // a saved game: everybody where this step wants them
   if(flags.alost===6&&!flags.td)flags.td=2; // saved before this quest existed
+  if(flags.td===5&&tdC().ouvido&&!tdC().esconderijo&&!flags.tdGato)flags.tdGato=1; // (v5.05) saved before the stubborn cat
+  Object.assign(GT,{sc:null,pausa:0,still:0,dash:null,subiu:0,tries:{},cool:0});
   TDS={};tdWait=null;tdNicho=false;tdLarUp=tdClock;if(flags.profs&&scene!=='sala101')flags.saiu101=true; // (saved before this flag)
   tdBruPend=flags.alost===6&&!flags.dzAsked;
   if(flags.td===6&&flags.tdTrap&&scene==='salaOculta')onArrive=tdOcStart;
@@ -13188,7 +13192,9 @@ function tdLoad(){ // a saved game: everybody where this step wants them
         {who:BW_,t:'E nem adianta querer resolver no braço. Calouro não tem varinha: só no 2º ano. E eu sou da turma B, só tenho Bioquímica à tarde.'},
         {who:me(),t:'Bruno, quando você saiu da sala... notou alguma coisa estranha?'},
         {who:BW_,t:'Agora que você falou... quando eu descia a escada, ouvi os tijolos se mexendo atrás de mim. Achei que fosse a parede se fechando.',
-          run:()=>{tdC().ouvido=true;updatePauseExtra();}}]);}
+          run:()=>{tdC().ouvido=true;updatePauseExtra();}},
+        {who:BW_,t:'E o Arsenato desceu a escada atrás de mim, todo eriçado, chiando. Desde então ele não sai daqui.', // (v5.05) the stubborn cat
+          run:()=>{if(!tdC().esconderijo&&!flags.tdGato){flags.tdGato=1;GT.sc=null;GT.tries={};}updatePauseExtra();}}]);}
     if(td===4&&!flags.tdFurto&&tdWhere(this)==='salaOculta'){this.dir='up';
       return say([{who:BW_,t:'Shh, não me distrai! Estou caprichando na letra. O seu nome merece.'}]);}
     if(td===6&&flags.tdTrap){this.dir='left';return say([{who:BW_,t:'Vai logo! Eu seguro ele aqui.'}]);}
@@ -13372,10 +13378,11 @@ SCENES.andar2.push({id:'tapecaria',name:'Tapeçaria',wall:true,cx:480,top:5,zone
   },
   act:()=>{
     const td=flags.td||0;
-    if(td===5&&!tdC().esconderijo)return say((tdCatPin()?[{t:'O gato Arsenato está sentado diante da tapeçaria, imóvel, com o rabo balançando.'}]:[]).concat([
+    if(td===5&&!tdC().esconderijo&&flags.tdGato===2)return say([{t:'A ponta da tapeçaria está solta da parede, onde o Arsenato arranhou. Ele continua sentado ali, balançando o rabo.'}].concat([ // (v5.05)
       {t:'Você afasta a ponta do tecido. Atrás dela há um nicho escuro na pedra.'},
       {t:'No chão do nicho, gotas de cera verde. Na parede, preso numa fresta, um caco de espelho virado para o fim do corredor.'},
-      {who:me(),t:'Daqui ninguém vê a parede... mas o espelho vê.'+(flags.tdVi?' Era o brilho que eu vi!':''),run:()=>{tdC().esconderijo=true;setMood('player','surprised',4);updatePauseExtra();}}]));
+      {who:me(),t:'Daqui ninguém vê a parede... mas o espelho vê.'+(flags.tdVi?' Era o brilho que eu vi!':''),run:()=>{tdC().esconderijo=true;setMood('player','surprised',4);updatePauseExtra();}},
+      {t:'O Arsenato ronrona, se esfrega na sua perna e vai embora pelo corredor, de rabo em pé.',run:()=>{flags.tdGato=3;Object.assign(cat,{mode:'sit',modeT:1,floorT:CAT_EVERY-8});updatePauseExtra();}}]));
     if(tdC().esconderijo)return say([{t:'O nicho atrás da tapeçaria. O caco de espelho continua virado para o fim do corredor.'}]);
     say([{t:'Uma tapeçaria antiga com um unicórnio bordado, puída nas pontas.'}].concat(flags.tdVi?[{t:'Por um instante, hoje, você jurou ter visto algo brilhar perto dela. Deve ter sido a luz da tocha.'}]:[]));
   }});
@@ -20114,6 +20121,119 @@ function noiteUpdate(dt){
     return;}
   if(NOITE&&NOITE.passagem&&NOITE.passagem[name]){const P=NOITE.passagem[name];delete NOITE.passagem[name];return n2Passa(name,a,P);}
   return g0.call(this,name,...a);};}
+/* (v5.05) "O gato teimoso". After Bruno's clue (he heard the bricks, and the cat came down the stairs after him,
+   hissing) the cat Arsenato will not leave the player alone until they follow him up to the 2nd floor. He leads the
+   way (stops and looks back when the player falls behind, comes back if they get far), and jumps in front of any other
+   way out, hissing, angrier each time on the same door (hiss, louder, a swipe, claws in the trousers, louder still);
+   the 6th try gets past him, and he blocks the next door. A player who stands still for 20 s makes him give up for a
+   while (he sits further on). Never during talks or scenes. At the tapestry he scratches the cloth loose: only then
+   can the niche be found. The diary never says where he is going. flags.tdGato: 1 leading, 2 at the tapestry, 3 done. */
+var GT={tries:{},still:0,pausa:0,mia:0,dash:null,sc:null,falou:false,cool:0,re:0,subiu:0};
+const GT_ALVO={terreo:[352,140],andar1:[572,98],andar2:[480,74]},GT_SOBE={terreo:58,andar1:50};
+const GT_AMIGO={m:'Calma, bichano! ...Acho que ele quer que a gente vá para algum lugar.',
+  f:'Gato nenhum faz isso à toa. Ele quer nos levar a algum lugar.',
+  r:'Ai! Ele não gosta de mim, né? ...Ou será que ele quer mostrar alguma coisa?',
+  g:'Ei, sai da frente! ...Peraí. Ele quer que a gente vá atrás dele?',
+  d:'Ótimo. Agora até o gato manda na gente. Acho que ele quer que a gente vá atrás dele.',
+  p:'Olha isso! Ele está guardando a porta! Aposto que quer mostrar alguma coisa pra gente.',
+  h:'Ele não deixa a gente passar... Repara: ele olha sempre para o mesmo lado.',
+  y:'Calma, Arsenato, respira. ...Você quer que a gente vá com você, é isso?'};
+function gatoGuia(){return !!flags&&!!startTime&&flags.td===5&&flags.tdGato===1&&!tdC().esconderijo&&!NOITE;}
+function gatoBal(t,d){try{for(let i=ghBub.length-1;i>=0;i--)if(ghBub[i].o===cat)ghBub.splice(i,1);ghBub.push({o:cat,sc:scene,text:t,t:0,delay:0,dur:d||1.3});}catch(_){}}
+function gatoMia(){tone(760,.1,'triangle',.03);tone(560,.2,'triangle',.03,.09);gatoBal('Miau!',1.1);}
+function gatoChia(n){for(let i=0;i<6+n*2;i++)tone(1600+Math.random()*2600,.05,'sawtooth',.006+n*.002,i*.035);}
+function gatoLugar(){ // a free spot just ahead of the player, on the way to where the cat is going
+  const A=GT_ALVO[scene],dx=A[0]-player.x,dy=A[1]-player.y,d=Math.hypot(dx,dy)||1;
+  for(const k of [26,34,20,42,16])for(const s_ of [0,1,-1]){
+    const x=Math.round(player.x+dx/d*k-dy/d*s_*10),y=Math.round(player.y+dy/d*k+dx/d*s_*10);
+    if(catFree(scene,x,y)&&!(Math.abs(x-player.x)<10&&Math.abs(y-player.y)<8))return [x,y];}
+  return [Math.round(player.x+(dx>0?18:-18)),Math.round(player.y)];
+}
+function gatoChega(){ // the player comes into a corridor: the cat is already there, a step ahead
+  catPlace(scene);[cat.x,cat.y]=gatoLugar();
+  Object.assign(cat,{path:[],goal:null,slide:null,mode:'stare',modeT:3,target:null,moving:false,named:true});
+  cat.face=player.x<cat.x?-1:1;catSync();GT.sc=scene;GT.still=0;GT.subiu=0;GT.re=0;GT.mia=1.2;GT.dash=null;
+}
+function gatoPasso(sp,dt){ // one step along cat.path
+  if(!cat.path.length){cat.moving=false;return false;}
+  const [tx,ty]=cat.path[0],ex=tx-cat.x,ey=ty-cat.y,e=Math.hypot(ex,ey);
+  if(e<.6){cat.x=tx;cat.y=ty;cat.path.shift();catSync();return true;}
+  if(playerAhead(cat.x,cat.y,ex/e,ey/e,9,6)){cat.moving=false;return false;}
+  const st=Math.min(e,sp*dt);cat.x+=ex/e*st;cat.y+=ey/e*st;if(Math.abs(ex)>.3)cat.face=ex<0?-1:1;
+  cat.moving=true;cat.mode='walk';cat.anim+=dt*7;catSync();return true;
+}
+function gatoArranha(){ // at the tapestry: he scratches the cloth loose and waits
+  flags.tdGato=2;GT.sc=null;Object.assign(cat,{x:480,y:74,path:[],mode:'sit',modeT:9,face:-1,moving:false});catSync();
+  for(let i=0;i<4;i++)tone(2200+Math.random()*600,.04,'sawtooth',.01,i*.09);
+  say([{t:'O Arsenato para diante da tapeçaria e arranha a ponta do tecido, com força, até ela se soltar da parede.'},
+    {t:'Depois senta e fica olhando para você, balançando o rabo.'}],()=>updatePauseExtra());
+}
+function gatoTick(dt){
+  GT.cool=Math.max(0,GT.cool-dt);
+  if(!CORRIDORS.includes(scene)){cat.moving=false;GT.sc=null;return;} // the player in a room: the cat waits outside
+  if(GT.subiu&&GT.sc===scene){if(state==='play'&&!fade&&(GT.subiu-=dt)<=0)gatoChega();return;} // up the stairs ahead: back down if the player does not follow
+  if(cat.sc!==scene||GT.sc!==scene)gatoChega();
+  if(GT.dash){const D=GT.dash;D.t+=dt;const u=Math.min(1,D.t/D.dur);cat.x=D.fx+(D.tx-D.fx)*u;cat.y=D.fy+(D.ty-D.fy)*u;
+    if(Math.abs(D.tx-D.fx)>2)cat.face=D.tx<D.fx?-1:1;cat.moving=u<1;cat.mode='walk';cat.anim+=dt*10;catSync();
+    if(u>=1){GT.dash=null;cat.moving=false;cat.mode='stare';cat.face=player.x<cat.x?-1:1;catSync();if(D.then)D.then();}return;}
+  if(state!=='play'||fade){cat.moving=false;return;}
+  const A=GT_ALVO[scene],dP=Math.hypot(player.x-cat.x,player.y-cat.y),dA=Math.hypot(cat.x-A[0],cat.y-A[1]);
+  if(GT.pausa>0){GT.pausa-=dt; // he gave up for a while: sits further on until the player comes to him
+    if(cat.path.length)gatoPasso(30,dt);else{cat.moving=false;cat.mode='sit';}
+    if(GT.pausa<85&&dP<30){GT.pausa=0;GT.still=0;gatoMia();}
+    return;}
+  GT.still=player.moving?0:GT.still+dt;
+  if(GT.still>=20){GT.still=0;GT.pausa=90;catGo(A[0],A[1]);
+    say([{t:'O Arsenato bufa, cansado de esperar, e vai sentar mais adiante no corredor.'}]);return;}
+  GT.mia-=dt;
+  if(dA<5){cat.path=[];cat.moving=false;cat.mode='stare';cat.face=player.x<cat.x?-1:1;
+    if(scene==='andar2'){if(dP<60)return gatoArranha();}
+    else if(dP<34){const fx=cat.x,fy=cat.y,up=scene==='terreo'?'andar1':'andar2';
+      GT.dash={fx,fy,tx:fx,ty:GT_SOBE[scene],t:0,dur:.9,then:()=>{catPlace(up);cat.x=-99;cat.y=-99;catSync();GT.subiu=6;}};return;}
+    if(GT.mia<=0){GT.mia=3.5;gatoMia();}
+    return;}
+  if(dP>150){GT.re-=dt;if(GT.re<=0||!cat.path.length){GT.re=.5;const [lx,ly]=gatoLugar();catGo(lx,ly);}gatoPasso(52,dt);return;} // too far: back to the player
+  if(dP<64){GT.re-=dt;if(GT.re<=0||!cat.path.length){GT.re=.8;catGo(A[0],A[1]);}gatoPasso(30,dt);return;} // leading
+  cat.moving=false;cat.mode='stare';cat.face=player.x<cat.x?-1:1; // waiting: he looks back at the player
+  if(GT.mia<=0){GT.mia=3+Math.random()*2;gatoMia();}
+}
+function gatoReage(n){
+  gatoChia(n);cat.mode='stare';
+  if(n===1&&!GT.falou){GT.falou=true;gatoBal('Fsss!',1.4);const L=GT_AMIGO[amigoAv];
+    return say([{t:'O Arsenato salta na sua frente, de pelo eriçado, e chia.'}]
+      .concat(L&&buddy&&buddy.sc===scene&&!buddy.wait?[{who:String(amigoNome()||'').toUpperCase(),t:L}]:[]));}
+  if(n===1)return gatoBal('Fsss!',1.3);
+  if(n===2)return gatoBal('FSSSSS!',1.4);
+  if(n===3){gatoBal('Tsc! Tsc!',1.4);return say([{t:'O Arsenato dá uma patada no ar, bem diante do seu sapato.'}]);}
+  if(n===4){gatoBal('Grrr...',1.6);return say([{t:'O Arsenato crava as unhas na barra da sua calça e puxa, firme.'}]);}
+  gatoBal('FSSSSSSS!!',1.6);
+}
+function gatoBarra(name,go){ // the cat jumps in front of a way out that is not the one he wants
+  keys.clear();tGo=null;player.moving=false;state='play';
+  if(cat.sc!==scene||GT.sc!==scene||GT.subiu)gatoChega();
+  const ox=player.x,oy=player.y;let back=null;
+  for(const st of STAIRS[scene]||[])if(player.x>=st.x0&&player.x<=st.x1){
+    if(st.up&&player.y<st.edge+2)back=[player.x,st.edge+10];if(!st.up&&player.y>st.edge-2)back=[player.x,st.edge-10];}
+  if(!back){const v={left:[1,0],right:[-1,0],up:[0,1],down:[0,-1]}[player.dir]||[0,1];
+    for(const k of [10,8,6,4]){const x=ox+v[0]*k,y=oy+v[1]*k;if(!blocked(x,y)){back=[x,y];break;}}}
+  if(back){player.x=back[0];player.y=back[1];}
+  if(GT.cool>0)return true; // the key still held down: not a new try
+  GT.cool=.9;GT.still=0;
+  const n=(GT.tries[name]=(GT.tries[name]||0)+1);
+  if(n>=6){GT.tries[name]=0;GT.sc=null;
+    say([{t:'Você passa por cima do Arsenato. Ele bufa, ofendido, e sai correndo pelo corredor.'}],go);return true;}
+  const d=Math.hypot(ox-cat.x,oy-cat.y);cat.path=[];
+  GT.dash={fx:cat.x,fy:cat.y,tx:ox,ty:oy,t:0,dur:Math.max(.15,Math.min(.6,d/180)),then:()=>gatoReage(n)};
+  return true;
+}
+{const g0=goScene;goScene=function(name,...a){
+  if(gatoGuia()&&CORRIDORS.includes(scene)&&!fade&&!tdCut&&(state==='play'||state==='dialog')&&GT.pausa<=0&&name!==scene
+     &&!(CORRIDORS.includes(name)&&CORRIDORS.indexOf(name)>CORRIDORS.indexOf(scene))) // up the stairs is the way he wants
+    if(gatoBarra(name,()=>g0.call(this,name,...a)))return;
+  return g0.call(this,name,...a);};}
+{const a0=cat.act;cat.act=function(){ // while he leads, looking at him only makes him impatient
+  if(!gatoGuia())return a0.apply(this,arguments);
+  gatoMia();say([{t:'O Arsenato mia, impaciente, e olha para '+(scene==='andar2'?'algum ponto mais adiante no corredor':'a escada')+'.'}]);};}
 {const i0=interact;interact=function(){
   if(!NOITE)return i0.apply(this,arguments);
   if(!NOITE.livre)return;const o=nearest();if(!o)return;
