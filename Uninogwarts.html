@@ -21352,7 +21352,7 @@ window.retomarRecarga=()=>{
     else if(m.k==='final'&&flags.finaleCp){finaleSoft(SAIDA_TXT);solta(300);}
     else if(P.tipo==='sim'||P.tipo==='titulo'){state='tdcut';tdCut=true;rcEsperaToque(()=>{rcTiraVeu();setTimeout(()=>{state='play';tdCut=false;},250);});}
     else{state='play';solta(300);}
-    try{music.scene(scene);}catch(_){}
+    if(!(NOITE&&NOITE.n===2))try{music.scene(scene);}catch(_){} // (v5.00) the dinner already has its own track (Feast of Alchemy): the floor's playlist must not take it over
   }catch(e){console.error(e);rcTiraVeu();try{window.continuarJogo();}catch(_){location.reload();}}
   rcUlt=performance.now();rcIndo=false;
 };
