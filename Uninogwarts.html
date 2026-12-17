@@ -7501,7 +7501,7 @@ function sideActive(){ // accepted and not finished yet: {k: key (a new key = a 
       ck('deslize',flags.tdSlip?'Conte à Larissa a frase que o Tadeo deixou escapar':'Converse com o Tadeo, no 2º andar, sobre o livro que sumiu, e preste atenção no que ele diz')].join('\n')
       +(n>=5?'\n→ Leve as cinco pistas à Larissa, no 2º andar':''));}
   if(td===6)add_(flags.tdTrap?'nome7':'nome6',flags.tdTrap?'O Nome Embaralhado: passe três vezes diante da parede do fim do 2º andar e espere escondido no laboratório antigo'
-    :'O Nome Embaralhado: encontre o Tadeo, no lado oeste do 2º andar, e deixe-o ver o seu convite');
+    :'O Nome Embaralhado: encontre o Tadeo, no lado oeste do 2º andar, e solte as iscas da Larissa'); // (v5.05)
   ligaActive(add_);miniActive(add_);diaActive(add_,L);
   return L;
 }
@@ -12347,18 +12347,42 @@ function tdPlano(){
   say([{who:LW,t:'Cinco pistas, e todas levam ao Tadeo. Mas não dá para denunciar o roubo de um livro que estava numa sala que não existe. E ele negaria tudo.'},
     {who:LW,t:'Só que ele acha que a tinta do livro só obedece lá dentro. Aposto que ele tentou escrever o nome aqui fora e as letras sumiram. Ele vai ter que voltar.'},
     {who:LW,t:'E a cópia de cera derrete na parede morna: para entrar de novo, ele vai precisar do seu selo outra vez.'},
+    {who:LW,t:'Não basta aparecer na frente dele. Ele precisa de um motivo para voltar e de uma chance para isso.'}, // (v5.05) the baits
+    {who:LW,t:'Conte a ele, como quem não quer nada, que a tinta do livro só obedece lá dentro. Ele vai entender por que as letras sumiram.'},
+    {who:LW,t:'E diga que eu e o Gabriel vamos passar a tarde na biblioteca, procurando o livro. Que a sala oculta vai ficar vazia até a reunião.'},
+    {who:LW,t:'Com o motivo e a chance na mão, ele vai pedir o seu convite.'},
     {who:LW,t:'Deixe-o copiar. Eu e o Gabriel entramos antes e nos escondemos no laboratório antigo. Quando ele aparecer, saia '+gen('sozinho','sozinha')+' primeiro. Faça ele falar. Precisamos ouvir da boca dele.'},
     {who:me(),t:'E o Bruno?'},
     {who:LW,t:'O Bruno vai distrair o Tadeo enquanto você passa pela parede. E fica de vigia na escada.'},
     {who:LW,t:'Aceita o plano? Quem vai ficar frente a frente com ele é você.',choices:[
-      {t:'Aceito',oferta:1,auto:1,fn:()=>{flags.td=6;updatePauseExtra();say([{who:LW,t:'Então vai. O Tadeo fica no lado oeste do 2º andar. Deixe ele ver o seu convite.'}]);}},
+      {t:'Aceito',oferta:1,auto:1,fn:()=>{flags.td=6;updatePauseExtra();say([{who:LW,t:'Então vai. O Tadeo fica no lado oeste do 2º andar. Solte as iscas e deixe ele ver o seu convite.'}]);}},
       {t:'Agora não',fn:()=>say([{who:LW,t:'Tudo bem. Quando estiver '+gen('pronto','pronta')+', fale comigo. Só não deixe para o fim do dia.'}])}]}]);
 }
 function tdConvite2(t_){
   stopChat(t_);t_.wait=60;t_.dir=faceTo(t_,player);setMood('tadeo','smug',10);
-  say([{who:TW_,t:nome1()+'. Que bom. Posso ver o convite mais uma vez? Faz bem lembrar que algumas portas ainda se abrem.'},
+  // (v5.05) the player drops Larissa's two baits, in any order: a motive (the ink obeys only inside; he half gives
+  // himself away) and a chance (the hidden room empty all afternoon). Then he asks for the invitation.
+  const F=flags.tdIscas||(flags.tdIscas={});
+  const ISCA={tinta:[{who:me(),t:'A Larissa disse que a tinta do Livro dos Convites só obedece lá dentro, na mesa onde ele sempre ficou. Fora da sala, qualquer nome some.'},
+      {t:'O Tadeo fica imóvel por um instante.',run:()=>setMood('tadeo','surprised',4)},
+      {who:TW_,t:'Lá dentro... Então foi por isso que as letr…'},
+      {t:'Ele se cala e ajeita a gola.',run:()=>setMood('tadeo','smug',10)},
+      {who:TW_,t:'...Que coisa curiosa. Livros mágicos e suas manias.',run:()=>{F.tinta=true;updatePauseExtra();}}],
+    sala:[{who:me(),t:'A Larissa e o Gabriel vão passar a tarde na biblioteca, procurando o livro. A sala oculta vai ficar vazia até a reunião.'},
+      {who:TW_,t:'Vazia. A tarde inteira.'},
+      {t:'Ele olha para o fim do corredor, para a parede.',run:()=>{F.sala=true;updatePauseExtra();}}]};
+  const menu=abre=>say([{who:TW_,t:abre,choices:[
+    ...(!F.tinta?[{t:'Sabia que a tinta do livro só obedece lá dentro?',fn:()=>say(ISCA.tinta,segue)}]:[]),
+    ...(!F.sala?[{t:'A sala oculta vai ficar vazia a tarde toda.',fn:()=>say(ISCA.sala,segue)}]:[]),
+    {t:'Nada, não. Só passando.',fn:()=>say([{who:TW_,t:'Então passe. Monitor não é guarda de corredor.'}])}]}]);
+  const segue=()=>F.tinta&&F.sala?pede():menu('Mais alguma novidade, '+nome1()+'?');
+  const pede=()=>say([{who:TW_,t:'Escuta... posso ver o seu convite mais uma vez? Faz bem lembrar que algumas portas ainda se abrem.'},
     {t:'Você entrega o convite. Desta vez, sabendo.'},
-    {who:TW_,t:'Obrigado.'},{t:'Ele devolve o convite, com o mesmo sorriso de antes.'}],()=>{
+    {t:'Ele o segura um pouco demais. Os dedos se fecham sobre o selo.'},
+    {who:TW_,t:'Obrigado.'},{t:'Ele devolve o convite, com o mesmo sorriso de antes.'}],brunoVem);
+  if(F.tinta&&F.sala)return pede();
+  menu(F.tinta||F.sala?'Mais alguma novidade, '+nome1()+'?':nome1()+'. De novo por aqui? Achou o seu livro sumido?');
+  function brunoVem(){
     // Bruno comes up the stairs and calls him away
     const b=tdBruno();tdCut=true;state='tdcut';keys.clear();
     wOff(t_);SCENES.andar2.push(t_);t_.dir='right';
@@ -12370,9 +12394,19 @@ function tdConvite2(t_){
         {t:'Enquanto os dois se afastam para o fundo do corredor, você sabe o que fazer: passar três vezes diante da parede do fim do corredor.'}],
         ()=>{state='tdcut';
           tdMove(t_,[[t_.x,112],[30,112]],26,()=>{t_.dir='right';});
-          tdMove(b,[[b.x,116],[46,112]],26,()=>{b.dir='left';flags.tdTrap=true;tdCut=false;state='play';updatePauseExtra();});});});});
-  });
+          tdMove(b,[[b.x,116],[46,112]],26,()=>{b.dir='left';flags.tdTrap=true;tdCut=false;state='play';updatePauseExtra();
+            const L=TD_COCHICHO[amigoAv]; // (v5.05) the friend caught the slip too
+            if(L&&buddy&&buddy.sc===scene&&!buddy.wait)say([{who:String(amigoNome()||'').toUpperCase(),t:'(cochichando) '+L}]);});});});});
+  }
 }
+const TD_COCHICHO={m:'Você viu? Ele quase disse "as letras". Ele tentou escrever o nome lá fora!',
+  f:'"Então foi por isso que as letr..." Anotei. Ele tentou escrever o nome do lado de fora do livro.',
+  r:'Ele quase falou "as letras"! Meu coração parou. Será que ele percebeu que a gente percebeu?',
+  g:'Ha! Ele quase se entregou: "as letr...". Tadeo, Tadeo...',
+  d:'Amador. Quase disse "as letras". Ele tentou escrever lá fora, está na cara.',
+  p:'Você ouviu?! "As letr..."! Ele tentou escrever o nome lá fora! Que fofoca!',
+  h:'Repara: ele ajeitou a gola na hora em que parou de falar. Ele tentou escrever lá fora.',
+  y:'Ele perdeu o compasso: "as letr...". Tentou escrever o nome lá fora, com certeza.'};
 // the old lab: Larissa and Gabriel hidden behind the bookcase, the player behind the old bench.
 // The scene's props and effects live in tdOc: the candle (vela), the fire on the book (fogo), the scorched corner,
 // things that fall and stay on the floor, dust, smoke and sparks (pt), timers (tm), Malvar's badge and a "!" (bang).
@@ -12480,6 +12514,9 @@ function tdOcStart(){
         {who:me(),t:'Tadeo, para!'}],()=>{state='tdcut';music.duck(.06); // (v4.14) very low through the whole confrontation
         tdMove(player,[[120,150],[170,140]],40,()=>{player.dir='right';T.dir='left';
           say([{who:TW_,t:'...Você. Claro que era você.',run:()=>setMood('tadeo','smug',30)},
+            ...(flags.tdIscas&&flags.tdIscas.tinta&&flags.tdIscas.sala?[ // (v5.05) the baits, remembered
+              {who:TW_,t:'A tinta que só obedece aqui dentro. A sala vazia a tarde toda. Que coincidência, não? Duas mentiras bem servidas, numa bandeja de prata.'},
+              {who:TW_,t:'Parabéns, '+gen('calouro','caloura')+'. Você mente quase tão bem quanto eu. Quase.'}]:[]),
             {who:TW_,t:'Vai, pergunte. Agora não faz mais diferença.'}],tdAsk);});});};
   const esconde=()=>say([{t:'Você e '+amigoNome()+' se escondem atrás da bancada antiga, cada um numa ponta, e esperam.',run:()=>{music.duck(.05);player.x=52;player.y=150;player.dir='right';tdOc.amHide=true;}}],tadeoVem);
   const ready=Math.max(tdArrive('larissa','salaOculta'),tdArrive('gabriel','salaOculta'));
@@ -13220,7 +13257,7 @@ function tdLoad(){ // a saved game: everybody where this step wants them
           run:()=>{tdC().deslize=true;updatePauseExtra();}}]);
       if(tdClues()>=5)return tdPlano();
       return say([{who:LW,t:'Ainda faltam provas: '+tdClues()+' de 5. A secretaria, o Bruno, o próprio Tadeo... alguém viu alguma coisa.'}]);}
-    if(td===6){face(this);return say([{who:LW,t:flags.tdTrap?'Vai. Eu e o Gabriel já estamos indo para o laboratório antigo.':'Primeiro, deixe o Tadeo copiar o seu selo. Ele fica no lado oeste do 2º andar.'}]);}
+    if(td===6){face(this);return say([{who:LW,t:flags.tdTrap?'Vai. Eu e o Gabriel já estamos indo para o laboratório antigo.':'Primeiro, solte as iscas para o Tadeo: a tinta que só obedece lá dentro e a sala vazia. Ele fica no lado oeste do 2º andar.'}]);}
     if(td>=7&&!flags.tdLarFim){flags.tdLarFim=true;face(this);
       return say([{who:LW,t:'Eu acusei o Bruno sem provas. Nunca mais faço isso.'},{who:LW,t:'(baixinho) E você... o fundador escolheu bem.'}]);}
     return false;
@@ -13313,7 +13350,7 @@ function topicMenu(o,who,greet,topics){
     const a0=tadeo.act,TW2='TADEO (3º ANO)',folha=()=>!trilhaOn()&&!!flags.tadeo&&!provas[10]&&!flags.graded&&searchOn();
     const others=[
       {label:()=>'O livro que sumiu',ok:()=>flags.td===5&&!flags.tdSlip},
-      {label:()=>'Mostrar o convite outra vez',ok:()=>flags.td===6&&!flags.tdTrap},
+      {label:()=>'As iscas da Larissa',ok:()=>flags.td===6&&!flags.tdTrap},
       {label:()=>'Só conversar',ok:()=>(flags.td||0)<3&&((flags.alost===6&&!flags.tadeoLiga)||!flags.tadeoDiario)}];
     tadeo.act=function(){
       if(!folha())return a0.call(this);
