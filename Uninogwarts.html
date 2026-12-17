@@ -14078,7 +14078,7 @@ const music=(()=>{
   }
   function play(k){
     if(cur===k)return;
-    cur=k;if(segue&&segue.cur===k){try{el(k).currentTime=segue.t;}catch(e){}}segue=null;if(held)return; // (v4.40) paused: it starts when the menu closes
+    cur=k;if(segue&&k in segue){try{el(k).currentTime=segue[k];}catch(e){}delete segue[k];}if(held)return; // (v5.00) each track takes its own point back: a wrong track asked first no longer spends the note of the right one // (v4.40) paused: it starts when the menu closes
     try{const p=el(k).play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
   }
   function preloadNext(){ // the next track of this zone and the current one of the other zone
@@ -14088,8 +14088,8 @@ const music=(()=>{
   return {
     scene(name){zone=(typeof NOITE!=='undefined'&&NOITE&&NOITE.n===4)?'ronda':MUSIC_ZONE[name]||SCENE_ZONE[name];if(!PLAYLISTS[zone])zone='terreo';play(track(zone));preloadNext();},
     stop(){cur=null;},
-    agora(){const a=cur&&els[cur];return {cur,t:a?a.currentTime:0,pos:Object.assign({},pos)};}, // (v4.85) for the reload
-    continua(s){if(!s)return;try{for(const z in s.pos)if(z in pos)pos[z]=s.pos[z];}catch(e){}if(s.cur)segue={cur:s.cur,t:+s.t||0};},
+    agora(){const a=cur&&els[cur],ts={};for(const k in els){const t=els[k].currentTime;if(t>0)ts[k]=t;}return {cur,t:a?a.currentTime:0,pos:Object.assign({},pos),ts};}, // (v4.85) for the reload; (v5.00) ts: the point of every track already played, not only the one playing
+    continua(s){if(!s)return;try{for(const z in s.pos)if(z in pos)pos[z]=s.pos[z];}catch(e){}segue={};try{for(const k in s.ts||{})if(k in TRACKS)segue[k]=+s.ts[k]||0;}catch(e){}if(s.cur)segue[s.cur]=+s.t||0;},
     acorda(){if(held||!cur||!els[cur]||!els[cur].paused)return;try{const p=els[cur].play();if(p&&p.catch)p.catch(()=>{});}catch(e){}},
     special(k){zone=null;duck=1;fast=1.2;const a=el(k);a.loop=true;try{a.currentTime=0;}catch(e){}cur=null;play(k);}, // a track of its own, looping (not part of a floor playlist)
     duck(f){if(f!==duck){duck=f;fast=1.2;}}, // quick drop/return of the volume
