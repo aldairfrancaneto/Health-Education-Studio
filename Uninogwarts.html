@@ -4,7 +4,7 @@
 <script>try{if(sessionStorage.getItem('uninog-recarga'))document.documentElement.classList.add('recarregando');}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Tenth Reaction: O desafio bioquímico · Temporada 1</title>
+<title>Saint Krebs College: O desafio bioquímico · Temporada 1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>/* (v3.56) Press Start 2P and Patrick Hand embedded (latin + latin-ext): the "Clique para começar" screen shows them at once, without the swap */
@@ -1385,7 +1385,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 <div class="pt-grade">
 <div class="pt-quadro pt-esq"><div class="pt-borda"></div><svg class="pt-canto tl" aria-hidden="true"><use href="#ptCanto"/></svg><svg class="pt-canto tr" aria-hidden="true"><use href="#ptCanto"/></svg><svg class="pt-canto bl" aria-hidden="true"><use href="#ptCanto"/></svg><svg class="pt-canto br" aria-hidden="true"><use href="#ptCanto"/></svg>
   <div class="pt-ico" aria-hidden="true">🧪</div>
-  <h1 aria-label="The Tenth Reaction"><span>T</span><span>h</span><span>e</span><span>&nbsp;</span><span>T</span><span>e</span><span>n</span><span>t</span><span>h</span><br><span>R</span><span>e</span><span>a</span><span>c</span><span>t</span><span>i</span><span>o</span><span>n</span></h1>
+  <h1 aria-label="Saint Krebs College"><span>S</span><span>a</span><span>i</span><span>n</span><span>t</span><span>&nbsp;</span><span>K</span><span>r</span><span>e</span><span>b</span><span>s</span><br><span>C</span><span>o</span><span>l</span><span>l</span><span>e</span><span>g</span><span>e</span></h1>
   <div class="pt-sub">O desafio bioquímico</div>
   <span class="pt-btn">▶ Clique para começar</span>
 </div>
@@ -1560,8 +1560,8 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
   </div>
 </div>
 <div id="app">
-<div class="tela-titulo tt-capa" id="telaTitulo" role="button" tabindex="0" aria-label="The Tenth Reaction. Tela inicial. Clique para começar." style="display:none;">
-  <img class="tt-fundo" src="the-tenth-reaction-capa-jogo.jpg" width="1280" height="720" alt="" aria-hidden="true" draggable="false">
+<div class="tela-titulo tt-capa" id="telaTitulo" role="button" tabindex="0" aria-label="Saint Krebs College. Tela inicial. Clique para começar." style="display:none;">
+  <img class="tt-fundo" src="saint-krebs-college-capa-jogo.jpg" width="1280" height="720" alt="" aria-hidden="true" draggable="false">
   <div class="tt-faixa"><p class="tt-sub">O desafio bioquímico</p><div class="tt-start">▶ Press Start</div></div>
 </div>
 
@@ -1579,7 +1579,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
   </svg>
 <div class="tela-menu" id="telaMenu" style="display:none;">
   <div class="tm-quadro tm-topo"><div class="tm-borda"></div><svg class="tm-canto tl" aria-hidden="true"><use href="#tmCanto"/></svg><svg class="tm-canto tr" aria-hidden="true"><use href="#tmCanto"/></svg><svg class="tm-canto bl" aria-hidden="true"><use href="#tmCanto"/></svg><svg class="tm-canto br" aria-hidden="true"><use href="#tmCanto"/></svg>
-    <div class="tm-logo" aria-label="The Tenth Reaction"><span>T</span><span>h</span><span>e</span><span>&nbsp;</span><span>T</span><span>e</span><span>n</span><span>t</span><span>h</span><span>&nbsp;</span><span>R</span><span>e</span><span>a</span><span>c</span><span>t</span><span>i</span><span>o</span><span>n</span></div><div class="tm-sub">O desafio bioquímico · <b>Temporada 1</b></div></div>
+    <div class="tm-logo" aria-label="Saint Krebs College"><span>S</span><span>a</span><span>i</span><span>n</span><span>t</span><span>&nbsp;</span><span>K</span><span>r</span><span>e</span><span>b</span><span>s</span><span>&nbsp;</span><span>C</span><span>o</span><span>l</span><span>l</span><span>e</span><span>g</span><span>e</span></div><div class="tm-sub">O desafio bioquímico · <b>Temporada 1</b></div></div>
   <div class="tm-corpo">
     <div class="tm-quadro tm-lista" id="tmLista" role="menu" aria-label="Menu principal"></div>
     <div class="tm-quadro tm-painel" id="tmPainel" aria-live="polite"></div>
@@ -15580,7 +15580,7 @@ function creditsBuild(){
   const sec=t=>R.appendChild(el('div','cr-sec',t));
   const pessoa=(cv_,nome,papel,big)=>{const d=el('div','cr-pessoa'+(big?' big':''));d.appendChild(cv_);const n=el('div','cr-nome',nome);if(papel)n.appendChild(el('small','',papel));d.appendChild(n);return d;};
   const grade=(list,cls)=>{const g=el('div','cr-elenco'+(cls?' '+cls:''));list.forEach(([who,nome,papel,o])=>g.appendChild(pessoa(who==='gato'?crCat():crSprite(who,o),nome,papel)));R.appendChild(g);};
-  R.appendChild(el('div','cr-tit','The Tenth Reaction'));R.appendChild(el('div','cr-sub','O desafio bioquímico · Temporada 1'));
+  R.appendChild(el('div','cr-tit','Saint Krebs College'));R.appendChild(el('div','cr-sub','O desafio bioquímico · Temporada 1'));
   sec('ESTRELANDO');
   R.appendChild(pessoa(crSprite('player'),jogador||'Você',gen('o calouro','a caloura')+' do 1º ano',true));
   R.appendChild(pessoa(crSprite('amigo',buddy),amigoNome(),(amigoGirl()?'amiga':'amigo')+' de aventura'+' · '+AMIGOS[amigoAv].traco));
@@ -15618,7 +15618,7 @@ function creditsBuild(){
     const src=document.querySelector('.creditos-loading .cl-foto');if(src)im.src=src.src;d.appendChild(im);
     const n=el('div','cr-nome','Prof. Dr. Aldair de França Neto');n.appendChild(el('small','','Bioquímica, magia e muitas madrugadas'));d.appendChild(n);R.appendChild(d);}
   {const L=el('div','cr-legal'); // (v4.85) the authorship notice
-    L.appendChild(el('p','cr-legal-t','THE TENTH REACTION — Projeto educacional interativo.'));
+    L.appendChild(el('p','cr-legal-t','SAINT KREBS COLLEGE — Projeto educacional interativo.'));
     L.appendChild(el('p','','Criação e autoria: Aldair de França Neto (2026).'));
     L.appendChild(el('p','','Obra protegida por direitos autorais desde a criação, nos termos da Convenção de Berna e da legislação aplicável. Recursos de terceiros (bibliotecas, fontes, áudios ou artes externas) pertencem aos respectivos autores.'));
     R.appendChild(L);}

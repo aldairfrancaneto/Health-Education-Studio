@@ -10,7 +10,7 @@ Serious games e recursos educacionais digitais para o ensino de **Fisiologia Hum
 |---|---|---|
 | [Código Lactato](https://aldairfrancaneto.github.io/Health-Education-Studio/codigo-lactato-mobile.html) | Paciente crítico em choque séptico: sinais fisiológicos, pistas bioquímicas e decisões sob pressão | Celular ou computador |
 | [Código Inflamação](https://aldairfrancaneto.github.io/Health-Education-Studio/codigo-inflamacao.html) | Plantão noturno sobre a resposta inflamatória aguda: lâminas, casos e terapêutica | Celular ou computador |
-| [The Tenth Reaction: Desafio Bioquímico](https://aldairfrancaneto.github.io/Health-Education-Studio/Uninogwarts.html) | A glicólise vira mistério numa faculdade de magia em pixel-art | Teclado, toque ou controle |
+| [Saint Krebs College: Desafio Bioquímico](https://aldairfrancaneto.github.io/Health-Education-Studio/Uninogwarts.html) | A glicólise vira mistério numa faculdade de magia em pixel-art | Teclado, toque ou controle |
 | [Grand Prix da Saúde: Circuito DCNT](https://aldairfrancaneto.github.io/Health-Education-Studio/grand-prix-dcnt.html) | Corrida de conhecimento sobre doenças crônicas não transmissíveis | Telão + celular dos alunos |
 
 ## Atividades para a sala de aula
