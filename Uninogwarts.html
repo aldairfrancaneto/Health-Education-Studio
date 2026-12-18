@@ -495,7 +495,7 @@ body.gp .tela-enredo .ctl-help{display:flex}
 #agradecimento .ag-assin{align-self:flex-end;margin-top:calc(var(--u)*1)}
 #agradecimento.so-carta{justify-content:center}#agradecimento.so-carta #ag-duelo{display:none}
 #agradecimento.so-duelo{justify-content:center;background:#07060b}#agradecimento.so-duelo .ag-carta{display:none}
-#agradecimento.so-duelo #ag-duelo{width:min(96%,calc(var(--u)*380));height:auto;aspect-ratio:384/106}
+#agradecimento.so-duelo #ag-duelo{width:min(96%,calc(var(--u)*380));height:auto;aspect-ratio:384/116}
 #agradecimento.so-duelo #btn-carta{display:none}
 #ag-duelo{display:block;width:calc(var(--u)*360);height:calc(var(--u)*75);image-rendering:pixelated;border:calc(var(--u)*.8) solid var(--line);box-shadow:0 0 calc(var(--u)*6) rgba(199,125,255,.35);flex:none}
 /* the theatre curtain that ends the game */
@@ -1721,7 +1721,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
           <div class="ag-assin"><img class="ag-foto" id="ag-foto" alt="Foto do Prof. Dr. Aldair de França Neto"><div class="ag-nome">Com carinho,<b>Prof. Dr. Aldair de França Neto</b></div></div>
         </div>
         <button class="btn" id="btn-carta" hidden type="button">ENTER · CONTINUAR</button>
-        <canvas id="ag-duelo" width="384" height="106" aria-label="Duelo de varinhas: professores Neto e Rosa contra os professores Kiko e Malvar, com os cinco amigos na plateia"></canvas>
+        <canvas id="ag-duelo" width="384" height="116" aria-label="Duelo de varinhas: professores Neto e Rosa contra os professores Kiko e Malvar, com os cinco amigos na plateia"></canvas>
         <button class="btn" id="btn-ag" hidden type="button" data-gp="<span class=&quot;gpb a&quot;>A</span> · JOGAR DE NOVO">ENTER · JOGAR DE NOVO</button>
       </div>
       <div id="creditos" hidden aria-label="Créditos"><div class="cr-rolo" id="cr-rolo"></div></div>
@@ -15447,22 +15447,35 @@ function wdUpdate(dt){
   if(t>=WD_LEN-.2&&!D.boom){D.boom=true;for(let i=0;i<6;i++)wdBurst(DW/2+(Math.random()-.5)*90,30+(Math.random()-.5)*24,WD_COLS[i],45,110);[262,330,392,523,659,784].forEach((f,i)=>tone(f,.4,'triangle',.04,i*.08));}
 }
 function wdKnot(a,b){const [ax,ay]=tipOf(wd.W[a]),[bx,by]=tipOf(wd.W[b]),s=.5+Math.sin((wd.t-wd.beams.start)*2.3)*.2;return [ax+(bx-ax)*s,ay+(by-ay)*s];}
-const WD_PLATEIA=26; // the strip under the stage where the five watch, seen from behind
-function wdPlateia(){ // Larissa, the player, the adventure friend, Gabriel and Bruno, backs to us: always the old paper drawings (never PixelLab)
-  const costas=(who,roupa)=>{try{return personSprite(who,roupa,'up',0,false).c;}catch(e){return null;}};
+const WD_PLATEIA=36; // (v5.06) the audience: two rows of the auditorium's red velvet seats facing the stage, only the tops of the heads show
+const WD_FILAS=[{top:11,dx:0},{top:24,dx:10}]; // the seat backs' top, under the stage (back row, front row); the front row is shifted half a seat
+function wdPlateia(){ // the old paper drawings (never PixelLab), backs to us: the five in the middle of the front row, the class of 101 around them
+  const costas=(who,roupa)=>{try{const c=personSprite(who,roupa,'up',0,false).c;return c;}catch(e){return null;}};
   const meu=()=>flags.jaleco?'coat':'shirt';
-  const d_=drawAs;drawAs='eu';let eu=null;try{eu=costas('player',meu());}finally{drawAs=d_;}
-  let am=null;try{drawAs='eu';am=withLook(()=>costas('player',meu()));}finally{drawAs=d_;}
-  return [costas('larissa','coat'),eu,am,costas('gabriel','hoodie'),costas('bruno','hoodie')]
-    .map((c,i)=>({c,x:[128,160,192,224,256][i],fase:i*1.7})).filter(q=>q.c);
+  const d_=drawAs;let eu=null,am=null;
+  try{drawAs='eu';eu=costas('player',meu());am=withLook(()=>costas('player',meu()));}finally{drawAs=d_;}
+  const topo=c=>{if(c._topo!=null)return c._topo;let t=0;try{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    t=c.height;for(let y=0;y<c.height&&t===c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>40){t=y;break;}}catch(e){}return c._topo=t;};
+  const Q=[ // [row, seat (0 = middle), figure]
+    [1,-2,costas('larissa','coat')],[1,-1,eu],[1,0,am],[1,1,costas('gabriel','hoodie')],[1,2,costas('bruno','hoodie')],
+    [1,-6,costas('caio','shirt')],[1,5,costas('marina','coat')],
+    [0,-8,costas('bia','shirt')],[0,-4,costas('rafael','shirt')],[0,-1,costas('julia','hoodie')],[0,3,costas('ana','shirt')],[0,7,costas('davi','hoodie')]];
+  return Q.filter(q=>q[2]).map(([fila,k,c],i)=>({c,fila,x:192+WD_FILAS[fila].dx+k*20,topo:topo(c),fase:i*1.7}));
 }
 function wdPlateiaDraw(){
   const D=wd,x=D.x,t=D.t,festa=wdIn(t,WD_SABER)>=0||t>=WD_LEN; // they jump at the blades of light and cheer the bows
-  x.fillStyle='#0d0912';x.fillRect(0,DH,DW,WD_PLATEIA);x.fillStyle='#3e372f';x.fillRect(0,DH,DW,1);
-  for(const q of D.plateia||[]){
-    const pulo=festa?Math.round(Math.abs(Math.sin(t*7+q.fase))*4):Math.round(Math.abs(Math.sin(t*1.5+q.fase))*.6);
-    x.drawImage(q.c,q.x-8-(q.c._ox||0),DH+3-pulo-(q.c._oy||0));
-    if(t>=WD_LEN&&Math.floor(t*6+q.fase)%2){x.fillStyle='#ffe680';x.fillRect(q.x-9,DH+8-pulo,1,1);x.fillRect(q.x+9,DH+6-pulo,1,1);} // applause
+  const R=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h);};
+  R(0,DH,DW,WD_PLATEIA,'#2a1c34');R(0,DH,DW,1,'#3e372f');R(0,DH+1,DW,2,'#120a18'); // the dark hall, the edge of the stage
+  const assentos=(f,y)=>{for(let cx=-10+WD_FILAS[f].dx;cx<DW+20;cx+=20){
+    R(cx-8,y,16,10,f?'#7a2e3e':'#5a2230');R(cx-7,y-1,14,1,f?'#a33a4e':'#7a2e3e');R(cx-8,y+9,16,1,'#2a1a10');R(cx-10,y+4,2,8,'#2a1a10');}};
+  for(let f=0;f<2;f++){
+    const y=DH+WD_FILAS[f].top;
+    for(const q of D.plateia||[]){if(q.fila!==f)continue;
+      const pulo=festa?Math.round(Math.abs(Math.sin(t*7+q.fase))*4):Math.round(Math.abs(Math.sin(t*1.5+q.fase))*.6);
+      x.drawImage(q.c,q.x-Math.round(q.c.width/2),y-10-q.topo-pulo); // 10 px of head over the seat back
+      if(t>=WD_LEN&&Math.floor(t*6+q.fase)%2){R(q.x-9,y-6-pulo,1,1,'#ffe680');R(q.x+8,y-8-pulo,1,1,'#ffe680');}} // applause
+    assentos(f,y);
+    R(0,y+10,DW,f?WD_PLATEIA:WD_FILAS[1].top-WD_FILAS[0].top-10,f?'#2a1c34':'#20142a'); // what is below the seat backs stays hidden
   }
 }
 function wdDraw(){
