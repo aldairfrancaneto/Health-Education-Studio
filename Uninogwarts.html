@@ -21751,7 +21751,7 @@ const PASSEIO_MIN=180;
 { // (v5.10) new plants of many kinds across the castle, the old ones stay as they were
   const novas=[['sala101',22,7],['sala103',22,9],['sala103',362,2],['sala201',22,5],['sala201',362,10],['salaAud',22,4],['salaAud',362,6],
     ['salaSec',22,11],['salaSec',362,1],['salaProf',22,3],['salaProf',362,8],
-    ['salaLab',22,0],['salaBanMterreo',362,10],['salaBanFterreo',22,3],['salaBanMandar1',362,11],['salaBanFandar1',22,6],['salaBib',22,1]];
+    ['salaLab',22,0],['salaBanMterreo',362,10],['salaBanFterreo',22,3],['salaBanMandar1',362,11],['salaBanFandar1',22,6],['salaBib',238,1]];
   novas.forEach(([sc,cx,k],n)=>{if(SCENES[sc])SCENES[sc].push(vasoObj(sc+'Vaso'+n,k,cx,78));});
 }
 function rcCalmoNaPorta(){return !tdCut&&!onArrive&&!NOITE&&!salvarBloqueado()&&scene!=='salaSim'&&scene!=='simGlic'&&!!startTime&&!endTime&&!(flags&&flags.finale);}
