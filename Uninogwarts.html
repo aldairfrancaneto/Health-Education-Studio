@@ -1244,7 +1244,8 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 /* (v4.85) the title screen as a game's cover (1A): the cover picture fills the screen (its banner already says the name),
    a soft dark band at the bottom holds the subtitle and the button, on the middle line */
 .tela-titulo.tt-capa{padding:0;gap:0;justify-content:flex-end;background:#0d0806}
-.tt-capa .tt-fundo{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;image-rendering:auto}
+.tt-capa .tt-fundo{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;object-position:50% 50%;image-rendering:auto} /* (v5.08) the whole art shows, at any window size */
+.tt-capa .tt-fundo-desf{position:absolute;left:-5%;top:-5%;z-index:0;width:110%;height:110%;object-fit:cover;filter:blur(18px) brightness(.45);pointer-events:none} /* the same art, blurred and dark, fills the bars around it */
 .tt-capa .tt-faixa{position:absolute;z-index:3;left:50%;top:84%;transform:translate(-50%,-50%);width:min(90%,760px);display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2vh,18px);padding:clamp(18px,3.5vh,32px) 24px;box-sizing:border-box;background:radial-gradient(ellipse at center,rgba(13,8,6,.62) 0%,rgba(13,8,6,.4) 45%,rgba(13,8,6,0) 72%)} /* (v4.85) closer to the middle of the picture */
 .tt-capa .tt-sub{margin:0;font-family:"Patrick Hand",var(--f-lapis),cursive;font-size:clamp(22px,3.2vw,38px);line-height:1.1;color:#fff3d6;text-shadow:2px 2px 0 rgba(0,0,0,.55);padding-bottom:6px;background:linear-gradient(90deg,var(--p-ver),var(--p-lar),var(--p-ama),var(--p-vde),var(--p-azu),var(--p-rox)) bottom/100% 3px no-repeat}
 .tt-capa .tt-start{margin:0;white-space:nowrap;padding:12px 24px;font-size:clamp(12px,1.5vw,17px);color:#fff;background:rgba(63,154,75,.35);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);border:3px solid var(--grafite);border-radius:6px;text-shadow:2px 2px 0 rgba(0,0,0,.3);box-shadow:0 4px 0 rgba(58,44,34,.35),0 0 0 4px var(--papel),0 10px 26px rgba(0,0,0,.45)}
@@ -1561,6 +1562,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 </div>
 <div id="app">
 <div class="tela-titulo tt-capa" id="telaTitulo" role="button" tabindex="0" aria-label="Saint Krebs College. Tela inicial. Clique para começar." style="display:none;">
+  <img class="tt-fundo-desf" src="saint-krebs-college-capa-jogo.jpg" alt="" aria-hidden="true" draggable="false">
   <img class="tt-fundo" src="saint-krebs-college-capa-jogo.jpg" width="1280" height="720" alt="" aria-hidden="true" draggable="false">
   <div class="tt-faixa"><p class="tt-sub">O desafio bioquímico</p><div class="tt-start">▶ Press Start</div></div>
 </div>
