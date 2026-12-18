@@ -16381,6 +16381,11 @@ add({id:'secJanela',name:'Janela',wall:true,cx:290,top:8,zone:{x:262,y:64,w:56,h
 add({id:'secArquivo',name:'Arquivo de aço',cx:130,top:66,base:116,solid:{x:116,y:104,w:28,h:12},draw:()=>{if(t3Pronta(T3_ARQUIVO_IMG)){t3D(T3_ARQUIVO_IMG,7,6,19,39,120,77);return;}
     r(116,70,28,46,'#9aa2a9');r(116,70,28,1,'#d8dee2');for(let k=0;k<4;k++){r(118,72+k*11,24,9,'#b9c2c8');r(126,75+k*11,8,2,'#4a5055');r(127,72+k*11+6,6,1,'#efe3c8');}},
   act:()=>say([{t:'Um arquivo de aço de quatro gavetas. Cada gaveta tem um ano escrito na etiqueta.'}])});
+[[160,80,'Outro arquivo de aço. A gaveta de cima não fecha direito: tem papel demais lá dentro.'],
+ [22,150,'Um arquivo encostado na parede. A etiqueta diz "MATRÍCULAS". A de baixo diz "NÃO ABRIR ÀS SEXTAS".'],
+ [362,80,'Mais um arquivo de aço. Na lateral, um ímã de geladeira em forma de mitocôndria.']].forEach(([cx,b,t],k)=>
+  add({id:'secArquivo'+(k+2),name:'Arquivo de aço',cx,top:b-39,base:b,solid:{x:cx-12,y:b-12,w:24,h:12}, // (v5.10) three more cabinets
+    draw:()=>{if(t3Pronta(T3_ARQUIVO_IMG))t3D(T3_ARQUIVO_IMG,7,6,19,39,cx-10,b-39);},act:()=>say([{t}])}));
 function t2OfficeDesk(x,base,k){
   if(t3Pronta(T3_MESAESC_IMG)){t3D(T3_MESAESC_IMG,6,2,52,28,x+4,base-24);
     r(x+24,base-28,12,6,'#2c3236');r(x+25,base-27,10,4,'#5fb4f0');r(x+28,base-22,4,2,'#2c3236');
@@ -21750,7 +21755,7 @@ noiteCpSalva=function(etapa){ // the round's checkpoints by floor (v4.26), now t
 const PASSEIO_MIN=180;
 { // (v5.10) new plants of many kinds across the castle, the old ones stay as they were
   const novas=[['sala101',22,7],['sala103',22,9],['sala103',362,2],['sala201',22,5],['sala201',362,10],['salaAud',22,4],['salaAud',362,6],
-    ['salaSec',22,11],['salaSec',362,1],['salaProf',22,3],['salaProf',362,8],
+    ['salaSec',22,11],['salaSec',290,1],['salaProf',22,3],['salaProf',362,8],
     ['salaLab',22,0],['salaBanMterreo',362,10],['salaBanFterreo',22,3],['salaBanMandar1',362,11],['salaBanFandar1',22,6],['salaBib',238,1]];
   novas.forEach(([sc,cx,k],n)=>{if(SCENES[sc])SCENES[sc].push(vasoObj(sc+'Vaso'+n,k,cx,78));});
 }
