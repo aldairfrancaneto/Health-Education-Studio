@@ -16811,12 +16811,14 @@ function t2DirDesk(){ // (v5.10) the headmistress's mahogany desk, drawn by hand
   r(143,93,98,1,'#c99a3c');r(143,96,98,1,'#a8862a');r(143,93,1,4,'#c99a3c');r(240,93,1,4,'#a8862a'); // gold inlay
   r(140,98,104,1,'#9a5a32');r(140,99,104,2,'#4a2414');r(140,101,104,1,ol); // the front edge
   r(140,102,104,13,'#5a2e1c');
-  const gaveta=(x,y,w,h)=>{r(x,y,w,h,ol);r(x+1,y+1,w-2,h-2,'#7a4026');r(x+1,y+1,w-2,1,'#9a5a32');r(x+1,y+h-2,w-2,1,'#5e3020');
-    px(x+(w>>1)-1,y+(h>>1),'#8a6a20');px(x+(w>>1),y+(h>>1)-1,'#e8bf3f');px(x+(w>>1),y+(h>>1),'#c99a3c');px(x+(w>>1)+1,y+(h>>1),'#8a6a20');};
-  for(const x0 of [143,207]){gaveta(x0,103,34,6);gaveta(x0,109,34,6);}
-  r(180,102,24,13,'#2a1610');r(181,105,22,10,'#1d0f0a');r(180,102,24,3,'#6e3a22');r(180,104,24,1,ol); // the knee-hole, under a carved apron
-  for(let x=182;x<203;x+=4)px(x,103,'#a8653a');
-  px(192,102,'#e8bf3f');px(191,103,'#c99a3c');px(193,103,'#c99a3c');px(192,104,'#a8862a'); // a little gold crest
+  // (v5.10) the visitor sees the back of the desk: three raised panels, carved pilasters, the gold crest in the middle panel
+  const painel=(x,w)=>{r(x,103,w,11,ol);r(x+1,104,w-2,9,'#6e3a22');r(x+1,104,w-2,1,'#9a5a32');r(x+1,104,1,9,'#8a4a2a');r(x+1,112,w-2,1,'#4a2414');r(x+w-2,104,1,9,'#4a2414');
+    r(x+3,106,w-6,5,'#7a4026');r(x+3,106,w-6,1,'#5e3020');r(x+3,110,w-6,1,'#9a5a32');}; // a frame with a raised field inside
+  painel(143,30);painel(177,30);painel(211,30);
+  for(const x of [141,174,208,242]){r(x,102,2,13,'#4a2414');px(x,103,'#a8653a');px(x,113,'#a8653a');} // pilasters
+  for(let x=146;x<240;x+=6)px(x,102,'#a8653a'); // a carved bead along the top
+  px(192,107,'#e8bf3f');r(191,108,3,1,'#c99a3c');px(192,109,'#c99a3c');px(190,108,'#a8862a');px(194,108,'#a8862a');px(192,110,'#a8862a'); // the gold crest
+  for(const x of [158,226]){px(x,108,'#c99a3c');px(x-1,108,'#a8862a');px(x+1,108,'#a8862a');} // small gold studs
   r(140,115,104,1,ol);
   for(const fx_ of [140,236]){r(fx_,115,8,3,'#3a1a10');r(fx_+1,115,6,1,'#6e3a22');px(fx_+1,118,ol);px(fx_+6,118,ol);r(fx_+2,117,4,1,'#c99a3c');} // claw feet with a gold ring
 }
