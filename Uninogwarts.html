@@ -16014,8 +16014,10 @@ add({id:'alxAviso',name:'Aviso',wall:true,cx:252,top:16,zone:{x:228,y:64,w:48,h:
     r(232,16,40,26,'#efe3c8');r(232,16,40,1,'#ffffff');r(232,16,40,5,'#d9a441');pxText('ATENÇÃO',252,17,'#1d1612','center');
     for(let k=0;k<4;k++)r(236,25+k*4,32-(k%2)*8,1,'#7b8186');px(236,16,'#d0352b');px(267,16,'#d0352b');},
   act:()=>say([{who:'AVISO',t:'Retirada de material somente com requisição assinada pela coordenação.'},{who:'AVISO',t:'Devolva tudo no lugar. Obrigado! (Equipe de manutenção)'}])});
-add({id:'alxRelogioPonto',name:'Relógio de ponto',wall:true,cx:330,top:16,zone:{x:310,y:64,w:44,h:22},draw:()=>{
-    r(318,16,24,26,'#5d646a');r(320,18,20,9,'#1d2226');pxText('07:42',330,20,'#5fd068','center');r(322,30,16,8,'#2c3236');r(324,31,12,2,'#efe3c8');
+add({id:'alxRelogioPonto',name:'Relógio de ponto',wall:true,cx:330,top:16,zone:{x:310,y:64,w:44,h:22},
+  key:()=>(typeof NOITE!=='undefined'&&NOITE&&NOITE.hora)||'', // (v5.06) on the round: the night's hour
+  draw:()=>{const hn=typeof NOITE!=='undefined'&&NOITE&&NOITE.hora;
+    r(318,16,24,26,'#5d646a');r(320,18,20,9,'#1d2226');pxText(hn?hn.replace('h',':'):'07:42',330,20,'#5fd068','center');r(322,30,16,8,'#2c3236');r(324,31,12,2,'#efe3c8');
     r(344,18,8,22,'#9aa2a9');for(let k=0;k<4;k++)r(345,20+k*5,6,3,'#efe3c8');},
   act:()=>say([{t:'O relógio de ponto dos funcionários, com as fichas de cartão ao lado.'}])});
 add({id:'alxEstante1',name:'Estante de materiais',cx:92,top:72,base:116,solid:{x:46,y:106,w:92,h:10},draw:()=>t2SteelShelf(46,116,
@@ -16059,7 +16061,7 @@ t2Finish();
 objects=SCENES.terreo;
 buildBgAlx();
 SCENE_ZONE.salaAlx='terreo';
-{const a=SCENES.terreo.find(o=>o.id==='almox');if(a){a.staffOnly=false;a.act=badgeIn(()=>goScene('salaAlx',192,182,'up','ALMOXARIFADO'));a.fx=()=>r(324,31,3,2,flags.cracha?'#5aa865':'#d0352b');}} // with the badge: green light
+{const a=SCENES.terreo.find(o=>o.id==='almox');if(a){a.staffOnly=false;a.act=badgeIn(()=>goScene('salaAlx',192,182,'up','ALMOXARIFADO'));a.fx=()=>r(324,31,3,2,(typeof NOITE!=='undefined'&&NOITE)?'#2e2a2a':flags.cracha?'#5aa865':'#d0352b');}} // with the badge: green light
 /* the new area of each floor: right of the stairs (in front of the lab on the ground floor), the floor goes on
    320 px further down (96 + one more screen), like one more corridor; the camera follows the player down there */
 function t2Bottom(x,hw){const e=T2_EXR[scene];return e&&x-hw>=e[0]&&x+hw<=e[1]?210+T2_EXT:210;}
@@ -20849,7 +20851,7 @@ const n2Fala=k=>'(baixinho) '+(N2_FALA[k][amigoAv]||N2_FALA[k].f);
 function noite2Monta(depois){
   const kP=nPlayerGirl()?'f':'m',bP=T2_BATH.find(b=>b.kind===kP),banP='salaBan'+kP.toUpperCase()+'terreo';
   NOITE={n:4,depois,cenas:['andar2'],kP,bP,banP,fase:'ini',segue:true,ultSc:'andar2',cast:null,gato:null,malvar:null,malSc:null};
-  noiteGuarda(['andar2','andar1','terreo','salaBanMandar1','salaBanFandar1','salaBanMterreo','salaBanFterreo','salaDiretor']);NOITE.visitados=new Set(['andar2']);NOITE.hora='22h30';
+  noiteGuarda(['andar2','andar1','terreo','salaBanMandar1','salaBanFandar1','salaBanMterreo','salaBanFterreo','salaDiretor','salaAlx']);NOITE.visitados=new Set(['andar2']);NOITE.hora='22h30';
   const from=scene;scene='andar2';objects=SCENES.andar2;try{alostScene(from,scene);tdScene(from,scene);}catch(_){}
   flags.jaleco=false;try{$('slot-jaleco').classList.remove('got');}catch(_){} // (v4.43) the round: both without the lab coats (left in the common room, as planned)
   try{music.scene('andar2');music.duck(.35);}catch(_){} // (v4.46) the round's own playlist (Whispers in the Dark → Spectral Apparition)
@@ -20857,9 +20859,12 @@ function noite2Monta(depois){
   buddy.sc='andar2';buddy.x=12;buddy.y=116;buddy.dir='right';buddy.trail=[];buddy.wait=null;amLast.sc='andar2';amLast.x=player.x;amLast.y=player.y;
   NOITE.porta=[386,bP.y+36];
   // the wet footprints on the ground floor, from the corridor to the player's restroom
-  const pe=[];{let x=402,y=150;while(y<NOITE.porta[1]-6){pe.push([x+(pe.length%2?3:-3),y]);y+=12;}for(let x2=398;x2>NOITE.porta[0]+2;x2-=10)pe.push([x2,NOITE.porta[1]+(pe.length%2?3:-3)]);}
+  const pe=[];for(let y=78;y<168;y+=12)pe.push([305+(pe.length%2?3:-3),y]);for(let x=315;x<398;x+=10)pe.push([x,172+(pe.length%2?3:-3)]); // (v5.06) out of the storeroom, round the stairs
+  {let x=402,y=184;while(y<NOITE.porta[1]-6){pe.push([x+(pe.length%2?3:-3),y]);y+=12;}for(let x2=398;x2>NOITE.porta[0]+2;x2-=10)pe.push([x2,NOITE.porta[1]+(pe.length%2?3:-3)]);}
   const pegEsc=()=>false; /* (v4.91) the footprints are on the ground floor from the start of the round (before: only after Harden, and a drawing kept empty hid them) */
   SCENES.terreo.push({id:'n2_pegadas',name:'',deco:true,noShadow:true,cx:400,top:0,base:-1,zone:{x:-99,y:-99,w:0,h:0},key:()=>pegEsc()?'0':'1',draw:()=>{if(pegEsc())return;for(const [x,y] of pe){r(x-1,y,3,2,'rgba(140,180,220,.6)');px(x,y-1,'rgba(170,210,240,.55)');}}});
+  {const pa=[];for(let k=0;k<6;k++)pa.push([240-k*9+(k%2?3:-3),164+k*8]); // (v5.06) inside the storeroom: from the bucket to the way out
+    SCENES.salaAlx.push({id:'n2_pegAlx',name:'',deco:true,noShadow:true,cx:0,top:0,base:-1,zone:{x:-99,y:-99,w:0,h:0},key:()=>'1',draw:()=>{for(const [x,y] of pa){r(x-1,y,3,2,'rgba(140,180,220,.6)');px(x,y-1,'rgba(170,210,240,.55)');}}});}
   // Arsenato, Malvar's black cat: in the dark only the eyes show
   SCENES.andar2.push({id:'n2_gato',name:'',deco:true,noShadow:true,cx:0,top:0,get base(){const G=NOITE&&NOITE.gato;return G?G.y:-9;},zone:{x:-99,y:-99,w:0,h:0},
     hiDraw:(c,k,t)=>{const G=NOITE&&NOITE.gato;if(!G||!G.on)return; // (v4.30) the whole cat, painted like by day; in the dark only the eyes show
@@ -20868,6 +20873,9 @@ function noite2Monta(depois){
   NOITE.luzes=()=>{const N=NOITE,R=[];
     if(!N.semEu)R.push({x:player.x,y:player.y-10,r:44,a:.8});
     if(scene==='terreo')R.push({x:352,y:66,r:60,a:.75,cor:'rgba(120,220,140,.16)'}); // the green emergency lamp by the stairs
+    if(scene==='terreo'&&N.fase==='t_alx')R.push({x:305,y:58,r:22,a:.6,tremula:true,cor:'rgba(120,220,140,.14)'}); // (v5.06) the storeroom door ajar
+    if(scene==='salaAlx'){R.push({x:192,y:196,r:46,a:.7,cor:'rgba(120,220,140,.14)'}); // (v5.06) the emergency light over the way out
+      if(N.fase==='t_alx_in'&&N.alx){if(!N.alx.alxBalde)R.push({x:247,y:140,r:18,a:.5,cor:'rgba(255,255,230,.12)'});if(!N.alx.alxRelogioPonto)R.push({x:330,y:36,r:18,a:.5,cor:'rgba(255,255,230,.12)'});}}
     if(scene==='salaDiretor')R.push({x:64,y:90,r:30,a:.75,tremula:true,cor:'rgba(255,150,80,.2)'},{x:192,y:86,r:16,a:.5,cor:'rgba(160,200,255,.1)'}); // (v4.31) the phoenix glows; the silver instruments
     for(const T_ of TORCHES[scene]||[])R.push({x:T_[0]+2,y:(T_[1]||16)+8,r:24,a:.6,tremula:true,cor:'rgba(255,170,80,.12)'});
     if(N.malvar&&N.malSc===scene&&N.cast)R.push({x:N.cast.x,y:N.cast.y-20,r:80,a:.95,tremula:true,cor:'rgba(255,205,120,.24)'});
@@ -20879,6 +20887,8 @@ function noite2Monta(depois){
     if(/^mesa2_\d$/.test(id)&&N.fase==='a2_esc'){n2Mesa(o);return true;}
     if(id==='dirMesa'&&N.fase==='dir'){n2Livro();return true;}
     if(/^banheiro[MF]_terreo$/.test(id)&&N.fase==='t'&&id!=='banheiro'+N.kP.toUpperCase()+'_terreo'){say([{who:nAmigoW(),t:N.naoSai}]);return true;}
+    if(id==='almox'&&N.fase==='t_alx'){N.livre=false;say([{t:'O leitor do crachá está apagado. A porta está só encostada.'}],()=>goScene('salaAlx',192,182,'up','ALMOXARIFADO'));return true;} // (v5.06)
+    if(N.fase==='t_alx_in'&&(id==='alxBalde'||id==='alxRelogioPonto')){n2AlxVe(id);return true;}
     if(/_cab\d$/.test(id)&&/^Cabine fechada/.test(o.name)){say([{t:'A porta está emperrada. Lá dentro, silêncio total.'}]);return true;} /* (v4.91) at night nobody is inside */
     if(/_cab\d$/.test(id)&&(N.fase==='a1_cab'||N.fase==='t_cab')){if(/^Cabine fechada/.test(o.name))return false;n2Cabine(o);return true;}
     return false;};
@@ -21083,10 +21093,29 @@ function n2T(){
     {m:[[522,96],[522,80]],v:N2_V},{fn:()=>{n2MalTira();try{tone(196,.12,'triangle',.02);}catch(_){}}},
     {f:[{who:A,t:'(baixinho) Ele vai demorar lá dentro. É a nossa chance.'}]},
     {fn:()=>retChama('harden',()=>{state='tdcut';tdCut=true;N.fase='t_pegadas';nSeq([{w:.3},
-      {f:[{t:'No chão, pegadas molhadas brilham com a luz verde da emergência. Elas seguem para os banheiros.'},
-        {t:'Lá do fundo vem um barulho baixinho: papel sendo amassado.'},{who:A,t:'(baixinho) Ouviu isso? Vem do banheiro!'}]},
-      {fn:()=>n2Livre('t','SIGA AS PEGADAS')}]);})}
+      {f:[{t:'No chão, pegadas molhadas brilham com a luz verde da emergência. Elas começam na porta do almoxarifado, que está entreaberta.'},
+        {who:A,t:'(baixinho) Alguém saiu daí agora há pouco. Vamos dar uma olhada, rapidinho.'}]},
+      {fn:()=>{N.cenas=['terreo','salaAlx'];N.naoSai='(baixinho) As pegadas começam no almoxarifado. Vamos ver lá primeiro.';n2Livre('t_alx','SIGA AS PEGADAS ATÉ O ALMOXARIFADO');}}]);})}
   ]);
+}
+/* (v5.06) the storeroom: the footprints start at Seu Antônio's bucket; on the time clock, the visitor's card came in
+   at 21h40 and never went out (who it was is never told). Then the noise of paper calls them to the restroom. */
+function n2TAlx(){
+  const N=NOITE;N.fase='t_alx_in';N.livre=false;N.cenas=['salaAlx'];N.naoSai='(baixinho) Espera, olha aquilo ali.';N.alx={};
+  say([{t:'Cheiro de lavanda e de desinfetante. As pegadas molhadas atravessam o chão até a porta.'}],()=>n2Livre('t_alx_in','EXAMINE O ALMOXARIFADO'));
+}
+function n2AlxVe(id){
+  const N=NOITE,A=nAmigoW();N.livre=false;N.alx[id]=true;
+  const L=id==='alxBalde'
+    ?[{t:'O balde amarelo do Seu Antônio, com o esfregão dentro. Ainda pingando, com cheiro de lavanda.'},
+      {who:A,t:'(baixinho) As pegadas saem daqui. Quem estava com este esfregão acabou de sair.'}]
+    :[{t:'O relógio de ponto, com as fichas dos funcionários enfileiradas ao lado.'},
+      {t:'Uma delas não tem nome: a ficha de VISITANTE. Entrada: 21h40. Saída: nenhuma.'},
+      {who:A,t:'(baixinho) Então tem mais alguém no prédio além de nós e do Prof. Malvar...'}];
+  say(L,()=>{if(!(N.alx.alxBalde&&N.alx.alxRelogioPonto))return n2Livre('t_alx_in');
+    N.fase='t_alx_fim';
+    say([{t:'Lá do fundo do corredor vem um barulho baixinho: papel sendo amassado.'},{who:A,t:'(baixinho) Ouviu isso? Vem do banheiro! As pegadas vão para lá.'}],()=>{
+      N.cenas=['salaAlx','terreo',N.banP];N.naoSai='(baixinho) As pegadas vão para o banheiro, não para aí.';n2Livre('t','SIGA AS PEGADAS');});});
 }
 function n2TBan(){
   const N=NOITE;N.fase='t_papel';N.cenas=[N.banP];N.naoSai='(baixinho) Antes, vamos ver de onde vinha o barulho de papel.';
@@ -21151,6 +21180,7 @@ function noite2Tick(dt){
     else if(scene==='andar1'&&(N.fase==='a2_desce'||N.fase==='a1_re'))n2A1(N.fase==='a1_re');
     else if(/^salaBan[MF]andar1$/.test(scene)&&N.fase==='a1_fuga')n2A1Ban(scene);
     else if(scene==='terreo'&&N.fase==='a1_desce')n2T();
+    else if(scene==='salaAlx'&&N.fase==='t_alx')n2TAlx();
     else if(scene===N.banP&&N.fase==='t')n2TBan();
     return;}
   if(state!=='play')return;
