@@ -16803,6 +16803,23 @@ function t2DirDoor(x,y0){ // the office door in the side wall, a gold plaque wit
   const c='#5a2230',cx=x+5;px(cx,py+3,c);r(cx-1,py+4,3,3,c);r(cx-3,py+5,7,1,c);px(cx-2,py+7,c);px(cx+2,py+7,c);
 }
 {const c=bg2T2.getContext('2d');g=c;t2DirDoor(DIR_X0-10,DIR_DOOR_Y);g=fctx;}
+function t2DirDesk(){ // (v5.10) the headmistress's mahogany desk, drawn by hand: grained top with a gold inlay, two pedestals of drawers with brass knobs, a carved apron, claw feet
+  const ol='#2a1610';
+  r(139,89,106,1,ol);r(139,89,1,30,ol);r(244,89,1,30,ol);
+  r(140,90,104,8,'#6e3a22');r(140,90,104,1,'#a8653a');r(140,91,104,1,'#8a4a2a');
+  for(let i=0;i<26;i++){const gx=141+((i*37)%96),gy=92+((i*7)%5),gl=4+((i*13)%9);r(gx,gy,Math.min(gl,243-gx),1,i%3?'#5e3020':'#7e4428');} // the grain
+  r(143,93,98,1,'#c99a3c');r(143,96,98,1,'#a8862a');r(143,93,1,4,'#c99a3c');r(240,93,1,4,'#a8862a'); // gold inlay
+  r(140,98,104,1,'#9a5a32');r(140,99,104,2,'#4a2414');r(140,101,104,1,ol); // the front edge
+  r(140,102,104,13,'#5a2e1c');
+  const gaveta=(x,y,w,h)=>{r(x,y,w,h,ol);r(x+1,y+1,w-2,h-2,'#7a4026');r(x+1,y+1,w-2,1,'#9a5a32');r(x+1,y+h-2,w-2,1,'#5e3020');
+    px(x+(w>>1)-1,y+(h>>1),'#8a6a20');px(x+(w>>1),y+(h>>1)-1,'#e8bf3f');px(x+(w>>1),y+(h>>1),'#c99a3c');px(x+(w>>1)+1,y+(h>>1),'#8a6a20');};
+  for(const x0 of [143,207]){gaveta(x0,103,34,6);gaveta(x0,109,34,6);}
+  r(180,102,24,13,'#2a1610');r(181,105,22,10,'#1d0f0a');r(180,102,24,3,'#6e3a22');r(180,104,24,1,ol); // the knee-hole, under a carved apron
+  for(let x=182;x<203;x+=4)px(x,103,'#a8653a');
+  px(192,102,'#e8bf3f');px(191,103,'#c99a3c');px(193,103,'#c99a3c');px(192,104,'#a8862a'); // a little gold crest
+  r(140,115,104,1,ol);
+  for(const fx_ of [140,236]){r(fx_,115,8,3,'#3a1a10');r(fx_+1,115,6,1,'#6e3a22');px(fx_+1,118,ol);px(fx_+6,118,ol);r(fx_+2,117,4,1,'#c99a3c');} // claw feet with a gold ring
+}
 function t2DirBg(){
   const [c,cx]=mk(W,H),R=rng(4242);g=cx;
   r(0,0,W,4,'#1d1612');r(0,3,W,1,'#4a3020');
@@ -16875,8 +16892,7 @@ function t2DirBg(){
       pxEllipse(192,58,2,2,'#e8bf3f');r(178,80,4,12,'#c99a3c');r(202,80,4,12,'#c99a3c');},
     act:()=>say([{t:'Uma poltrona alta de veludo roxo, com braços dourados. Parece confortável demais para alguém que trabalha tanto.'}])});
   add({id:'dirMesa',name:'Mesa da diretora',cx:192,top:90,base:118,solid:{x:140,y:102,w:104,h:16},draw:()=>{
-      r(140,94,104,10,'#7a522f');r(140,94,104,1,'#a87445');r(142,104,100,12,'#5a3d24');for(let x=148;x<236;x+=22)r(x,106,16,8,'#4a3020');
-      for(const fx_ of [140,238])r(fx_,114,6,4,'#3a2414'); // plain feet
+      t2DirDesk();
       r(150,90,14,5,'#efe3c8');r(151,89,12,1,'#f4f6f4');r(166,91,2,5,'#1d1612');r(167,86,1,5,'#efe3c8'); // papers, ink and quill
       r(226,88,8,7,'rgba(169,199,210,.6)');r(227,91,6,3,'#7a4a24');r(226,87,8,1,'#d8dee2'); // a jar of coffee sweets
       r(182,90,12,1,'#a8862a');r(187,84,2,6,'#a8862a');r(182,86,4,1,'#c99a3c');r(190,86,4,1,'#c99a3c');r(182,87,4,1,'#a8862a');r(190,88,4,1,'#a8862a'); // the brass balance
@@ -16886,7 +16902,7 @@ function t2DirBg(){
     act:()=>say([{t:'Uma mesa enorme de madeira escura. Em cima, uma balança de pratos de latão e um pêndulo de bolinhas que não para de bater: tec, tec, tec.'},
                  {t:'Ao lado, um modelinho da glicólise: dez bolinhas presas num arame, em fila. Alguém pôs a sexta de cabeça para baixo.'},
                  {t:'Num canto, um pote de balas de café. Um bilhete: "Sirva-se. Mas só uma."'}])});
-  add({id:'dirPapagaio',name:'Papagaio',cx:64,top:78,base:142,solid:{x:58,y:136,w:12,h:6},draw:()=>{if(t3Pronta(T3_PAPAG_IMG)){t3D(T3_PAPAG_IMG,0,7,24,57,52,85);return;}
+  add({id:'dirPapagaio',name:'Papagaio',cx:64,top:28,base:142,solid:{x:54,y:134,w:20,h:8},draw:()=>{if(t3Pronta(T3_PAPAG_IMG)){t3S={ax:64,ay:142,k:2};t3D(T3_PAPAG_IMG,0,7,24,57,52,85);t3S=null;return;} // (v5.10) twice the size: a magic parrot
       r(63,98,2,42,'#7a522f');r(58,138,12,4,'#5a3d24');r(56,96,16,2,'#8a5a3c'); // the wooden perch
       for(let i=0;i<3;i++)r(62+i*2,95,1,8+i*2,i%2?'#3a7fd0':'#2f7a32'); // the tail
       pxEllipse(64,90,5,6,'#2f7a32');pxEllipse(64,90,4,5,'#4fae3e');px(60,89,'#d0352b');px(60,90,'#d0352b'); // body, the red patch on the wing
