@@ -15122,9 +15122,11 @@ function drawPortaInterna(){
   const k=PORTA_SUL[scene];if(!k)return false;
   const [im,sx,sy,sw,sh]={SALA:[T3_PORTA_SALA_IMG,8,8,32,37],LAB:[T3_PORTA_LAB_IMG,7,7,50,38],BIB:[T3_PORTA_BIB_IMG,7,2,50,29],ALX:[T3_PORTA_ALX_IMG,5,4,22,32]}[k];
   if(!t3Pronta(im))return false;
-  const g0=g;g=fctx;const fw=Math.max(sw+4,44),fx=192-fw/2;
-  r(fx,H-sh-2,fw,sh+2,'#1d1612');r(fx,H-sh-2,fw,1,'#2e241d'); // the doorway
-  t3S=null;t3D(im,sx,sy,sw,sh,192-sw/2,H-sh);t3S=null;g=g0;return true;
+  const g0=g;g=fctx;
+  const st=(STAIRS[scene]||[]).find(e=>!e.up&&Math.abs((e.x0+e.x1)/2-192)<=8&&e.edge>=196),bg=bgLeve((PORTA_BG[scene]||(()=>T2_BG[scene]))());
+  if(st&&bg){const R=st.x1-st.x0>=40?[160,190,64,34]:[171,193,42,31]; // the old doorway of the background is painted over with the wall and floor beside it (same rows)
+    fctx.drawImage(bg,R[0]-R[2],R[1],R[2],R[3],R[0],R[1],R[2],R[3]);}
+  t3S=null;t3D(im,sx,sy,sw,sh,Math.round(192-sw/2),H-sh);t3S=null;g=g0;return true;
 }
 function drawPortaSulFrente(){
   if(drawPortaInterna())return;
