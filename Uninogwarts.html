@@ -13695,7 +13695,7 @@ function ligaHat(){
       later(1.4,()=>{flags.chapeu=true;flags.chapeuPego=true;hatT=0;hatCut.st='posto';setMood('player','surprised',5);sfx.item();
         for(let k=0;k<14;k++)hatCut.pt.push({x:player.x+Math.random()*16-8,y:player.y-30-Math.random()*6,vx:(Math.random()-.5)*20,vy:-8-Math.random()*14,life:1+Math.random()*.6,age:-k*.05,c:k%2?'#f2c94c':'#fff27a'});
         say([{t:'Ele põe o chapéu na sua cabeça, sem a menor cerimônia. A aba escorrega até as suas sobrancelhas.'},
-          {who:'CHAPÉU DA LIGA',t:'Hmmm... Frutose, galactose... Uma cabeça cheia de portas laterais. Interessante. Muito interessante...'},
+          {who:'CHAPÉU DA LIGA',t:'Ai! Cuidado com a minha aba! ...Hmpf. Pelo menos esta cabeça é quentinha.'},
           {who:me(),t:'O chapéu... falou?!'},
           {who:MW,t:'Ignore. Ele fala demais. Sempre falou. E sabe coisas que não devia saber.'},
           {who:'CHAPÉU DA LIGA',t:'Sei mesmo. Fique comigo e eu conto. ...Algumas.'},
@@ -16220,10 +16220,10 @@ buildBgSec();
 SCENE_ZONE.salaSec='terreo';
 
 /* the restrooms (ground and 1st floors, one men's and one women's room on each), in the style of the haunted
-   girls' bathroom: stone walls over glazed green tiles, bronze lion-head wall fountains and a mermaid tapestry (no windows),
+   girls' bathroom: stone walls over glazed green tiles, bronze frog-head wall fountains and a heron tapestry (no windows),
    glass, torches, a worn black-and-white chequered floor with puddles, dark wooden stalls with pointed-arch doors.
    Men's room (W wide): 2 stone basins with oval iron mirrors, 3 old urinals with brass pipes, 2 stalls, a window,
-   (no bucket and mop since v3.78). Women's room (1.5 W, scrolls): a tapestry and a lion fountain, 6 stalls (the last one: someone sobbing, no feet),
+   (no bucket and mop since v3.78). Women's room (1.5 W, scrolls): a tapestry and a frog fountain, 6 stalls (the last one: someone practising singing scales, no feet),
    and in the middle the round island of sinks around a pillar of mirrors (one tap has a little hummingbird on it and
    never works), a wooden bench. The door is on the right wall, back to the corridor of the floor. */
 const T2_BG={};
@@ -16235,9 +16235,9 @@ function t2Puddle(c,cx,cy,rx,ry){
     if(d<1&&BAYER[((cx+x)&3)+(((cy+y)&3)<<2)]/16<(1-d)*1.6){c.fillStyle='rgba(120,150,170,.32)';c.fillRect(cx+x,cy+y,1,1);}}
   c.fillStyle='rgba(220,235,240,.55)';c.fillRect(cx-Math.round(rx/3),cy-1,Math.max(2,Math.round(rx/2)),1);
 }
-/* (v5.06) the lion fountain, PixelLab (40x52): drawn at (x,4); his mouth at (20,29) of the picture, the water of the basin at 36 */
-const T2_LEAO_IMG=new Image();T2_LEAO_IMG.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAA0CAYAAAD46nqNAAAJOElEQVR4nL1ZD1CT5xl/goQAMpNUiECRtBKpSMcxhXVguwoUqXNu096t69SutZWetXXzqm6cu2l3etRxrjer9bQyexZXZfUvogKiFqZMsY7ZAR0CEnQI4U8IRUKILLvnCc+bLxglJOl+d++9X77v/b78vuf/+3wyfz8/8AX27T9mw7ms/DT8q64OrldXynzxXH9vH5D09HO25Nmz4MoXl+C7s1Pp3ODgICQkP0OEvSUq80SCLK33P9gGAQoF1NbUwCuvLQdTr4muX712jeacdRvEPfgCu/70h3GT9fOGHEMTGSnIMW7dvCmOUe14PXJaHN37jRFEtTGxJ2fOpMFAqV2sqqJhsVhgelzcffcP9N8Vqve5illyuXlbiMCs7yTCtX/UgPWeFbra2lze89j0WAgMDKQXKSsvh8yMDMjMmA/7CvKhorRI5jOCx05W2Iw9PaQqlhaSNEiIKYKDXd5rGRggE8AXip/xBDS3tNL5o4cPg7m/a0ySbomvpOykIMcqvNOqh+F7VghRqYiAPCCABkOpUtFA8IvUfvVvmhuamiA+MRF8IsGVv1xPqmUnQIL8h4rgYEFCoVDQjOQFSaWSQg47zKIXXnB6tnnQDEcP7Zd5JcH29nYnD0VyKDkkJx+R2NWPF8LF3fMgb+63IM6qhzXPmGF7Vihdm6RUCodBO5SSa2p2eLrHBGvr6kVcYyhDwyA4ZCJERERAwUsxsC3nEzqf+lIKzdHayXCg/Dr8KnYQ9C0tdG7q4487PeNydTXFUK8yCXvuzj074EJlBcj95eLaPwsW08zkviqpgxlZ9rBzpdxuAg23O6CucBkdJ71SBKauTjIRNIctm3LpfFNGmm3zuxtkHkuQnSMy8lGaUb11hS/Co+k7QJe5Hd7JtRO40Xhb3FPTajeJpW98H+Iy8yB63m4yAwSS4wyDzy48csx3gRo9F1G0sxR+Mk3uJMGFq+aRFBHZr8ZBbXs/vPjWZ2AFBTwbZoVlS3bQtZYbDU7PDI8I912xMMFfDmpNGLxbbYHtWQmwZOQ82963V66H7Al36HjFoqlw5pwBpo6sqTL8F0Ijo8Bo6HTSTK+x13MJ8kMQjQ0NpF7ExmQFVF1vpMHk5NN+KNamZ79P8/PpGrhlstDI0todAp8hfe6N+nrPJXjq9GmRDRiHls0ge1swdzbNTMzafFKswePnMp6Cs+WX6Xd8eAipPEFphc/95ZRFGBiuzP0eSrDX0Cr7wfz5lClwIIovfAHTdVE0L962HbQx82hUnrXHuFZ9NxzIL4Q5K45DziEjqRrJIUmUJEoQ4yKGHXwm/ofXTjInJYWKAkRKgg56ekxCUvqmUrj40Y8he6sjVm4+qIfGstVQved5cQ5JTlXa1YzFQ9KsWSL7+LyiRttDFRftLIWFqwCi0lfBhY8c119PChfeXfSlgYih9DyB2wQ5SCO52KgppOL8pgCYrqsD9RN6ImlHIYTrFJRNOGAjObbDCf4hviWIGYSLTQ6+azcUwaQgOWx91k40pUcHV4pXUyxEYHgBMBAxlh7bYbO92nIbY9ogpiQc6CwYBxFIbklGAh3/8bIJ0rYep2PMLGh/eD3p5fVw22Jfz7bH4MrbaDR6L0GOWShJ9MAnf14AlRsX0bnunq/FOvTovsCX4VKV/U+7e00gB7S7IKHi830qGL7XCZt++3vg6rzTkSG9S3Vsg9rYBPJiVC0CU95nK9LhaGkHbDzYDiV6C0zOXA43T+wGBkuwv7dXaEEarH3iJBxmcF534WvIm6sjCZ7T90GfuQGuHvsphl1a85e9u0ak50CRxPbcJee2BLG4lJZauBFaXdJFx0maIEiMVsLeQ2dhZZKaxttrf0PnGZ93Ou7ldOkuxpQgGjPC1OtI6lxovncdYJpk7ffWFcDV6kqn+5kcpjROmbzpGpCkUI8JskGfKD4Cxcft3tpnMkGYRkPH9RYtJEIv6Pr2UCxsOfqxuBdLLd7t4faACWakp8FklZJqwbGcxG0vxhJdik4Dxjo7Pr2jAthdAbtWHCfbQ/VieTUkU4BmZFM1Wlq8/fR56wPrOenOLUyjobH/1kQqqdK1k4icediPakd0KhzBkn0zN5m+0e4Wq7it7T/kQNYhKxSNCHV42I+6CowH2Zv0Rb0myKkOgRJBYgj2bnmAXGzGcSc3OkvgdQTGQdyExcbEiNDl8cYdd3VNTbXw508KRKn+4Yd7xfXcvC1OLTZXGL3mzTdfJ9UzQiaGQMOX1bJxS5C3nCdOnSEpMbFNm39Hs/YxLc3Y90PUuijdBwbM1FVAkvEz7Zv3Tw8eobnwrwdoIx+fTOdtDyLpUoKCXPER+NGCxUQK1YFEpQ2j8QADNKoX2x9KlZK6FdjpQvIc/F11Y10SxH4MtjyQHOON7F9QR2FCwgJQxcyErPmJUHK6BrQx6vvu1zc57A/XIXjtnQMf0O81b78j1qxZuxo0U6a4VLVLgtxknJNq37FJyeYcPE8EXUEbo4YZsVoiMxq/Tp7i9BttEfcl/Xf7hX27ase5tEEUtUoTbVOpVRAfFyeaPOpHHoHcn6WJdfsK8uHVpa853Xul5DCkjbxz+bnzTg6C6/Ut9s0/A8MTqn9o0CQbl5Okpc2lDmpjY6N4Q2xiol1KM0vZqMqEczeD1yPwWdKiA0MRlmChkZHQ1uzc4x6TIOdhdBCMbxs25dDbMrAR5A7OFJ9yeR63nl3dXfRsjqkeBWrcGq7KfktICksvxt8uXhI9Pw7ELG0pklNTSHoc8LF1h+T4haUv7jZB7At2G/PFbwwJGPPM7Q6C1qEhMoWgwCBBnBvrlP4e0GDX6XQUIzHj4EA1j5sguryhI9qGLV7+ioSDAzN6NgPjGkj+Q2pnjOXLltJcUfV3mqXEHtZMf6iKsS1hGRigmMjG3m00kmeHh4dTf1oaK12ZAAbnqIhIKq/wGnsxm8RYnX63igX02KeSk+l4slotpGcd1aliFfM1JsEVNBcHKGFXtuoRQXxDc38XnO+/K74QYdRHGB/yJ2yDCENHx31dMne+kXj8MRGDOJEIcHwXYTzM4N0l5TVBRliUzhY3UqXU19ULgpgZMPiylD0h5hOCTBLnp+ekisCMX5/c8dD/ywftztuNRKC2Tm3jEh7jo7fEGF5LUIqgkFAbbjPH6pqOB/8DnsG0nwzalQkAAAAASUVORK5CYII=";
-function t2LionFountain(x,t){ // a bronze lion's head spouting water into a half-round stone basin (t: animates the water)
+/* (v5.06) the frog fountain (v5.07), PixelLab (40x52): drawn at (x,4); its mouth near (20,29) of the picture, the water of the basin at 36 */
+const T2_LEAO_IMG=new Image();T2_LEAO_IMG.src="data:image/png;base64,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";
+function t2LionFountain(x,t){ // (v5.07) a bronze frog's head spouting water into a half-round stone basin (t: animates the water)
   const cx=x+20;
   if(T2_LEAO_IMG.complete&&T2_LEAO_IMG.naturalWidth){
     if(t===undefined){g.drawImage(T2_LEAO_IMG,x,4);return;}
@@ -16255,10 +16255,10 @@ function t2LionFountain(x,t){ // a bronze lion's head spouting water into a half
   for(let i=0;i<5;i++){const ph=(t*1.6+i/5)%1;px(cx,29+Math.round(ph*16),i&1?'#a9c7d2':'#86aebb');}
   r(cx,29,1,3,'#a9c7d2');if((t*3|0)%2)px(cx+(t*5|0)%2*2-1,45,'#e9ece6');
 }
-/* (v5.06) the mermaid tapestry of the girls' restroom, drawn in PixelLab (44x52): rod, wine-red cloth, gold border and fringe */
-const T2_TAP_IMG=new Image();T2_TAP_IMG.src="data:image/png;base64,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";
+/* (v5.07) the heron tapestry of the girls' restroom, drawn in PixelLab (44x52): rod, teal cloth, a white heron among water lilies */
+const T2_TAP_IMG=new Image();T2_TAP_IMG.src="data:image/png;base64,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";
 const T2_DAMA_IMG=new Image();T2_DAMA_IMG.src="data:image/png;base64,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"; // (v5.06) the Lady of the Steam, PixelLab (36x36)
-function t2Tapestry(x){ // a hanging tapestry: a mermaid on a rock, gold border, fringe
+function t2Tapestry(x){ // a hanging tapestry: a heron among water lilies, gold border, fringe
   if(T2_TAP_IMG.complete&&T2_TAP_IMG.naturalWidth){g.drawImage(T2_TAP_IMG,x-2,2);return;} // the old drawing below only until the picture loads
   r(x-2,6,44,2,'#5a3d24');pxEllipse(x-2,7,1,1,'#c99a3c');pxEllipse(x+41,7,1,1,'#c99a3c'); // the rod
   r(x,8,40,40,'#7a2e3e');r(x+2,10,36,36,'#5a2230');r(x,8,40,1,'#c99a3c');r(x,47,40,1,'#c99a3c');r(x,8,1,40,'#c99a3c');r(x+39,8,1,40,'#c99a3c');
@@ -16363,12 +16363,12 @@ function t2BanRoom(kind,sc,floor){
   add({id:id+'_porta',name:'Porta para o corredor',wall:true,cx:w-6,oy:124,top:90,zone:{x:w-34,y:92,w:24,h:56},draw:()=>{},
     act:()=>goScene(sc,X0+16,bt.y+36,'right',floor)});
   P.adornos.forEach(([x,kind],k)=>add(kind==='leao'
-    ?{id:id+'_leao'+k,name:'Fonte do leão',wall:true,cx:x+20,top:8,zone:{x:x,y:64,w:T2_AD_W,h:22},draw:()=>t2LionFountain(x),fx:t=>t2LionFountain(x,t),
-      act:()=>say([{t:'Uma cabeça de leão de bronze, presa na parede. Da boca dele sai um fio de água que cai numa bacia de pedra.'},
+    ?{id:id+'_leao'+k,name:'Fonte do sapo',wall:true,cx:x+20,top:8,zone:{x:x,y:64,w:T2_AD_W,h:22},draw:()=>t2LionFountain(x),fx:t=>t2LionFountain(x,t),
+      act:()=>say([{t:'Um sapo de bronze, preso na parede, com a boca bem aberta. Dela sai um fio de água que cai numa bacia de pedra.'},
                    {t:'Embaixo, gravado na pedra: "Quem bebe desta água nunca esquece uma reação." A água tem gosto de ferro.'}])}
     :{id:id+'_tapecaria'+k,name:'Tapeçaria',wall:true,cx:x+20,top:6,zone:{x:x,y:64,w:T2_AD_W,h:22},draw:()=>t2Tapestry(x),
-      act:()=>say([{t:'Uma tapeçaria antiga, bordada com fios de ouro: uma sereia de cabelo dourado, sentada numa pedra, segurando uma pérola.'},
-                   {t:'Quando você não está olhando, ela parece mudar a pérola de mão.'}])}));
+      act:()=>say([{t:'Uma tapeçaria antiga, bordada com fios de ouro: uma garça branca entre vitórias-régias, com um peixinho prateado no bico.'},
+                   {t:'Quando você não está olhando, o peixinho parece mudar de lado.'}])}));
   P.torches.forEach(([tx],k)=>add({id:id+'_tocha'+k,name:'Tocha',wall:true,cx:tx+2,top:12,zone:{x:tx-6,y:64,w:16,h:22},draw:()=>{},
     act:()=>say([{t:'Uma tocha num suporte de ferro. O fogo estala e deixa a pedra quentinha.'}])}));
   if(kind==='m'){
@@ -16387,7 +16387,7 @@ function t2BanRoom(kind,sc,floor){
   for(let k=0;k<nC;k++){const X=sx+k*sw,busy=k===busyK;
     add({id:id+'_cab'+k,name:busy?'Cabine fechada':'Cabine',cx:X+sw/2,top:22,base:112,solid:{x:X,y:64,w:sw,h:48},zone:{x:X+2,y:112,w:sw-4,h:18},
       draw:()=>t2GothicStall(X,sw),
-      act:()=>say(busy?(kind==='f'?[{t:'A porta está trancada. Lá dentro, alguém soluça baixinho...'},{t:'Mas, por baixo da porta, não aparece pé nenhum.'}]
+      act:()=>say(busy?(kind==='f'?[{t:'A porta está trancada. Lá dentro, alguém ensaia escalas de canto: dó, ré, mi... e o fá sai torto.'},{t:'Mas, por baixo da porta, não aparece pé nenhum.'}]
                                    :[{t:'Trancada. Lá de dentro, alguém cantarola o hino da faculdade, todo desafinado.'}])
                     :[{t:free[k%3]}])});}
   if(kind==='f'){
@@ -16577,10 +16577,9 @@ t2HallBg(bg1T2.getContext('2d'));
   objects=SCENES.terreo;
 }
 /* the headmaster's office (2nd floor, door in the left wall of the new area, where the restrooms are on the floors
-   below), a round office:
-   portraits of former headmasters dozing all round the wall, bookshelves, a tall arched window behind a dais, a
-   claw-footed desk covered in whirring silver instruments, the high-backed chair, a phoenix on a golden perch, the
-   stone basin of silvery memories, an old patched hat on a shelf, a sword in a glass case, a big round rug.
+   below): portraits of former directors on the upper band, bookshelves, a tall arched window behind a dais, a big
+   desk with a brass balance and a pendulum, the high-backed chair, the director's parrot on a wooden perch, a round
+   aquarium on a stone pedestal, the college's first microscope in a glass case, a big round rug. (v5.07)
    As wide as the men's restroom (one screen). */
 const DIR_DOOR_Y=262,DIR_X0=T2_EXR.andar2[0];
 function t2DirDoor(x,y0){ // the office door in the side wall, a gold plaque with a star above it
@@ -16650,42 +16649,45 @@ function t2DirBg(){
     fx:t=>{const ph=(t%5)/5;if(ph<.6){const y=Math.round(8-ph*8);pxText('Z',274+Math.round(ph*6),y,'#efe3c8');}},
     act:()=>say([{t:'Os retratos dos antigos diretores cochilam nas molduras douradas. Um deles ronca alto.'},
                  {who:'RETRATO',t:'Hm? Quem está aí? Ah, um aluno. Fale baixo, por favor: estamos todos de plantão desde 1891.'}])});
-  add({id:'dirEspada',name:'Espada na vitrine',wall:true,cx:336,top:28,zone:{x:300,y:64,w:70,h:22},draw:()=>{
-      r(324,29,24,22,'#a8862a');r(325,30,22,20,'rgba(169,199,210,.45)');r(325,30,1,20,'#e9ece6');
-      r(335,32,2,14,'#d8dee2');r(336,32,1,14,'#f4f6f4');r(331,45,10,2,'#c99a3c');r(334,47,4,3,'#a8862a');px(335,46,'#d0352b');px(332,45,'#d0352b');px(339,45,'#d0352b');},
-    act:()=>say([{t:'Uma espada de prata numa vitrine, com rubis no cabo. Na lâmina, um nome gravado que você não consegue ler direito.'},
-                 {t:'Dizem que ela só aparece para quem precisa de verdade. Hoje, aparentemente, ela só está aqui.'}])});
+  add({id:'dirMicroscopio',name:'Microscópio na vitrine',wall:true,cx:336,top:28,zone:{x:300,y:64,w:70,h:22},draw:()=>{
+      r(324,29,24,22,'#5a3d24');r(325,30,22,20,'rgba(169,199,210,.45)');r(325,30,1,20,'#e9ece6');
+      r(330,47,12,2,'#a8862a');r(339,37,2,10,'#c99a3c');px(338,36,'#c99a3c');px(337,35,'#c99a3c');r(333,32,3,9,'#c99a3c');r(333,31,3,1,'#3a2414');
+      r(331,42,8,1,'#a8862a');px(334,44,'#e9ece6');px(334,41,'#3a2414');},
+    act:()=>say([{t:'O primeiro microscópio da faculdade, de latão, numa vitrine. Na plaquinha: "Doado pela primeira turma de Medicina."'},
+                 {t:'Ainda tem uma lâmina presa embaixo da lente. Ninguém tem coragem de tirar.'}])});
   add({id:'dirPoltrona',name:'Poltrona da diretora',cx:192,top:62,base:92,solid:{x:182,y:86,w:20,h:6},draw:()=>{
       r(180,64,24,28,'#a8862a');r(182,66,20,24,'#6a3f80');r(184,68,16,18,'#8e5aa8');for(let i=0;i<5;i++)r(180+i,64-i,24-2*i,1,'#c99a3c');
       pxEllipse(192,58,2,2,'#e8bf3f');r(178,80,4,12,'#c99a3c');r(202,80,4,12,'#c99a3c');},
     act:()=>say([{t:'Uma poltrona alta de veludo roxo, com braços dourados. Parece confortável demais para alguém que trabalha tanto.'}])});
   add({id:'dirMesa',name:'Mesa da diretora',cx:192,top:90,base:118,solid:{x:140,y:102,w:104,h:16},draw:()=>{
       r(140,94,104,10,'#7a522f');r(140,94,104,1,'#a87445');r(142,104,100,12,'#5a3d24');for(let x=148;x<236;x+=22)r(x,106,16,8,'#4a3020');
-      for(const fx_ of [140,238]){r(fx_,114,6,4,'#c99a3c');px(fx_,117,'#a8862a');px(fx_+5,117,'#a8862a');} // claw feet
+      for(const fx_ of [140,238])r(fx_,114,6,4,'#3a2414'); // plain feet
       r(150,90,14,5,'#efe3c8');r(151,89,12,1,'#f4f6f4');r(166,91,2,5,'#1d1612');r(167,86,1,5,'#efe3c8'); // papers, ink and quill
-      r(226,88,8,7,'rgba(169,199,210,.6)');r(227,91,6,3,'#f2c94c');r(226,87,8,1,'#d8dee2'); // a jar of lemon sweets
-      for(const [ix,iy] of [[184,86],[200,84],[214,87]]){r(ix,iy+4,4,4,'#9aa2a9');r(ix+1,iy,2,4,'#b9c2c8');}}, // silver instruments
-    fx:t=>{ // the instruments whirr, a little ball goes round and puffs of smoke rise
-      const a=t*3;px(Math.round(186+Math.cos(a)*3),Math.round(84+Math.sin(a)*1.5),'#e8bf3f');px(Math.round(202+Math.cos(-a*1.4)*3),Math.round(82+Math.sin(-a*1.4)*1.5),'#5fb4f0');
-      for(let i=0;i<3;i++){const ph=(t*.5+i/3)%1;px(215+Math.round(Math.sin(t*2+i)*1.5),Math.round(85-ph*14),ph<.5?'#d8dee2':'#9aa2a9');}},
-    act:()=>say([{t:'Uma mesa enorme com pés em garra. Instrumentos de prata giram, zumbem e soltam fumacinha sozinhos.'},
-                 {t:'Um deles é um modelinho da glicólise: dez bolinhas girando em fila, e duas voltam para o começo quando ninguém está olhando.'},
-                 {t:'Num canto, um pote de balas de limão. Um bilhete: "Sirva-se. Mas só uma."'}])});
-  add({id:'dirFenix',name:'Fênix',cx:64,top:84,base:142,solid:{x:58,y:136,w:12,h:6},draw:()=>{
-      r(63,98,2,42,'#c99a3c');r(58,138,12,4,'#a8862a');r(56,96,16,2,'#e8bf3f'); // the golden perch
-      pxEllipse(64,90,5,6,'#d0352b');pxEllipse(64,89,4,5,'#ef6a5c');pxEllipse(66,83,3,3,'#d0352b');px(67,82,'#1d1612');r(69,83,2,1,'#e8bf3f'); // body, head, beak
-      for(let i=0;i<4;i++)r(60+i*2,96,1,10+i*3,i%2?'#e8bf3f':'#e8913a');}, // the long tail
-    fx:t=>{if((t%3)<1.2){const ph=(t%3)/1.2;px(60+Math.round(ph*8),Math.round(110-ph*20),ph<.5?'#fff27a':'#e8913a');}},
-    act:()=>say([{t:'Uma fênix vermelha e dourada, num poleiro de ouro. Ela inclina a cabeça e solta uma nota de canto que esquenta o peito.'},
-                 {t:'Uma pena dourada cai devagar... e pega fogo antes de chegar ao chão. Ela parece achar graça.'}])});
-  add({id:'dirPenseira',name:'Penseira',cx:318,top:122,base:152,solid:{x:306,y:144,w:24,h:8},draw:()=>{
+      r(226,88,8,7,'rgba(169,199,210,.6)');r(227,91,6,3,'#7a4a24');r(226,87,8,1,'#d8dee2'); // a jar of coffee sweets
+      r(182,90,12,1,'#a8862a');r(187,84,2,6,'#a8862a');r(182,86,4,1,'#c99a3c');r(190,86,4,1,'#c99a3c');r(182,87,4,1,'#a8862a');r(190,88,4,1,'#a8862a'); // the brass balance
+      r(198,82,12,1,'#3a2414');px(198,83,'#3a2414');px(209,83,'#3a2414');r(197,90,14,2,'#5a3d24');}, // the pendulum's frame
+    fx:t=>{ // the pendulum's balls knock to and fro
+      const a=Math.sin(t*4);for(let i=0;i<4;i++){const x=200+i*2+(i===0&&a<0?Math.round(a*3):i===3&&a>0?Math.round(a*3):0);r(x,84,1,4,'#9aa2a9');px(x,88,'#b9c2c8');}},
+    act:()=>say([{t:'Uma mesa enorme de madeira escura. Em cima, uma balança de pratos de latão e um pêndulo de bolinhas que não para de bater: tec, tec, tec.'},
+                 {t:'Ao lado, um modelinho da glicólise: dez bolinhas presas num arame, em fila. Alguém pôs a sexta de cabeça para baixo.'},
+                 {t:'Num canto, um pote de balas de café. Um bilhete: "Sirva-se. Mas só uma."'}])});
+  add({id:'dirPapagaio',name:'Papagaio',cx:64,top:78,base:142,solid:{x:58,y:136,w:12,h:6},draw:()=>{
+      r(63,98,2,42,'#7a522f');r(58,138,12,4,'#5a3d24');r(56,96,16,2,'#8a5a3c'); // the wooden perch
+      for(let i=0;i<3;i++)r(62+i*2,95,1,8+i*2,i%2?'#3a7fd0':'#2f7a32'); // the tail
+      pxEllipse(64,90,5,6,'#2f7a32');pxEllipse(64,90,4,5,'#4fae3e');px(60,89,'#d0352b');px(60,90,'#d0352b'); // body, the red patch on the wing
+      pxEllipse(66,83,3,3,'#4fae3e');r(64,80,4,1,'#3a7fd0');px(65,81,'#3a7fd0');px(68,84,'#f2c94c');px(67,82,'#1d1612');r(69,83,2,2,'#2c2c2c');}, // head, blue forehead, yellow cheek, eye, beak
+    act:()=>say([{t:'Um papagaio verde de testa azul, num poleiro de madeira. É o Doutor, o mascote da diretora.'},
+                 {who:'DOUTOR',t:'Glicose! Glicose! Dez reações! Currr-rá!'},
+                 {t:'Ele estufa as penas, muito orgulhoso de si mesmo.'}])});
+  add({id:'dirAquario',name:'Aquário',cx:318,top:112,base:152,solid:{x:306,y:144,w:24,h:8},draw:()=>{
       r(312,132,12,18,'#776f63');r(312,132,2,18,'#958b7e');r(308,148,20,4,'#5e564c');
-      pxEllipse(318,128,14,5,'#958b7e');pxEllipse(318,127,12,4,'#a69c8f');pxEllipse(318,127,10,3,'#ccd3c9');},
-    fx:t=>{for(let i=0;i<4;i++){const a=t*1.3+i*1.57;px(Math.round(318+Math.cos(a)*8),Math.round(127+Math.sin(a)*2.4),i%2?'#ffffff':'#a9c7d2');}
-      px(318+Math.round(Math.sin(t*2)*3),127,'#e9ece6');},
-    act:()=>say([{t:'Uma bacia rasa de pedra, cheia de uma substância prateada que gira devagar, nem líquida nem fumaça.'},
-                 {t:'Você aproxima o rosto e vê uma lembrança: uma sala de aula antiga, e um professor jovem escrevendo pela primeira vez as dez reações da glicólise no quadro.'},
-                 {t:'A lembrança se desfaz num redemoinho prateado. Melhor não mexer no que não é seu.'}])});
+      pxEllipse(318,124,11,8,'#a9c7d2');pxEllipse(318,125,10,7,'#5b8dba');r(309,117,19,1,'#5b8dba');pxEllipse(318,129,7,2,'#c9b48a');
+      r(311,116,15,1,'#d8e6ea');px(311,120,'#e9f4f8');px(312,119,'#e9f4f8');r(316,127,1,3,'#3f9a3a');r(320,126,1,4,'#3f9a3a');},
+    fx:t=>{const x=Math.round(318+Math.sin(t*.8)*6),d=Math.cos(t*.8)>0?1:-1;r(x-1,123,3,2,'#2b5fd0');px(x-2*d,123,'#e04a6a');px(x-2*d,124,'#e04a6a');px(x+d,123,'#f4f6f4');
+      const ph=(t*.7)%1;px(318+Math.round(Math.sin(t)*2),Math.round(126-ph*8),'#e9f4f8');},
+    act:()=>say([{t:'Um aquário redondo sobre um pedestal de pedra. Um peixe-beta azul nada em círculos, muito sério.'},
+                 {t:'Num cartãozinho: "Não alimentar. Ele já comeu. Ele sempre diz que não comeu."'},
+                 {t:'Pelas marquinhas de pata no vidro, o Arsenato já tentou conversar com ele.'}])});
   t2Finish();
   objects=SCENES.andar2;
   add({id:'dirPortaCorr',name:'Sala da diretora',wall:true,cx:DIR_X0-4,oy:DIR_DOOR_Y+34,top:DIR_DOOR_Y-14,zone:{x:DIR_X0,y:DIR_DOOR_Y+2,w:24,h:56},draw:()=>{},
@@ -18030,8 +18032,8 @@ const GH_SOLO={
       {who:ZW,t:'...E não adianta perguntar para o Tibúrcio. Ele também não sabe de nada. Nadinha.'}],
     ()=>[{who:ZW,t:'Você viu o Tibúrcio por aí? Ele vive se escondendo das próprias sombras.'},{who:ZW,t:'A gente é amigo há mais de cem anos. Ele morre de medo de tudo... quer dizer, morrer ele já morreu.'}],
     ()=>[{who:ZW,t:'Sou amigo de todos os professores! O Neto, a Rosa, o Kiko... até do Malvar!'},{who:ZW,t:'Ele só não sabe disso ainda. Detalhe!'}],
-    ()=>[{who:me(),t:'Você conhece a menina que chora no banheiro feminino?'},
-      {who:ZW,t:'Conheço, sim. Mas ela não gosta de se misturar, sabe? Prefere ficar na dela.'},{who:ZW,t:'E prefere que ninguém fale dela. Então... assunto encerrado!'}],
+    ()=>[{who:me(),t:'Quem canta na cabine trancada do banheiro feminino?'},
+      {who:ZW,t:'A Dona Fá! Ensaia para um recital há mais de cem anos. Só falta acertar o fá.'},{who:ZW,t:'Mas não conta para ela que o apelido fui eu que dei. Ela fica uma fera!'}],
     ()=>[{who:ZW,t:'Atravessar parede é fácil. Difícil é atravessar a fila da cantina na hora do almoço!'}],
     ()=>[{who:me(),t:'Você conhece alguma passagem secreta?'},{who:ZW,t:'Hahaha! Passagem secreta? Que imaginação a sua!'},{who:ZW,t:'Vai estudar, vai. As dez reações não se decoram sozinhas.'}],
     ()=>[{who:ZW,t:'A melhor coisa de ser fantasma? Nunca chegar atrasado: é só atravessar a parede da sala!'}]],
@@ -18041,8 +18043,8 @@ const GH_SOLO={
     ()=>[{who:TBW,t:'Aquele gato preto... o Arsenato. Ele olha para mim. Gato nenhum olha para fantasma.'},{who:TBW,t:'Isso não é normal. Nada aqui é normal.'}],
     ()=>[{who:me(),t:'Como você veio parar aqui?'},{who:TBW,t:'Não sei. Ninguém sabe. E eu não quero saber.'},{who:TBW,t:'...Quer dizer, eu quero. Mas tenho medo.'}],
     ()=>[{who:me(),t:'Você sabe algum segredo da Uninogwarts?'},{who:TBW,t:'Eu? Segredo? N-não. Nenhum. Por quê? Quem mandou você perguntar?'}],
-    ()=>[{who:me(),t:'Você conhece a menina que chora no banheiro feminino?'},{who:TBW,t:'Shhh! Ela não gosta que falem dela. Prefere ficar sozinha.'},
-      {who:TBW,t:'Eu entendo. Às vezes eu também prefiro.'}],
+    ()=>[{who:me(),t:'Quem canta na cabine trancada do banheiro feminino?'},{who:TBW,t:'Shhh! É a Dona Fá. Se ela ouvir que a gente está falando dela, canta mais alto.'},
+      {who:TBW,t:'E ninguém merece aquele fá às três da manhã.'}],
     ()=>[{who:TBW,t:'Eu só atravesso parede de olhos fechados. Vai que tem um caldeirão do outro lado.'}],
     ()=>[{who:TBW,t:'Um conselho: nunca confie num corredor silencioso demais.'},{who:TBW,t:'...Não falei nada. Você não ouviu nada.'}]]};
 const GH_TALKS=[
@@ -18054,9 +18056,9 @@ const GH_TALKS=[
     {who:ZW,t:'Não liga, não. Ele tem medo até do próprio eco. E olha que fantasma nem faz eco!'}],
   ()=>[{who:ZW,t:'A gente é amigo de todos os professores! O Neto, a Rosa, o Kiko... até do Malvar!'},
     {who:TBW,t:'O Malvar não sabe que é nosso amigo.'},{who:ZW,t:'Detalhe!'}],
-  ()=>[{who:me(),t:'Vocês conhecem a menina que chora no banheiro feminino?'},
-    {who:ZW,t:'Conhecemos, sim. Mas ela não gosta de se misturar, sabe? Prefere ficar na dela.'},
-    {who:TBW,t:'E prefere que ninguém fale dela. Então... a gente não falou nada. Combinado?'}],
+  ()=>[{who:me(),t:'Quem canta na cabine trancada do banheiro feminino?'},
+    {who:ZW,t:'A Dona Fá! Ensaia para um recital que nunca acontece.'},
+    {who:TBW,t:'Há mais de cem anos. Ela diz que só falta acertar o fá.'},{who:ZW,t:'E o dó. E o ré...'}],
   ()=>[{who:TBW,t:'Aquele gato preto... o Arsenato. Ele olha para a gente. Gato nenhum olha para fantasma.'},
     {who:ZW,t:'Ele só gosta da gente, Tibúrcio.'},{who:TBW,t:'É exatamente isso que me preocupa.'}],
   ()=>[{who:me(),t:'Como vocês vieram parar aqui?'},{who:ZW,t:'Boa pergunta! Se você descobrir, conta para a gente!'},{who:TBW,t:'Mas conta baixinho.'}],
@@ -20873,7 +20875,7 @@ function noite2Monta(depois){
     if(scene==='terreo'&&N.fase==='t_alx')R.push({x:305,y:58,r:22,a:.6,tremula:true,cor:'rgba(120,220,140,.14)'}); // (v5.06) the storeroom door ajar
     if(scene==='salaAlx'){R.push({x:192,y:196,r:46,a:.7,cor:'rgba(120,220,140,.14)'}); // (v5.06) the emergency light over the way out
       if(N.fase==='t_alx_in'&&N.alx){if(!N.alx.alxBalde)R.push({x:247,y:140,r:18,a:.5,cor:'rgba(255,255,230,.12)'});if(!N.alx.alxRelogioPonto)R.push({x:330,y:36,r:18,a:.5,cor:'rgba(255,255,230,.12)'});}}
-    if(scene==='salaDiretor')R.push({x:64,y:90,r:30,a:.75,tremula:true,cor:'rgba(255,150,80,.2)'},{x:192,y:86,r:16,a:.5,cor:'rgba(160,200,255,.1)'}); // (v4.31) the phoenix glows; the silver instruments
+    if(scene==='salaDiretor')R.push({x:318,y:124,r:18,a:.6,cor:'rgba(120,190,255,.14)'},{x:192,y:86,r:16,a:.5,cor:'rgba(160,200,255,.1)'}); // (v5.07) the aquarium's glow; the desk
     for(const T_ of TORCHES[scene]||[])R.push({x:T_[0]+2,y:(T_[1]||16)+8,r:24,a:.6,tremula:true,cor:'rgba(255,170,80,.12)'});
     if(N.malvar&&N.malSc===scene&&N.cast)R.push({x:N.cast.x,y:N.cast.y-20,r:80,a:.95,tremula:true,cor:'rgba(255,205,120,.24)'});
     if(N.gato&&N.gato.on&&scene==='andar2')R.push({x:N.gato.x+(N.gato.face||-1)*3,y:N.gato.y-8,r:5,a:.9}); // (the eyes shine in the dark)
@@ -21011,7 +21013,7 @@ function n2Dir(){
 function n2Livro(){
   const N=NOITE,A=nAmigoW(),EU=me();N.fase='dir_lido';N.livre=false;state='tdcut';tdCut=true;keys.clear();
   nSeq([
-    {f:[{t:'Sobre a mesa, entre os instrumentos de prata que zumbem baixinho, um caderno grosso de capa vermelha: "Livro de Ocorrências".',run:()=>{try{sfx.item();}catch(_){}}},
+    {f:[{t:'Sobre a mesa, entre a balança e o pêndulo que não para de bater, um caderno grosso de capa vermelha: "Livro de Ocorrências".',run:()=>{try{sfx.item();}catch(_){}}},
       {who:'LIVRO DE OCORRÊNCIAS',t:'"Segunda, 2h. Seu Antônio: barulho de papel no corredor do 2º andar. Fui ver e não havia ninguém."'},
       {who:'LIVRO DE OCORRÊNCIAS',t:'"Terça, 3h. Seu Antônio: manchas de tinta prateada no chão, perto da biblioteca. Não saem com pano nenhum."'},
       {who:'LIVRO DE OCORRÊNCIAS',t:'"Quarta, 1h. Seu Antônio: os retratos da sala da Diretora reclamaram de cochichos a noite inteira."'},
@@ -21070,7 +21072,7 @@ function n2A1Cena(o,sc){
     {f:[{t:'A luz das velas passa por baixo da porta da cabine e para.'},
       {t:amigoNome()+' se apoia na porta sem querer, e o trinco range: nheeec.'},{who:MW,t:'Hum?'}]},
     {m:[[o.cx+4,129]],v:8},{w:.9},
-    {f:fem?[{t:'Na última cabine, a trancada, alguém começa a soluçar baixinho.'},{who:MW,t:'Quem está chorando aí?'},
+    {f:fem?[{t:'Na última cabine, a trancada, alguém começa a cantar escalas bem baixinho: dó, ré, mi... e o fá sai torto.'},{who:MW,t:'Quem está cantando aí?'},
         {t:'Ninguém responde. Por baixo da porta, não aparece pé nenhum.'},{who:MW,t:'Fantasmas... Uma faculdade inteira de fantasmas sem horário.'}]
       :[{t:'Na cabine trancada, ao lado, alguém começa a cantarolar o hino da faculdade, todo desafinado.'},{who:MW,t:'Cantando o hino a esta hora? E desafinado, ainda por cima.'},
         {who:MW,t:'Fantasmas... Uma faculdade inteira de fantasmas sem horário.'}]},
