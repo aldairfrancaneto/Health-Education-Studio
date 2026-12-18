@@ -15109,7 +15109,18 @@ const bgTodos=()=>[bgT2,bg1T2,bg2T2,bgS,bgS3,bgS201,bgS204,bgLab,bgOc,BG_COR[0][
 let fundosT0=0;
 window.fundosPreparar=()=>{if(fundosT0)return;fundosT0=performance.now();bgTodos().forEach(bgLeve);};
 window.fundosProntos=()=>!fundosT0||performance.now()-fundosT0>12000||bgTodos().every(c=>{const e=BG_IMG.get(c);return !e||e.ok;});
+// (v5.10) the exit door seen from inside is the very door of the corridor: classrooms, lab, library, storeroom
+const PORTA_SUL={sala101:'SALA',sala103:'SALA',sala201:'SALA',sala204:'SALA',salaLab:'LAB',salaBib:'BIB',salaAlx:'ALX'};
+function drawPortaInterna(){
+  const k=PORTA_SUL[scene];if(!k)return false;
+  const [im,sx,sy,sw,sh]={SALA:[T3_PORTA_SALA_IMG,8,8,32,37],LAB:[T3_PORTA_LAB_IMG,7,7,50,38],BIB:[T3_PORTA_BIB_IMG,7,2,50,29],ALX:[T3_PORTA_ALX_IMG,5,4,22,32]}[k];
+  if(!t3Pronta(im))return false;
+  const g0=g;g=fctx;const fw=Math.max(sw+4,44),fx=192-fw/2;
+  r(fx,H-sh-2,fw,sh+2,'#1d1612');r(fx,H-sh-2,fw,1,'#2e241d'); // the doorway
+  t3S=null;t3D(im,sx,sy,sw,sh,192-sw/2,H-sh);t3S=null;g=g0;return true;
+}
 function drawPortaSulFrente(){
+  if(drawPortaInterna())return;
   if(CORRIDORS.includes(scene)||scene==='salaSim'||scene==='simGlic')return;
   const st=(STAIRS[scene]||[]).find(e=>!e.up&&Math.abs((e.x0+e.x1)/2-192)<=8&&e.edge>=196);if(!st||(st.need&&!st.need()))return;
   const bg=bgLeve((PORTA_BG[scene]||(()=>T2_BG[scene]))());if(!bg)return;
@@ -15125,6 +15136,7 @@ function render(t){
   if(scene==='simGlic')drawGlicPano(); // (v3.09) the panorama under the track layer
   fctx.drawImage(bgLeve({terreo:bgT2,andar1:bg1T2,andar2:bg2T2,sala101:bgS,sala103:bgS3,sala201:bgS201,sala204:bgS204,salaLab:bgLab,salaOculta:bgOc,salaCorredor:BG_COR[0][0],salaCorredor2:BG_COR[1][0],salaSim:bgSim,simGlic:bgGlic,salaBib:bgBib,salaAud:bgAud,salaAlx:bgAlx,salaSec:bgSec}[scene]||T2_BG[scene]),0,0); // (v4.39) bgLeve
   if(scene==='simGlic'&&!empOn())fctx.drawImage(bgLeve(bgRail),0,0); // (v4.68) the rail (not under the submarine)
+  drawPortaInterna();
   if(scene==='terreo')drawClock();
   drawJanitorFloor();
   drawTorches(t);
@@ -16871,7 +16883,9 @@ function t2DirBg(){
   r(0,64,10,148,'#4a3020');for(let yy=66;yy<212;yy+=8)r(0,yy,9,1,'#3a2414');r(9,64,1,148,'#6e4a2a');
   r(W-10,64,10,148,'#4a3020');for(let yy=70;yy<212;yy+=8)r(W-9,yy,9,1,'#3a2414');r(W-10,64,1,148,'#6e4a2a');
   r(0,212,W,12,'#3a2414');r(0,212,W,1,'#6e4a2a');r(0,213,W,1,'#1d1612');
-  t2SideDoor(W,-1);
+  {const x=W-11;r(x,90,11,58,'#2a1a10');r(x+1,92,9,26,'#5a2230');r(x+1,120,9,26,'#5a2230'); // (v5.10) the same maroon door as in the corridor (its plaque is outside)
+    for(const yy of [92,120]){r(x+3,yy,1,26,'#7a2e3e');r(x+6,yy,1,26,'#7a2e3e');}
+    r(x,100,11,2,'#c99a3c');r(x,138,11,2,'#c99a3c');r(x,118,11,2,'#2a1a10');pxEllipse(x+2,119,1,1,'#e8bf3f');}
   g=fctx;return c;
 }
 {
@@ -16888,11 +16902,12 @@ function t2DirBg(){
                  {who:'RETRATO',t:'Hm? Quem está aí? Ah, um aluno. Fale baixo, por favor: estamos todos de plantão desde 1891.'}])});
   // (v5.10) no microscope: the bookshelf runs on, books all the way
   const dirPeca=(o,img,sx,sy,sw,sh,dx,dy,falas)=>add(Object.assign({draw:()=>{if(t3Pronta(img))t3D(img,sx,sy,sw,sh,dx,dy);},act:()=>say(falas.map(t=>({t})))},o));
-  dirPeca({id:'dirPlanta0',name:'Samambaia',cx:24,top:176,base:206,solid:{x:16,y:198,w:16,h:8}},T3_PLANTAB_IMG,1,1,22,30,13,176,
+  dirPeca({id:'dirPlanta0',name:'Samambaia',cx:22,top:64,base:94,solid:{x:14,y:86,w:16,h:8}},T3_PLANTAB_IMG,1,1,22,30,11,64, // (v5.10) in the north-west corner
+    
     ['Uma samambaia enorme num vaso de pedra. A diretora conversa com ela todas as manhãs.']);
   dirPeca({id:'dirPlanta1',name:'Samambaia',cx:360,top:176,base:206,solid:{x:352,y:198,w:16,h:8}},T3_PLANTAB_IMG,1,1,22,30,349,176,
     ['Outra samambaia. Tem uma etiqueta presa num galho: "Não regar com café."']);
-  dirPeca({id:'dirMesinha',name:'Mesinha com flores',cx:268,top:64,base:98,solid:{x:260,y:90,w:16,h:8}},T3_MESINHA_IMG,1,1,20,34,258,64,
+  dirPeca({id:'dirMesinha',name:'Mesinha com flores',cx:126,top:64,base:98,solid:{x:118,y:90,w:16,h:8}},T3_MESINHA_IMG,1,1,20,34,116,64,
     ['Uma mesinha redonda com um vaso de flores cor-de-rosa, ao lado da mesa da diretora. As flores estão sempre frescas.']);
   dirPeca({id:'dirLixo',name:'Lixeira',cx:254,top:96,base:116,solid:{x:248,y:110,w:12,h:6}},T3_LIXEIRA_IMG,1,1,12,20,248,96,
     ['Uma lixeira de latão. Lá dentro, só um rascunho: "Discurso de formatura: falar menos da glicólise. (Impossível.)"']);
