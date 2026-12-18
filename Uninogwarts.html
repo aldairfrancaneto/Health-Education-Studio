@@ -15718,6 +15718,7 @@ window.registrarJogador=n=>{
   jogador=String(n||'').trim().slice(0,32);
   $('te-dono').textContent=jogador?'Diário de '+jogador.split(/\s+/)[0]:'Meu diário';
   state='intro';$('intro').hidden=false;fitIntro();$('btn-start').focus({preventScroll:true});
+  try{if(typeof salvarMarco==='function')salvarMarco({k:'inicio'});}catch(e){console.error(e);} // (v5.06) the first save: name, avatar and friend chosen; it starts again at this diary page
 };
 /* the story page must fit the screen whole (title, diary page, objective and button): starting from the CSS
    size, the diary's letters and photo shrink step by step until nothing overflows */
@@ -21398,8 +21399,8 @@ ligaResult=function(){
    chosen moments the game saves, reloads itself and comes back without the opening screens, behind screens of the game
    itself (the day's page, the night's title, a card with the place and the time, the simulator shutting down); the
    press that closes them brings back the sound, and the music goes on from where it was (full screen only in Options). Where (every device: the Xbox's browser cannot be told apart): the start of each day; also before the
-   nights, on the way out of the simulator, every 30 minutes, when the game measures that it got slow, and before the
-   finale. (v4.88: no minimum gap between two reloads any more.) Switched off in the Options, and by itself when the
+   nights, on the way out of the simulator, from one corridor to another or into the Corridor of the Candles after 5 minutes
+   (v5.06), at any door after 15 minutes, when the game measures that it got slow, and before the finale. (v4.88: no minimum gap between two reloads any more.) Switched off in the Options, and by itself when the
    game fails again right after a reload. */
 const SAVE_ANT=SAVE_KEY+'-anterior',RC_KEY='uninog-recarga',RC_AUTO='uninog-recarga-auto',RC_FALHA='uninog-recarga-falhas';
 const rcLS={get(k){try{return localStorage.getItem(k);}catch(_){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(_){return false;}},del(k){try{localStorage.removeItem(k);}catch(_){}}};
@@ -21469,9 +21470,16 @@ function rcCalmoNaPorta(){return !tdCut&&!onArrive&&!NOITE&&!salvarBloqueado()&&
 function rcFalhas(){try{return JSON.parse(rcLS.get(RC_FALHA)||'{"n":0}');}catch(_){return {n:0};}}
 function rcPode0(){return rcAutoOn()&&!rcIndo&&!!startTime&&!endTime&&rcFalhas().n<2;} // (the places that save right before the reload)
 function rcPode(){return rcPode0()&&!!saveRead();}
-function rcQuerPorta(de){ // on the Xbox: on the way out of the simulator, every 30 minutes, or when the game got slow
-  if(!ehXbox()||!rcPode0())return false;const t=(performance.now()-rcUlt)/1000; // (v4.88) no minimum gap any more: the reload is quick
-  return de==='salaSim'||de==='simGlic'||t>=1800||rcLento>=20||!!rcMotivoPorta(de)||!!(flags&&flags.rcPend);}
+/* (v5.06) at a change of room: the way out of the simulator; from one corridor to another by the stairs, or into the
+   Corridor of the Candles, when 5 minutes went by since the last reload; any door after 15 minutes; when the game got slow;
+   the first climb of day 1 and the first visit to the library for the Manual (these two even before the 5 minutes) */
+const RC_CORREDOR=300,RC_QUALQUER=900,RC_VELAS=['salaCorredor','salaCorredor2'];
+function rcTrocaCorredor(de){
+  if(CORRIDORS.includes(de)&&CORRIDORS.includes(scene)&&de!==scene)return true;
+  return RC_VELAS.includes(scene)&&!RC_VELAS.includes(de)&&de!=='salaOculta';} // into the Corridor of the Candles (not back from the hidden room)
+function rcQuerPorta(de){
+  if(!ehXbox()||!rcPode0()||!startTime)return false;const t=(performance.now()-rcUlt)/1000;
+  return de==='salaSim'||de==='simGlic'||t>=RC_QUALQUER||(t>=RC_CORREDOR&&rcTrocaCorredor(de))||rcLento>=20||!!rcMotivoPorta(de)||!!(flags&&flags.rcPend);}
 // (v4.89) day 1: the first climb from the ground floor to the 1st floor reloads behind the "1º ANDAR" card, with the screen
 // already dark, before the 1st floor is seen (it took the place of the reload at the end of the first talk with Marina;
 // a save that had that one, flags.rcMarina, does not get this one too)
@@ -21547,6 +21555,8 @@ function gfxRecarrega(){
      and then reloads. Before, it reloaded at once: a new game with no save of its own went back to the start (or, with an
      older save left, opened the previous game) */
   if(endTime){try{location.reload();}catch(_){}return;}
+  if(state==='intro'){const d=saveRead();if(d&&d.marco&&d.marco.k==='inicio')return recarregar('graficos',{previa:{tipo:'espera'}}); // (v5.06) the diary page: back to it
+    gfxQueda=false;return;}
   if(!startTime||!saveRead()){gfxQueda=false;return;} /* (v4.95, the user's decision) the very start of a new game (diary page, day 1 screen, before any save): no reload at all */
   if(state!=='play'||salvarBloqueado()||tdCut){setTimeout(gfxRecarrega,500);return;}
   try{marcoAgora=null;rcGravar(saveData());}catch(_){}
@@ -21560,6 +21570,11 @@ window.recargaPendente=()=>{let r=null;try{r=JSON.parse(sessionStorage.getItem(R
   if(!r)try{r=JSON.parse(rcLS.get(RC_KEY)||'null');}catch(_){}
   if(!r||Date.now()-r.t>180000||!saveRead()){try{sessionStorage.removeItem(RC_KEY);}catch(_){}rcLS.del(RC_KEY);return null;}
   return r;};
+function inicioVolta(){ // (v5.06) a save of the very start: the diary page, the clock still stopped
+  startTime=0;state='intro';$('intro').hidden=false;fitIntro();try{$('btn-start').focus({preventScroll:true});}catch(_){}}
+{const cj=window.continuarJogo;window.continuarJogo=()=>{const d=saveRead();
+  if(d&&d.marco&&d.marco.k==='inicio'){unlockAudio();try{loadGame(d,{quiet:true});inicioVolta();return;}catch(e){console.error(e);}}
+  return cj();};}
 window.retomarRecarga=()=>{
   const R=window.recargaPendente()||{},P=R.previa||{};
   try{sessionStorage.removeItem(RC_KEY);}catch(_){}rcLS.del(RC_KEY);
@@ -21570,7 +21585,8 @@ window.retomarRecarga=()=>{
   const solta=ms=>{try{window.rcPreviaPronta(null);}catch(_){}setTimeout(rcTiraVeu,ms);}; // ready, nothing to press here: the screen under it takes over
   try{
     loadGame(d,{quiet:true});if(flags.rcPend)rcPendFeita(null); // (v4.90) this reload did the pending one's job
-    if(m.k==='dia'){state='tdcut';tdCut=true;diaVirando=true;diaAtras(m.n);
+    if(m.k==='inicio'){inicioVolta();solta(300);}
+    else if(m.k==='dia'){state='tdcut';tdCut=true;diaVirando=true;diaAtras(m.n);
       if(m.tela){diaTela({n:m.n,pg:m.tela.pg,fim:m.tela.fim,depois:()=>diaDepois(m.n),ja:true,dica:P.dica});solta(400);}else{diaDepois(m.n);solta(300);}}
     else if(m.k==='noite'&&flags.noiteCp){
       if(P.tipo==='titulo'){ // the night's title is this screen already: its world is made now, its press starts the night
