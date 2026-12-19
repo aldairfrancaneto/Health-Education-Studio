@@ -16316,7 +16316,7 @@ function t2Planks(cols,hi,lo,step){return (R,X0,X1,y,Y1)=>{const pick=a=>a[(R()*
     r(X0,yy+5,X1-X0,1,lo);}
   for(let i=0;i<120*T2_EXT/96;i++)px(X0+((R()*(X1-X0))|0),212+((R()*T2_EXT)|0),R()<.5?lo:hi);};}
 const bgT2=t2Extend(bg,T2_EXR.terreo,512,(R,X0,X1,y,Y1)=>{t2Stones(R,X0,X1,y,Y1);t3Preenche(g,T3_PISO,X0,y,X1-X0,Y1-y,48);});
-const bg1T2=t2Extend(bg1,T2_EXR.andar1,513,(R,X0,X1,y,Y1)=>{t2Stones(R,X0,X1,y,Y1);t3Preenche(g,T3_PISO,X0,y,X1-X0,Y1-y,48);}); // the great hall: stone flagstones
+const bg1T2=t2Extend(bg1,T2_EXR.andar1,513,(R,X0,X1,y,Y1)=>{t2Stones(R,X0,X1,y,Y1);t3Preenche(g,T3_PISO_CARVALHO,X0,y,X1-X0,Y1-y,48);}); // (v5.12) the light oak of the corridor (was the ground floor's stone) // the great hall: stone flagstones
 const bg2T2=t2Extend(bg2,T2_EXR.andar2,514,(R,X0,X1,y,Y1)=>{t2Planks(['#8a5a34','#7a522f','#94603a','#80562f'],'#a87445','#5a3d24',11)(R,X0,X1,y,Y1);t3Preenche(g,T3_PISO_CARVALHO,X0,y,X1-X0,Y1-y,48);}); // (v5.12) the light oak of the corridor over the planks
 // T2: the restrooms, two doors in the left wall of the new area on the ground and 1st floors (the door of
 // t2SideDoor moved down to y0, with a pictogram plaque above it: blue for the men's room, pink for the women's)
@@ -16725,7 +16725,7 @@ function t2HallBg(c){
       while(x<HALL_X1){const w=26+((R()*24)|0),a=Math.max(HALL_X0,x),b=Math.min(HALL_X1,x+w);
         if(b>a){r(a,yy,b-a,Math.min(6,HALL_WB+1-yy),cols[(R()*4)|0]);r(a,yy,b-a,1,'#c38f5c');if(x+w-1<HALL_X1&&x+w-1>=HALL_X0)r(x+w-1,yy,1,Math.min(6,HALL_WB+1-yy),'#7a522f');}x+=w;}
       r(HALL_X0,Math.min(yy+5,HALL_WB),HALL_X1-HALL_X0,1,'#7a522f');}}
-  r(HALL_X0,HALL_WB+1,HALL_X1-HALL_X0,1,'#4a3020'); // the threshold where the wood meets the stone
+  t3Preenche(c,T3_PISO_CARVALHO,HALL_X0,HALL_Y0-2,HALL_X1-HALL_X0,HALL_WB+3-HALL_Y0,48); // (v5.12) the same light oak tile as the corridor and the hall, no threshold: one floor all the way
   const ax=532,ry0=HALL_WB+1; // the middle aisle, between the 2nd and 3rd tables: a red runner with a gold border, from the arch on
   r(ax-9,ry0,18,HALL_DAIS-ry0,'#5a2230');r(ax-8,ry0,16,HALL_DAIS-ry0,'#a12a22');
   r(ax-8,ry0,1,HALL_DAIS-ry0,'#e8bf3f');r(ax+7,ry0,1,HALL_DAIS-ry0,'#e8bf3f');
