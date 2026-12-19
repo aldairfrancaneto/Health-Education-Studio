@@ -16468,7 +16468,7 @@ SCENE_ZONE.salaSec='terreo';
    never works), a wooden bench. The door is on the right wall, back to the corridor of the floor. */
 const T2_BG={};
 const T2_BAN={m:{tile:['#246f55','#1f5e48'],tileHi:'#3fa682',grout:'#123a2c',adornos:[[302,'leao']],torches:[[110,0],[214,1.3]],mosaic:null,flask:350}, // (v5.12) no glucose mosaic in the men's rooms
-              f:{tile:['#2c6a38','#25602f'],tileHi:'#5aa865',grout:'#163a1f',adornos:[[24,'tapecaria'],[380,'leao']],torches:[[72,0],[134,1.1],[362,.6],[428,1.8]],mosaic:[440,140,1.25],flask:444}}; // (v5.12) the women's mosaic 25% bigger, a little up and to the left
+              f:{tile:['#2c6a38','#25602f'],tileHi:'#5aa865',grout:'#163a1f',adornos:[[24,'tapecaria'],[380,'leao']],torches:[[72,0],[134,1.1],[362,.6],[428,1.8]],mosaic:[440,130,1.6],flask:444}}; // (v5.12) the women's mosaic bigger (140x90), higher and a little to the left
 const T2_AD_W=40; // width of a wall ornament
 function t2Puddle(c,cx,cy,rx,ry){
   for(let y=-ry;y<=ry;y++)for(let x=-rx;x<=rx;x++){const d=(x/rx)**2+(y/ry)**2;
@@ -16510,31 +16510,31 @@ function t2Tapestry(x){ // a hanging tapestry: a heron among water lilies, gold 
   r(x+22,22,4,1,'#efc9a6');px(x+26,21,'#e9ece6'); // her arm, holding a pearl
   for(const [a,b] of [[x+6,14],[x+33,18],[x+8,30],[x+32,40]])px(a,b,'#a9c7d2');
 }
-function t2Mosaic(cx,cy,sc=1){ // a floor mosaic of beta-D-glucose in the Haworth projection (v5.12: redrawn; the ring O at the back right, CH2OH up on C5; OH: C1 up, C2 down, C3 up, C4 down)
-  const RX=Math.round(42*sc),RY=Math.round(24*sc),q=v=>Math.round(v*sc);
-  // the field: square tesserae with grout, two cream tones; a dark green rim and a gold band of alternating tiles
+const t2MosaicR=sc=>[Math.round(70*sc/1.6),Math.round(45*sc/1.6)]; // (v5.12) the mosaic's half width and half height (1.6: the women's rooms)
+function t2Mosaic(cx,cy,sc=1.6){ // a floor mosaic of beta-D-glucose in the Haworth projection, labelled as in the textbook (v5.12: redrawn; the ring O at the back right, CH2OH up on C5; OH: C1 up, C2 down, C3 up, C4 down)
+  const [RX,RY]=t2MosaicR(sc),q=v=>Math.round(v*sc/1.6),INK='#1d1612',RED='#b0281e';
+  // the field: square tesserae with grout in two cream tones; a dark green rim around a band of gold and bronze tiles
   for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++){const d=(x/RX)**2+(y/RY)**2;if(d>1)continue;
-    const gx=((x+RX)%3===0)||((y+RY)%3===0),t=(((x+RX)/3|0)+((y+RY)/3|0))&1;
-    px(cx+x,cy+y,d>.9?'#1f4a33':d>.8?((((Math.atan2(y/RY,x/RX)+Math.PI)*9|0)&1)?'#c9a24a':'#8a6a2a'):d>.76?'#1f4a33':gx?'#bfa983':t?'#e2d2ae':'#d8c49a');}
-  // the ring: C1 right, C2 front right, C3 front left, C4 left, C5 back left, O back right
-  const P=[[30,0],[14,10],[-14,10],[-30,0],[-16,-10],[16,-10]].map(([x,y])=>[cx+q(x),cy+q(y)]);
-  const lin=(x0,y0,x1,y1,w,c)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))||1;for(let i=0;i<=n;i++)r(Math.round(x0+(x1-x0)*i/n-w/2),Math.round(y0+(y1-y0)*i/n-w/2),w,w,c);};
-  for(let k=0;k<6;k++){const [x0,y0]=P[k],[x1,y1]=P[(k+1)%6],front=k<3; // the front bonds drawn thicker, as in the textbook
-    lin(x0,y0,x1,y1,front?3:2,'#1d1612');}
-  // substituents: up or down from each carbon, OH = a red O and a white H
-  const OH=(x,y,dir)=>{lin(x,y,x,y+dir*q(7),1,'#1d1612');const oy=y+dir*q(9);r(x-2,oy-2,4,4,'#a12a22');r(x-1,oy-1,2,2,'#e0483a');r(x+2,oy-1,2,2,'#f4efe2');};
-  const Hh=(x,y,dir)=>{lin(x,y,x,y+dir*q(4),1,'#5a5048');r(x-1,y+dir*q(5)-1,2,2,'#f4efe2');};
-  const [c1,c2,c3,c4,c5,o5]=P;
-  OH(c1[0],c1[1],-1);Hh(c1[0],c1[1],1); // C1: beta, the OH up
-  OH(c2[0],c2[1],1);Hh(c2[0],c2[1],-1);
-  OH(c3[0],c3[1],-1);Hh(c3[0],c3[1],1);
-  OH(c4[0],c4[1],1);Hh(c4[0],c4[1],-1);
-  Hh(c5[0],c5[1],1);const c6y=c5[1]-q(8);lin(c5[0],c5[1],c5[0],c6y,1,'#1d1612'); // C5: CH2OH up
-  r(c5[0]-2,c6y-2,4,4,'#1d1612');r(c5[0]-1,c6y-1,2,2,'#4e463d');lin(c5[0]-2,c6y,c5[0]-q(7),c6y,1,'#1d1612');
-  const ox=c5[0]-q(9);r(ox-2,c6y-2,4,4,'#a12a22');r(ox-1,c6y-1,2,2,'#e0483a');r(ox-5,c6y-1,2,2,'#f4efe2');
-  // the atoms of the ring: carbons dark tesserae, the oxygen red
-  [c1,c2,c3,c4,c5].forEach(([x,y])=>{r(x-2,y-2,5,5,'#1d1612');r(x-1,y-1,3,3,'#4e463d');px(x-1,y-1,'#776f63');});
-  r(o5[0]-3,o5[1]-3,6,6,'#7a1a14');r(o5[0]-2,o5[1]-2,4,4,'#d0352b');px(o5[0]-1,o5[1]-1,'#f07060');
+    const gx=((x+RX)%3===0)||((y+RY)%3===0),t=(((x+RX)/3|0)*7+((y+RY)/3|0)*3)%5;
+    const band=((((Math.atan2(y/RY,x/RX)+Math.PI)*12)|0)&1);
+    px(cx+x,cy+y,d>.93?'#1f4a33':d>.84?(gx?'#5a4318':band?'#d4ae52':'#9a7430'):d>.8?'#1f4a33':gx?'#c4ae86':t===0?'#e9dcbc':t===1?'#d4bf94':'#dfcea8');}
+  const lin=(x0,y0,x1,y1,w,c)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))||1;for(let i=0;i<=n;i++)r(Math.round(x0+(x1-x0)*i/n-(w-1)/2),Math.round(y0+(y1-y0)*i/n-(w-1)/2),w,w,c);};
+  const lab=(str,x,y)=>{const w=pxW(str.toUpperCase());let lx=Math.round(x-w/2);r(lx-1,y-1,w+2,7,'#efe3c4'); // a label of letters: the O red, the rest black, on a pale patch
+    for(const ch of str){const gl=glyph(ch.toUpperCase()),cw=gl?gl.g[0].length:2;pxText(ch,lx,ch==='2'?y+1:y,ch==='O'?RED:INK);lx+=cw+1;}}; // the 2 of CH2OH a little lower, as a subscript
+  const P=(x,y)=>[cx+q(x),cy+q(y)];
+  const C1=P(44,2),C2=P(20,16),C3=P(-20,16),C4=P(-44,2),C5=P(-24,-12),O5=P(24,-12);
+  // the ring: the back bonds thin, the front ones thick (the ring lies flat, the reader looks at it from the front edge)
+  lin(...C5,...O5,2,INK);lin(...O5,...C1,2,INK);lin(...C4,...C5,2,INK);
+  lin(...C1,...C2,4,INK);lin(...C2,...C3,4,INK);lin(...C3,...C4,4,INK);
+  // the groups: a bond up or down from each carbon, then the label
+  const up=(c,str,len=9)=>{lin(c[0],c[1],c[0],c[1]-q(len),1,INK);lab(str,c[0],c[1]-q(len)-6);};
+  const dn=(c,str,len=9)=>{lin(c[0],c[1],c[0],c[1]+q(len),1,INK);lab(str,c[0],c[1]+q(len)+2);};
+  up(C1,'OH');dn(C1,'H',7);   // C1: beta, the OH up
+  dn(C2,'OH');up(C2,'H',6);
+  up(C3,'HO',7);dn(C3,'H',6);
+  dn(C4,'HO');up(C4,'H',7);
+  up(C5,'CH2OH');dn(C5,'H',6);
+  lab('O',O5[0],O5[1]-3); // the ring oxygen
 }
 function t2BanBg(kind,w){
   const [c,cx]=mk(w,H),P=T2_BAN[kind],R=rng(kind==='m'?71:72);g=cx;
@@ -16680,7 +16680,8 @@ function t2BanRoom(kind,sc,floor){
         t3S={ax:103,ay:70,k:1.3};t3D(T3_PENTE_IMG,11,5,44,51,81,19);t3S=null;},act:()=>say(['Uma penteadeira antiga, com o espelho em arco pontudo. Em cima, um vidrinho de perfume verde.','Preso no canto do espelho, um bilhete: "Lembrete: frutose-1,6-bifosfato cai na prova!"'].map(t=>({t})))});
     peca({id:id+'_pufe',name:'Pufe de veludo',cx:103,top:72,base:92,solid:{x:95,y:84,w:16,h:8}},T3_PUFE_IMG,0,0,24,20,91,72,['Um pufe de veludo verde, macio demais. Quem senta aqui esquece da aula.']);
     peca({id:id+'_lixo',name:'Lixeira',cx:140,top:64,base:84,solid:{x:134,y:78,w:12,h:6}},T3_LIXEIRA_IMG,1,1,12,20,134,64,falaLixo);
-    peca({id:id+'_toalhas',name:'Armário de toalhas',cx:555,top:31,base:70,solid:{x:544,y:58,w:22,h:12}},T3_TOALHAS_IMG,5,6,22,39,544,31,falaToalha); // (v5.12) swapped with the flower table: in the NE corner, against the north and east walls (base 70, like the dressing table)
+    add({id:id+'_toalhas',name:'Armário de toalhas',cx:552,top:19,base:70,solid:{x:538,y:58,w:28,h:12},draw:()=>{if(!t3Pronta(T3_TOALHAS_IMG))return;t3S={ax:566,ay:70,k:1.3};t3D(T3_TOALHAS_IMG,5,6,22,39,544,31);t3S=null;}, // (v5.12) in the NE corner, against the north and east walls, 30% bigger (like the dressing table)
+      act:()=>say(falaToalha.map(t=>({t})))});
     peca({id:id+'_cesto',name:'Cesto de toalhas',cx:368,top:49,base:70,solid:{x:360,y:62,w:16,h:8}},T3_CESTO_IMG,2,1,20,21,358,49,falaCesto); // (v5.12) right against the north wall (base 70)
     peca({id:id+'_mesinha',name:'Mesinha com flores',cx:67,top:36,base:70,solid:{x:59,y:62,w:16,h:8}},T3_MESINHA_IMG,1,1,20,34,57,36, // (v5.10) against the north wall (v5.12: swapped with the towel cabinet, beside the dressing table)
       
@@ -16699,7 +16700,7 @@ function t2BanRoom(kind,sc,floor){
     act:()=>say([{t:'Um frasco de sabão verde-limão, preso num suporte de ferro. As bolhas saem sozinhas pela boca do frasco.'},
                  {t:'Algumas estouram no ar formando letrinhas: A... T... P. Alguém encantou o sabão de um jeito bem bioquímico.'}])});
   // the glucose mosaic on the floor
-  if(P.mosaic){const [mx,my,mk=1]=P.mosaic,RX=Math.round(42*mk),RY=Math.round(24*mk);
+  if(P.mosaic){const [mx,my,mk]=P.mosaic,[RX,RY]=t2MosaicR(mk);
   add({id:id+'_mosaico',name:'Mosaico do piso',wall:true,cx:mx,oy:my,top:my-RY,zone:{x:mx-RX,y:my-RY,w:RX*2,h:RY*2},draw:()=>{},
     act:()=>say([{t:'No meio do piso, um mosaico de pastilhas: um anel de seis cantos, cinco pretos e um vermelho, com pastilhas para cima e para baixo de cada canto.'},
                  {t:'É a beta-D-glicose em projeção de Haworth! O vermelho do anel é o oxigênio; o CH2OH sobe do carbono 5 e a hidroxila do carbono 1 aponta para cima.'},
