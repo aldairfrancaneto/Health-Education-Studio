@@ -15166,7 +15166,6 @@ function drawPortaInterna(frente){ // (v5.13) in front only the door itself: the
   if(st&&bg&&!frente){const R=PORTA_REMENDO[scene]||(st.x1-st.x0>=40?[160,190,64,34]:[171,193,42,31]); // the old doorway of the background is painted over with the wall and floor beside it (same rows)
     fctx.drawImage(bg,R[0]-R[2],R[1],R[2],R[3],R[0],R[1],R[2],R[3]);}
   t3S=null;t3D(im,sx,sy,sw,sh,Math.round(192-sw/2),H-sh);t3S=null;
-  if(k==='BIB')plaque(192,H-sh-10,'BIBLIOTECA','#3a2414','#d9a441'); // (v5.13) the library sign seen from inside too, above the door as outside
   g=g0;return true;
 }
 function drawPortaSulFrente(){
