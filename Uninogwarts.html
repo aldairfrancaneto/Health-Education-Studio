@@ -16468,7 +16468,7 @@ SCENE_ZONE.salaSec='terreo';
    never works), a wooden bench. The door is on the right wall, back to the corridor of the floor. */
 const T2_BG={};
 const T2_BAN={m:{tile:['#246f55','#1f5e48'],tileHi:'#3fa682',grout:'#123a2c',adornos:[[302,'leao']],torches:[[110,0],[214,1.3]],mosaic:null,flask:350}, // (v5.12) no glucose mosaic in the men's rooms
-              f:{tile:['#2c6a38','#25602f'],tileHi:'#5aa865',grout:'#163a1f',adornos:[[24,'tapecaria'],[380,'leao']],torches:[[72,0],[134,1.1],[362,.6],[428,1.8]],mosaic:[440,130,1.6],flask:444}}; // (v5.12) the women's mosaic bigger (140x90), higher and a little to the left
+              f:{tile:['#2c6a38','#25602f'],tileHi:'#5aa865',grout:'#163a1f',adornos:[[24,'tapecaria'],[380,'leao']],torches:[[72,0],[134,1.1],[362,.6],[428,1.8]],mosaic:[464,130,1.6],flask:444}}; // (v5.12) the women's mosaic bigger (140x90), higher and a little to the left
 const T2_AD_W=40; // width of a wall ornament
 function t2Puddle(c,cx,cy,rx,ry){
   for(let y=-ry;y<=ry;y++)for(let x=-rx;x<=rx;x++){const d=(x/rx)**2+(y/ry)**2;
@@ -16512,14 +16512,14 @@ function t2Tapestry(x){ // a hanging tapestry: a heron among water lilies, gold 
 }
 const t2MosaicR=sc=>[Math.round(70*sc/1.6),Math.round(45*sc/1.6)]; // (v5.12) the mosaic's half width and half height (1.6: the women's rooms)
 function t2Mosaic(cx,cy,sc=1.6){ // a floor mosaic of beta-D-glucose in the Haworth projection, labelled as in the textbook (v5.12: redrawn; the ring O at the back right, CH2OH up on C5; OH: C1 up, C2 down, C3 up, C4 down)
-  const [RX,RY]=t2MosaicR(sc),q=v=>Math.round(v*sc/1.6),INK='#1d1612',RED='#b0281e';
+  const [RX,RY]=t2MosaicR(sc),q=v=>Math.round(v*sc/1.6),INK='#22262a',RED='#8e2a22'; // (v5.12) the bathroom's colours: the floor's pale stone, the wall tiles' greens, charcoal ink
   // the field: square tesserae with grout in two cream tones; a dark green rim around a band of gold and bronze tiles
   for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++){const d=(x/RX)**2+(y/RY)**2;if(d>1)continue;
     const gx=((x+RX)%3===0)||((y+RY)%3===0),t=(((x+RX)/3|0)*7+((y+RY)/3|0)*3)%5;
     const band=((((Math.atan2(y/RY,x/RX)+Math.PI)*12)|0)&1);
-    px(cx+x,cy+y,d>.93?'#1f4a33':d>.84?(gx?'#5a4318':band?'#d4ae52':'#9a7430'):d>.8?'#1f4a33':gx?'#c4ae86':t===0?'#e9dcbc':t===1?'#d4bf94':'#dfcea8');}
+    px(cx+x,cy+y,d>.93?'#163a1f':d>.84?(gx?'#163a1f':band?'#5aa865':'#2c6a38'):d>.8?'#163a1f':gx?'#a89f91':t===0?'#d6d1c4':t===1?'#c2bbad':'#ccc6b8');}
   const lin=(x0,y0,x1,y1,w,c)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))||1;for(let i=0;i<=n;i++)r(Math.round(x0+(x1-x0)*i/n-(w-1)/2),Math.round(y0+(y1-y0)*i/n-(w-1)/2),w,w,c);};
-  const lab=(str,x,y)=>{const w=pxW(str.toUpperCase());let lx=Math.round(x-w/2);r(lx-1,y-1,w+2,7,'#efe3c4'); // a label of letters: the O red, the rest black, on a pale patch
+  const lab=(str,x,y)=>{const w=pxW(str.toUpperCase());let lx=Math.round(x-w/2);r(lx-1,y-1,w+2,7,'#e4e0d6'); // a label of letters: the O red, the rest black, on a pale patch
     for(const ch of str){const gl=glyph(ch.toUpperCase()),cw=gl?gl.g[0].length:2;pxText(ch,lx,ch==='2'?y+1:y,ch==='O'?RED:INK);lx+=cw+1;}}; // the 2 of CH2OH a little lower, as a subscript
   const P=(x,y)=>[cx+q(x),cy+q(y)];
   const C1=P(44,2),C2=P(20,16),C3=P(-20,16),C4=P(-44,2),C5=P(-24,-12),O5=P(24,-12);
