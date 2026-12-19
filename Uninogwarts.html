@@ -16635,9 +16635,10 @@ function t2BanRoom(kind,sc,floor){
       act:()=>say([{t:'Um círculo de pias de pedra em volta de uma coluna de espelhos, bem no meio do banheiro.'},
                    {t:'Numa das torneiras há um beija-flor de bronze gravado. Ela não funciona, por mais que você gire.'},
                    {t:'O beija-flor parece olhar para a torneira, com sede de glicose. Coitado: é o bicho de metabolismo mais acelerado que existe.'}])});
-    add({id:id+'_banco',name:'Banco de madeira',cx:100,top:160,base:192,solid:{x:60,y:182,w:80,h:10},draw:()=>{if(t3Pronta(T3_BANCOB_IMG)){t3D(T3_BANCOB_IMG,11,5,43,30,58,162);t3D(T3_BANCOB_IMG,33,5,43,30,99,162);return;}
+    add({id:id+'_banco',name:'Banco de madeira',cx:167,top:142,base:174,solid:{x:127,y:164,w:80,h:10},draw:()=>{g.save();g.translate(67,-18); // (v5.12) in line with the round sinks (the same base) and centred under the westmost stall
+        if(t3Pronta(T3_BANCOB_IMG)){t3D(T3_BANCOB_IMG,11,5,43,30,58,162);t3D(T3_BANCOB_IMG,33,5,43,30,99,162);g.restore();return;}
         r(60,160,80,16,'#5a3d24');r(60,160,80,1,'#7a522f');for(let k=0;k<4;k++){const ax=66+k*19;r(ax,164,12,10,'#3a2414');r(ax+2,163,8,1,'#3a2414');}
-        r(58,176,84,6,'#7a522f');r(58,176,84,1,'#a87445');r(62,182,4,10,'#3a2414');r(134,182,4,10,'#3a2414');},
+        r(58,176,84,6,'#7a522f');r(58,176,84,1,'#a87445');r(62,182,4,10,'#3a2414');r(134,182,4,10,'#3a2414');g.restore();},
       act:()=>say([{t:'Um banco de madeira entalhada, com o encosto em arcos, como os bancos de igreja.'}])});
   }
   // (v5.10) furnished like a real old washroom: towels, plants, bins, a rug; the ladies' one with a dressing table
@@ -16663,14 +16664,14 @@ function t2BanRoom(kind,sc,floor){
         t3S={ax:103,ay:70,k:1.3};t3D(T3_PENTE_IMG,11,5,44,51,81,19);t3S=null;},act:()=>say(['Uma penteadeira antiga, com o espelho em arco pontudo. Em cima, um vidrinho de perfume verde.','Preso no canto do espelho, um bilhete: "Lembrete: frutose-1,6-bifosfato cai na prova!"'].map(t=>({t})))});
     peca({id:id+'_pufe',name:'Pufe de veludo',cx:103,top:72,base:92,solid:{x:95,y:84,w:16,h:8}},T3_PUFE_IMG,0,0,24,20,91,72,['Um pufe de veludo verde, macio demais. Quem senta aqui esquece da aula.']);
     peca({id:id+'_lixo',name:'Lixeira',cx:140,top:64,base:84,solid:{x:134,y:78,w:12,h:6}},T3_LIXEIRA_IMG,1,1,12,20,134,64,falaLixo);
-    peca({id:id+'_toalhas',name:'Armário de toalhas',cx:25,top:101,base:140,solid:{x:14,y:128,w:22,h:12}},T3_TOALHAS_IMG,5,6,22,39,14,101,falaToalha);
+    peca({id:id+'_toalhas',name:'Armário de toalhas',cx:555,top:52,base:91,solid:{x:544,y:79,w:22,h:12}},T3_TOALHAS_IMG,5,6,22,39,544,52,falaToalha); // (v5.12) swapped with the flower table: against the east wall, at the north end (above the door)
     peca({id:id+'_cesto',name:'Cesto de toalhas',cx:368,top:69,base:90,solid:{x:360,y:82,w:16,h:8}},T3_CESTO_IMG,2,1,20,21,358,69,falaCesto);
-    peca({id:id+'_mesinha',name:'Mesinha com flores',cx:530,top:36,base:70,solid:{x:522,y:62,w:16,h:8}},T3_MESINHA_IMG,1,1,20,34,520,36, // (v5.10) against the north wall
+    peca({id:id+'_mesinha',name:'Mesinha com flores',cx:67,top:36,base:70,solid:{x:59,y:62,w:16,h:8}},T3_MESINHA_IMG,1,1,20,34,57,36, // (v5.10) against the north wall (v5.12: swapped with the towel cabinet, beside the dressing table)
       
       ['Uma mesinha redonda com um vaso de flores cor-de-rosa. Alguém troca as flores toda segunda-feira.']);
     peca({id:id+'_planta0',name:'Samambaia',cx:24,top:176,base:206,solid:{x:16,y:198,w:16,h:8}},T3_PLANTAB_IMG,1,1,22,30,13,176,falaPlanta);
     peca({id:id+'_planta1',name:'Samambaia',cx:548,top:176,base:206,solid:{x:540,y:198,w:16,h:8}},T3_PLANTAB_IMG,1,1,22,30,537,176,falaPlanta);
-    tapete(220,184);
+    tapete(300,188); // (v5.12) by the south wall, in front of the round sinks
   }
   // the enchanted soap flask on the wall: bubbles float up on their own
   const fx0=P.flask;
