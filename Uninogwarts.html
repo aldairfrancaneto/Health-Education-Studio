@@ -17833,8 +17833,23 @@ function miniDone(L){for(const k in MINI)if(miniFeita(k))L.push({k,t:MINI[k].nom
     r(x,by-27,w,16,a);r(x,by-27,w,1,cc);r(x,by-14,w,11,b);r(x,by-14,w,1,cc);
     r(x-4,by-20,6,17,a);r(x+w-2,by-20,6,17,a);r(x-4,by-20,6,1,cc);r(x+w-2,by-20,6,1,cc);r(x,by-4,w,1,'#1d1612');};
   objects=SCENES.terreo;
-  chao('convTapete',297,()=>{r(520,298,148,66,'#2f6f6a');r(522,300,144,62,'#c9a227');r(524,302,140,58,'#3f8a84');
-    for(let i=0;i<7;i++)r(532+i*20,330,10,2,'#c9a227');});
+  // (v5.13) big rugs in the colours of the Great Hall banners, one for each area: the bathroom rug (red with a gold
+  // border) recoloured and stretched by its border (corners kept, the border pattern repeated, the middle plain)
+  const TAP_COR={azul:[48,94,164],laranja:[222,130,44],roxo:[94,51,132],vermelho:null},TAP_CV={};
+  const tapCor=k=>{if(TAP_CV[k])return TAP_CV[k];const c=document.createElement('canvas');c.width=46;c.height=22;const x=c.getContext('2d');
+    x.drawImage(T3_TAPETE_IMG,17,1,46,22,0,0,46,22);const C=TAP_COR[k];
+    if(C){const d=x.getImageData(0,0,46,22),p=d.data;for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const R=p[i],G=p[i+1];
+      if(G<R*.5){const l=R/116;p[i]=Math.min(255,C[0]*l);p[i+1]=Math.min(255,C[1]*l);p[i+2]=Math.min(255,C[2]*l);}}x.putImageData(d,0,0);}
+    return TAP_CV[k]=c;};
+  const tapG=(k,X,Y,w,h)=>{if(!t3Pronta(T3_TAPETE_IMG))return;const c=tapCor(k),B=6,mw=46-2*B,mh=22-2*B;
+    for(const [sx,dx] of [[0,X],[46-B,X+w-B]])for(const [sy,dy] of [[0,Y],[22-B,Y+h-B]])g.drawImage(c,sx,sy,B,B,dx,dy,B,B);
+    for(let x=X+B;x<X+w-B;x+=mw){const ww=Math.min(mw,X+w-B-x);g.drawImage(c,B,0,ww,B,x,Y,ww,B);g.drawImage(c,B,22-B,ww,B,x,Y+h-B,ww,B);}
+    for(let y=Y+B;y<Y+h-B;y+=mh){const hh=Math.min(mh,Y+h-B-y);g.drawImage(c,0,B,B,hh,X,y,B,hh);g.drawImage(c,46-B,B,B,hh,X+w-B,y,B,hh);}
+    const d=c.getContext('2d').getImageData(23,11,1,1).data;r(X+B,Y+B,w-2*B,h-2*B,'rgb('+d[0]+','+d[1]+','+d[2]+')');};
+  chao('tapSecretaria',60,()=>tapG('azul',36,60,282,132)); // the benches in front of the secretary's window
+  chao('tapEstudo',70,()=>tapG('vermelho',420,70,206,128)); // the study tables
+  chao('tapBanheiros',264,()=>tapG('roxo',378,264,30,212)); // a runner in front of the restrooms' doors
+  chao('convTapete',297,()=>tapG('laranja',516,296,156,70)); // the lounge (was green)
   // (v5.13) three low bookcases in a row behind the sofa, between the lounge and the study tables (the walkers' columns at x 542 and 680 stay free)
   [[440,['Uma estante baixa com enciclopédias antigas. A letra G tem a capa gasta: alguém procurou muito por glicose.']],
    [489,['Revistas de divulgação científica empilhadas. Na capa de cima: "O que a mitocôndria faz enquanto você dorme".']],
