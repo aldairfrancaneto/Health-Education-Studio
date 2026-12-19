@@ -16510,16 +16510,31 @@ function t2Tapestry(x){ // a hanging tapestry: a heron among water lilies, gold 
   r(x+22,22,4,1,'#efc9a6');px(x+26,21,'#e9ece6'); // her arm, holding a pearl
   for(const [a,b] of [[x+6,14],[x+33,18],[x+8,30],[x+32,40]])px(a,b,'#a9c7d2');
 }
-function t2Mosaic(cx,cy,sc=1){ // a floor mosaic of the glucose ring (Uninogwarts: even the restrooms study biochemistry) (v5.06: 50% bigger, 84x48; v5.12: sc scales it)
+function t2Mosaic(cx,cy,sc=1){ // a floor mosaic of beta-D-glucose in the Haworth projection (v5.12: redrawn; the ring O at the back right, CH2OH up on C5; OH: C1 up, C2 down, C3 up, C4 down)
   const RX=Math.round(42*sc),RY=Math.round(24*sc),q=v=>Math.round(v*sc);
-  for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++){const d=(x/RX)**2+(y/RY)**2;
-    if(d<=1)px(cx+x,cy+y,d>.86?'#1f4a33':((x+y)&1)?'#d9c7a0':'#d6b07e');}
-  const V=[];for(let k=0;k<6;k++){const a=Math.PI/6+k*Math.PI/3;V.push([Math.round(cx+Math.cos(a)*24*sc),Math.round(cy+Math.sin(a)*13*sc)]);}
-  for(let k=0;k<6;k++){const [x0,y0]=V[k],[x1,y1]=V[(k+1)%6];
-    for(let i=0;i<=16;i++){const x=Math.round(x0+(x1-x0)*i/16),y=Math.round(y0+(y1-y0)*i/16);r(x-1,y-1,3,3,'#2c6a38');}}
-  V.forEach(([x,y],k)=>{r(x-3,y-3,6,6,k===4?'#a12a22':'#1d1612');r(x-2,y-2,4,4,k===4?'#d0352b':'#4e463d');px(x-1,y-1,k===4?'#f07060':'#776f63');}); // the red one: the ring's oxygen
-  const [ox,oy]=V[3];r(ox-q(13),oy-q(8),q(10),2,'#2c6a38');r(ox-q(18),oy-q(11),6,6,'#a12a22');r(ox-q(17),oy-q(10),4,4,'#d0352b'); // the CH2OH branch
-  for(const [x,y] of V.slice(0,3)){const ax=x+(x>cx?3:-6),ay=y+(y>cy?3:-6);r(ax,ay,3,3,'#a12a22');px(ax+1,ay+1,'#d0352b');} // OH groups
+  // the field: square tesserae with grout, two cream tones; a dark green rim and a gold band of alternating tiles
+  for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++){const d=(x/RX)**2+(y/RY)**2;if(d>1)continue;
+    const gx=((x+RX)%3===0)||((y+RY)%3===0),t=(((x+RX)/3|0)+((y+RY)/3|0))&1;
+    px(cx+x,cy+y,d>.9?'#1f4a33':d>.8?((((Math.atan2(y/RY,x/RX)+Math.PI)*9|0)&1)?'#c9a24a':'#8a6a2a'):d>.76?'#1f4a33':gx?'#bfa983':t?'#e2d2ae':'#d8c49a');}
+  // the ring: C1 right, C2 front right, C3 front left, C4 left, C5 back left, O back right
+  const P=[[30,0],[14,10],[-14,10],[-30,0],[-16,-10],[16,-10]].map(([x,y])=>[cx+q(x),cy+q(y)]);
+  const lin=(x0,y0,x1,y1,w,c)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))||1;for(let i=0;i<=n;i++)r(Math.round(x0+(x1-x0)*i/n-w/2),Math.round(y0+(y1-y0)*i/n-w/2),w,w,c);};
+  for(let k=0;k<6;k++){const [x0,y0]=P[k],[x1,y1]=P[(k+1)%6],front=k<3; // the front bonds drawn thicker, as in the textbook
+    lin(x0,y0,x1,y1,front?3:2,'#1d1612');}
+  // substituents: up or down from each carbon, OH = a red O and a white H
+  const OH=(x,y,dir)=>{lin(x,y,x,y+dir*q(7),1,'#1d1612');const oy=y+dir*q(9);r(x-2,oy-2,4,4,'#a12a22');r(x-1,oy-1,2,2,'#e0483a');r(x+2,oy-1,2,2,'#f4efe2');};
+  const Hh=(x,y,dir)=>{lin(x,y,x,y+dir*q(4),1,'#5a5048');r(x-1,y+dir*q(5)-1,2,2,'#f4efe2');};
+  const [c1,c2,c3,c4,c5,o5]=P;
+  OH(c1[0],c1[1],-1);Hh(c1[0],c1[1],1); // C1: beta, the OH up
+  OH(c2[0],c2[1],1);Hh(c2[0],c2[1],-1);
+  OH(c3[0],c3[1],-1);Hh(c3[0],c3[1],1);
+  OH(c4[0],c4[1],1);Hh(c4[0],c4[1],-1);
+  Hh(c5[0],c5[1],1);const c6y=c5[1]-q(8);lin(c5[0],c5[1],c5[0],c6y,1,'#1d1612'); // C5: CH2OH up
+  r(c5[0]-2,c6y-2,4,4,'#1d1612');r(c5[0]-1,c6y-1,2,2,'#4e463d');lin(c5[0]-2,c6y,c5[0]-q(7),c6y,1,'#1d1612');
+  const ox=c5[0]-q(9);r(ox-2,c6y-2,4,4,'#a12a22');r(ox-1,c6y-1,2,2,'#e0483a');r(ox-5,c6y-1,2,2,'#f4efe2');
+  // the atoms of the ring: carbons dark tesserae, the oxygen red
+  [c1,c2,c3,c4,c5].forEach(([x,y])=>{r(x-2,y-2,5,5,'#1d1612');r(x-1,y-1,3,3,'#4e463d');px(x-1,y-1,'#776f63');});
+  r(o5[0]-3,o5[1]-3,6,6,'#7a1a14');r(o5[0]-2,o5[1]-2,4,4,'#d0352b');px(o5[0]-1,o5[1]-1,'#f07060');
 }
 function t2BanBg(kind,w){
   const [c,cx]=mk(w,H),P=T2_BAN[kind],R=rng(kind==='m'?71:72);g=cx;
@@ -16686,8 +16701,9 @@ function t2BanRoom(kind,sc,floor){
   // the glucose mosaic on the floor
   if(P.mosaic){const [mx,my,mk=1]=P.mosaic,RX=Math.round(42*mk),RY=Math.round(24*mk);
   add({id:id+'_mosaico',name:'Mosaico do piso',wall:true,cx:mx,oy:my,top:my-RY,zone:{x:mx-RX,y:my-RY,w:RX*2,h:RY*2},draw:()=>{},
-    act:()=>say([{t:'No meio do piso, um mosaico de pastilhas: um anel de seis pontas, uma delas vermelha, e um galhinho saindo de um canto.'},
-                 {t:'É uma molécula de glicose! O pastilheiro da Saint Krebs levava a bioquímica a sério.'}])});}
+    act:()=>say([{t:'No meio do piso, um mosaico de pastilhas: um anel de seis cantos, cinco pretos e um vermelho, com pastilhas para cima e para baixo de cada canto.'},
+                 {t:'É a beta-D-glicose em projeção de Haworth! O vermelho do anel é o oxigênio; o CH2OH sobe do carbono 5 e a hidroxila do carbono 1 aponta para cima.'},
+                 {t:'O pastilheiro da Saint Krebs levava a bioquímica a sério.'}])});}
   if(kind==='f'){
     // a living portrait: a lady in a copper bathtub, who blinks now and then
     const px0=476;
