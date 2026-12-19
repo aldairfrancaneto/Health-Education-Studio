@@ -17828,6 +17828,12 @@ function miniDone(L){for(const k in MINI)if(miniFeita(k))L.push({k,t:MINI[k].nom
   objects=SCENES.terreo;
   chao('convTapete',297,()=>{r(520,298,148,66,'#2f6f6a');r(522,300,144,62,'#c9a227');r(524,302,140,58,'#3f8a84');
     for(let i=0;i<7;i++)r(532+i*20,330,10,2,'#c9a227');});
+  // (v5.13) three low bookcases in a row behind the sofa, between the lounge and the study tables (the walkers' columns at x 542 and 680 stay free)
+  [[570,['Uma estante baixa que separa a convivência do resto do corredor. Livros doados pelos veteranos.','Na lombada de um deles: "Bioquímica para quem tem pressa". Está todo marcado de amarelo.']],
+   [610,['Mais livros doados. Um guia de plantão, um atlas de anatomia e três romances que ninguém devolveu.']],
+   [650,['Na última prateleira, um bilhete: "Pegue um livro, deixe um livro. E não deixe resumo de glicólise no lugar!"']]].forEach(([cx,L],i)=>
+    mv({id:'convEstante'+i,name:'Estante de livros',cx,top:258,base:284,solid:{x:cx-20,y:276,w:40,h:8},
+      draw:()=>{if(!t3Pronta(T3_ESTANTE_IMG))return;t3S={ax:cx,ay:284,k:.7};t3D(T3_ESTANTE_IMG,19,6,58,38,cx-29,246);t3S=null;},act:()=>say(L.map(t=>({t})))}));
   mv({id:'convSofa',name:'Sofá',cx:590,top:290,base:318,solid:{x:552,y:306,w:76,h:12},draw:()=>{sofa(556,68,318,'#7a2e3e','#9a3f4e','#b85a68');r(589,305,2,9,'#7a2e3e');},
     act:()=>say([{t:'Um sofá velho e muito confortável, disputado no intervalo.'},{t:'Entre as almofadas você encontra uma caneta, três moedas e um resumo de glicólise amassado.'}])});
   mv({id:'convMesaCentro',name:'Mesa de centro',cx:590,top:334,base:352,solid:{x:572,y:342,w:36,h:10},draw:()=>{
