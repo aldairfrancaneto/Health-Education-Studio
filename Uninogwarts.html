@@ -4026,15 +4026,15 @@ add({id:'entrada',name:'Entrada da faculdade',wall:true,cx:5,oy:116,top:88,mark:
 
 [
   {x:68,y:86,extra:null,lines:['Um banco ao lado do mapa do térreo. Bom ponto de encontro com a turma.']},
-  {x:220,y:160,extra:'book',lines:['Um banco vazio. Alguém esqueceu um livro de Bioquímica aqui.','Na capa: "Princípios de Bioquímica". Melhor deixar nos achados e perdidos da secretaria.']},
-  {x:40,y:210,extra:'paper',lines:['Um banco encostado na parede. Tem um papel esquecido em cima.','É um resumo: "Fase preparatória gasta 2 ATP. Fase de pagamento gera 4 ATP."']},
-  {x:108,y:210,extra:null,lines:['Um banco encostado na parede. Dá para ver a máquina de lanches daqui.']},
-  {x:292,y:210,extra:'book',lines:['Um banco perto do bebedouro. Alguém deixou um caderno aberto.','Está anotado em vermelho: "PFK-1 = principal ponto de controle da glicólise!"']}
+  {x:220,y:136,extra:'book',lines:['Um banco vazio. Alguém esqueceu um livro de Bioquímica aqui.','Na capa: "Princípios de Bioquímica". Melhor deixar nos achados e perdidos da secretaria.']},
+  {x:40,y:186,extra:'paper',lines:['Um banco encostado na parede. Tem um papel esquecido em cima.','É um resumo: "Fase preparatória gasta 2 ATP. Fase de pagamento gera 4 ATP."']},
+  {x:108,y:186,extra:null,lines:['Um banco encostado na parede. Dá para ver a máquina de lanches daqui.']},
+  {x:292,y:186,extra:'book',lines:['Um banco perto do bebedouro. Alguém deixou um caderno aberto.','Está anotado em vermelho: "PFK-1 = principal ponto de controle da glicólise!"']}
 ].forEach((b,i)=>{
   add({id:'banco'+(i+1),name:'Banco',cx:b.x+28,top:b.y-22,base:b.y,solid:{x:b.x,y:b.y-16,w:56,h:16},
     draw:()=>drawBenchAt(b.x,b.y,b.extra),act:()=>say(b.lines.map(t=>({t})))});
 });
-add({id:'bancoMarina',name:'Banco',cx:124,top:138,base:159,solid:{x:96,y:144,w:56,h:16},draw:()=>drawBenchAt(96,160,null),
+add({id:'bancoMarina',name:'Banco',cx:124,top:114,base:135,solid:{x:96,y:120,w:56,h:16},draw:()=>drawBenchAt(96,136,null), // (v5.13) 24 higher
   act:()=>say([{t:'Um banco vazio no corredor, perto do mapa do térreo.'}])});
 // Marina studies at the study table closest to the stairs, on its far-left seat facing the corridor: that chair is
 // left out of the table and only her head and torso are drawn, right against the table top (her legs go under it)
@@ -4473,11 +4473,11 @@ function drawAudSign(){
 function drawLabDoor(x=334){
   const w=56,lw=w/2-1;
   plaque(x+w/2,0,'LABORATÓRIO','#1f4a33','#d9a441');
-  r(x-4,9,w+8,39,'#776f63');r(x-4,9,w+8,1,'#9a9084');
-  r(x-2,12,w+4,36,'#2e241d');
-  if(t3Pronta(T3_PORTA_LAB_IMG)){t3D(T3_PORTA_LAB_IMG,7,7,50,38,x+3,10);
+  const frame=()=>{r(x-4,9,w+8,39,'#776f63');r(x-4,9,w+8,1,'#9a9084');r(x-2,12,w+4,36,'#2e241d');};
+  if(t3Pronta(T3_PORTA_LAB_IMG)){t3D(T3_PORTA_LAB_IMG,7,7,50,38,x+3,10); // (v5.13) no old stone frame around the PixelLab door
     r(x+w/2-6,30,12,10,'#f4f6f4');r(x+w/2-6,30,12,1,'#2d6fb5');r(x+w/2-2,32,4,6,'#2d6fb5');px(x+w/2-1,31,'#2d6fb5');px(x+w/2,31,'#2d6fb5');
     r(x+w+4,24,7,11,'#1d1612');r(x+w+5,25,5,5,'#2e241d');return;}
+  frame();
   for(const lx of [x,x+lw+2]){
     r(lx,13,lw,35,'#5a3d24');r(lx,13,lw,1,'#7a522f');
     r(lx+4,17,lw-8,12,'#86aebb');r(lx+5,18,2,7,'#a9c7d2');r(lx+4,17,lw-8,1,'#4a3020');
@@ -15149,13 +15149,14 @@ window.fundosPreparar=()=>{if(fundosT0)return;fundosT0=performance.now();bgTodos
 window.fundosProntos=()=>!fundosT0||performance.now()-fundosT0>12000||bgTodos().every(c=>{const e=BG_IMG.get(c);return !e||e.ok;});
 // (v5.10) the exit door seen from inside is the very door of the corridor: classrooms, lab, library, storeroom
 const PORTA_SUL={sala101:'SALA',sala103:'SALA',sala201:'SALA',sala204:'SALA',salaLab:'LAB',salaBib:'BIB',salaAlx:'ALX'};
+const PORTA_REMENDO={salaAlx:[164,190,56,34]}; // (v5.13) where the old doorway is wider than the patch: the storeroom (the yellow floor line went missing beside the door)
 function drawPortaInterna(){
   const k=PORTA_SUL[scene];if(!k)return false;
   const [im,sx,sy,sw,sh]={SALA:[T3_PORTA_SALA_IMG,8,8,32,37],LAB:[T3_PORTA_LAB_IMG,7,7,50,38],BIB:[T3_PORTA_BIB_IMG,7,2,50,29],ALX:[T3_PORTA_ALX_IMG,5,4,22,32]}[k];
   if(!t3Pronta(im))return false;
   const g0=g;g=fctx;
   const st=(STAIRS[scene]||[]).find(e=>!e.up&&Math.abs((e.x0+e.x1)/2-192)<=8&&e.edge>=196),bg=bgLeve((PORTA_BG[scene]||(()=>T2_BG[scene]))());
-  if(st&&bg){const R=st.x1-st.x0>=40?[160,190,64,34]:[171,193,42,31]; // the old doorway of the background is painted over with the wall and floor beside it (same rows)
+  if(st&&bg){const R=PORTA_REMENDO[scene]||(st.x1-st.x0>=40?[160,190,64,34]:[171,193,42,31]); // the old doorway of the background is painted over with the wall and floor beside it (same rows)
     fctx.drawImage(bg,R[0]-R[2],R[1],R[2],R[3],R[0],R[1],R[2],R[3]);}
   t3S=null;t3D(im,sx,sy,sw,sh,Math.round(192-sw/2),H-sh);t3S=null;g=g0;return true;
 }
@@ -17832,7 +17833,9 @@ function miniDone(L){for(const k in MINI)if(miniFeita(k))L.push({k,t:MINI[k].nom
     act:()=>say([{t:'Revistas antigas sobre a mesa. Na capa da mais usada: "Mitocôndria Hoje: dez motivos para respeitar o seu NADH".'}])});
   mv({id:'convPoltrona',name:'Poltrona',cx:654,top:318,base:346,solid:{x:640,y:334,w:28,h:12},draw:()=>{if(t3Pronta(T3_POLTRONA_AM_IMG)){t3S={ax:654,ay:346,k:1.15};t3D(T3_POLTRONA_AM_IMG,0,0,24,24,642,323);t3S=null;return;}sofa(644,20,346,'#a8862a','#c9a227','#e8bf3f');},
     act:()=>say([{t:'Uma poltrona cor de mostarda. Quem senta aqui costuma dormir antes da segunda página.'}])});
-  const jogos=(id,nm,x,y,tampo,L)=>mv({id,name:nm,cx:x+24,top:y-20,base:y+30,solid:{x:x-2,y:y-9,w:52,h:39},draw:()=>{drawStudyTable(x,y);tampo(x,y-3);},act:()=>say(L)});
+  const jogos=(id,nm,x,y,tampo,L)=>{ // (v5.13) a student sitting on a far chair: the chair is left out, the table top's outline in front of them
+    const busy=cx=>SCENES.terreo.some(o=>o.sitting>0&&o.seat&&o.seat.crop===17&&o.seat.cx===cx&&Math.abs(o.seat.top-(y-19))<3);
+    mv({id,name:nm,cx:x+24,top:y-20,base:y+30,solid:{x:x-2,y:y-9,w:52,h:39},key:()=>(busy(x+13)?'a':'')+(busy(x+33)?'b':''),draw:()=>{drawStudyTable(x,y,false,busy);tampo(x,y-3);},act:()=>say(L)});};
   jogos('convJogos','Xadrez das Enzimas',434,312,(x,y)=>{for(let i=0;i<5;i++)for(let j=0;j<3;j++)r(x+14+i*4,y+4+j*4,4,4,(i+j)%2?'#efe3c8':'#3a2414');
       px(x+18,y+5,'#d0352b');px(x+26,y+9,'#d0352b');px(x+22,y+11,'#2d6fb5');px(x+30,y+5,'#2d6fb5');},
     [{t:'Um tabuleiro de Xadrez das Enzimas. O rei é a fosfofrutocinase-1: se ele cair, a via para.'},{t:'Um bilhete ao lado das peças: "Partida em andamento. Não mexa!"'}]);
@@ -17923,9 +17926,9 @@ function miniDone(L){for(const k in MINI)if(miniFeita(k))L.push({k,t:MINI[k].nom
   VISIT.terreo.seats=()=>[{cx:574,top:288,base:319,crop:0,by:null,go:y0=>[[523,y0],[523,240],[542,240],[542,326],[574,326]]},
     {cx:606,top:288,base:319,crop:0,by:null,go:y0=>[[523,y0],[523,240],[542,240],[542,326],[606,326]]},
     {cx:654,top:316,base:347,crop:0,by:null,go:y0=>[[523,y0],[523,240],[680,240],[680,354],[654,354]]},
-    ...[447,467].map(cx=>({cx,top:292,base:343,crop:20,by:null,go:y0=>[[523,y0],[523,240],[cx,240],[cx,300]]})),
-    ...[447,467].map(cx=>({cx,top:352,base:403,crop:20,by:null,go:y0=>[[523,y0],[523,240],[510,240],[510,360],[cx,360]]})),
-    ...[537,557].map(cx=>({cx,top:404,base:455,crop:20,by:null,go:y0=>[[523,y0],[523,240],[510,240],[510,412],[cx,412]]}))];
+    ...[447,467].map(cx=>({cx,top:293,base:343,crop:17,by:null,go:y0=>[[523,y0],[523,240],[cx,240],[cx,300]]})),
+    ...[447,467].map(cx=>({cx,top:353,base:403,crop:17,by:null,go:y0=>[[523,y0],[523,240],[510,240],[510,360],[cx,360]]})),
+    ...[537,557].map(cx=>({cx,top:405,base:455,crop:17,by:null,go:y0=>[[523,y0],[523,240],[510,240],[510,412],[cx,412]]}))];
   VISIT.andar2.seats=()=>[520,548,604,632].map(cx=>({cx,top:446,base:477,crop:0,by:null,go:y0=>[[554,y0],[554,240],[480,240],[480,484],[cx,484]]}));
 }
 
