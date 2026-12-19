@@ -444,6 +444,8 @@ body.gp .tela-enredo .ctl-help{display:flex}
 .tp-carta{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:16px;width:clamp(100px,13vw,170px);padding:22px 12px 18px;background:#0d0806;border:4px solid var(--line);box-shadow:0 6px 0 #0d0806;transition:transform .12s}
 .tp-carta canvas{display:block;width:min(96px,100%);height:auto;aspect-ratio:2/3;image-rendering:pixelated}
 .tp-carta canvas.retrato{aspect-ratio:1/1;width:min(112px,100%)} /* (v5.13) the bust portraits */
+@keyframes tpVira{0%,100%{transform:scaleX(1)}50%{transform:scaleX(0)}}
+.tp-carta canvas.vira{animation:tpVira .26s steps(6,end)} /* (v5.13) a card turning over: portrait <-> paper cut-out */
 .tp-nome{text-align:center;line-height:1.5;font-family:var(--f-display);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .tp-carta:hover{transform:translateY(-3px)}
 .tp-carta.on{border-color:var(--accent);background:#2a1a10;transform:translateY(-4px)}
@@ -15923,6 +15925,11 @@ const RETRATO_B64={"m":"iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAANqklEQVR4
 const RETRATO={};for(const k in RETRATO_B64){const im=new Image();im.onload=()=>{if(window.redesenharRetratos)window.redesenharRetratos();};im.src='data:image/png;base64,'+RETRATO_B64[k];RETRATO[k]=im;}
 window.retratoPersonagem=(cv,av)=>{const im=RETRATO[av];if(!im||!im.complete||!im.naturalWidth)return false;
   if(cv.width!==96){cv.width=96;cv.height=96;}cv.classList.add('retrato');const c=cv.getContext('2d');c.clearRect(0,0,96,96);c.imageSmoothingEnabled=false;c.drawImage(im,0,0);return true;};
+window.papelPersonagem=(cv,av,sk)=>{ // (v5.13) the old paper cut-out, shown now and then in place of the portrait
+  if(!AVATARS.includes(av))return false;
+  const old=genero,oldA=avatar,oldP=pele;avatar=av;genero=avGirl(av)?'f':'m';if(sk!=null)pele=sk;
+  const sp=personSprite('player','shirt','down',0,false);genero=old;avatar=oldA;pele=oldP;
+  if(cv.width!==96){cv.width=96;cv.height=96;}cv.classList.add('retrato');const c=cv.getContext('2d');c.clearRect(0,0,96,96);c.imageSmoothingEnabled=false;c.drawImage(sp.c,0,0,20,30,18,3,60,90);return true;};
 window.miniaturaPersonagem=(cv,av,blink,sk)=>{
   if(!AVATARS.includes(av))av='m';
   {const A=AVHI[av]; // the PixelLab avatars: the standing front pose (2:3 like the card)
@@ -22511,13 +22518,31 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
   }
 
   /* character screen: eight thumbnails drawn by the game's sprite code; they blink now and then */
+  // (v5.13) now and then a card turns over and shows the old paper cut-out for a moment (one card at a time, every 3-4 s)
+  function papelSorteio(lista, peleFn){
+    var T = {on: true, t: 0};
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return T;
+    function vira(cv){ cv.classList.remove('vira'); void cv.offsetWidth; cv.classList.add('vira'); }
+    function proxima(){ T.t = setTimeout(function(){
+      if (!T.on) return;
+      var L = lista().filter(function(c){ return !c.classList.contains('on'); }); if (!L.length) { proxima(); return; }
+      var c = L[Math.floor(Math.random() * L.length)], cv = c.querySelector('canvas'), gn = c.dataset.gen;
+      c.dataset.papel = '1'; vira(cv);
+      setTimeout(function(){ if (window.papelPersonagem) window.papelPersonagem(cv, gn, peleFn(gn)); }, 130);
+      setTimeout(function(){ vira(cv); setTimeout(function(){ delete c.dataset.papel; if (window.retratoPersonagem) window.retratoPersonagem(cv, gn); }, 130); }, 930);
+      proxima();
+    }, 3000 + Math.random() * 1000); }
+    proxima(); return T;
+  }
+  function papelPara(T){ if (T){ T.on = false; clearTimeout(T.t); } }
+  var papelP = null, papelA = null;
   var telaPersonagem = document.getElementById('telaPersonagem');
   var cartas = Array.prototype.slice.call(telaPersonagem.querySelectorAll('.tp-carta'));
   var escolha = 0, piscaIv = null, linha = 0;
   // each avatar has its own fixed skin tone (the same one it has as the adventure friend); no skin picker
   function peleDe(gn){ var A = window.amigosInfo ? window.amigosInfo() : {}; return A[gn] && A[gn].pele != null ? A[gn].pele : 1; }
   function desenharCartas(piscando){
-    cartas.forEach(function(c, i){ var cv = c.querySelector('canvas'); if (window.retratoPersonagem && window.retratoPersonagem(cv, c.dataset.gen)) return; if (window.miniaturaPersonagem) window.miniaturaPersonagem(cv, c.dataset.gen, piscando === i, peleDe(c.dataset.gen)); });
+    cartas.forEach(function(c, i){ var cv = c.querySelector('canvas'); if (c.dataset.papel) return; if (window.retratoPersonagem && window.retratoPersonagem(cv, c.dataset.gen)) return; if (window.miniaturaPersonagem) window.miniaturaPersonagem(cv, c.dataset.gen, piscando === i, peleDe(c.dataset.gen)); });
   }
   function marcarLinha(l){
     linha = 0;
@@ -22537,12 +22562,13 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
     desenharCartas(-1);
     var n = 0;
     piscaIv = setInterval(function(){ n++; desenharCartas(n % 3 === 0 ? (n / 3) % cartas.length : -1); }, 600);
+    papelPara(papelP); papelP = papelSorteio(function(){ return cartas; }, peleDe);
     try{ cartas[escolha].focus({preventScroll: true}); }catch(e){}
   }
   var avEscolhido = 'm', nomeEscolhido = '';
   function confirmarPersonagem(){
     if (telaPersonagem.style.display === 'none') return;
-    clearInterval(piscaIv);
+    clearInterval(piscaIv); papelPara(papelP);
     bipLoad(660, 0, .08, 'square', .05); bipLoad(990, .07, .14, 'square', .05);
     var gn = cartas[escolha].dataset.gen, pele = peleDe(gn);
     if (window.registrarPersonagem) window.registrarPersonagem(gn, pele);
@@ -22581,7 +22607,7 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
   var telaAmigo = document.getElementById('telaAmigo'), amCartas = [], amEsc = 0, amIv = null;
   function amDesenhar(pisca){
     var A = window.amigosInfo ? window.amigosInfo() : {};
-    amCartas.forEach(function(c, i){ var cv = c.querySelector('canvas'); if (window.retratoPersonagem && window.retratoPersonagem(cv, c.dataset.gen)) return; if (window.miniaturaPersonagem) window.miniaturaPersonagem(cv, c.dataset.gen, pisca === i, (A[c.dataset.gen] || {}).pele); });
+    amCartas.forEach(function(c, i){ var cv = c.querySelector('canvas'); if (c.dataset.papel) return; if (window.retratoPersonagem && window.retratoPersonagem(cv, c.dataset.gen)) return; if (window.miniaturaPersonagem) window.miniaturaPersonagem(cv, c.dataset.gen, pisca === i, (A[c.dataset.gen] || {}).pele); });
   }
   function amEscolher(i){
     amEsc = i;
@@ -22603,10 +22629,11 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
     telaAmigo.style.display = '';
     amEscolher(0); amDesenhar(-1);
     var n = 0; amIv = setInterval(function(){ n++; amDesenhar(n % 3 === 0 ? (n / 3) % amCartas.length : -1); }, 600);
+    papelPara(papelA); papelA = papelSorteio(function(){ return amCartas; }, function(k){ var A = window.amigosInfo ? window.amigosInfo() : {}; return (A[k] || {}).pele; });
   }
   function confirmarAmigo(){
     if (telaAmigo.style.display === 'none') return;
-    clearInterval(amIv);
+    clearInterval(amIv); papelPara(papelA);
     bipLoad(660, 0, .08, 'square', .05); bipLoad(990, .07, .14, 'square', .05);
     var av = amCartas[amEsc].dataset.gen;
     if (window.registrarAmigo) window.registrarAmigo(av);
