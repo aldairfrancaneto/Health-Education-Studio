@@ -15166,7 +15166,7 @@ function drawPortaInterna(frente){ // (v5.13) in front only the door itself: the
   if(st&&bg&&!frente){const R=PORTA_REMENDO[scene]||(st.x1-st.x0>=40?[160,190,64,34]:[171,193,42,31]); // the old doorway of the background is painted over with the wall and floor beside it (same rows)
     fctx.drawImage(bg,R[0]-R[2],R[1],R[2],R[3],R[0],R[1],R[2],R[3]);}
   t3S=null;t3D(im,sx,sy,sw,sh,Math.round(192-sw/2),H-sh);t3S=null;
-  if(k==='BIB')plaque(192,H-sh+2,'BIBLIOTECA','#3a2414','#d9a441'); // (v5.13) the library sign seen from inside too
+  if(k==='BIB')plaque(192,H-sh-10,'BIBLIOTECA','#3a2414','#d9a441'); // (v5.13) the library sign seen from inside too, above the door as outside
   g=g0;return true;
 }
 function drawPortaSulFrente(){
@@ -19374,7 +19374,7 @@ TRILHA=[
   {n:1,dia:1,em:[['terreo','lixeiras']],xy:[[176,211]],
    achar:'Entre as lixeiras do térreo, no meio de copinhos de café, uma bola de papel. Você desamassa: é a sua folha da reação 1! Toda vincada, como se alguém a tivesse amassado com raiva.',
    pista:'Onde a água corre e ninguém fala alto, no térreo, embaixo da pia de quem é como você.'},
-  {n:2,dia:1,em:[['salaBanMterreo','salaBanMterreo_pias','m'],['salaBanFterreo','salaBanFterreo_pias','f']],xy:[[54,72],[292,192]],
+  {n:2,dia:1,em:[['salaBanMterreo','salaBanMterreo_pias','m'],['salaBanFterreo','salaBanFterreo_pias','f']],xy:[[96,72],[292,192]],
    achar:'Embaixo da pia, encostada no cano, uma folha amassada e meio úmida. É a sua folha da reação 2!',
    pista:'Suba um andar. Quem vive de luz e de água guarda no vaso, num canto, o que alguém quis jogar fora.'},
   {n:4,dia:1,em:[['andar1','plantaA']],xy:[[40,211]],
@@ -19386,7 +19386,7 @@ TRILHA=[
   {n:6,dia:2,em:[['salaAud','audFilaD20']],xy:[[26,208]],
    achar:'Na última fileira do auditório, embaixo de uma poltrona, uma folha amassada. É a sua folha da reação 6!',
    pista:'Desça um andar e lave as mãos: a pia de quem é como você esconde mais um pedaço do caminho.'},
-  {n:7,dia:2,em:[['salaBanMandar1','salaBanMandar1_pias','m'],['salaBanFandar1','salaBanFandar1_pias','f']],xy:[[54,72],[292,192]],
+  {n:7,dia:2,em:[['salaBanMandar1','salaBanMandar1_pias','m'],['salaBanFandar1','salaBanFandar1_pias','f']],xy:[[96,72],[292,192]],
    achar:'Embaixo da pia do banheiro do 1º andar, mais uma folha amassada. É a sua folha da reação 7!',
    pista:'Na sala duzentos e um, o cesto que engole rascunhos engoliu também a sua folha.'},
   {n:8,dia:2,em:[['sala201','mesaProf201']],xy:[[243,86]],
