@@ -3925,7 +3925,7 @@ function drawHi(c,s,fr,x,y,a){ // s: screen pixels per game point; (x,y): the fe
 }
 const asLook=(as,fn)=>as==='amigo'?withLook(fn):fn(); // draw with the looks of the adventure friend or one's own
 
-function marinaSeated(t){return personSprite('marina','skirt','down',0,blinkAt(t,1.3),20);} // head and body over the table
+function marinaSeated(t){return personSprite('marina','skirt','down',0,blinkAt(t,1.3),18);} // head and body over the table (v5.12: cut at the waist, the skirt under the table)
 function cidaSprite(t){
   return personSprite('cida','shirt','down',0,blinkAt(t,2.1),20); // behind the counter
 }
@@ -4038,7 +4038,7 @@ const marinaSaiu=()=>!!flags&&(!!flags.seated||flags.marinaVai===diaN()||flags.m
   ||(!flags.diaAntigo&&diaN()>=2&&typeof adOn==='function'&&adOn())); // (v3.63) she took her backpack to class (v4.40: from Tuesday on she is never at the ground-floor study table: her day is the class, lunch and the 2nd floor)
 add({id:'marinaBag',deco:true,cx:490,top:100,base:112,get solid(){return marinaSaiu()?{x:-99,y:-99,w:0,h:0}:{x:486,y:108,w:9,h:4};},get noShadow(){return marinaSaiu();},key:()=>marinaSaiu()?1:0,draw:()=>{if(!marinaSaiu())drawMarinaBag();}});
 const marinaT=add({id:'marina',name:'Marina',cx:445,top:72,base:121,oy:104,noShadow:true,solid:{x:440,y:92,w:10,h:4},
-  sprite:t=>{if(marinaSaiu())return null;const c=marinaSeated(t);return {c:c.c,x:437,y:76};}, // (v5.10) a bit lower, the new table top hides her waist
+  sprite:t=>{if(marinaSaiu())return null;const c=marinaSeated(t);return {c:c.c,x:437,y:73};}, // (v5.12) the new table top starts at y 90: drawn 3 higher and cut at the waist, she shows down to y 91 (crop 18); at y 76 her skirt lay over the table top
   act:()=>{
     // first talk: the player asks about the lost sheets; Marina points to the professors and to the new badges
     if(!flags.marina) return say([
