@@ -16425,13 +16425,13 @@ add({id:'secJanela',name:'Janela',wall:true,cx:290,top:8,zone:{x:262,y:64,w:56,h
     r(264,8,52,30,'#5a3d24');r(266,10,48,26,'#86aebb');r(289,10,2,26,'#5a3d24');r(266,22,48,1,'#5a3d24');
     r(270,13,8,2,'#e9ece6');r(296,26,10,2,'#e9ece6');r(262,37,56,3,'#a87445');r(268,30,6,6,'#3f8a4c');r(270,28,2,2,'#5aa865');},
   act:()=>say([{t:'Uma janela com um vasinho de suculenta no peitoril. Lá fora, o estacionamento da faculdade.'}])});
-add({id:'secArquivo',name:'Arquivo de aço',cx:130,top:66,base:116,solid:{x:116,y:104,w:28,h:12},draw:()=>{if(t3Pronta(T3_ARQUIVO_IMG)){t3D(T3_ARQUIVO_IMG,7,6,19,39,120,77);return;}
+add({id:'secArquivo',name:'Arquivo de aço',cx:152,top:41,base:80,solid:{x:143,y:68,w:19,h:12},draw:()=>{if(t3Pronta(T3_ARQUIVO_IMG)){t3D(T3_ARQUIVO_IMG,7,6,19,39,142,41);return;} // (v5.13) in a pair with the next one, against the north wall
     r(116,70,28,46,'#9aa2a9');r(116,70,28,1,'#d8dee2');for(let k=0;k<4;k++){r(118,72+k*11,24,9,'#b9c2c8');r(126,75+k*11,8,2,'#4a5055');r(127,72+k*11+6,6,1,'#efe3c8');}},
   act:()=>say([{t:'Um arquivo de aço de quatro gavetas. Cada gaveta tem um ano escrito na etiqueta.'}])});
-[[160,80,'Outro arquivo de aço. A gaveta de cima não fecha direito: tem papel demais lá dentro.'],
- [22,150,'Um arquivo encostado na parede. A etiqueta diz "MATRÍCULAS". A de baixo diz "NÃO ABRIR ÀS SEXTAS".'],
+[[171,80,'Outro arquivo de aço. A gaveta de cima não fecha direito: tem papel demais lá dentro.'],
+ [343,80,'Um arquivo encostado na parede. A etiqueta diz "MATRÍCULAS". A de baixo diz "NÃO ABRIR ÀS SEXTAS".'],
  [362,80,'Mais um arquivo de aço. Na lateral, um ímã de geladeira em forma de mitocôndria.']].forEach(([cx,b,t],k)=>
-  add({id:'secArquivo'+(k+2),name:'Arquivo de aço',cx,top:b-39,base:b,solid:{x:cx-12,y:b-12,w:24,h:12}, // (v5.10) three more cabinets
+  add({id:'secArquivo'+(k+2),name:'Arquivo de aço',cx,top:b-39,base:b,solid:{x:cx-9,y:b-12,w:19,h:12}, // (v5.10) three more cabinets
     draw:()=>{if(t3Pronta(T3_ARQUIVO_IMG))t3D(T3_ARQUIVO_IMG,7,6,19,39,cx-10,b-39);},act:()=>say([{t}])}));
 function t2OfficeDesk(x,base,k){
   if(t3Pronta(T3_MESAESC_IMG)){t3D(T3_MESAESC_IMG,6,2,52,28,x+4,base-24);
@@ -16450,7 +16450,7 @@ add({id:'secMesa1',name:'Mesa da secretaria',cx:70,top:96,base:124,solid:{x:40,y
   act:()=>say([{t:'Uma mesa com computador, pilhas de requerimentos e um carimbo de "RECEBIDO".'}])});
 add({id:'secMesa2',name:'Mesa da secretaria',cx:190,top:96,base:124,solid:{x:160,y:104,w:60,h:20},draw:()=>t2OfficeDesk(160,124,1),
   act:()=>say([{t:'Outra mesa. Na caneca vermelha está escrito: "Melhor secretária do mundo".'}])});
-add({id:'secCopiadora',name:'Copiadora',cx:268,top:90,base:124,solid:{x:250,y:110,w:36,h:14},draw:()=>{if(t3Pronta(T3_COPIADORA_IMG)){t3D(T3_COPIADORA_IMG,6,6,28,24,254,100);return;}
+add({id:'secCopiadora',name:'Copiadora',cx:268,top:88,base:124,solid:{x:244,y:108,w:48,h:16},draw:()=>{if(t3Pronta(T3_COPIADORA_IMG)){t3S={ax:268,ay:124,k:1.5};t3D(T3_COPIADORA_IMG,6,6,28,24,254,100);t3S=null;return;} // (v5.13) half again as big
     r(250,96,36,28,'#d8dee2');r(250,96,36,1,'#f4f6f4');r(252,92,30,4,'#9aa2a9');r(254,104,20,3,'#4a5055');r(276,100,8,4,'#5aa865');
     r(252,112,32,10,'#b9c2c8');r(254,114,28,2,'#9aa2a9');r(254,118,28,2,'#9aa2a9');r(282,106,8,3,'#efe3c8');},
   act:()=>say([{t:'A copiadora. Um papel colado nela: "Se travar, não puxe o papel à força."'}])});
@@ -17829,11 +17829,13 @@ function miniDone(L){for(const k in MINI)if(miniFeita(k))L.push({k,t:MINI[k].nom
   chao('convTapete',297,()=>{r(520,298,148,66,'#2f6f6a');r(522,300,144,62,'#c9a227');r(524,302,140,58,'#3f8a84');
     for(let i=0;i<7;i++)r(532+i*20,330,10,2,'#c9a227');});
   // (v5.13) three low bookcases in a row behind the sofa, between the lounge and the study tables (the walkers' columns at x 542 and 680 stay free)
-  [[570,['Uma estante baixa que separa a convivência do resto do corredor. Livros doados pelos veteranos.','Na lombada de um deles: "Bioquímica para quem tem pressa". Está todo marcado de amarelo.']],
+  [[454,['Uma estante baixa com enciclopédias antigas. A letra G tem a capa gasta: alguém procurou muito por glicose.']],
+   [495,['Revistas de divulgação científica empilhadas. Na capa de cima: "O que a mitocôndria faz enquanto você dorme".']],
+   [570,['Uma estante baixa que separa a convivência do resto do corredor. Livros doados pelos veteranos.','Na lombada de um deles: "Bioquímica para quem tem pressa". Está todo marcado de amarelo.']],
    [610,['Mais livros doados. Um guia de plantão, um atlas de anatomia e três romances que ninguém devolveu.']],
    [650,['Na última prateleira, um bilhete: "Pegue um livro, deixe um livro. E não deixe resumo de glicólise no lugar!"']]].forEach(([cx,L],i)=>
-    mv({id:'convEstante'+i,name:'Estante de livros',cx,top:258,base:284,solid:{x:cx-20,y:276,w:40,h:8},
-      draw:()=>{if(!t3Pronta(T3_ESTANTE_IMG))return;t3S={ax:cx,ay:284,k:.7};t3D(T3_ESTANTE_IMG,19,6,58,38,cx-29,246);t3S=null;},act:()=>say(L.map(t=>({t})))}));
+    mv({id:'convEstante'+i,name:'Estante de livros',cx,top:210,base:236,solid:{x:cx-20,y:228,w:40,h:8}, // (v5.13) halfway between the sofa and the study tables; gaps at x 516-548 and 672+ for the walkers' columns
+      draw:()=>{if(!t3Pronta(T3_ESTANTE_IMG))return;t3S={ax:cx,ay:236,k:.7};t3D(T3_ESTANTE_IMG,19,6,58,38,cx-29,198);t3S=null;},act:()=>say(L.map(t=>({t})))}));
   mv({id:'convSofa',name:'Sofá',cx:590,top:290,base:318,solid:{x:552,y:306,w:76,h:12},draw:()=>{sofa(556,68,318,'#7a2e3e','#9a3f4e','#b85a68');r(589,305,2,9,'#7a2e3e');},
     act:()=>say([{t:'Um sofá velho e muito confortável, disputado no intervalo.'},{t:'Entre as almofadas você encontra uma caneta, três moedas e um resumo de glicólise amassado.'}])});
   mv({id:'convMesaCentro',name:'Mesa de centro',cx:590,top:334,base:352,solid:{x:572,y:342,w:36,h:10},draw:()=>{
