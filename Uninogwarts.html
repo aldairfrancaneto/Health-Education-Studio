@@ -2867,7 +2867,7 @@ function buildBg(){
     y+=h;}
   for(let i=0;i<700;i++){const x=(R()*SW1)|0,yy=48+((R()*164)|0);px(x,yy,R()<.5?'#5e564c':'#958b7e');}
   // (v5.09) the PixelLab tiles over the old stones: wall blocks and floor flagstones
-  t3Preenche(bgctx,T3_PAREDE,0,4,SW1,27,4);t3Preenche(bgctx,T3_PISO,0,48,SW1,164,48);
+  t3Preenche(bgctx,T3_PAREDE,0,4,SW1,27,4);t3Preenche(bgctx,T3_PISO_ESCURO,0,48,SW1,164,48); // (v5.13) the dark oak of the candle corridor and the old lab (was the stone T3_PISO)
   // warm light pools + daylight from the entrance, ordered dithering
   const id=bgctx.getImageData(0,0,SW1,212),d=id.data;
   for(let yy=0;yy<212;yy++)for(let x=0;x<SW1;x++){
@@ -16335,7 +16335,7 @@ function t2Planks(cols,hi,lo,step){return (R,X0,X1,y,Y1)=>{const pick=a=>a[(R()*
       if(b>a){r(a,yy,b-a,6,pick(cols));r(a,yy,b-a,1,hi);if(x+w-1<X1&&x+w-1>=X0)r(x+w-1,yy,1,6,lo);}x+=w;}
     r(X0,yy+5,X1-X0,1,lo);}
   for(let i=0;i<120*T2_EXT/96;i++)px(X0+((R()*(X1-X0))|0),212+((R()*T2_EXT)|0),R()<.5?lo:hi);};}
-const bgT2=t2Extend(bg,T2_EXR.terreo,512,(R,X0,X1,y,Y1)=>{t2Stones(R,X0,X1,y,Y1);t3Preenche(g,T3_PISO,X0,y,X1-X0,Y1-y,48);});
+const bgT2=t2Extend(bg,T2_EXR.terreo,512,(R,X0,X1,y,Y1)=>{t2Stones(R,X0,X1,y,Y1);t3Preenche(g,T3_PISO_ESCURO,X0,y,X1-X0,Y1-y,48);});
 const bg1T2=t2Extend(bg1,T2_EXR.andar1,513,(R,X0,X1,y,Y1)=>{t2Stones(R,X0,X1,y,Y1);t3Preenche(g,T3_PISO_CARVALHO,X0,y,X1-X0,Y1-y,48);}); // (v5.12) the light oak of the corridor (was the ground floor's stone) // the great hall: stone flagstones
 const bg2T2=t2Extend(bg2,T2_EXR.andar2,514,(R,X0,X1,y,Y1)=>{t2Planks(['#8a5a34','#7a522f','#94603a','#80562f'],'#a87445','#5a3d24',11)(R,X0,X1,y,Y1);t3Preenche(g,T3_PISO_CARVALHO,X0,y,X1-X0,Y1-y,48);}); // (v5.12) the light oak of the corridor over the planks
 // T2: the restrooms, two doors in the left wall of the new area on the ground and 1st floors (the door of
