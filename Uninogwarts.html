@@ -5389,6 +5389,7 @@ function buildBgPocoes(){
     while(x<W){const w=18+((R()*18)|0);r(x+1,y+1,w-1,11,pick(['#5d5a52','#545149','#67635a','#4f4c45']));r(x+1,y+1,w-1,1,'#767166');
       if(R()<.15){const cx_=x+4+((R()*(w-8))|0);pxLine(cx_,y+3,cx_+3,y+8,'#3a3731');}x+=w;}}
   for(let i=0;i<260;i++)px((R()*W)|0,64+((R()*148)|0),R()<.5?'#3a3731':'#6f6a60');
+  t3Preenche(bgS204ctx,T3_PISO_CARVALHO,0,64,W,148,64); // (v5.12) the light oak of the 2nd-floor corridor and room 201 (the cauldron's green glow still goes on top)
   // green glow around the teacher's cauldron
   const id2=bgS204ctx.getImageData(0,64,W,148),d2=id2.data;
   for(let y=0;y<148;y++)for(let x=0;x<W;x++){
