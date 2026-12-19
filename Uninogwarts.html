@@ -1755,7 +1755,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 5.13 &middot; Última atualização: 19 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 5.14 &middot; Última atualização: 19 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -3935,7 +3935,7 @@ function drawHi(c,s,fr,x,y,a){ // s: screen pixels per game point; (x,y): the fe
 }
 const asLook=(as,fn)=>as==='amigo'?withLook(fn):fn(); // draw with the looks of the adventure friend or one's own
 
-function marinaSeated(t){return personSprite('marina','skirt','down',0,blinkAt(t,1.3),17);} // head and body over the table (v5.12: cut at y 90, where the table top's dark outline starts, so the outline stays in front of her)
+function marinaSeated(t){return personSprite('marina','skirt','down',0,blinkAt(t,1.3),16);} /* (v5.13) one row sooner, the whole thick outline in front */ // head and body over the table (v5.12: cut at y 90, where the table top's dark outline starts, so the outline stays in front of her)
 function cidaSprite(t){
   return personSprite('cida','shirt','down',0,blinkAt(t,2.1),20); // behind the counter
 }
@@ -5959,7 +5959,7 @@ function wanderer(sc,id,name,x0,x1,y,look,lines){
   const o={id,name,x0,x1,y0:y,x:x0+Math.random()*(x1-x0),y,dir:'down',anim:0,moving:false,wait:1+Math.random()*3,cool:5+Math.random()*10,
     tx:null,ty:y,meet:null,chat:0,role:0,talk:0,queue:[],seat:null,sitting:0,sitCool:12+Math.random()*30,
     sprite(t){
-      if(this.sitting>0){const st=this.seat,c=look(Object.assign({},this,{dir:this.hushed?'left':st.dir||'down',anim:0}),t,st.crop);return {c:c.c,x:st.cx-8,y:st.top};}
+      if(this.sitting>0){const st=this.seat,c=look(Object.assign({},this,{dir:this.hushed?'left':st.dir||'down',anim:0}),t,st.crop===17?16:st.crop);return {c:c.c,x:st.cx-8,y:st.top};} // (v5.13) at a study table cut one row sooner: the table's thick dark outline (2 rows) all in front
       const c=look(this,t);return {c:c.c,x:Math.round(this.x)-8,y:Math.round(this.y)-23};},
     fx(t){if(this.chat>0&&!ghBub.some(b=>b.sc===scene&&b.delay<=0))chatBubble(this,t);}, // (a gossip in balloons: no dots)
     act(){stopChat(this);this.wait=4;if(!(this.sitting>0))this.dir=faceTo(this,player);const l=lines[this.talk++%lines.length];say([{who,t:typeof l==='function'?l():l}]);}}; // a line may be a function (gendered words)
@@ -17418,7 +17418,7 @@ function rosaVaga(on){
     Object.assign(o,{lunch:false,rosaVaga:false,sitting:0,noShadow:false,queue:[],tx:null,meet:null,chat:0});}
 }
 {const s0=heloisa.sprite;heloisa.sprite=function(t){
-    if(this.rosaVaga&&this.sitting>0&&this.seat){const st=this.seat,c=personSprite('heloisa','coat',st.dir||'down',0,blinkAt(t,2.4),st.crop);return {c:c.c,x:st.cx-8,y:st.top};}
+    if(this.rosaVaga&&this.sitting>0&&this.seat){const st=this.seat,c=personSprite('heloisa','coat',st.dir||'down',0,blinkAt(t,2.4),st.crop===17?16:st.crop);return {c:c.c,x:st.cx-8,y:st.top};}
     return s0.call(this,t);};
   const f0=heloisa.fx;heloisa.fx=function(t){if(f0)f0.call(this,t);if(this.rosaVaga&&this.chat>0&&!ghBub.some(b=>b.sc===scene&&b.delay<=0))chatBubble(this,t);};
   const a0=heloisa.act;heloisa.act=function(){if(this.rosaVaga&&this.meet)stopChat(this);return a0.apply(this,arguments);};}
