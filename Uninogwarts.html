@@ -4431,7 +4431,7 @@ function buildBg2(){
     while(x<SW1){const w=24+((R()*20)|0);r(x,y,w,6,pick(['#8a5a34','#7a522f','#94603a','#80562f']));r(x,y,w,1,'#a87445');r(x+w-1,y,1,6,'#5a3d24');x+=w;}
     r(0,y+5,SW1,1,'#5a3d24');}
   for(let i=0;i<500;i++)px((R()*SW1)|0,48+((R()*164)|0),R()<.5?'#5a3d24':'#a87445');
-  t3Preenche(bg2ctx,T3_PAREDE,0,4,SW1,27,4);t3Preenche(bg2ctx,T3_PISO_ESCURO,0,48,SW1,164,48); // (v5.09) PixelLab tiles
+  t3Preenche(bg2ctx,T3_PAREDE,0,4,SW1,27,4);t3Preenche(bg2ctx,T3_PISO_CARVALHO,0,48,SW1,164,48); // (v5.09) PixelLab tiles (v5.12: the same light oak as the 1st floor; the dark oak goes to the candle corridor and the old lab)
   const id=bg2ctx.getImageData(0,0,SW1,60),d=id.data;
   for(let y=0;y<60;y++)for(let x=0;x<SW1;x++){
     let inten=0;
@@ -8554,7 +8554,7 @@ function buildBgOculta(){
     while(x<W){const w=22+((R()*18)|0);r(x,y,w,6,pick(['#3a2414','#33200f','#402a17','#2e1d12']));r(x,y,w,1,'#4a3020');r(x+w-1,y,1,6,'#1d1612');x+=w;}
     r(0,y+5,W,1,'#1d1612');}
   for(let i=0;i<420;i++)px((R()*W)|0,64+((R()*148)|0),R()<.6?'#5a3d24':'#6e5a44');
-  t3Preenche(g,T3_PISO_VELHO,0,64,W,148,64); // (v5.09) PixelLab old planks
+  t3Preenche(g,T3_PISO_ESCURO,0,64,W,148,64); // (v5.12) PixelLab dark oak, the same as the candle corridor (was T3_PISO_VELHO)
   r(0,64,W,1,'#120c09');for(let x=0;x<W;x+=2)px(x,65,'#2a1a10');
   // side walls, bottom wall and the way out (dark oak door)
   r(0,64,10,148,'#2e2822');for(let yy=66;yy<212;yy+=8)r(0,yy,9,1,'#1d1612');r(9,64,1,148,'#4a4239');
@@ -8754,6 +8754,7 @@ function buildBgCorK(K){
     while(x<CW){const w=18+((R()*14)|0);r(x,y,w,10,pick(['#3e372f','#37302a','#433b33','#3a332c']));r(x,y,w,1,'#4d453c');r(x+w-1,y,1,10,'#241e19');x+=w;}
     r(0,y+9,CW,1,'#241e19');}
   for(let i=0;i<1200;i++)px((R()*CW)|0,64+((R()*(COR_FLOOR-64))|0),R()<.6?'#2a241f':'#554c42');
+  t3Preenche(g,T3_PISO_ESCURO,0,64,CW,COR_FLOOR-64,64); // (v5.12) the PixelLab dark oak, like the old lab
   r(0,64,CW,1,'#120c09');for(let x=0;x<CW;x+=2)px(x,65,'#2a1a10');
   // south wall seen from above, darkness beyond
   r(0,COR_FLOOR,CW,6,'#2e2822');r(0,COR_FLOOR,CW,1,'#4a4239');r(0,COR_FLOOR+6,CW,1,'#120c09');
@@ -16315,7 +16316,7 @@ function t2Planks(cols,hi,lo,step){return (R,X0,X1,y,Y1)=>{const pick=a=>a[(R()*
   for(let i=0;i<120*T2_EXT/96;i++)px(X0+((R()*(X1-X0))|0),212+((R()*T2_EXT)|0),R()<.5?lo:hi);};}
 const bgT2=t2Extend(bg,T2_EXR.terreo,512,(R,X0,X1,y,Y1)=>{t2Stones(R,X0,X1,y,Y1);t3Preenche(g,T3_PISO,X0,y,X1-X0,Y1-y,48);});
 const bg1T2=t2Extend(bg1,T2_EXR.andar1,513,(R,X0,X1,y,Y1)=>{t2Stones(R,X0,X1,y,Y1);t3Preenche(g,T3_PISO,X0,y,X1-X0,Y1-y,48);}); // the great hall: stone flagstones
-const bg2T2=t2Extend(bg2,T2_EXR.andar2,514,t2Planks(['#8a5a34','#7a522f','#94603a','#80562f'],'#a87445','#5a3d24',11));
+const bg2T2=t2Extend(bg2,T2_EXR.andar2,514,(R,X0,X1,y,Y1)=>{t2Planks(['#8a5a34','#7a522f','#94603a','#80562f'],'#a87445','#5a3d24',11)(R,X0,X1,y,Y1);t3Preenche(g,T3_PISO_CARVALHO,X0,y,X1-X0,Y1-y,48);}); // (v5.12) the light oak of the corridor over the planks
 // T2: the restrooms, two doors in the left wall of the new area on the ground and 1st floors (the door of
 // t2SideDoor moved down to y0, with a pictogram plaque above it: blue for the men's room, pink for the women's)
 function t2BathDoor(x,y0,kind){
