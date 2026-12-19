@@ -4085,11 +4085,12 @@ CHAR_PAL.zelador=Object.assign({},CHAR_PAL.player,{S:'#c98b62',s:'#8a5a3c',H:'#d
 /* ---------- ground floor east wing: library ---------- */
 function drawLibraryDoor(x=492){
   const w=60,lw=w/2-1;
+  if(!t3Pronta(T3_PORTA_BIB_IMG)){ // (v5.13) the old stone arch only without the PixelLab door
   r(x-8,6,w+16,42,'#776f63');r(x-8,6,w+16,1,'#9a9084');
   for(let yy=10;yy<48;yy+=7){r(x-8,yy,7,1,'#5e564c');r(x+w+1,yy+3,7,1,'#5e564c');}
   r(x-4,8,w+8,2,'#857c6f');
   plaque(x+w/2,10,'BIBLIOTECA','#3a2414','#d9a441');
-  r(x-2,21,w+4,27,'#2a1a10');
+  r(x-2,21,w+4,27,'#2a1a10');}
   if(t3Pronta(T3_PORTA_BIB_IMG)){t3D(T3_PORTA_BIB_IMG,7,2,50,28,x+5,20);plaque(x+w/2,10,'BIBLIOTECA','#3a2414','#d9a441');
     r(x+w/2-6,2,12,5,'#efe3c8');r(x+w/2,2,1,5,'#a87445');r(x+w/2-5,3,4,1,'#9aa2a9');r(x+w/2+2,3,4,1,'#9aa2a9');r(x+w/2-6,6,12,1,'#7a2e3e');return;}
   for(const lx of [x,x+lw+2]){
@@ -4553,8 +4554,8 @@ add({id:'lehninger',name:'Retrato de Lehninger',wall:true,cx:597,top:11,zone:wal
  [480,2,'Um notebook aberto com uma videoaula sobre o ciclo de Krebs, pausada.'],
  [600,4,'Uma mesa com um caderno colorido: "Piruvato-cinase: última reação, gera ATP".']].forEach(([x,k,line],i)=>{
   add({id:'mesa2_'+i,name:'Mesa de estudo',cx:x+24,top:139,base:180,solid:{x:x-2,y:141,w:52,h:39},key:()=>(cadeiraOcupada(x+13)?'a':'')+(cadeiraOcupada(x+33)?'b':''),
-    draw:()=>{if(k<3){g.save();g.translate(0,30);drawStudyTable(x,120,false,cadeiraOcupada);(k===1?studyItems1:studyItems2)(x);g.restore();}
-              else{drawStudyTable(x,150,false,cadeiraOcupada);(k===3?studyItems3:studyItems4)(x,150);}},
+    draw:()=>{if(k<3){g.save();g.translate(0,30);drawStudyTable(x,120,false,cadeiraOcupada);g.translate(0,-3);(k===1?studyItems1:studyItems2)(x);g.restore();} // (v5.13) the things on the table 3 higher
+              else{drawStudyTable(x,150,false,cadeiraOcupada);(k===3?studyItems3:studyItems4)(x,147);}},
     act:()=>say([{t:line}])});
 });
 add({id:'escadaDesce2',name:'Escada para o 1º andar',deco:true,cx:363,top:110,base:126,solid:{x:339,y:128,w:47,h:84},
