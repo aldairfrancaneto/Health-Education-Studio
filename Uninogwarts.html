@@ -15151,18 +15151,18 @@ window.fundosProntos=()=>!fundosT0||performance.now()-fundosT0>12000||bgTodos().
 // (v5.10) the exit door seen from inside is the very door of the corridor: classrooms, lab, library, storeroom
 const PORTA_SUL={sala101:'SALA',sala103:'SALA',sala201:'SALA',sala204:'SALA',salaLab:'LAB',salaBib:'BIB',salaAlx:'ALX'};
 const PORTA_REMENDO={salaAlx:[164,190,56,34]}; // (v5.13) where the old doorway is wider than the patch: the storeroom (the yellow floor line went missing beside the door)
-function drawPortaInterna(){
+function drawPortaInterna(frente){ // (v5.13) in front only the door itself: the floor/wall patch stays behind the player
   const k=PORTA_SUL[scene];if(!k)return false;
   const [im,sx,sy,sw,sh]={SALA:[T3_PORTA_SALA_IMG,8,8,32,37],LAB:[T3_PORTA_LAB_IMG,7,7,50,38],BIB:[T3_PORTA_BIB_IMG,7,2,50,29],ALX:[T3_PORTA_ALX_IMG,5,4,22,32]}[k];
   if(!t3Pronta(im))return false;
   const g0=g;g=fctx;
   const st=(STAIRS[scene]||[]).find(e=>!e.up&&Math.abs((e.x0+e.x1)/2-192)<=8&&e.edge>=196),bg=bgLeve((PORTA_BG[scene]||(()=>T2_BG[scene]))());
-  if(st&&bg){const R=PORTA_REMENDO[scene]||(st.x1-st.x0>=40?[160,190,64,34]:[171,193,42,31]); // the old doorway of the background is painted over with the wall and floor beside it (same rows)
+  if(st&&bg&&!frente){const R=PORTA_REMENDO[scene]||(st.x1-st.x0>=40?[160,190,64,34]:[171,193,42,31]); // the old doorway of the background is painted over with the wall and floor beside it (same rows)
     fctx.drawImage(bg,R[0]-R[2],R[1],R[2],R[3],R[0],R[1],R[2],R[3]);}
   t3S=null;t3D(im,sx,sy,sw,sh,Math.round(192-sw/2),H-sh);t3S=null;g=g0;return true;
 }
 function drawPortaSulFrente(){
-  if(drawPortaInterna())return;
+  if(drawPortaInterna(true))return;
   if(CORRIDORS.includes(scene)||scene==='salaSim'||scene==='simGlic')return;
   const st=(STAIRS[scene]||[]).find(e=>!e.up&&Math.abs((e.x0+e.x1)/2-192)<=8&&e.edge>=196);if(!st||(st.need&&!st.need()))return;
   const bg=bgLeve((PORTA_BG[scene]||(()=>T2_BG[scene]))());if(!bg)return;
