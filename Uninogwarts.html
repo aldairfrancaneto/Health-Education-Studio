@@ -1755,7 +1755,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 5.15 &middot; Última atualização: 19 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 5.16 &middot; Última atualização: 20 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -12369,14 +12369,17 @@ function tdSync(force){
   tdBrunoObj=tdBrunoObj||tdFind('bruno');tdGabObj=tdGabObj||tdFind('gabriel');tdFelObj=tdFelObj||tdFind('felipe');
   // Bruno: by the wall with the Liga challenge (his visit), writing in the old lab, on watch by the stairs of the 2nd
   // floor, arguing with Tadeo at its west end, fetching Malvar (the trap); otherwise on the ground floor
-  tdGo(tdBrunoObj,(flags.alost===6&&!flags.dzAsked)||bruVis||oc?null:td===4&&!furto?'salaOculta':td===6?'andar2':'terreo',
+  // (v5.13) Day 2, the Sala 201 scene: Tadeo has sent Bruno there "for the Prof. Neto" (not while Bruno waits by the Liga wall or visits)
+  const s201=trTd2Want(),s201B=s201&&!(flags.alost===6&&!flags.dzAsked)&&!bruVis&&!oc,ja=o=>force||(tdWhere(o)!==scene&&scene!=='sala201'); // put there at once, if nobody sees it
+  if(s201B)tdGo(tdBrunoObj,'sala201',{x:238,y:98,dir:'up'},ja(tdBrunoObj));
+  else tdGo(tdBrunoObj,(flags.alost===6&&!flags.dzAsked)||bruVis||oc?null:td===4&&!furto?'salaOculta':td===6?'andar2':'terreo',
     td===4&&!furto?{x:274,y:132,dir:'up'}:trap?{x:46,y:112,dir:'left'}:td===6?{x:384,y:124,dir:'left'}:{lane:1},force);
   // Gabriel: in the lab for the recording, hidden in the old lab for the trap; otherwise the 2nd floor
   tdGo(tdGabObj,oc||td===6?null:td===4&&!furto?'salaLab':'andar2',td===4&&!furto?{x:358,y:196,dir:'left'}:{lane:1},force);
   tdGo(tdFelObj,'andar2',{lane:1},force);
   // Tadeo: the 2nd floor (its west end while Bruno holds him), the old lab (the trap scene's own Tadeo), then Sala 204
   if(tdNicho&&scene!=='andar2')tdNicho=false;
-  tdGo(tadeo,oc||tdNicho?null:td>=7?'sala204':trTd2Want()?'sala201':'andar2',td>=7?{x:318,y:92,dir:'up'}:trap?{x:30,y:112,dir:'right'}:trTd2Want()?{x:256,y:98,dir:'left'}:{lane:1},force);
+  tdGo(tadeo,oc||tdNicho?null:td>=7?'sala204':s201?'sala201':'andar2',td>=7?{x:318,y:92,dir:'up'}:trap?{x:30,y:112,dir:'right'}:s201?{x:s201B?272:256,y:s201B?96:98,dir:'left'}:{lane:1},s201&&!oc&&!tdNicho?ja(tadeo):force);
   // Larissa
   const lw=tdWhere(larissa);
   if(force&&flags.larJunto)flags.larJunto=false; // (v4.43) a loaded game: she is simply at her place
@@ -19453,7 +19456,7 @@ TRILHA=[
    achar:'Embaixo da pia do banheiro do 1º andar, mais uma folha amassada. É a sua folha da reação 7!',
    pista:'Na sala duzentos e um, o cesto que engole rascunhos engoliu também a sua folha.'},
   {n:8,dia:2,em:[['sala201','mesaProf201']],xy:[[243,86]],
-   achar:'No cesto de papel ao lado da mesa do professor, por baixo de uns rascunhos, uma folha amassada. É a sua folha da reação 8!',
+   achar:'No cesto de papel ao lado da mesa do professor, por cima dos rascunhos, uma folha amassada. É a sua folha da reação 8!',
    futuro:true,pista:'Esta noite, a próxima vai para onde você guarda o que veste para entrar no laboratório. Procure lá quando o sol nascer de novo.'},
   {n:9,dia:3,em:[['terreo','locker42']],xy:[[64,46]],
    achar:'Você abre o armário. Lá no fundo, uma folha dobrada que alguém enfiou pela fresta da porta. Está amassada, mas alguém tentou alisá-la. É a sua folha da reação 9!',
@@ -19657,6 +19660,32 @@ function trTdTick(){
   if(trTdOff()||state!=='play'||fade||dialog||tdCut||!startTime)return;
   const d=diaN(),at=tdWhere(tadeo),TW='TADEO (3º ANO)';
   if(at!==scene||tdMoving(tadeo))return;
+  if(scene==='sala201'&&d===2&&!flags.trTd2&&player.y<190&&tdBrunoObj&&tdWhere(tdBrunoObj)==='sala201'&&!tdMoving(tdBrunoObj)){flags.trTd2=true;flags.trTd2B=true;
+    // (v5.13) Tadeo has sent Bruno to the wastebasket "for the Prof. Neto": he never accuses him, he only takes notes and seems worried
+    const bru=tdBrunoObj,BW='BRUNO (1º ANO)';stopChat(bru);bru.wait=90;bru.dir='up';setMood('tadeo','surprised',3);
+    return trTdTalk([{t:'Perto do cesto de papel, o Bruno está debruçado, mexendo nos rascunhos.'},
+      {t:'Ao lado da mesa do professor, o Tadeo se endireita depressa, como quem foi pego.'},
+      {who:TW,t:'Ah. '+nome1()+'.'},
+      {t:'O Bruno se levanta de um pulo, com as mãos vazias.',run:()=>{bru.dir=faceTo(bru,player);setMood('bruno','surprised',4);}},
+      {who:TW,t:'Ronda de monitor. Alguém anda deixando papel amassado pelas salas do andar.',run:()=>setMood('tadeo','smug',4)},
+      {t:'Ele tira do colete um caderninho de capa preta e anota alguma coisa.'},
+      {who:TW,t:'Sala 201. Terça-feira.'},
+      {who:TW,t:'Só registro, não se preocupe. É o meu trabalho.',run:()=>{tadeo.dir=faceTo(tadeo,bru);}},
+      {who:TW,t:'Bruno, você está pálido. Está tudo bem?'},
+      {who:BW,t:'Está... Eu só vim pegar umas provas. O Prof. Neto pediu.',run:()=>setMood('bruno','worried',8)},
+      {t:'O Tadeo olha para o cesto.'},
+      {who:TW,t:'Provas.'},
+      {who:BW,t:'Que ele jogou fora sem querer. Mas...'},
+      {t:'O Bruno olha os rascunhos.'},
+      {who:BW,t:'...não tem prova nenhuma aqui.'},
+      {t:'Silêncio.'},
+      {who:TW,t:'Tudo bem. Acontece.'},
+      {who:TW,t:'Ele é um bom aluno. Tenho certeza de que tem uma explicação.',run:()=>{tadeo.dir=faceTo(tadeo,player);}},
+      {who:TW,t:'Se achar alguma coisa sua por aí, '+nome1()+'... guarde melhor, desta vez.',run:()=>setMood('tadeo','smug',8)}],2,
+      [{t:'O Bruno sai primeiro, depressa, sem olhar para ninguém.'},
+       {t:'O Tadeo guarda o caderninho no colete e sai logo depois, sem olhar para trás.'}],()=>{
+        tdMove(bru,[[192,bru.y],[192,206],[192,226]],60,()=>{wOff(bru);bru._dep={sc:'sala201',t:tdClock};bru.wait=2;});
+        tadeo.wait=60;tdMove(tadeo,[[200,tadeo.y],[192,206],[192,226]],44,()=>{wOff(tadeo);tadeo._dep={sc:'sala201',t:tdClock};tadeo.wait=2;});});}
   if(scene==='sala201'&&d===2&&!flags.trTd2&&player.y<190){flags.trTd2=true;setMood('tadeo','surprised',3);
     return trTdTalk([{t:'Perto do cesto de papel, o Tadeo se endireita depressa, como quem foi pego.'},
       {who:TW,t:'Ah. '+nome1()+'.'},
