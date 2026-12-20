@@ -15171,7 +15171,7 @@ const PORTA_SUL={sala101:'SALA',sala103:'SALA',sala201:'SALA',sala204:'SALA',sal
 const PORTA_REMENDO={salaAlx:[164,190,56,34]}; // (v5.13) where the old doorway is wider than the patch: the storeroom (the yellow floor line went missing beside the door)
 function drawPortaInterna(frente){ // (v5.13) in front only the door itself: the floor/wall patch stays behind the player // (v5.13) the library door from inside without the dark top band (outside, the sign covers it)
   const k=PORTA_SUL[scene];if(!k)return false;
-  const [im,sx,sy,sw,sh]={SALA:[T3_PORTA_SALA_IMG,8,8,32,37],LAB:[T3_PORTA_LAB_IMG,7,7,50,38],BIB:[T3_PORTA_BIB_IMG,7,7,50,24],ALX:[T3_PORTA_ALX_IMG,5,4,22,32]}[k];
+  const [im,sx,sy,sw,sh]={SALA:[T3_PORTA_SALA_IMG,8,8,32,37],LAB:[T3_PORTA_LAB_IMG,7,7,50,38],BIB:[T3_PORTA_BIB_IMG,7,3,50,28],ALX:[T3_PORTA_ALX_IMG,5,4,22,32]}[k];
   if(!t3Pronta(im))return false;
   const g0=g;g=fctx;
   const st=(STAIRS[scene]||[]).find(e=>!e.up&&Math.abs((e.x0+e.x1)/2-192)<=8&&e.edge>=196),bg=bgLeve((PORTA_BG[scene]||(()=>T2_BG[scene]))());
@@ -16186,6 +16186,12 @@ function buildBgAud(){
   t2Glow(bgAudctx,[[192,40,90,40,.6],[40,24,18,14,.7],[344,24,18,14,.7]],[24,16,6]);
   for(const tx of [40,344]){r(tx-2,18,6,8,'#c99a3c');r(tx-1,16,4,2,'#f2c94c');}
   t2RoomShell('#241318','#4a2430','#1d1612');
+  // (v5.13) the exit door is the corridor's: a padded burgundy double door with gold studs and handles, in a stone frame
+  r(171,193,42,31,'#776f63');r(171,193,42,2,'#9a9084');r(171,193,1,31,'#9a9084');r(212,193,1,31,'#5e564c');
+  r(173,196,38,28,'#2a1a10');
+  for(const x0 of [174,193]){r(x0,197,17,27,'#7a2e3e');r(x0,197,17,1,'#a12a22');r(x0,197,1,27,'#8e3446');
+    for(let yy=200;yy<223;yy+=5)for(let xx=x0+2;xx<x0+17;xx+=4)px(xx,yy,'#c99a3c');}
+  r(191,197,2,27,'#2a1a10');r(187,207,2,6,'#c99a3c');r(195,207,2,6,'#c99a3c');px(187,207,'#f2cf5a');px(195,207,'#f2cf5a');
   ['A','B','C','D'].forEach((row,i)=>{const base=132+i*24;for(const x of [20,224])pxText(row,x<192?x+144:x-5,base-12,'#c99a3c',x<192?undefined:'right');}); // (v4.35) the row letters on the floor
   g=fctx;
 }
