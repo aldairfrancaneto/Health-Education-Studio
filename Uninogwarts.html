@@ -15171,7 +15171,7 @@ const PORTA_SUL={sala101:'SALA',sala103:'SALA',sala201:'SALA',sala204:'SALA',sal
 const PORTA_REMENDO={salaAlx:[164,190,56,34]}; // (v5.13) where the old doorway is wider than the patch: the storeroom (the yellow floor line went missing beside the door)
 function drawPortaInterna(frente){ // (v5.13) in front only the door itself: the floor/wall patch stays behind the player // (v5.13) the library door from inside without the dark top band (outside, the sign covers it)
   const k=PORTA_SUL[scene];if(!k)return false;
-  const [im,sx,sy,sw,sh]={SALA:[T3_PORTA_SALA_IMG,8,8,32,37],LAB:[T3_PORTA_LAB_IMG,7,7,50,38],BIB:[T3_PORTA_BIB_IMG,7,3,50,28],ALX:[T3_PORTA_ALX_IMG,5,4,22,32]}[k];
+  const [im,sx,sy,sw,sh]={SALA:[T3_PORTA_SALA_IMG,8,8,32,37],LAB:[T3_PORTA_LAB_IMG,7,7,50,38],BIB:[T3_PORTA_BIB_IMG,7,2,50,28],ALX:[T3_PORTA_ALX_IMG,5,4,22,32]}[k];
   if(!t3Pronta(im))return false;
   const g0=g;g=fctx;
   const st=(STAIRS[scene]||[]).find(e=>!e.up&&Math.abs((e.x0+e.x1)/2-192)<=8&&e.edge>=196),bg=bgLeve((PORTA_BG[scene]||(()=>T2_BG[scene]))());
