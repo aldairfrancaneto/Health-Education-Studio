@@ -15169,14 +15169,15 @@ window.fundosProntos=()=>!fundosT0||performance.now()-fundosT0>12000||bgTodos().
 // (v5.10) the exit door seen from inside is the very door of the corridor: classrooms, lab, library, storeroom
 const PORTA_SUL={sala101:'SALA',sala103:'SALA',sala201:'SALA',sala204:'SALA',salaLab:'LAB',salaBib:'BIB',salaAlx:'ALX'};
 const PORTA_REMENDO={salaAlx:[164,190,56,34]}; // (v5.13) where the old doorway is wider than the patch: the storeroom (the yellow floor line went missing beside the door)
-function drawPortaInterna(frente){ // (v5.13) in front only the door itself: the floor/wall patch stays behind the player
+function drawPortaInterna(frente){ // (v5.13) in front only the door itself: the floor/wall patch stays behind the player // (v5.13) the library door from inside without the dark top band (outside, the sign covers it)
   const k=PORTA_SUL[scene];if(!k)return false;
-  const [im,sx,sy,sw,sh]={SALA:[T3_PORTA_SALA_IMG,8,8,32,37],LAB:[T3_PORTA_LAB_IMG,7,7,50,38],BIB:[T3_PORTA_BIB_IMG,7,2,50,29],ALX:[T3_PORTA_ALX_IMG,5,4,22,32]}[k];
+  const [im,sx,sy,sw,sh]={SALA:[T3_PORTA_SALA_IMG,8,8,32,37],LAB:[T3_PORTA_LAB_IMG,7,7,50,38],BIB:[T3_PORTA_BIB_IMG,7,7,50,24],ALX:[T3_PORTA_ALX_IMG,5,4,22,32]}[k];
   if(!t3Pronta(im))return false;
   const g0=g;g=fctx;
   const st=(STAIRS[scene]||[]).find(e=>!e.up&&Math.abs((e.x0+e.x1)/2-192)<=8&&e.edge>=196),bg=bgLeve((PORTA_BG[scene]||(()=>T2_BG[scene]))());
   if(st&&bg&&!frente){const R=PORTA_REMENDO[scene]||(st.x1-st.x0>=40?[160,190,64,34]:[171,193,42,31]); // the old doorway of the background is painted over with the wall and floor beside it (same rows)
     fctx.drawImage(bg,R[0]-R[2],R[1],R[2],R[3],R[0],R[1],R[2],R[3]);}
+  if(k==='BIB'&&bg&&!frente)fctx.drawImage(bg,160,H-sh-24,64,12,160,H-sh-12,64,12); // (v5.13) no trace of the old door above it
   t3S=null;t3D(im,sx,sy,sw,sh,Math.round(192-sw/2),H-sh);t3S=null;
   g=g0;return true;
 }
@@ -17967,11 +17968,20 @@ function miniDone(L){for(const k in MINI)if(miniFeita(k))L.push({k,t:MINI[k].nom
       r(665,478,2,6,OU);r(655,477,24,1,'#c9cfd3');pxEllipse(655,476,4,4,'#2d6fb5');for(const x of [663,670,677])pxEllipse(x,477,2,2,'#e8913a');},
     act:()=>say([{t:'Modelo do ATP: adenosina e três fosfatos enfileirados.'},{t:'Uma etiqueta ao lado: "Saldo da glicólise: 2 ATP por glicose."'}])});
   [[506,0],[590,1]].forEach(([x,i])=>mv({id:'galBanco'+i,name:'Banco de veludo',cx:x+28,top:462,base:476,solid:{x,y:466,w:56,h:10},draw:()=>{
-      r(x+2,470,3,6,'#5a3d24');r(x+51,470,3,6,'#5a3d24');r(x,462,56,9,VE);r(x+1,463,54,7,'#3f8a4c');r(x,462,56,1,OU);r(x,470,56,1,OU);for(let k=8;k<56;k+=13)px(x+k,466,OC);},
+      // (v5.13) a better bench: carved frame, tufted cushion, gold piping and buttons, turned legs with gold feet
+      for(const lx of [x+2,x+13,x+41,x+51]){r(lx,471,3,5,'#3a2414');px(lx+1,471,'#7a522f');r(lx,475,3,1,OU);}
+      r(x-1,462,58,10,'#2a1a10');r(x,463,56,8,'#5a3d24');r(x,463,56,1,'#7a522f');r(x,470,56,1,'#3a2414');
+      for(const ex of [x-1,x+54]){r(ex,460,3,11,'#4a3020');r(ex,460,3,1,'#7a522f');px(ex+1,460,OC);px(ex+1,465,OU);}
+      r(x+2,460,52,9,'#1f4a33');r(x+3,461,50,7,'#3f8a4c');r(x+3,461,50,1,'#5aa865');r(x+3,467,50,1,'#2c6a38');
+      r(x+3,460,50,1,OU);r(x+3,469,50,1,OU);
+      for(let k=7;k<52;k+=8){const bx=x+k;px(bx-1,463,'#2c6a38');px(bx+1,463,'#2c6a38');px(bx,462,'#2c6a38');px(bx,464,'#2c6a38');px(bx,463,OC);
+        if(k+4<52){px(bx+2,465,'#346f40');px(bx+3,466,'#346f40');px(bx+3,462,'#4f9a5c');}}
+      for(let k=6;k<52;k+=4)px(x+k,470,'#a8862a');},
     act:()=>say([{t:'Um banco de veludo verde. Daqui dá para olhar as fotos das turmas com calma.'}])}));
-  mv({id:'galTopiaria',name:'Arbusto',cx:575,top:446,base:480,solid:{x:568,y:472,w:14,h:8},draw:()=>{
+  mv({id:'galTopiaria',name:'Samambaia',cx:575,top:448,base:480,solid:{x:567,y:472,w:16,h:8},draw:()=>{ // (v5.13) a PixelLab fern (was a topiary)
+      if(t3Pronta(T3_PLANTAB_IMG)){t3S=null;t3D(T3_PLANTAB_IMG,1,1,22,30,564,450);return;}
       r(568,470,14,10,OU);r(568,470,14,1,OC);r(574,464,2,6,'#5a3d24');pxEllipse(575,456,9,9,VE);pxEllipse(575,455,8,8,VD);px(572,451,'#6fae80');px(578,456,'#6fae80');},
-    act:()=>say([{t:'Um arbusto podado em forma de esfera, num vaso dourado. O Seu Antônio cuida dele com mais carinho que da própria mesa.'}])});
+    act:()=>say([{t:'Uma samambaia num vaso de pedra, entre os bancos. O Seu Antônio cuida dela com mais carinho que da própria mesa.'}])});
   objects=SCENES.terreo;
   VISIT.terreo.seats=()=>[{cx:574,top:288,base:319,crop:0,by:null,go:y0=>[[523,y0],[523,264],[542,264],[542,326],[574,326]]},
     {cx:606,top:288,base:319,crop:0,by:null,go:y0=>[[523,y0],[523,264],[542,264],[542,326],[606,326]]},
