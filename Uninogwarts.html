@@ -17931,7 +17931,7 @@ function miniDone(L){for(const k in MINI)if(miniFeita(k))L.push({k,t:MINI[k].nom
 
   objects=SCENES.andar2;
   const VD='#2c6a38',VE='#1f4a33',OU='#c99a3c',OC='#f2cf5a',MD='#8a5430',ME='#5e3820'; // the green and gold of the showcases; the rug in the brown of the corridor above (v5.13, was green)
-  chao('galTapete',214,()=>{const P=[[464,214,32,300],[388,304,302,36],[496,438,196,76]]; // (v5.13) the left arm reaches the headmistress's door
+  chao('galTapete',214,()=>{const P=[[464,214,32,300],[404,304,286,36],[496,438,196,76]];
     for(const [x,y,w,h] of P)r(x,y,w,h,ME);for(const [x,y,w,h] of P)r(x+3,y+3,w-6,h-6,MD);
     for(const [x,y,w,h] of P)tapVelho(x+3,y+3,w-6,h-6,MD,{linha:false}); // (v5.13) aged like the ground-floor rugs
     pxEllipse(480,322,13,9,ME);pxEllipse(480,322,11,7,OU);pxEllipse(480,322,9,6,MD);for(const [a,b] of [[0,-4],[4,-2],[4,2],[0,4],[-4,2],[-4,-2]])r(479+a,321+b,2,2,OC);});
