@@ -26,6 +26,16 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-21 — PC Linux — versão 5.17
+- Correções: porta da sala dos professores; Ana mais visível na biblioteca; fala do Malvar na 204; papel da ronda no banheiro e dica do amigo no almoxarifado; esconderijo do laboratório antigo mais discreto; diário maior no duelo; "alojamento" no lugar de "sala comunal"; relógio escondido nas cenas finais; telas das missões da 101 cabendo no tablet deitado (falta conferir num tablet real).
+- Plaquinhas de interação sobre o objeto (não mais sobre o jogador); a tecla aparece só nas 3 primeiras interações.
+- Sala 201: o Tadeo fala com o jogador, e depois com o Bruno.
+- O Nome Embaralhado: as pistas vêm uma por vez (selo → Bruno → Arsenato → Dona Tati → deslize do Tadeo), e o jogador conta cada uma à Larissa (2º andar, em frente à biblioteca), que passa a próxima. Minimissão nova do Arsenato: o gato leva o jogador pelo almoxarifado, banheiro do 1º andar, Sala 103 e auditório até a tapeçaria, com pistas desenhadas no chão (espelho rachado, cera verde, fio dourado, fósforo). Item novo no inventário: fio dourado. Conversa das iscas com o Tadeo refeita (ele pergunta, o jogador deixa escapar).
+- Desafio secundário aberto no fim das missões do dia e tarefa obrigatória do Dia 1: só uma fala curta do amigo.
+- Recuperação: nota abaixo de 7 na entrega → refaz na hora só as folhas erradas ou em branco, com uma pista da Rosa (1–5) ou do Neto (6–10), sem ajuda do amigo nem lupa, relógio parado, nota máxima 7 "(recuperação)". Se não chegar a 7, game over como antes.
+- Dia 4: vencer o Tadeo sem ter entregado as folhas → lembrete da Larissa e do amigo, o jogador vai direto para a sala dos professores, a porta fica trancada e a entrega começa sozinha.
+- Arquivos novos nos fontes do PC Linux: `110-gato-minimissao.js`, `111-recuperacao.js`, `112-entrega-apos-duelo.js`. Quem editar o `Uninogwarts.html` direto: esses trechos ficam no fim do script.
+
 ### 2026-12-21 — PC Linux — versão 5.16 (nenhuma mudança no jogo)
 - Pasta local atualizada com o GitHub (estava na 4.99): `Uninogwarts.html`, `index.html`, `projetos.html`, `README.md`, capas `saint-krebs-college-capa*.jpg` e a pasta `arte-godot/`.
 - Fontes do PC Linux sincronizados com a 5.16, com a montagem conferida byte a byte com o arquivo publicado.
