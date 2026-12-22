@@ -26,6 +26,16 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-22 — Notebook Windows — versão 5.18
+- Gabriel: a opção "O Duelo Relâmpago" do menu de assuntos só aparece depois que o duelo abre (quarta, caderno do Tiago devolvido).
+- Ana na biblioteca mais acima (y 86, almoço e tempo livre): fica atrás das cadeiras, não em cima da mesa.
+- Folhas 2 e 7 do banheiro feminino saíram de baixo do tapete: agora em (340,194), à direita dele.
+- O amigo entra em qualquer banheiro com o jogador (acabou a espera do lado de fora e a fala "espero aqui fora").
+- Inventário: tocar ou clicar num item mostra a descrição dele, como com o controle.
+- Ronda (quadro dos suspeitos): o Bruno entra como 5º cartão quando a cena da Sala 201 com ele aconteceu (flags.trTd2B).
+- Músicas: uma lista para cada modo do simulador (simVia: Academy Overworld + Arcade Rock Groove; simReg: Galactic Armor + Arcade Rock Groove; simLiga: Blade of Destiny + Academy Overworld) e Starlight Metal Knight nos créditos. Volumes medidos e postos em TRACK_DB.
+- Cuidado: este computador edita o `Uninogwarts.html` direto. PC Linux: trazer estas mudanças para os fontes.
+
 ### 2026-12-21 — PC Linux — versão 5.17
 - Correções: porta da sala dos professores; Ana mais visível na biblioteca; fala do Malvar na 204; papel da ronda no banheiro e dica do amigo no almoxarifado; esconderijo do laboratório antigo mais discreto; diário maior no duelo; "alojamento" no lugar de "sala comunal"; relógio escondido nas cenas finais; telas das missões da 101 cabendo no tablet deitado (falta conferir num tablet real).
 - Plaquinhas de interação sobre o objeto (não mais sobre o jogador); a tecla aparece só nas 3 primeiras interações.
