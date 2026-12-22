@@ -13612,7 +13612,7 @@ function topicMenu(o,who,greet,topics){
   const gab=tdFind('gabriel'),tati=tdFind('secretaria'),luc=tdFind('lucia');
   topicMenu(gab,'GABRIEL (3º ANO)',()=>'Fala, '+gen('calouro','caloura')+'. O que manda?',[
     {label:()=>'O caderno do Tiago',ok:()=>flags.tiagoQ===1,run(){return gab._preTd.call(this);}},
-    {label:()=>flags.duelWin?'Uma revanche do Duelo Relâmpago':'O Duelo Relâmpago',ok:()=>true,run(){gab.rem=0;return gab._duel.call(this);}}, // (also before he first offers it)
+    {label:()=>flags.duelWin?'Uma revanche do Duelo Relâmpago':'O Duelo Relâmpago',ok:()=>!!(flags.duelTold||flags.duelOn||flags.duelWin)||(diaMin(3)&&flags.tiagoQ===6),run(){gab.rem=0;return gab._duel.call(this);}}, // (v5.18) only once the duel is open (Wednesday, Tiago's notebook back), never before
     {label:()=>flags.td===6?'O plano da Larissa':flags.td===4?'A gravação do meu desafio':'A Liga de Metabolismo',
      ok:()=>(flags.td===4&&!flags.tdFurto&&tdWhere(gab)==='salaLab')||flags.td===6||(flags.alost===6&&!flags.gabLiga&&!!flags.duelTold),
      run(){return gab._menuNext.call(this);}}]);
@@ -14414,11 +14414,11 @@ const TRACKS={lab:'Laboratory of the Archmage (MP3).mp3',cour:'Courtyard of Ench
   whisp:'Whispers in the Dark (MP3).mp3',spec:'Spectral Apparition.mp3', // (v4.46) the night round (Wednesday night), on all three floors
   flash:'Flash Duel (1 Min MP3).mp3', // (v4.45) only while the duel with Tadeo lasts (from the leap to the victory)
   feast:'Feast of Alchemy (MP3).mp3', // (v4.99) the dinner in the Salão Nobre (night 1)
-  aow:'Academy Overworld Theme (MP3).mp3',dun:'Dimly Lit Dungeon Lab (MP3).mp3'}; // (v3.41) aow: only in the simulator (salaSim, simGlic); dun: the old lab and its candle corridors
+  aow:'Academy Overworld Theme (MP3).mp3',arc:'Arcade Rock Groove (Instrumental).mp3',dun:'Dimly Lit Dungeon Lab (MP3).mp3'}; // (v3.41) aow: only in the simulator (salaSim, simGlic); dun: the old lab and its candle corridors
 // (v4.98) the recordings do not have the same loudness (up to 5 dB apart): each one is lowered to the level of the quietest (Spectral Apparition, -21.9 dB)
-const TRACK_DB={lab:-19.3,cour:-21,alc:-18.8,whim:-20,duel:-18.4,whisp:-17.4,spec:-21.9,flash:-17.6,aow:-19.7,dun:-16.9,feast:-17.7};
+const TRACK_DB={lab:-19.3,cour:-21,alc:-18.8,whim:-20,duel:-18.4,whisp:-17.4,spec:-21.9,flash:-17.6,aow:-19.7,arc:-18.9,dun:-16.9,feast:-17.7};
 const trackGain=k=>k in TRACK_DB?Math.pow(10,(-21.9-TRACK_DB[k])/20):1;
-const PLAYLISTS={terreo:['lab','cour'],andar1:['alc','whim'],andar2:['whim','lab'],oculta:['dun'],sim:['aow'],ronda:['whisp','spec']}; // (v4.46) ronda: one playlist for the whole round, it goes on across the floors // (v3.41) Academy Overworld Theme only in the simulator, alone
+const PLAYLISTS={terreo:['lab','cour'],andar1:['alc','whim'],andar2:['whim','lab'],oculta:['dun'],sim:['aow','arc'],ronda:['whisp','spec']}; // (v4.46) ronda: one playlist for the whole round, it goes on across the floors // (v3.41) Academy Overworld Theme only in the simulator, alone
 const MUSIC_ZONE={salaOculta:'oculta',salaCorredor:'oculta',salaCorredor2:'oculta',salaSim:'sim',simGlic:'sim'}; // (the music only: SCENE_ZONE still says they are on the 2nd floor)
 const SCENE_ZONE={terreo:'terreo',salaLab:'terreo',andar1:'andar1',sala101:'andar1',sala103:'andar1',andar2:'andar2',sala201:'andar2',sala204:'andar2',salaOculta:'andar2',salaCorredor:'andar2',salaCorredor2:'andar2',salaSim:'terreo',simGlic:'terreo'};
 const music=(()=>{
@@ -15044,7 +15044,9 @@ function invFolhaAbre(){const sel=invFl.sel,n=invFolhasN()[sel];if(n==null||invV
 {const c0=closeQuiz;closeQuiz=function(...a){const v=quiz&&quiz.inv;c0.apply(this,a);if(v&&state==='play'){invAbre();invFl={sel:v-1};invMonta();}};} // back to the list in the bag
 {const m0=invMonta;invMonta=function(){
   if(invFl){const f=$('invInfo');if(f)f.textContent='';return invFolhasMonta();}
-  try{m1();}finally{invMarca();}};
+  try{m1();}finally{invMarca();
+    // (v5.18) a click or a touch on an item shows its description, as with the arrows (the sheets still open their list)
+    [...$('invGrade').querySelectorAll('.inv-item')].forEach((x,i)=>{if(!x.classList.contains('clica'))x.addEventListener('click',e=>{e.stopPropagation();if(invSel!==i){invSel=i;invMarca();try{sfx.blip();}catch(_){}}});});}};
   const m1=function(){
   const G0=$('invGrade');G0.classList.remove('so-folhas');G0.parentNode.classList.remove('folhas'); // (v4.70) back to the grid of the bag
   $('invTit').textContent='INVENTÁRIO';m0();
@@ -17468,7 +17470,7 @@ function lunchMake(){
   Object.values(SEATED).concat([MARINA_SEAT]).forEach(([key,NAME,outfit],i)=>{
     const nome=NAME.charAt(0)+NAME.slice(1).toLowerCase(),dest=LUNCH_DEST[key]||'terreo',falas=LUNCH_FALAS[key]||['Hora do almoço!'],blink=1.2+i*.3;
     if(dest==='salaBib'){ // reading at the table of the library
-      const x=290,y=92,solid={x:x-5,y:y-4,w:10,h:4}; // (v5.17) higher: at 104 the chairs hid all but the top of her head
+      const x=290,y=86,solid={x:x-5,y:y-4,w:10,h:4}; // (v5.18: 86, behind the table, not on it) (v5.17) higher: at 104 the chairs hid all but the top of her head
       lunchAlu[key]={id:'lunch_'+key,key,outfit,nome,blink,dest,name:nome,cx:x,top:y-26,base:y,solid,zone:{x:x-16,y:y-14,w:32,h:44},talk:0,
         sprite:t=>({c:personSprite(key,outfit,'down',0,blinkAt(t,blink)).c,x:x-8,y:y-23}),
         act(){if(miniFala(key))return;say([{who:NAME,t:falas[this.talk++%falas.length]}]);}};
@@ -18639,9 +18641,8 @@ function amigoTick(dt){
   if(!startTime)return;
   if(amIntro){amIntroTick(dt);return;} // (v3.55) the opening scene of day 1 moves the friend
   if(scene!==amLast.sc){ // a new scene: inside it behind the player, or waiting by the restroom door
-    const from=amLast.sc,m=BAN_RE.exec(scene);
-    if(m&&(m[1]==='F')!==followerGirl()&&from&&!NOITE){/* (v4.23) at night the friend goes in too, whatever the restroom */buddy.sc=from;buddy.wait={sc:from};buddy.x=amLast.x+14;buddy.y=amLast.y;buddy.dir='left';buddy.moving=false;}
-    else if(buddy.wait&&buddy.wait.sc===scene){buddy.wait=null;buddy.sc=scene;buddy.trail=[];amSay('volta',.6,null,true);} // back from the restroom: right there by the door
+    // (v5.18) the friend goes into any restroom with the player (no more waiting outside by the door of the other one)
+    if(buddy.wait&&buddy.wait.sc===scene){buddy.wait=null;buddy.sc=scene;buddy.trail=[];amSay('volta',.6,null,true);} // back from the restroom: right there by the door
     else{buddy.wait=null;amigoBehind();}
     amLast.sc=scene;amSeenT=1.4;
   }
@@ -18682,8 +18683,6 @@ function amigoTick(dt){
   if(player.moving)amIdle=0;else if((amIdle+=dt)>32){amIdle=-60;amSay('ocioso');}
   amGhostT-=dt;
   if(amGhostT<=0)for(const g_ of [ghZ,ghT])if(g_.st.sc===scene&&g_.alpha>.8&&Math.hypot(g_.x-buddy.x,g_.y-buddy.y)<44){amGhostT=120;amSay('fantasma');break;}
-  const o=nearest(),m=o&&/^banheiro([MF])_/.exec(o.id);
-  if(m&&(m[1]==='F')!==followerGirl()&&amEspT<performance.now()){amEspT=performance.now()+60000;amSay('espera',0,null,true);}
 }
 function amSay(kind,delay=0,text=null,force=false){ // a balloon over the friend, now and then (not over the player's own avatar: they have no lines)
   if(!force&&(amCool>0||ghBusy()))return;
@@ -19078,7 +19077,11 @@ function rabPaineis(){
     {leg:'Quarta-feira, 22h. No alojamento, todo mundo já foi dormir... menos dois.',cena:'sala',
      b:[[EU,falta>1?'Ainda faltam '+falta+' folhas da glicólise. Quem está com elas?':'Ainda falta uma folha da glicólise. Quem está com ela?'],
         [A,'Alguém que não quer que você entregue tudo amanhã, até as 11h30.']]},
-    {leg:'No jantar de segunda, vocês dois tinham levantado alguns suspeitos.',cena:'quadro',
+    // (v5.18) Bruno, a suspect too since Tuesday (Sala 201, his hand in the wastebasket: trTd2B)
+    flags.trTd2B?{leg:'No jantar de segunda, vocês dois tinham levantado alguns suspeitos. Na terça, apareceu mais um.',cena:'quadro',bruno:true,
+     b:[[A,'E quem jogou as suas folhas fora? Na segunda, a gente desconfiou do Seu Antônio e da Dona Tati. E agora tem o Bruno.'],
+        [EU,'O Bruno estava com a mão no cesto da Sala 201, bem onde estava a minha folha. E não soube explicar. A Marina, não: é minha amiga.']]}
+    :{leg:'No jantar de segunda, vocês dois tinham levantado alguns suspeitos.',cena:'quadro',
      b:[[A,'E quem jogou as suas folhas fora? A gente desconfiou do Seu Antônio e da Dona Tati.'],
         [EU,'Ele tem a chave de todas as portas. Ela guarda os achados e perdidos. A Marina, não: é minha amiga.']]},
     {leg:'E ainda havia um mistério ao contrário: alguém estava ajudando.',cena:'folha',
@@ -19131,16 +19134,20 @@ function rabDesenha(cv,P){
     chao();ret(170,240,300,36,'#3a2c22',2.2);hach(172,242,296,32,'#d8433b',.4,6);
     xs=[250,390];texto('z z z',70,220,20,'#3f6fc4');}
   else if(P.cena==='quadro'){ // a cork board with the suspects pinned to it
-    ret(160,112,320,150,'#3a2c22',2.4);hach(162,114,316,146,'#c9701a',.28,7);
-    const card=(x,y,nome,desenho,risca)=>{c.fillStyle='rgba(255,252,240,.95)';c.fillRect(x,y,70,84);ret(x,y,70,84,'#3a2c22',1.5);circ(x+35,y,3.5,3.5,'#d8433b',2);
-      desenho(x+35,y+42);texto(nome,x+35,y+78,13,'#3a2c22');
-      if(risca){linha([[x+5,y+6],[x+65,y+70]],'#d8433b',3);linha([[x+65,y+6],[x+5,y+70]],'#d8433b',3);}};
+    const B5=!!P.bruno,bx0=B5?128:160,cw=B5?66:70,cs=76; // (v5.18) with Bruno: a wider board, five cards
+    ret(bx0,112,640-2*bx0,150,'#3a2c22',2.4);hach(bx0+2,114,636-2*bx0,146,'#c9701a',.28,7);
+    const cxs=[0,1,2,3,4].map(i=>bx0+12+i*cs);
+    const card=(x,y,nome,desenho,risca)=>{c.fillStyle='rgba(255,252,240,.95)';c.fillRect(x,y,cw,84);ret(x,y,cw,84,'#3a2c22',1.5);circ(x+cw/2,y,3.5,3.5,'#d8433b',2);
+      desenho(x+cw/2,y+42);texto(nome,x+cw/2,y+78,13,'#3a2c22');
+      if(risca){linha([[x+5,y+6],[x+cw-5,y+70]],'#d8433b',3);linha([[x+cw-5,y+6],[x+5,y+70]],'#d8433b',3);}};
     const rosto=(x,y,cab)=>{circ(x,y-6,11,11,'#3a2c22',1.6);linha([[x-11,y-10],[x,y-19],[x+11,y-10]],cab,2.6);c.fillStyle='#3a2c22';c.fillRect(x-5,y-8,2,2);c.fillRect(x+3,y-8,2,2);linha([[x-9,y+7],[x-12,y+18]],'#3a2c22',1.6);linha([[x+9,y+7],[x+12,y+18]],'#3a2c22',1.6);};
-    card(172,126,'Seu Antônio',(x,y)=>{rosto(x-8,y-6,'#9a9a9a');linha([[x+18,y-28],[x+18,y+10]],'#8a5a3c',2.4);for(let k=0;k<4;k++)linha([[x+13+k*3,y+10],[x+11+k*3.5,y+20]],'#c9a463',1.6,1);},false);
-    card(248,126,'Dona Tati',(x,y)=>{rosto(x-12,y-6,'#3a2c22');ret(x+2,y-4,22,18,'#3a2c22',1.5);hach(x+3,y-3,20,16,'#c9701a',.5,4);texto('?',x+13,y+11,13,'#3a2c22');},false);
-    card(324,126,'Marina',(x,y)=>rosto(x,y-4,'#8a5a3c'),true);
-    card(400,126,'Zeca, Tibúrcio',(x,y)=>{for(const dx of [-13,13]){linha([[x+dx-8,y+12],[x+dx-8,y-8],[x+dx,y-17],[x+dx+8,y-8],[x+dx+8,y+12]],'#8a8fa8',1.8);c.fillStyle='#3a2c22';c.fillRect(x+dx-4,y-8,2,2);c.fillRect(x+dx+2,y-8,2,2);}},true);
-    linha([[207,222],[283,222]],'#d8433b',1.6,1);texto('juntos?',245,246,17,'#d8433b');
+    card(cxs[0],126,'Seu Antônio',(x,y)=>{rosto(x-8,y-6,'#9a9a9a');linha([[x+18,y-28],[x+18,y+10]],'#8a5a3c',2.4);for(let k=0;k<4;k++)linha([[x+13+k*3,y+10],[x+11+k*3.5,y+20]],'#c9a463',1.6,1);},false);
+    card(cxs[1],126,'Dona Tati',(x,y)=>{rosto(x-12,y-6,'#3a2c22');ret(x+2,y-4,22,18,'#3a2c22',1.5);hach(x+3,y-3,20,16,'#c9701a',.5,4);texto('?',x+13,y+11,13,'#3a2c22');},false);
+    if(B5)card(cxs[2],126,'Bruno',(x,y)=>{rosto(x-8,y-6,'#5a3a22');circ(x-12,y-13,3.5,3,'#3a2c22',1.3);circ(x-4,y-13,3.5,3,'#3a2c22',1.3); // glasses, and the wastebasket of Sala 201
+      ret(x+8,y-2,14,16,'#3a2c22',1.5);for(const k of [11,15,19])linha([[x+k,y],[x+k,y+13]],'#8a5a3c',1.2,1);texto('?',x+15,y-8,14,'#d8433b');},false);
+    card(cxs[B5?3:2],126,'Marina',(x,y)=>rosto(x,y-4,'#8a5a3c'),true);
+    card(cxs[B5?4:3],126,'Zeca, Tibúrcio',(x,y)=>{for(const dx of [-13,13]){linha([[x+dx-8,y+12],[x+dx-8,y-8],[x+dx,y-17],[x+dx+8,y-8],[x+dx+8,y+12]],'#8a8fa8',1.8);c.fillStyle='#3a2c22';c.fillRect(x+dx-4,y-8,2,2);c.fillRect(x+dx+2,y-8,2,2);}},true);
+    {const a=cxs[0]+cw/2,b=cxs[1]+cw/2;linha([[a,222],[b,222]],'#d8433b',1.6,1);texto('juntos?',(a+b)/2,246,17,'#d8433b');}
     chao();xs=[80,560];}
   else if(P.cena==='folha'){ // a crumpled sheet with a riddle in silver ink, and big question marks
     const fx=262,fy=112;c.fillStyle='rgba(255,252,240,.95)';c.fillRect(fx,fy,116,150);
@@ -19502,7 +19509,7 @@ TRILHA=[
   {n:1,dia:1,em:[['terreo','lixeiras']],xy:[[176,211]],
    achar:'Entre as lixeiras do térreo, no meio de copinhos de café, uma bola de papel. Você desamassa: é a sua folha da reação 1! Toda vincada, como se alguém a tivesse amassado com raiva.',
    pista:'Onde a água corre e ninguém fala alto, no térreo, embaixo da pia de quem é como você.'},
-  {n:2,dia:1,em:[['salaBanMterreo','salaBanMterreo_pias','m'],['salaBanFterreo','salaBanFterreo_pias','f']],xy:[[96,72],[292,192]],
+  {n:2,dia:1,em:[['salaBanMterreo','salaBanMterreo_pias','m'],['salaBanFterreo','salaBanFterreo_pias','f']],xy:[[96,72],[340,194]],
    achar:'Embaixo da pia, encostada no cano, uma folha amassada e meio úmida. É a sua folha da reação 2!',
    pista:'Suba um andar. Quem vive de luz e de água guarda no vaso, num canto, o que alguém quis jogar fora.'},
   {n:4,dia:1,em:[['andar1','plantaA']],xy:[[40,211]],
@@ -19514,7 +19521,7 @@ TRILHA=[
   {n:6,dia:2,em:[['salaAud','audFilaD20']],xy:[[26,208]],
    achar:'Na última fileira do auditório, embaixo de uma poltrona, uma folha amassada. É a sua folha da reação 6!',
    pista:'Desça um andar e lave as mãos: a pia de quem é como você esconde mais um pedaço do caminho.'},
-  {n:7,dia:2,em:[['salaBanMandar1','salaBanMandar1_pias','m'],['salaBanFandar1','salaBanFandar1_pias','f']],xy:[[96,72],[292,192]],
+  {n:7,dia:2,em:[['salaBanMandar1','salaBanMandar1_pias','m'],['salaBanFandar1','salaBanFandar1_pias','f']],xy:[[96,72],[340,194]],
    achar:'Embaixo da pia do banheiro do 1º andar, mais uma folha amassada. É a sua folha da reação 7!',
    pista:'Na sala duzentos e um, o cesto que engole rascunhos engoliu também a sua folha.'},
   {n:8,dia:2,em:[['sala201','mesaProf201']],xy:[[243,86]],
@@ -20305,7 +20312,7 @@ function livreMake(){
   if(livreAlu)return;livreAlu={};
   Object.values(SEATED).concat([MARINA_SEAT]).forEach(([key,NAME,outfit],i)=>{
     const nome=NAME.charAt(0)+NAME.slice(1).toLowerCase(),dest=LIVRE_DEST[key]||'andar1',falas=LIVRE_FALAS[key]||['Oi!'],blink=1.2+i*.3;
-    if(dest==='salaBib'){const x=290,y=92; // (v5.17) higher, as at lunch
+    if(dest==='salaBib'){const x=290,y=86; // (v5.18: 86) (v5.17) higher, as at lunch
       livreAlu[key]={id:'livre_'+key,key,outfit,nome,blink,dest,name:nome,cx:x,top:y-26,base:y,solid:{x:x-5,y:y-4,w:10,h:4},zone:{x:x-16,y:y-14,w:32,h:44},talk:0,
         sprite:t=>({c:personSprite(key,outfit,'down',0,blinkAt(t,blink)).c,x:x-8,y:y-23}),
         act(){if(miniFala(key))return;say([{who:NAME,t:falas[this.talk++%falas.length]}]);}};
