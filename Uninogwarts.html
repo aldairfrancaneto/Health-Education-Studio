@@ -14414,11 +14414,11 @@ const TRACKS={lab:'Laboratory of the Archmage (MP3).mp3',cour:'Courtyard of Ench
   whisp:'Whispers in the Dark (MP3).mp3',spec:'Spectral Apparition.mp3', // (v4.46) the night round (Wednesday night), on all three floors
   flash:'Flash Duel (1 Min MP3).mp3', // (v4.45) only while the duel with Tadeo lasts (from the leap to the victory)
   feast:'Feast of Alchemy (MP3).mp3', // (v4.99) the dinner in the Salão Nobre (night 1)
-  aow:'Academy Overworld Theme (MP3).mp3',arc:'Arcade Rock Groove (Instrumental).mp3',dun:'Dimly Lit Dungeon Lab (MP3).mp3'}; // (v3.41) aow: only in the simulator (salaSim, simGlic); dun: the old lab and its candle corridors
+  aow:'Academy Overworld Theme (MP3).mp3',arc:'Arcade Rock Groove (Instrumental).mp3',gal:'Galactic Armor Theme (Instrumental).mp3',blade:'Blade of Destiny (Instrumental).mp3',star:'Starlight Metal Knight (Instrumental).mp3',dun:'Dimly Lit Dungeon Lab (MP3).mp3'}; // (v3.41) aow: only in the simulator (salaSim, simGlic); dun: the old lab and its candle corridors
 // (v4.98) the recordings do not have the same loudness (up to 5 dB apart): each one is lowered to the level of the quietest (Spectral Apparition, -21.9 dB)
-const TRACK_DB={lab:-19.3,cour:-21,alc:-18.8,whim:-20,duel:-18.4,whisp:-17.4,spec:-21.9,flash:-17.6,aow:-19.7,arc:-18.9,dun:-16.9,feast:-17.7};
+const TRACK_DB={lab:-19.3,cour:-21,alc:-18.8,whim:-20,duel:-18.4,whisp:-17.4,spec:-21.9,flash:-17.6,aow:-19.7,arc:-18.9,gal:-16.1,blade:-15.8,star:-17.1,dun:-16.9,feast:-17.7};
 const trackGain=k=>k in TRACK_DB?Math.pow(10,(-21.9-TRACK_DB[k])/20):1;
-const PLAYLISTS={terreo:['lab','cour'],andar1:['alc','whim'],andar2:['whim','lab'],oculta:['dun'],sim:['aow','arc'],ronda:['whisp','spec']}; // (v4.46) ronda: one playlist for the whole round, it goes on across the floors // (v3.41) Academy Overworld Theme only in the simulator, alone
+const PLAYLISTS={terreo:['lab','cour'],andar1:['alc','whim'],andar2:['whim','lab'],oculta:['dun'],sim:['aow','arc'],simVia:['aow','arc'],simReg:['gal','arc'],simLiga:['blade','aow'],ronda:['whisp','spec']}; // (v4.46) ronda: one playlist for the whole round, it goes on across the floors // (v3.41) Academy Overworld Theme only in the simulator, alone
 const MUSIC_ZONE={salaOculta:'oculta',salaCorredor:'oculta',salaCorredor2:'oculta',salaSim:'sim',simGlic:'sim'}; // (the music only: SCENE_ZONE still says they are on the 2nd floor)
 const SCENE_ZONE={terreo:'terreo',salaLab:'terreo',andar1:'andar1',sala101:'andar1',sala103:'andar1',andar2:'andar2',sala201:'andar2',sala204:'andar2',salaOculta:'andar2',salaCorredor:'andar2',salaCorredor2:'andar2',salaSim:'terreo',simGlic:'terreo'};
 const music=(()=>{
@@ -14430,7 +14430,7 @@ const music=(()=>{
   const setV=(a,v)=>{if(!volFixo){a.volume=v;return;}a._v=v;liga(a);if(a._g)a._g.gain.value=v;};
   const FADE=.8; // seconds for a full fade
   let els={},dir=0,cur=null,vol=volLido.m,zone=null,duck=1,fast=0,held=false,segue=null; // segue (v4.85): the track and second to go on from after a reload // held (v4.40): the pause menu stops the track where it is; duck: multiplies the volume (dramatic moments)
-  const pos={terreo:0,andar1:0,andar2:0,oculta:0,sim:0,ronda:0}; // current track of each playlist
+  const pos={terreo:0,andar1:0,andar2:0,oculta:0,sim:0,simVia:0,simReg:0,simLiga:0,ronda:0}; // current track of each playlist
   const level=()=>muted?0:vol*duck*trackGain(cur);
   const track=z=>PLAYLISTS[z][pos[z]];
   function el(k){
@@ -14455,11 +14455,12 @@ const music=(()=>{
     try{const p=el(k).play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
   }
   function preloadNext(){ // the next track of this zone and the current one of the other zone
-    for(const z in PLAYLISTS){if((z==='oculta'||z==='sim'||z==='ronda')&&zone!==z)continue; // (the old lab's track only loads when the player gets there)
+    for(const z in PLAYLISTS){if((z==='oculta'||/^sim/.test(z)||z==='ronda')&&zone!==z)continue; // (the old lab's track only loads when the player gets there)
       el(z===zone?PLAYLISTS[z][(pos[z]+1)%PLAYLISTS[z].length]:track(z));}
   }
   return {
-    scene(name){zone=(typeof NOITE!=='undefined'&&NOITE&&NOITE.n===4)?'ronda':MUSIC_ZONE[name]||SCENE_ZONE[name];if(!PLAYLISTS[zone])zone='terreo';play(track(zone));preloadNext();},
+    scene(name){zone=(typeof NOITE!=='undefined'&&NOITE&&NOITE.n===4)?'ronda':MUSIC_ZONE[name]||SCENE_ZONE[name];
+      if(name==='simGlic'&&typeof rideSt!=='undefined'&&rideSt){const m=rideSt.mode;zone=m==='reg'?'simReg':m==='desafio'?'simLiga':'simVia';} /* (v5.18) Percorrer a via (trilho, emp), Regular a via, the Liga's challenge */if(!PLAYLISTS[zone])zone='terreo';play(track(zone));preloadNext();},
     stop(){cur=null;},
     agora(){const a=cur&&els[cur],ts={};for(const k in els){const t=els[k].currentTime;if(t>0)ts[k]=t;}return {cur,t:a?a.currentTime:0,pos:Object.assign({},pos),ts};}, // (v4.85) for the reload; (v5.00) ts: the point of every track already played, not only the one playing
     continua(s){if(!s)return;try{for(const z in s.pos)if(z in pos)pos[z]=s.pos[z];}catch(e){}segue={};try{for(const k in s.ts||{})if(k in TRACKS)segue[k]=+s.ts[k]||0;}catch(e){}if(s.cur)segue[s.cur]=+s.t||0;},
@@ -15951,6 +15952,7 @@ function creditsBuild(){
 }
 function creditsStart(){
   const c=$('cortina'),C=$('creditos');creditsBuild();
+  try{music.special('star');}catch(_){} // (v5.18) Starlight Metal Knight while the credits roll
   C.hidden=false;c.classList.remove('texto');
   setTimeout(()=>c.classList.remove('fecha'),700); // the curtain opens on the credits
   const R=$('cr-rolo'),H=C.clientHeight;let y=H,last=performance.now();R.style.transform='translateY('+y+'px)';
