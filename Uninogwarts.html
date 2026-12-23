@@ -12117,7 +12117,7 @@ function brunoVisitIn(){
 }
 function brunoVisitTalk(){
   if(!bruVis)return;
-  bruVis.dir=faceTo(bruVis,player);setMood('bruno','happy',4);
+  bruVis.dir=faceTo(bruVis,player);setMood('bruno',flags.trTd2B?'worried':'happy',flags.trTd2B?10:4);
   dzConvite(()=>{if(bruVis)bruVis.path=[[363,116],[363,122],[363,216]];flags.td=Math.max(flags.td||0,2);tdGlintGo();}); // then down the stairs (and, behind the tapestry, the glint again)
 }
 function brunoVisitOut(){if(!bruVis)return;const i=SCENES.andar2.indexOf(bruVis);if(i>=0)SCENES.andar2.splice(i,1);bruVis=null;}
@@ -12139,11 +12139,16 @@ function brunoVisitTick(dt){
         say([{who:BW,t:'Boa! O desafio já aparece no menu do computador do laboratório, no térreo, perto da bancada do espectrofotômetro. Boa sorte, colega!'}],then);}},
       {t:'Agora não.',fn:()=>say([{who:BW,t:'Tranquilo. Quando quiser, é só me procurar lá no térreo, perto do laboratório.'}],then)}];
   dzConvite=then=>{flags.dzAsked=true;
-    say([{who:BW,t:'Psiu! Aqui, '+nome1()+'! A Larissa me avisou que você ia sair por esta parede. Eu também sou da Liga, desde o começo do ano.'},
+    const sem=!!flags.trTd2B; // (v5.19) the player caught him at the Sala 201 basket: he is ashamed, but explains nothing (it was not him)
+    say((sem?[{t:'O Bruno está ali, de mãos nos bolsos. Quando vê você, desvia o olhar e coça a nuca, sem graça.',run:()=>setMood('bruno','worried',12)},
+      {who:BW,t:'Ah... Oi, '+nome1()+'. (Ele pigarreia.) Sobre aquele dia, na Sala 201... Eu sei que pareceu estranho.'},
+      {who:BW,t:'Deixa pra lá. Não é por isso que eu estou aqui.'},
+      {who:BW,t:'A Larissa me avisou que você ia sair por esta parede. Eu também sou da Liga, desde o começo do ano.',run:()=>setMood('bruno','normal',4)}]
+      :[{who:BW,t:'Psiu! Aqui, '+nome1()+'! A Larissa me avisou que você ia sair por esta parede. Eu também sou da Liga, desde o começo do ano.'}]).concat([
       {who:BW,t:'E '+amigoGen('o ','a ')+amigoNome()+' também, claro: o convite vale para vocês dois.'},
       {who:BW,t:'O convite é só o primeiro passo. Para ser '+gen('aceito','aceita')+' de verdade, todo membro novo passa por uma contraprova: um desafio no simulador do laboratório, lá no térreo. (Ele baixa a voz.) Mas isso fica entre nós.'},
       {who:BW,t:'São três fases. Em cada uma, você põe moléculas no sítio alostérico de uma enzima.'},{who:BW,t:'Primeiro a da reação 1, depois a fosfofrutocinase-1 e, por fim, a piruvato-cinase.'},{who:BW,t:'Em seguida, a glicose percorre a via sozinha.'},
-      {who:BW,t:'Não vale nota, mas é ele que mostra se você entendeu onde a via se decide. E o fundador fica sabendo. Topa?',choices:dzAsk(then)}]);};
+      {who:BW,t:'Não vale nota, mas é ele que mostra se você entendeu onde a via se decide. E o fundador fica sabendo. Topa?',choices:dzAsk(then)}]));};
   bru.rem=0;
   bru.act=function(){
     if(flags.alost!==6)return a0.call(this);
@@ -19283,6 +19288,7 @@ function diaTick(dt){
   // (v2.95) days 1 to 3 end by themselves as soon as the day's "Por hoje é só" comes up: no need to walk out through the entrance
   if(!flags.diaAntigo&&(diaFimChk-=dt||0)<=0){diaFimChk=1;const d=diaN();
     if(diaPode()&&!heSegura()&&sideActive().some(e=>e.k==='diaFim'+d)&&!viaSegura(false)&&!diaSecSegura(false)){
+      if(isCor()||scene==='salaOculta')return; // (v5.19) the last step done in the candle corridors: the day ends once the player is back out (the iron door can still be tried)
       if(d===2&&trilhaOn()){if(scene==='sala201'||state!=='play')return;if(scene==='andar2')return malvarFimDia2();} // (v2.99) Prof. Malvar sends the player off
       dia18=true;
       return say([{t:'Algum tempo depois.'}],diaVirar);}} // (v4.85: was "Por hoje é só! A (day) chegou ao fim.")
@@ -19370,7 +19376,7 @@ function heTick(dt){
   if(diaN()===1&&!viaCompleta()&&!flags.viaTip){flags.viaTip=true;flags.viaNeto=true;updatePauseExtra();} // (the pathway of day 1: the friend brings it now)
   const P=hePend();
   if(flags.he!==diaN()){if(!P.length)return;flags.he=diaN();heSem=0;return heAbre(P);}
-  if(!P.length)return heFecha();
+  if(!P.length){if(isCor()||scene==='salaOculta')return;return heFecha();} // (v5.19) the last step done inside the candle corridors or the old lab: the evening closes once the player is back out (the iron door's footsteps can still be heard)
   const A=heAlvos(),sig=P.map(e=>e.k).join('|');
   if(!A.length){heSem+=dt||0;if(heSem>30){flags.heOk=diaN();flags.he=0;say([{who:heW(),t:'Acho que isso vai ter de ficar para amanhã. Vamos descansar.'}]);}return;} // (a step that waits for something else: never stuck in the night)
   heSem=0;
@@ -20130,7 +20136,7 @@ function adFimFalas(d,ok){
     4:[{who:D,t:ok===3?'Três de três! Excelente, '+nome1()+'.':ok===2?'Duas de três. Muito bom, '+nome1()+'.':'Acertou '+nota+'. Revise hoje à noite: amanhã é a prova.'}]}[d];
   const e=adProx(),L=res.slice();
   if(e){const dc=AD_DICA[e.n]||['',''];
-    L.push(ok>=2?{who:A.fala,t:dc[0]}:{who:A.fala,t:'Ah, ouvi falar de papel amassado em algum lugar do '+dc[1]+'. Mas não lembro onde.'});}
+    L.push(ok>=2||(d===3&&e.n===9)?{who:A.fala,t:d===3&&e.n===9?nome1()+', antes que eu me esqueça: você já passou no seu armário hoje? Vi alguém mexendo na fresta da porta dele. Quando me viu, saiu depressa.':dc[0]}:{who:A.fala,t:'Ah, ouvi falar de papel amassado em algum lugar do '+dc[1]+'. Mas não lembro onde.'});} // (v5.19) Wednesday: Prof. Kiko tells the player about the locker whatever the score
   else if(d===4&&!flags.graded)L.push({who:R,t:'E não se esqueça: recebemos as folhas até hoje, às 11h30.'});
   L.push(...({
     1:[{who:N,t:'Por hoje é só de aula. Dúvidas sobre as folhas, estamos aqui na 101 a manhã toda.'}],
@@ -20143,7 +20149,7 @@ function adFimFalas(d,ok){
    front of the room, the audience of the auditorium comes in a line, the one who gives the class away walks out;
    at the end each one goes back to where they were, or out by the door. Nobody pops in or out. */
 var adQ_=[];const adLater=(sec,fn)=>adQ_.push({t:sec,fn});
-const AD_LANE={salaLab:236}; // the aisle of each room (in the lab the middle is taken by the benches)
+const AD_LANE={salaLab:192}; // the aisle of each room (v5.19: in the lab the middle one, between the benches and in line with the door; x 236 ran over a bench and the fridge)
 function adLane(sc){return AD_LANE[sc]||192;}
 function adTira(T){const sc=tdWhere(T);if(sc)SCENES[sc].splice(SCENES[sc].indexOf(T),1);const j=tdTemp.indexOf(T);if(j>=0)tdTemp.splice(j,1);}
 function adDaMesa(sc,r){ // from the teachers' desk of Sala 101: round its end, never through it
@@ -20151,7 +20157,7 @@ function adDaMesa(sc,r){ // from the teachers' desk of Sala 101: round its end, 
 function adIda(sc,r,pos){const a=adLane(sc);
   if(r)return adDaMesa(sc,r).concat([pos]);
   return [[a,206],[a,pos[1]+14],[pos[0],pos[1]+14],pos];}
-function adSaida(sc,r){const a=adLane(sc);return adDaMesa(sc,r).concat([[a,Math.max(r[1]+14,130)],[a,206],[a,244]]);}
+function adSaida(sc,r){const a=adLane(sc);return adDaMesa(sc,r).concat([[r[0],r[1]+14],[a,r[1]+14],[a,206],[a,244]]);} // (v5.19) the way in, backwards: a step forward, along to the aisle, down it and out by the door (no diagonal over people and benches)
 function adStart(d){
   const A=AD_DIA[d];if(!A||adCena)return;
   const L=SCENES[A.sc],a=adLane(A.sc);adCena={d,i:0,esc:[],atr:[],real:{},go:false,t:0};state='tdcut';tdCut=true;keys.clear();tGo=null;
