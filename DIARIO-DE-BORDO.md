@@ -26,6 +26,13 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-22 — Notebook Windows — versão 5.19
+- Fim do dia (diaTick e heTick): se a última tarefa termina dentro do corredor das velas ou do laboratório antigo, o dia só acaba quando o jogador sai de lá. Volta a fala dos passos na porta de ferro na terça; ao sair para o 2º andar, o Malvar encerra o dia.
+- Aula de quarta no laboratório: AD_LANE.salaLab passou de 236 para 192 (corredor do meio, alinhado com a porta). adSaida agora faz o caminho de ida ao contrário: o Neto não passa mais sobre bancada e geladeira e sai pela porta.
+- Kiko no fim da aula de quarta: com a folha 9 pendente, fala sempre do armário do jogador, com o nome dele, qualquer que seja a nota.
+- Bruno ao convidar para o desafio da Liga (dzConvite): sempre sem graça por causa da Sala 201 (a cena acontece sempre antes, na terça). Não explica nada.
+- PC Linux: trazer estas mudanças para os fontes.
+
 ### 2026-12-22 — Notebook Windows — versão 5.18
 - Gabriel: a opção "O Duelo Relâmpago" do menu de assuntos só aparece depois que o duelo abre (quarta, caderno do Tiago devolvido).
 - Ana na biblioteca mais acima (y 86, almoço e tempo livre): fica atrás das cadeiras, não em cima da mesa.
