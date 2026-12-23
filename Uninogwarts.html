@@ -12117,7 +12117,7 @@ function brunoVisitIn(){
 }
 function brunoVisitTalk(){
   if(!bruVis)return;
-  bruVis.dir=faceTo(bruVis,player);setMood('bruno',flags.trTd2B?'worried':'happy',flags.trTd2B?10:4);
+  bruVis.dir=faceTo(bruVis,player);setMood('bruno','worried',10);
   dzConvite(()=>{if(bruVis)bruVis.path=[[363,116],[363,122],[363,216]];flags.td=Math.max(flags.td||0,2);tdGlintGo();}); // then down the stairs (and, behind the tapestry, the glint again)
 }
 function brunoVisitOut(){if(!bruVis)return;const i=SCENES.andar2.indexOf(bruVis);if(i>=0)SCENES.andar2.splice(i,1);bruVis=null;}
@@ -12139,12 +12139,11 @@ function brunoVisitTick(dt){
         say([{who:BW,t:'Boa! O desafio já aparece no menu do computador do laboratório, no térreo, perto da bancada do espectrofotômetro. Boa sorte, colega!'}],then);}},
       {t:'Agora não.',fn:()=>say([{who:BW,t:'Tranquilo. Quando quiser, é só me procurar lá no térreo, perto do laboratório.'}],then)}];
   dzConvite=then=>{flags.dzAsked=true;
-    const sem=!!flags.trTd2B; // (v5.19) the player caught him at the Sala 201 basket: he is ashamed, but explains nothing (it was not him)
-    say((sem?[{t:'O Bruno está ali, de mãos nos bolsos. Quando vê você, desvia o olhar e coça a nuca, sem graça.',run:()=>setMood('bruno','worried',12)},
+    // (v5.19) the player caught him at the Sala 201 basket (always on Tuesday, before this): he is ashamed, but explains nothing (it was not him)
+    say(([{t:'O Bruno está ali, de mãos nos bolsos. Quando vê você, desvia o olhar e coça a nuca, sem graça.',run:()=>setMood('bruno','worried',12)},
       {who:BW,t:'Ah... Oi, '+nome1()+'. (Ele pigarreia.) Sobre aquele dia, na Sala 201... Eu sei que pareceu estranho.'},
       {who:BW,t:'Deixa pra lá. Não é por isso que eu estou aqui.'},
-      {who:BW,t:'A Larissa me avisou que você ia sair por esta parede. Eu também sou da Liga, desde o começo do ano.',run:()=>setMood('bruno','normal',4)}]
-      :[{who:BW,t:'Psiu! Aqui, '+nome1()+'! A Larissa me avisou que você ia sair por esta parede. Eu também sou da Liga, desde o começo do ano.'}]).concat([
+      {who:BW,t:'A Larissa me avisou que você ia sair por esta parede. Eu também sou da Liga, desde o começo do ano.',run:()=>setMood('bruno','normal',4)}]).concat([
       {who:BW,t:'E '+amigoGen('o ','a ')+amigoNome()+' também, claro: o convite vale para vocês dois.'},
       {who:BW,t:'O convite é só o primeiro passo. Para ser '+gen('aceito','aceita')+' de verdade, todo membro novo passa por uma contraprova: um desafio no simulador do laboratório, lá no térreo. (Ele baixa a voz.) Mas isso fica entre nós.'},
       {who:BW,t:'São três fases. Em cada uma, você põe moléculas no sítio alostérico de uma enzima.'},{who:BW,t:'Primeiro a da reação 1, depois a fosfofrutocinase-1 e, por fim, a piruvato-cinase.'},{who:BW,t:'Em seguida, a glicose percorre a via sozinha.'},
