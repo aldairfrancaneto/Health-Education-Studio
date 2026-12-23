@@ -26,6 +26,14 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-22 — Notebook Windows — versão 5.20
+- Prêmios da turma 101 (p101Premio): ao fim de cada minimissão, um presente simples entra no inventário: rótulo de ouro (Júlia), pezinho da irmã (Davi), hemácia de feltro (Rafael), bússola de papel (Caio) e marcador bordado (Ana). Saves antigos ganham o prêmio pela missão já feita (P101_PREMIO no slotOn).
+- Relógio de bolso (relCena, relFala, relFxDraw): com os cinco prêmios, a próxima porta leva à sala da diretora, como na cena da lupa (a lupa vem antes, se as duas estiverem pendentes). Os cinco prêmios viram o relógio e saem do inventário.
+- Uso do relógio só pelo inventário: o item abre a lista das folhas; numa folha aberta dali, o botão quiz-rel-btn (dois toques) deixa a folha em branco. O uso conta ao confirmar a resposta nova (flags.relUso, 3 por dia); fechar em branco devolve a resposta antiga. Folha entregue continua com os professores, com a resposta nova; a marca da Camila (camVisto) é apagada. Só antes da correção e do fim do prazo.
+- Roupa de mago/bruxa sem chapéu (flags.manto, flags.mantoPego): dada na mesma cena, vestida e guardada no armário 42; exclui o jaleco. jalOk(): o laboratório aceita a roupa no lugar do jaleco (sem aviso ao jogador, de propósito).
+- PixelLab: estado "Mago" nos 10 avatares (Henrique e Yasmin criados a partir das figuras do jogo), parado e andando; o lado esquerdo é o direito espelhado. Entraram no AVHI com o prefixo M: (20 quadros por avatar, sem expressões; o amigo de aventura usa a mesma roupa).
+- PC Linux: trazer estas mudanças para os fontes (inclusive as novas folhas do AVHI).
+
 ### 2026-12-22 — Notebook Windows — versão 5.19
 - Fim do dia (diaTick e heTick): se a última tarefa termina dentro do corredor das velas ou do laboratório antigo, o dia só acaba quando o jogador sai de lá. Volta a fala dos passos na porta de ferro na terça; ao sair para o 2º andar, o Malvar encerra o dia.
 - Aula de quarta no laboratório: AD_LANE.salaLab passou de 236 para 192 (corredor do meio, alinhado com a porta). adSaida agora faz o caminho de ida ao contrário: o Neto não passa mais sobre bancada e geladeira e sai pela porta.
