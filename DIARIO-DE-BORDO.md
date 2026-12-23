@@ -26,6 +26,12 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-22 — Notebook Windows — versão 5.21
+- Tela de carregamento antes da ronda de quarta (rcNoite, n=4): no lugar da tela simples ("espera"), o desenho a lápis da faculdade à noite com só a janela da sala comum acesa (noiteCena com op.acesa=0), o título "ALOJAMENTO" e "Quarta-feira · 22h00". O "Você sabia?" continua sorteado da lista.
+- rcPrevia: a tela do tipo "dia" aceita P.linhas (título e linha de baixo) e P.acesa.
+- Observação: ehXbox() responde sempre verdadeiro, então as recargas "do Xbox" valem para todos os aparelhos.
+- PC Linux: trazer estas mudanças para os fontes.
+
 ### 2026-12-22 — Notebook Windows — versão 5.20
 - Prêmios da turma 101 (p101Premio): ao fim de cada minimissão, um presente simples entra no inventário: rótulo de ouro (Júlia), pezinho da irmã (Davi), hemácia de feltro (Rafael), bússola de papel (Caio) e marcador bordado (Ana). Saves antigos ganham o prêmio pela missão já feita (P101_PREMIO no slotOn).
 - Relógio de bolso (relCena, relFala, relFxDraw): com os cinco prêmios, a próxima porta leva à sala da diretora, como na cena da lupa (a lupa vem antes, se as duas estiverem pendentes). Os cinco prêmios viram o relógio e saem do inventário.

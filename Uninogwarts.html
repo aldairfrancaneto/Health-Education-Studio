@@ -1499,7 +1499,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
     const mA=(modo==='amanhece'?1:sm(.3,1.2,t))*(modo==='noite'?1:1-sm(4.8,6,t));
     if(mA>0){const p=sm(.3,4.4,Math.min(t,4.4)),mx=470+40*p,my=230-170*Math.sin(p*Math.PI/2);c.globalAlpha=mA;c.drawImage(lua,mx-32,my-32);}
     c.globalAlpha=1;c.drawImage(casa,0,0);
-    for(let i=0;i<JN.length;i++){const [x,y]=JN[i],aceso=modo==='amanhece'?false:t<off[i];
+    for(let i=0;i<JN.length;i++){const [x,y]=JN[i],aceso=modo==='amanhece'?false:op.acesa===i||t<off[i];
       if(aceso){if(nA>.2){c.globalAlpha=.25*nA;c.fillStyle='#f2c53d';c.beginPath();c.arc(x+9,y+11,22,0,7);c.fill();}c.globalAlpha=1;c.drawImage(jan[i],x-4,y-4);}
       else{c.globalAlpha=1;c.drawImage(janOff[i],x-4,y-4);}}
     c.globalAlpha=1;
@@ -1515,9 +1515,10 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
     else if(tipo==='titulo'||tipo==='dia'){var Q=el('div','tm-quadro lp-quadro dt-quadro');Q.appendChild(el('div','tm-borda'));
       ['tl','tr','bl','br'].forEach(function(k){Q.insertAdjacentHTML('beforeend','<svg class="tm-canto '+k+'" aria-hidden="true"><use href="#tmCanto"/></svg>');});
       if(tipo==='dia'){ // (v4.88) the faculty goes to sleep while the game reloads (after the reload it carries on from where it was)
+        var LN=P.linhas||null;if(LN)Q.appendChild(el('p','dt-n',LN[0]||'')); /* (v5.20) the night before the round: its own title and time */
         var cvN=document.createElement('canvas');cvN.className='dt-noite on';cvN.width=640;cvN.height=280;Q.appendChild(cvN);
-        try{if(window.__rcCena)window.__rcCena.stop();window.__rcCena=window.noiteCena(cvN,{modo:'noite',desde:R.t?Math.max(0,(Date.now()-R.t)/1000):0});}catch(e){}
-        Q.appendChild(el('p','dt-s',P.fim||''));}
+        try{if(window.__rcCena)window.__rcCena.stop();window.__rcCena=window.noiteCena(cvN,{modo:'noite',acesa:P.acesa,desde:R.t?Math.max(0,(Date.now()-R.t)/1000):0});}catch(e){}
+        Q.appendChild(el('p','dt-s',LN?LN[1]||'':P.fim||''));}
       else{var L=P.linhas||[];Q.appendChild(el('p','dt-n',L[0]||''));Q.appendChild(el('p','dt-t',L[1]||''));if(L[2])Q.appendChild(el('p','dt-s',L[2]));}
       B.appendChild(Q);}
     if(tipo!=='final'&&P.dica!=null&&DICAS[P.dica]){var D=el('div','rc-dica');D.appendChild(el('b',null,tipo==='sim'?'VOCÊ SABIA?':'✎ Você sabia?'));D.appendChild(document.createTextNode(DICAS[P.dica]));B.appendChild(D);}
@@ -1763,7 +1764,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 5.20 &middot; Última atualização: 22 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 5.21 &middot; Última atualização: 22 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -22288,7 +22289,7 @@ function rcNoite(n){
   if(rcNoiteVolta===n){rcNoiteVolta=0;return false;} // coming back from that reload, or a saved night starting again
   if(noiteEtapa)return false; // a round started again from a floor
   flags.noiteCp={n,etapa:null};salvarMarco({k:'noite',n,etapa:null});
-  if(ehXbox()&&rcPode0()&&saveRead())return recarregar('noite',{previa:n===2?{tipo:'titulo',linhas:noiteTitulo(n)}:{tipo:'espera'}}); // (no minimum gap: the simulator's reload may have come just before; coming back is guarded by rcNoiteVolta)
+  if(ehXbox()&&rcPode0()&&saveRead())return recarregar('noite',{previa:n===2?{tipo:'titulo',linhas:noiteTitulo(n)}:{tipo:'dia',acesa:0,linhas:['ALOJAMENTO','Quarta-feira · 22h00']}}); // (no minimum gap: the simulator's reload may have come just before; coming back is guarded by rcNoiteVolta)
   return false;}
 {const nr0=noiteRetoma;noiteRetoma=function(cp){if(cp)rcNoiteVolta=cp.n;return nr0.apply(this,arguments);};}
 // (v4.86) the round: on the way down from the 1st floor to the ground floor, a milestone at the ground floor and, on the
