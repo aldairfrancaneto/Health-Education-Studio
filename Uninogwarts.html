@@ -5411,6 +5411,7 @@ function buildBgPocoes(){
     while(x<W){const w=12+((R()*12)|0);r(x+1,y+1,w-1,7,pick(['#4a4f4a','#434843','#545a54','#3f4440']));r(x+1,y+1,w-1,1,'#646a63');
       if(R()<.18)r(x+2+((R()*(w-5))|0),y+6,3,1,'#3f6a3a');x+=w;}}
   for(let i=0;i<40;i++)px((R()*W)|0,6+((R()*44)|0),'#4f7a45'); // moss
+  t3Preenche(bgS204ctx,T3_PAREDE,0,4,W,48,4); // (v5.22) the stone wall of the 2nd-floor corridor
   // torchlight on the wall (dithered warm glow)
   const id=bgS204ctx.getImageData(0,0,W,64),d=id.data;
   for(let y=0;y<64;y++)for(let x=0;x<W;x++){
@@ -8579,6 +8580,7 @@ function buildBgOculta(){
   r(0,4,W,60,'#2a241f');
   for(let row=0;row<7;row++){const y=4+row*8;let x=row%2?-6:-12;
     while(x<W){const w=12+((R()*10)|0);r(x+1,y+1,w-1,7,pick(['#3e372f','#4a4239','#37302a','#433b33']));r(x+1,y+1,w-1,1,'#554c42');x+=w;}}
+  t3Preenche(bgOcctx,T3_PAREDE,0,4,W,60,4); // (v5.22) the stone wall of the 2nd-floor corridor (the candlelight still darkens it)
   // an old blackboard (left), the Liga's banner with the seal of the three padlocks (centre), a shelf of jars (right)
   r(36,18,80,38,'#5a3d24');r(38,20,76,34,'#1f3a2c');r(36,18,80,1,'#7a522f');
   pxText('1 → 3 → 10',76,26,'#c9d6cf','center');pxText('ALOSTÉRICO',76,38,'#8fae9e','center');
