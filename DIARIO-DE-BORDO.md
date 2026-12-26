@@ -26,6 +26,11 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-26 — Notebook Windows — versão 5.26
+- A Grande Corrida, 2º andar: o vasinho saiu. Os Desnaturados agora seguem o trio dentro de uma caixa de papelão depois da última pista; flagrados, a caixa foge, bate na parede e os três saem correndo (crCaixa*, NOITE.caixa; v.f e v.cx em flags.corrida). O relógio para durante a cena.
+- Sala 204: conversa nova do Prof. Malvar e do Prof. Neto (o caldeirão de 2009).
+- PC Linux: trazer estas mudanças para os fontes.
+
 ### 2026-12-26 — Notebook Windows — versão 5.25
 - A Grande Corrida: o relógio para só em "O que você aprendeu"; na caixa da pista ele corre (desfaz a 5.24).
 - PC Linux: trazer estas mudanças para os fontes.
