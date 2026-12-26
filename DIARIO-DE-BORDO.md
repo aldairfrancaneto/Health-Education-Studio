@@ -26,6 +26,10 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-26 — Notebook Windows — versão 5.23
+- A Grande Corrida: depois de cada acerto, a folha mostra "O que você aprendeu" (CR_APRENDEU, caixa #cr-apr) e, no toque seguinte, a pista. O relógio da corrida para durante essa leitura.
+- PC Linux: trazer estas mudanças para os fontes.
+
 ### 2026-12-26 — Notebook Windows — versão 5.22
 - Fase nova "A Grande Corrida" (noite de terça, 21h, NOITE.n=3): corrida de trios com 8 adivinhações de bioquímica montadas em sílabas, 10 minutos, três trios rivais, recargas próprias, música própria e pódio (vitória ou tempo esgotado). Depois dela vem a quarta-feira normal. Marcas: flags.noiteCorrida (já jogou) e flags.corrida (corrida em andamento, salva no meio pelo noiteCp n=3).
 - Código da corrida: bloco único com prefixo cr/CR_ logo antes de "the end of the game's code", estilos .cr- no fim do <style> e pequenos encaixes nas funções das noites (noiteQuer, noiteIni, noiteTitulo, noiteRestaura, noiteFimTxt, noiteRetoma e rcNoite).

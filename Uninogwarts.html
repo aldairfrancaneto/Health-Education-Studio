@@ -29,7 +29,7 @@
 #corrida .cr-casas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px}
 #corrida .cr-pal{display:flex;gap:5px}
 #corrida .cr-casa,#corrida .cr-peca{font:400 clamp(13px,2vw,20px)/1 var(--f-display);min-width:clamp(30px,5.4vw,54px);height:clamp(40px,6vw,58px);padding:2px 5px 0;cursor:pointer;border-radius:0}
-#corrida.sil .cr-casa,#corrida.sil .cr-peca{min-width:clamp(46px,8.6vw,84px)}
+#corrida.sil .cr-casa,#corrida.sil .cr-peca{min-width:clamp(56px,8.6vw,84px)}
 #corrida .cr-casa{background:var(--cr-noite2);color:var(--cr-noite);border:2px dashed var(--cr-linha)}
 #corrida .cr-casa:not(:empty){background:var(--cr-papel);border:2px solid var(--cr-ouro)}
 #corrida [data-c="0"]{--pc:var(--ca-lar);--pb:#f4e4c1;--ps:#9c4e0e;--pt:#26140a}#corrida [data-c="1"]{--pc:#6f4aa8;--pb:#e8bf3f;--ps:#3a2360;--pt:#fff}
@@ -57,6 +57,7 @@
 #corrida .cr-verso p{margin:0;font:400 clamp(23px,3.4vw,33px)/1.15 var(--f-body);color:#fff;text-wrap:balance}
 #corrida .cr-verso .mbtn{padding:12px 18px 10px;font-size:11px;background:var(--cr-ouro)!important;color:var(--cr-noite)!important;border-color:var(--cr-ouro2)!important}
 body:has(#corrida:not([hidden])) :is(#btnPausa,#btnInv){background:var(--cr-noite,#1f1535);color:#e8bf3f;border-color:#e8bf3f}
+#corrida .cr-apr{background:#176b52;border-color:#6fdcae}#corrida .cr-apr .cr-vp{color:#b8f5d8}#corrida .cr-apr p{font-size:clamp(20px,2.8vw,28px)}
 @media (prefers-reduced-motion:reduce){#corrida .cr-casa.erro{animation:none}}
 @media (max-height:560px){
   #crRelogio{left:8px;transform:none;top:6px}
@@ -69,13 +70,13 @@ body:has(#corrida:not([hidden])) :is(#btnPausa,#btnInv){background:var(--cr-noit
   #corrida .cr-dica{font-size:15px}
   #corrida .cr-aj{gap:3px}#corrida .cr-aj p{font-size:16px;padding:3px 8px}
   #corrida .cr-pe .mbtn{padding:8px 12px 6px;font-size:10px}
-  #corrida .cr-verso{padding:8px 12px;gap:7px}#corrida .cr-vp{font-size:9px}#corrida .cr-verso p{font-size:20px}#corrida .cr-verso .mbtn{padding:8px 14px 6px;font-size:10px}
+  #corrida .cr-verso{padding:8px 12px;gap:7px}#corrida .cr-vp{font-size:9px}#corrida .cr-verso p{font-size:20px}#corrida .cr-apr{padding:6px 10px;gap:5px}#corrida .cr-apr p{font-size:16px;line-height:1.08}#corrida .cr-verso .mbtn{padding:8px 14px 6px;font-size:10px}
   #corrida .cr-mesa{gap:6px}
 }
 @media (max-width:560px){
   #corrida{padding:72px 10px 30px}
   #corrida .cr-pal{gap:3px;flex-wrap:wrap;justify-content:center}#corrida .cr-casas{gap:8px 14px}
-  #corrida .cr-casa{min-width:28px;padding:2px 2px 0}
+  #corrida .cr-casa{min-width:28px;padding:2px 2px 0}#corrida .cr-apr{padding:12px;gap:9px}#corrida .cr-apr p{font-size:18px}
   #corrida.sil .cr-casa,#corrida.sil .cr-peca{min-width:54px}
 }
 @media (max-height:560px){#crVerso{font-size:18px;white-space:normal;padding:5px 28px}}
@@ -1838,7 +1839,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 5.22 &middot; Última atualização: 26 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 5.23 &middot; Última atualização: 26 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -23273,6 +23274,16 @@ const CR_PISTAS=[
     v:'Borbulha, mas não é sopa. Ferve, mas não é chá. E\u00a0o\u00a0cozinheiro detesta visitas. Procurem a sala dele.',
     h:[['A','Acabamos de falar dele: é o lactato!'],['M','Concordo! Três carbonos, fim da linha. Lactato.']],
     ok:['M','Claro! O lactato só vem depois, quando falta oxigênio. Erramos os dois.']}];
+// what each answer teaches: shown right after it is put together, before the clue
+const CR_APRENDEU=[
+ "A fosfofrutocinase-1 é o principal ponto de controle da glicólise: acelera quando falta energia e freia quando sobra ATP.",
+ "A enolase retira água do 2-fosfoglicerato e forma o PEP, que tem energia suficiente para gerar ATP no passo seguinte.",
+ "A lactose é glicose ligada à galactose. No fígado, a galactose vira glicose-6-fosfato e pode entrar na glicólise.",
+ "A hemácia não tem mitocôndrias: só a glicólise lhe dá ATP. Ele move a bomba de sódio e potássio, que ajuda a manter a forma da célula.",
+ "No fígado, a frutose entra na glicólise depois da PFK-1. Como escapa desse controle, em excesso ela favorece a produção de gordura.",
+ "O GLUT-3 tem alta afinidade pela glicose. Por isso, os neurônios conseguem captá-la mesmo quando há pouca no sangue.",
+ "No ciclo de Cori, o fígado refaz a glicose a partir do lactato do músculo. A glicólise rende 2 ATP, mas refazer a glicose custa 6.",
+ "Cada glicose termina a glicólise em dois piruvatos. Com oxigênio, eles seguem para a mitocôndria. Sem oxigênio, viram lactato."];
 // where riddle i lies (the envelope: x, y on the picture); 0 comes to the player's hands in the hall
 const CR_LUGAR=[null,{sc:'sala103',id:'mesaProf103',x:192,y:73},{sc:'terreo',id:'bebedouro',x:274,y:181},{sc:'salaLab',id:'geladeira',x:250,y:178},
   {sc:'salaAlx',id:'alxQuadroLuz',x:36,y:36},{sc:'terreo',id:'lanches',x:248,y:182},{sc:'salaBib',id:'bibBalcao',x:278,y:186},{sc:'andar2',id:'cori',x:243,y:46}];
@@ -23670,7 +23681,7 @@ function crTick(dt){
   crSegue(dt);
   crGatilho(dt);
   crVultoTick(dt);
-  if(N.corre){C.t-=dt;N.hora=crHora();
+  if(N.corre){if(!(state==='corrida'&&CR_PAINEL.P&&CR_PAINEL.P.apr))C.t-=dt;N.hora=crHora();
     if(C.t<=60){const s=Math.ceil(C.t);if(s!==N.seg){N.seg=s;if(s>0&&(s<=10||s===60||s===30))try{tone(s<=10?880:660,.05,'square',.03);}catch(_){}}}
     if(C.t<=0){C.t=0;crRelogio(true);return crAcabou();}}
   crRelogio(state!=='pause');
@@ -23790,10 +23801,11 @@ const CR_PAINEL=(()=>{
     root=document.createElement('div');root.className='modal';root.id='corrida';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Pista da corrida');
     root.innerHTML='<div class="cr-folha"><div class="cr-n" id="cr-n"></div><p class="cr-para" id="cr-para"></p><p class="cr-q" id="cr-q"></p><div class="cr-casas" id="cr-casas"></div><div class="cr-vez"><div class="cr-mesa" id="cr-mesa"><div class="cr-pecas" id="cr-pecas"></div>'+
       '<p class="cr-dica" id="cr-dica">Toque nas sílabas na ordem certa. Se travar, peça ajuda ao trio.</p></div>'+
-      '<div class="cr-verso" id="cr-verso"><div class="cr-vp" id="cr-vp"></div><p id="cr-vt"></p><button type="button" class="mbtn primary" id="cr-ok">CONTINUAR</button></div></div>'+
+      '<div class="cr-verso" id="cr-verso"><div class="cr-vp" id="cr-vp"></div><p id="cr-vt"></p><button type="button" class="mbtn primary" id="cr-ok">CONTINUAR</button></div>'+
+      '<div class="cr-verso cr-apr" id="cr-apr"><div class="cr-vp">O QUE VOCÊ APRENDEU</div><p id="cr-at"></p><button type="button" class="mbtn primary" id="cr-apok">VER A PISTA</button></div></div>'+
       '<div class="cr-vez"><div class="cr-aj" id="cr-aj"></div><div class="cr-pe" id="cr-pe"><button type="button" class="mbtn" id="cr-ajuda">PEDIR AJUDA AO TRIO</button></div></div></div>';
     document.body.appendChild(root);
-    E('cr-ajuda').addEventListener('click',()=>{unlockAudio();ajuda();});E('cr-ok').addEventListener('click',()=>{unlockAudio();fecha();});
+    E('cr-ajuda').addEventListener('click',()=>{unlockAudio();ajuda();});E('cr-ok').addEventListener('click',()=>{unlockAudio();fecha();});E('cr-apok').addEventListener('click',()=>{unlockAudio();pista();});
   }
   function abre(){
     if(!root)monta();const C=flags.corrida,i=C.i,R=CR_PISTAS[i];
@@ -23803,9 +23815,9 @@ const CR_PAINEL=(()=>{
     const L=P.casas.map((c,j)=>[c.s,((j*37+i*11+5)*29)%101]).sort((a,b)=>a[1]-b[1]).map(q=>q[0]);
     if(L.join('|')===P.casas.map(c=>c.s).join('|'))L.reverse();P.pecas=L.map(s=>({s,c:-1}));
     keys.clear();tGo=null;player.moving=false;state='corrida';root.hidden=false;
-    E('cr-n').textContent='PISTA '+(i+1)+' DE 8';E('cr-para').textContent=i<7?'Monte a resposta para descobrir onde está a próxima pista.':'Monte a resposta para descobrir onde fica a chegada.';E('cr-vp').textContent=i<7?'ONDE ESTÁ A PRÓXIMA PISTA':'ONDE FICA A CHEGADA';E('cr-q').textContent='"'+R.q+'"';E('cr-dica').hidden=i>0;E('cr-vt').textContent=R.v;
+    E('cr-n').textContent='PISTA '+(i+1)+' DE 8';E('cr-para').textContent=i<7?'Monte a resposta para descobrir onde está a próxima pista.':'Monte a resposta para descobrir onde fica a chegada.';E('cr-vp').textContent=i<7?'ONDE ESTÁ A PRÓXIMA PISTA':'ONDE FICA A CHEGADA';E('cr-q').textContent='"'+R.q+'"';E('cr-dica').hidden=i>0;E('cr-vt').textContent=R.v;E('cr-at').textContent=CR_APRENDEU[i];E('cr-apok').textContent=i<7?'VER A PISTA':'VER A CHEGADA';
     // the sheet opens at its final size: the verse waits in the place of the pieces and the trio's lines in the place of the button, unseen until their turn
-    some('cr-verso',true);some('cr-mesa',false);E('cr-aj').textContent='';for(const l of [...R.h,...(R.ok?[R.ok]:[])])E('cr-aj').appendChild(crFala(l));
+    some('cr-verso',true);some('cr-apr',true);some('cr-mesa',false);E('cr-aj').textContent='';for(const l of [...R.h,...(R.ok?[R.ok]:[])])E('cr-aj').appendChild(crFala(l));
     root.classList.toggle('sil',Array.isArray(R.r[0]));root.classList.remove('feito');
     if((C.h||[]).includes(i))falas(true);ui();try{sfx.open();}catch(_){}
   }
@@ -23841,12 +23853,13 @@ const CR_PAINEL=(()=>{
   function acertou(){
     const C=flags.corrida,R=CR_PISTAS[P.i];P.feito=true;C.i=P.i+1;crSalva();crMusica(C.i);try{sfx.item();}catch(_){}root.classList.add('feito');
     if((C.h||[]).includes(P.i))for(const p of E('cr-aj').children)p.classList.remove('falta');
-    ui();some('cr-mesa',true);some('cr-verso',false);
+    P.apr=true;P.em=performance.now();ui();some('cr-mesa',true);some('cr-apr',false); // first what was learned (the clock waits), then the clue
   }
+  function pista(){if(!P||!P.apr)return;P.apr=false;some('cr-apr',true);some('cr-verso',false);try{sfx.open();}catch(_){}}
   function linha(k){const p=E('cr-aj').children[k];if(p)p.classList.remove('falta');try{sfx.blip();}catch(_){}}
   function falas(ja){const g_=P.ger;CR_PISTAS[P.i].h.forEach((l,k)=>{if(ja||!k)return linha(k);setTimeout(()=>{if(P&&P.ger===g_&&!P.feito&&!root.hidden)linha(k);},k*1900);});}
   function ajuda(){const C=flags.corrida;if(P.feito||(C.h||(C.h=[])).includes(P.i))return;C.h.push(P.i);P.area='p';falas(false);ui();}
-  function fecha(){if(!P||!P.feito)return;const i=P.i;esconde();state='play';if(i===1)crViaEntra();}
+  function fecha(){if(!P||!P.feito||P.apr)return;const i=P.i;esconde();state='play';if(i===1)crViaEntra();}
   function esconde(){if(P)P.ger++;if(root)root.hidden=true;keys.clear();}
   function anda(dx,dy){ // the arrows go to the piece they point at
     if(P.area==='a'){if(dy<0||dx){P.area='p';P.cur=acha(P.cur,1);}return ui();}
@@ -23857,7 +23870,7 @@ const CR_PAINEL=(()=>{
     try{sfx.blip();}catch(_){}ui();}
   function tecla(e){
     const c=e.code,en=c==='Enter'||c==='NumpadEnter'||c==='Space';if(!P)return;
-    if(P.feito){if(en&&!e.repeat)fecha();return;}
+    if(P.feito){if(en&&!e.repeat){if(!P.apr)fecha();else if(performance.now()-P.em>450)pista();}return;}
     if(en){if(e.repeat)return;if(P.area==='a')ajuda();else poe(P.cur);return;}
     if(c==='Escape'||c==='Backspace'){if(!e.repeat)desfaz();return;}
     const D={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[c];if(D)return anda(D[0],D[1]);
