@@ -13629,6 +13629,20 @@ const TD_PEDE={
     {who:LW,t:'Pergunte à Dona Tati, na secretaria do térreo, onde ele foi usado hoje.'}],
   deslize:()=>[{who:LW,t:'Falta ouvir da boca dele. Converse com o Tadeo sobre o livro e preste atenção em cada palavra.'},
     {who:LW,t:'Ele faz a ronda aqui no 2º andar.'}]};
+// (v5.22) Bruno tells why he was at the Sala 201 basket on Tuesday (only if the player saw it): Tadeo set him up
+function tdBruno201(){
+  if(!flags.trTd2B)return [];
+  return [{who:me(),t:'E na terça, na Sala 201? O que você estava fazendo no cesto?'},
+    {who:BW_,t:'Eu fiquei com vergonha de contar. O Tadeo me parou no corredor e disse que o Prof. Neto tinha jogado umas provas no cesto, sem querer. Pediu para eu pegar.'},
+    {who:BW_,t:'Disse que era um favor entre monitor e calouro, e que era melhor eu não espalhar, para o professor não ficar sem graça.'},
+    {who:BW_,t:'Eu procurei até o fundo. Não tinha prova nenhuma. Aí você entrou.'},
+    {who:me(),t:trAchou(8)?'A minha folha da reação 8 estava naquele cesto.':'Alguém anda jogando as minhas folhas da glicólise nas lixeiras e nos cestos.'},
+    {who:BW_,t:(trAchou(8)?'A sua folha?!':'As suas folhas?!')+' Então você achou que tinha sido eu...',run:()=>setMood('bruno','surprised',5)},
+    {who:BW_,t:'Depois eu perguntei ao Prof. Neto. Ele não tinha pedido nada. Nem sabia do que eu estava falando.',run:()=>setMood('bruno','worried',10)},
+    {who:BW_,t:'E o Tadeo ficou ali do lado, com cara de quem não sabia de nada. Até anotou a sala e o dia no caderninho. Quem anota um favor que ele mesmo pediu?'},
+    {who:BW_,t:'Ele armou para mim, '+nome1()+'. Queria que você me visse com a mão no cesto e pensasse que eu roubei as suas folhas.',run:()=>setMood('bruno','angry',10)},
+    {who:BW_,t:'Só que é a minha palavra contra a de um monitor. E eu acabei de ser acusado sem provas. Não vou fazer o mesmo com ele.'}];
+}
 const TD_LEMBRA={
   ouvido:()=>[{who:LW,t:'O Bruno está no térreo. Pergunte o que ele ouviu perto da parede e venha me contar.'}],
   esconderijo:()=>[{who:LW,t:(flags.tdGatoE||0)>0?'Siga o Arsenato. Ele sabe de alguma coisa.':'O Arsenato está no térreo. Descubra o que ele quer.'}],
@@ -13642,6 +13656,7 @@ const TD_LEMBRA={
     if(td===3&&flags.brunoAuth&&flags.dzReward){if(!diaMin(4)){face(this);setMood('bruno','happy',5);say([{who:BW_,t:'O fundador te recebeu? Então amanhã é o grande dia!'}]);return;}tdRecado(this);return;} // (v4.92) the message only on Thursday
     if(td===5&&!tdC().ouvido){face(this);setMood('bruno','worried',10);
       return say([{who:BW_,t:'Era o caderno de registros do simulador, não o livro! Eu só fui escrever o seu nome. Só isso.'},
+        ...tdBruno201(),
         {who:BW_,t:'E nem adianta querer resolver no braço. Calouro não tem varinha: só no 2º ano. E eu sou da turma B, só tenho Bioquímica à tarde.'},
         {who:me(),t:'Bruno, quando você saiu da sala... notou alguma coisa estranha?'},
         {who:BW_,t:'Agora que você falou... quando eu descia a escada, ouvi os tijolos se mexendo atrás de mim. Achei que fosse a parede se fechando.',
