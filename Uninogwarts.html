@@ -21032,6 +21032,16 @@ function gatoBarra(name,go){ // the cat jumps in front of a way out that is not 
 {const c0=camFocus;camFocus=function(){return NOITE&&NOITE.cam?NOITE.cam:c0.apply(this,arguments);};}
 {const l0=diaLuz;diaLuz=function(){if(NOITE)return;return l0.apply(this,arguments);};}
 {const a0=abordDraw;abordDraw=function(){if(NOITE)noiteLuz();a0();};} // (the night's light under the balloons)
+// (v5.22) Sala 204 by day: a dim room, well lit only around its two torches (drawn once, stretched over the scene, under the balloons)
+let m204=null;
+function luz204(){
+  if(!m204){const s=2;m204=document.createElement('canvas');m204.width=W*s;m204.height=H*s;const m=m204.getContext('2d');
+    m.fillStyle='rgba(8,8,16,.58)';m.fillRect(0,0,W*s,H*s);m.globalCompositeOperation='destination-out';
+    for(const tx of [110,270]){const x=(tx+2)*s,y=20*s,r=78*s,gr=m.createRadialGradient(x,y,0,x,y,r);
+      gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.3,'rgba(0,0,0,.85)');gr.addColorStop(1,'rgba(0,0,0,0)');m.fillStyle=gr;m.beginPath();m.arc(x,y,r,0,7);m.fill();}}
+  splitHere(c=>{c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='low';c.drawImage(m204,0,0,m204.width,m204.height,0,0,cv.width,cv.height);c.restore();});
+}
+{const a0=abordDraw;abordDraw=function(){if(scene==='sala204'&&!NOITE)luz204();a0();};}
 // the night's light: darkness with holes for the candles, the torches, the emergency lamp, the lantern
 let nMask=null;
 function noiteLuz(){ // (v4.33) the darkness and the glows are worked out on small canvases (2 x the game) and stretched, smoothed, onto the screen:
