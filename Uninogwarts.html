@@ -1839,7 +1839,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 5.24 &middot; Última atualização: 26 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 5.25 &middot; Última atualização: 26 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -23681,7 +23681,7 @@ function crTick(dt){
   crSegue(dt);
   crGatilho(dt);
   crVultoTick(dt);
-  if(N.corre){if(!(state==='corrida'&&CR_PAINEL.P&&CR_PAINEL.P.feito))C.t-=dt;N.hora=crHora();
+  if(N.corre){if(!(state==='corrida'&&CR_PAINEL.P&&CR_PAINEL.P.apr))C.t-=dt;N.hora=crHora();
     if(C.t<=60){const s=Math.ceil(C.t);if(s!==N.seg){N.seg=s;if(s>0&&(s<=10||s===60||s===30))try{tone(s<=10?880:660,.05,'square',.03);}catch(_){}}}
     if(C.t<=0){C.t=0;crRelogio(true);return crAcabou();}}
   crRelogio(state!=='pause');

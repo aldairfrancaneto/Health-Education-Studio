@@ -26,6 +26,10 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-26 — Notebook Windows — versão 5.25
+- A Grande Corrida: o relógio para só em "O que você aprendeu"; na caixa da pista ele corre (desfaz a 5.24).
+- PC Linux: trazer estas mudanças para os fontes.
+
 ### 2026-12-26 — Notebook Windows — versão 5.24
 - A Grande Corrida: o relógio fica parado do acerto até o CONTINUAR (na caixa do aprendizado e na da pista).
 - PC Linux: trazer estas mudanças para os fontes.
