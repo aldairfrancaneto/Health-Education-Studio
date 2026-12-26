@@ -14282,7 +14282,6 @@ const ligaKey=list=>list.map(n=>ansOf(n)?1:0).join('');
 { // galactose 1-4: the locked cabinet of Sala 101 (Malvar lends the key)
   const o=SCENES.sala101.find(q=>q.id==='armario101'),a0=o.act,L=LIGA_SETS.G1;
   o.key=()=>flags.lgG===1?'lg':'';
-  o.draw=()=>{drawClassCabinet();if(flags.lgG===1){const x=322;r(x+25,41,14,6,'#86aebb');r(x+26,42,12,5,'#ece0bf');r(x+27,43,7,1,'#8a6a42');r(x+35,43,3,3,'#a12a22');}};
   o.act=function(){
     if(flags.lgG!==1)return a0.call(this);
     if(flags.lgArm)return ligaPile(L,'armario');
