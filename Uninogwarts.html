@@ -14686,7 +14686,7 @@ const music=(()=>{
     agora(){const a=cur&&els[cur],ts={};for(const k in els){const t=els[k].currentTime;if(t>0)ts[k]=t;}return {cur,t:a?a.currentTime:0,pos:Object.assign({},pos),ts};}, // (v4.85) for the reload; (v5.00) ts: the point of every track already played, not only the one playing
     continua(s){if(!s)return;try{for(const z in s.pos)if(z in pos)pos[z]=s.pos[z];}catch(e){}segue={};try{for(const k in s.ts||{})if(k in TRACKS)segue[k]=+s.ts[k]||0;}catch(e){}if(s.cur)segue[s.cur]=+s.t||0;},
     acorda(){if(held||!cur||!els[cur]||!els[cur].paused)return;try{const p=els[cur].play();if(p&&p.catch)p.catch(()=>{});}catch(e){}},
-    special(k){zone=null;duck=1;fast=1.2;const a=el(k);a.loop=true;try{a.currentTime=0;}catch(e){}cur=null;play(k);}, // a track of its own, looping (not part of a floor playlist)
+    special(k,fim){zone=null;duck=1;fast=1.2;const a=el(k);a.loop=!fim;a.onended=fim||null;try{a.currentTime=0;}catch(e){}cur=null;play(k);}, // a track of its own, looping (not part of a floor playlist)
     duck(f){if(f!==duck){duck=f;fast=1.2;}}, // quick drop/return of the volume
     ducking(){return duck;},
     hold(b){held=!!b;
@@ -23307,7 +23307,8 @@ const crHora=()=>'21h0'+Math.max(0,Math.min(9,Math.floor((CR_TEMPO-(flags.corrid
 /* the race's own three tracks: the start (riddles 1 and 2), the middle (3 to 6) and the final stretch (7, 8 and the finish) */
 Object.assign(TRACKS,{corA:'Chrome Hero Groove (Instrumental).mp3',corB:'Crimson Card Knight (Instrumental).mp3',corC:'Metal Hero Action (Instrumental).mp3'});
 Object.assign(TRACK_DB,{corA:-17.1,corB:-16.3,corC:-16.5});
-function crMusica(i){const k=i<2?'corA':i<6?'corB':'corC';try{if(music.agora().cur!==k)music.special(k);music.duck(.45);}catch(_){}}
+// the three tracks of the race, one after the other: each plays to its end, then the next (C.m: which one, kept through the reloads)
+function crMusica(){const C=flags.corrida,K=['corA','corB','corC'],k=K[C&&C.m||0];try{if(music.agora().cur!==k)music.special(k,()=>{if(music.agora().cur!==k||!flags.corrida)return;flags.corrida.m=(K.indexOf(k)+1)%3;crMusica();});music.duck(.45);}catch(_){}}
 {const s0=music.scene;music.scene=function(){if(crOn())return;return s0.apply(music,arguments);};} // (the race has its own track on every floor)
 
 /* ---- the people of the race ---- */
@@ -23560,7 +23561,7 @@ function noite3Monta(depois){
     return R;};
   N.usa=crUsa;
   aulaAssento=null;aulaAmigo=null;buddy.wait=null;buddy.sitTop=null;buddy.trail=[];
-  if(C&&C.on)crMusica(C.i);else try{music.stop();}catch(_){} // (the opening has no music: the first track comes with the start)
+  if(C&&C.on)crMusica();else try{music.stop();}catch(_){} // (the opening has no music: the first track comes with the start)
   if(C&&C.on&&!C.fim){ // a race already going on: straight to where it stopped
     N.hora=crHora();crVai(C.sc||'andar1',C.x||532,C.y||330,C.dir||'up');
     N.marina=crPessoa('marina',scene,player.x,player.y,player.dir);N.segue=true;crSegueCena();
@@ -23630,7 +23631,7 @@ function noite3(){
     {w:.3}
   ],()=>{
     N.env=[];flags.corrida={on:true,i:0,t:CR_TEMPO,h:[],r:0,sc:'andar1',x:player.x,y:player.y,dir:'up'};
-    N.cam=null;N.segue=true;N.segSc=scene;N.mT=[];buddy.trail=[];crMusica(0);
+    N.cam=null;N.segue=true;N.segSc=scene;N.mT=[];buddy.trail=[];crMusica();
     crCorre();});
 }
 
@@ -23932,7 +23933,7 @@ const CR_PAINEL=(()=>{
     setTimeout(()=>{if(!P||P.ger!==g_)return;for(const c of P.casas)if(c.erro){c.erro=false;P.pecas[c.p].c=-1;c.p=-1;}P.trava=false;P.cur=acha(0,1);P.area='p';ui();},620); // the right ones stay, the wrong ones come back
   }
   function acertou(){
-    const C=flags.corrida,R=CR_PISTAS[P.i];P.feito=true;C.i=P.i+1;crSalva();crMusica(C.i);try{sfx.item();}catch(_){}root.classList.add('feito');
+    const C=flags.corrida,R=CR_PISTAS[P.i];P.feito=true;C.i=P.i+1;crSalva();try{sfx.item();}catch(_){}root.classList.add('feito');
     if((C.h||[]).includes(P.i))for(const p of E('cr-aj').children)p.classList.remove('falta');
     P.apr=true;P.em=performance.now();ui();some('cr-mesa',true);some('cr-apr',false); // first what was learned (the clock waits), then the clue
   }
