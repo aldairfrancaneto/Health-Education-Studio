@@ -87,6 +87,23 @@ body:has(#corrida:not([hidden])) :is(#btnPausa,#btnInv){background:var(--cr-noit
 #rcPrev.cr-piada .dt-t{font-size:calc(var(--u)*12);text-wrap:balance;background:none;padding-bottom:0}
 #rcPrev.cr-piada .dt-s{font-size:calc(var(--u)*12);line-height:1.05;text-wrap:balance;color:#b5362a}
 @media (min-height:561px) and (max-height:760px) and (min-width:561px){#corrida{padding:50px 16px 24px}#corrida .cr-folha{gap:11px}#corrida .cr-q{margin:2px 0}#corrida .cr-verso{padding:13px 18px;gap:10px}}
+/* small notebooks (10 to 12 inches) and tablets lying down: the sheet uses the whole width, bigger pieces, the trio's lines side by side (phones and bigger screens keep the sheet above) */
+@media (min-width:960px) and (max-width:1400px) and (min-height:441px) and (orientation:landscape){
+  #corrida{padding:58px 28px 26px}
+  #corrida .cr-folha{width:min(1240px,100%);gap:clamp(9px,2.3vh,20px)}
+  #corrida .cr-q{margin:0;font-size:clamp(26px,min(3.3vw,5.4vh),42px)}
+  #corrida .cr-casa,#corrida .cr-peca{min-width:62px;height:clamp(52px,9.4vh,72px);font-size:22px}
+  #corrida.sil .cr-casa,#corrida.sil .cr-peca{min-width:clamp(78px,8.3vw,108px)}
+  #corrida .cr-aj{flex-direction:row;gap:12px}#corrida .cr-aj p{flex:1;padding:clamp(6px,1.4vh,12px) 14px;font-size:clamp(18px,min(2.4vw,3.3vh),24px)}
+  #corrida .cr-verso{box-sizing:border-box;width:min(900px,100%);justify-self:center;gap:clamp(7px,1.6vh,14px)}#corrida .cr-verso p{font-size:clamp(20px,min(3.4vw,4.4vh),33px)}#corrida .cr-apr p{font-size:clamp(18px,min(2.8vw,3.7vh),28px)}
+}
+@media (min-width:960px) and (max-width:1400px) and (min-height:441px) and (max-height:560px) and (orientation:landscape){
+  #corrida{padding:18px 20px 16px}
+  #corrida .cr-folha{gap:9px}
+  #corrida .cr-n{font-size:12px}#corrida .cr-para{font-size:18px}#corrida .cr-q{font-size:26px}
+  #corrida .cr-casa,#corrida .cr-peca{height:48px;font-size:18px}
+  #corrida .cr-aj p{font-size:18px;padding:6px 10px}
+}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Rock+Salt&family=IM+Fell+English&display=swap">
 <style>
