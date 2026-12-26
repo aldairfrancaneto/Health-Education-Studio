@@ -12503,6 +12503,7 @@ function tdCorteTick(dt){
   const C=tdCorte;if(!C)return;
   if(scene!=='andar2'){tdCorte=null;tdCut=false;if(state==='tdcut')state='play';return;}
   C.t+=dt;
+  if(!C.pos&&C.t>=TDC_IN&&C.monta){C.pos=true;C.cam=C.monta();} // (v5.22) a scene with its own places (Malvar at his door)
   if(!C.pos&&C.t>=TDC_IN){C.pos=true; // in the dark: everybody in place
     const L=tdCorteLugar(),tx=L.x+L.s*26;
     player.x=L.x;player.y=TDC_Y;player.dir=L.s<0?'left':'right';player.moving=false;
@@ -19828,22 +19829,26 @@ function trilhaDraw(t){
   const L=TR_DRAW[scene];if(L)for(const d of L)if(d.here())drawAmassada(d.x,d.y);
 }
 // day 2: Prof. Malvar comes out of Sala 204 and sends the player off for the night
-function malvarFimDia2(){
-  dia18=true;flags.malvarFim2=true;state='tdcut';tdCut=true;keys.clear();tGo=null;
+function malvarFimDia2(){ // (v5.22) a film cut to the door of Sala 204: Malvar just out of it, the player facing him on the runner, the friend at their side
+  dia18=true;flags.malvarFim2=true;state='tdcut';tdCut=true;keys.clear();tGo=null;player.moving=false;
   if(mr)mrEnd();
-  const o=malvarR,X=648;Object.assign(o,{x:X,y:74,dir:'down',moving:false,anim:0});syncW(o);mrPlace(true);
-  if(!SCENES.andar2.includes(o))SCENES.andar2.push(o);
   try{sfx.bump();}catch(_){}
-  const tx=Math.max(20,Math.min(SCENE_W.andar2-20,player.x+(player.x<X?26:-26)));
-  fd2={o,tx,ty:Math.max(74,player.y)};
+  const o=malvarR,X=648;
+  tdCorte={t:0,o,pos:false,then:()=>fd2Fala(o),monta(){
+    const am=typeof buddy!=='undefined'&&buddy.sc==='andar2'&&!buddy.wait;
+    Object.assign(o,{x:X,y:82,dir:'down',moving:false,anim:0});syncW(o);mrPlace(true);
+    if(!SCENES.andar2.includes(o))SCENES.andar2.push(o);
+    player.x=am?X-11:X;player.y=114;player.dir='up';player.moving=false;
+    if(am){buddy.x=X+11;buddy.y=114;buddy.dir='up';buddy.trail=[];buddy.moving=false;}
+    return [X,100];}};
 }
-function fd2Tick(dt){
-  if(!fd2)return;const o=fd2.o;
-  if(fd2.talk)return;
-  const dx=fd2.tx-o.x,dy=fd2.ty-o.y,d=Math.hypot(dx,dy);
-  if(d>1){const st=Math.min(d,58*dt);o.x+=dx/d*st;o.y+=dy/d*st;o.moving=true;o.anim+=dt*6;
-    o.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');syncW(o);return;}
-  o.moving=false;o.dir=faceTo(o,player);player.dir=faceTo(player,o);syncW(o);fd2.talk=true;
+function fd2Tick(dt){ // his way back in: he turns, goes through the door, and it slams
+  if(!fd2||fd2.fora)return;const o=fd2.o;
+  if(o.y>70){o.dir='up';o.moving=true;o.anim+=dt*6;o.y=Math.max(70,o.y-22*dt);syncW(o);return;}
+  o.moving=false;fd2.fora=true;const i=SCENES.andar2.indexOf(o);if(i>=0)SCENES.andar2.splice(i,1);
+  try{sfx.bump();}catch(_){}
+}
+function fd2Fala(o){
   setMood('malvar','smug',30);
   music.duck(MUS_DRAMA); // (v4.72) drama: the music drops (the day screen brings it back)
   say([{who:MW,t:'Ora, ora. '+nome1()+'. Zanzando pelos corredores como quem procura um cérebro perdido.'},
@@ -19853,7 +19858,7 @@ function fd2Tick(dt){
       :'Não me interessa o que você procura. Interessa que eu tenho uma poção delicada no fogo, e os seus passos ecoam até dentro da minha sala.',run:()=>setMood('malvar','angry',8)},
     {who:MW,t:'Para o alojamento. Agora.'},
     {who:MW,t:'E amanhã, tente ao menos parecer '+gen('um estudante','uma estudante')+'.',run:()=>setMood('malvar','smug',6)},
-    {t:'Ele dá meia-volta e some dentro da Sala 204. A porta bate com força.'}],()=>{
+    {t:'Ele dá meia-volta e some dentro da Sala 204. A porta bate com força.',run:()=>{fd2={o};}}],()=>{
       const i=SCENES.andar2.indexOf(o);if(i>=0)SCENES.andar2.splice(i,1);
       mrPlace(false);fd2=null;tdCut=false;state='play';diaVirar();});
 }
