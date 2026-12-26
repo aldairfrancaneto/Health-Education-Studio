@@ -23560,7 +23560,7 @@ function noite3Monta(depois){
     return R;};
   N.usa=crUsa;
   aulaAssento=null;aulaAmigo=null;buddy.wait=null;buddy.sitTop=null;buddy.trail=[];
-  if(C&&C.on)crMusica(C.i);else try{music.special('feast');music.duck(.45);}catch(_){}
+  if(C&&C.on)crMusica(C.i);else try{music.stop();}catch(_){} // (the opening has no music: the first track comes with the start)
   if(C&&C.on&&!C.fim){ // a race already going on: straight to where it stopped
     N.hora=crHora();crVai(C.sc||'andar1',C.x||532,C.y||330,C.dir||'up');
     N.marina=crPessoa('marina',scene,player.x,player.y,player.dir);N.segue=true;crSegueCena();
