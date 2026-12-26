@@ -26,6 +26,16 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-26 — Notebook Windows — versão 5.22
+- Fase nova "A Grande Corrida" (noite de terça, 21h, NOITE.n=3): corrida de trios com 8 adivinhações de bioquímica montadas em sílabas, 10 minutos, três trios rivais, recargas próprias, música própria e pódio (vitória ou tempo esgotado). Depois dela vem a quarta-feira normal. Marcas: flags.noiteCorrida (já jogou) e flags.corrida (corrida em andamento, salva no meio pelo noiteCp n=3).
+- Código da corrida: bloco único com prefixo cr/CR_ logo antes de "the end of the game's code", estilos .cr- no fim do <style> e pequenos encaixes nas funções das noites (noiteQuer, noiteIni, noiteTitulo, noiteRestaura, noiteFimTxt, noiteRetoma e rcNoite).
+- Na corrida, trios e jogador não atravessam móveis nem pessoas (crRota, crMarcha). Pausa e inventário funcionam, menos nas recargas; o relógio para enquanto estão abertos.
+- Vulto do "Lorde Cianeto" (figura do PixelLab, CR_MAGO): passa uma vez por andar durante a corrida. O jogo não diz quem é; só o trio do jogador o vê.
+- Malvar e Neto esperam o trio na Sala 204. No jantar de segunda, a diretora anuncia a corrida.
+- Armário da Sala 101: saiu o desenho do maço. Sala 204 e laboratório antigo: parede de pedra igual à do 2º andar. Sala 204: penumbra, com luz perto das tochas e duas velas a mais. Fim da terça: a bronca do Malvar abre num corte diante da porta da 204.
+- Passadeira do 2º andar: saiu o losango gigante diante da biblioteca (runnerBranch sem medalhão).
+- PC Linux: trazer estas mudanças para os fontes.
+
 ### 2026-12-22 — Notebook Windows — versão 5.21
 - Tela de carregamento antes da ronda de quarta (rcNoite, n=4): no lugar da tela simples ("espera"), o desenho a lápis da faculdade à noite com só a janela da sala comum acesa (noiteCena com op.acesa=0), o título "ALOJAMENTO" e "Quarta-feira · 22h00". O "Você sabia?" continua sorteado da lista.
 - rcPrevia: a tela do tipo "dia" aceita P.linhas (título e linha de baixo) e P.acesa.
