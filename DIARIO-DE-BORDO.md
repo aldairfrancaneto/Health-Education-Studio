@@ -26,6 +26,10 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-26 — Notebook Windows — versão 5.28
+- A Grande Corrida: nas telas dos desafios, em notebooks pequenos (10 a 12 polegadas) e tablets deitados, a folha usa a largura toda, com sílabas maiores e as falas do trio lado a lado. Só CSS (#corrida, janelas de 960 a 1400 de largura e 441 ou mais de altura); celular e telas maiores não mudam.
+- PC Linux: trazer esta mudança para os fontes.
+
 ### 2026-12-26 — Notebook Windows — versão 5.27
 - A Grande Corrida: a abertura fica sem música; as três músicas tocam inteiras, uma depois da outra (flags.corrida.m), sem trocar a cada acerto; no pódio, a da corrida segue bem baixinho no lugar da do banquete.
 - Simulador do laboratório: trocar de atividade ou voltar ao menu não corta mais a música; ela toca até o fim e depois começa a lista do lugar atual (music.scene, music.special com segundo parâmetro).
