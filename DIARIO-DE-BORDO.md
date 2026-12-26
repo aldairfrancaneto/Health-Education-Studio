@@ -26,6 +26,11 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-26 — Notebook Windows — versão 5.27
+- A Grande Corrida: a abertura fica sem música; as três músicas tocam inteiras, uma depois da outra (flags.corrida.m), sem trocar a cada acerto; no pódio, a da corrida segue bem baixinho no lugar da do banquete.
+- Simulador do laboratório: trocar de atividade ou voltar ao menu não corta mais a música; ela toca até o fim e depois começa a lista do lugar atual (music.scene, music.special com segundo parâmetro).
+- PC Linux: trazer estas mudanças para os fontes.
+
 ### 2026-12-26 — Notebook Windows — versão 5.26
 - A Grande Corrida, 2º andar: o vasinho saiu. Os Desnaturados agora seguem o trio dentro de uma caixa de papelão depois da última pista; flagrados, a caixa foge, bate na parede e os três saem correndo (crCaixa*, NOITE.caixa; v.f e v.cx em flags.corrida). O relógio para durante a cena.
 - Sala 204: conversa nova do Prof. Malvar e do Prof. Neto (o caldeirão de 2009).
