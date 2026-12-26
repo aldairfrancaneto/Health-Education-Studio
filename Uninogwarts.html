@@ -23892,17 +23892,19 @@ function crGanhou(){ // Sala 204: Prof. Malvar keeps the last clue
   const go=()=>{state='tdcut';tdCut=true;keys.clear();N.segue=false;tdMovers=tdMovers.filter(m=>m.o!==player);
     crSeq([{go:[{o:player,x:192,y:146,v:44},{o:buddy,x:172,y:152,v:44},{o:N.marina,x:212,y:158,v:44}]},
       {fn:()=>{player.dir='up';buddy.dir='up';N.marina.dir='up';M.dir='down';A.dir='down';setMood('malvar','angry',4);}},{w:.3},
-      {f:[crL('V','Vocês. De novo.')]},{w:1.1},
-      {f:[crL('N','Eu disse que seriam eles! Você me deve um café, Malvar.',{run:()=>{A.dir='left';setMood('aldair','happy',8);}}),
-        crL('V','Já está na sua mesa.',{run:()=>{M.dir='right';setMood('malvar','normal',30);}}),
-        crL('N','Então você também apostou neles!'),
-        crL('V','Apostei que você viria me cobrar um café.',{run:()=>{M.dir='down';}}),
-        crL('N','Com duas colheres de açúcar?',{run:()=>{A.dir='left';}}),
-        crL('V','Três. Você sempre diz duas.')]},
-      {fn:()=>{A.dir='left';M.dir='left';}},{w:1.2},{fn:()=>{M.dir='down';A.dir='down';}},
-      {f:[crL('V','Está certo. Não se acostumem.',{run:()=>{try{sfx.item();}catch(_){}}}),
-        crL('N','Ele ensaiou essa frase a tarde toda.',{run:()=>setMood('aldair','happy',8)}),
-        crL('V','Fora da minha sala. Os quatro.',{run:()=>setMood('malvar','angry',6)})]},{w:.6}],()=>crCorta(()=>crPalco('v')));};
+      {f:[crL('V','Vocês. De novo. Não encostem em nada.')]},{w:.5},
+      {f:[crL('N','Calma, Malvar. Ninguém aqui vai explodir um caldeirão.',{run:()=>{A.dir='left';setMood('aldair','happy',8);}}),
+        crL('V','Você explodiu.',{run:()=>{M.dir='right';setMood('malvar','normal',40);}}),
+        crL('N','Nós explodimos. Em 2009.'),
+        crL('V','Eu assinei o relatório dizendo que foi um raio.'),
+        crL('N','Dentro da sala. Sem janela aberta.'),
+        crL('V','E ninguém nunca perguntou.')]},
+      {w:.7},{fn:()=>{M.dir='down';A.dir='down';}},{w:1.3}, // they remember that the three are listening
+      {f:[crL('V','Vocês não ouviram nada.'),
+        crL('N','E ainda chegaram primeiro! Merecem saber do incêndio de 2012.',{run:()=>{setMood('aldair','happy',8);try{sfx.item();}catch(_){}}}),
+        crL('V','Merecem o pódio. Que fica longe daqui.',{run:()=>{M.dir='right';}}),
+        crL('N','Foi um incêndio pequeno...',{run:()=>{A.dir='left';}}),
+        crL('V','Fora da minha sala. Os quatro.',{run:()=>{M.dir='down';setMood('malvar','angry',6);}})]},{w:.6}],()=>crCorta(()=>crPalco('v')));};
   if(fade){const f0=N.tk;f0.push(function f(){if(fade)return;f0.splice(f0.indexOf(f),1);go();});}else go();
 }
 const CR_LUG={v:{caio:[458,412],davi:[473,415],julia:[488,412],ana:[576,412],bia:[591,415],tiago:[606,412],eu:[532,411],am:[549,413],marina:[515,413]},
