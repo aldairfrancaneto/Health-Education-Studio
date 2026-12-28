@@ -17983,9 +17983,11 @@ const VISIT={
 const LUNCH_MIN=12*60,LUNCH_END=13*60+30,ROSA_LUNCH=[552,348],NETO_LUNCH=[192,94];
 // (v5.32) Ana only explains the sorbitol after the player has explained it to her
 const anaCatarata=t=>miniFeita('san')?t:'Estou lendo sobre o diabetes, por causa da minha avó. Este capítulo é difícil.';
+// (v5.32) Rafael: weak only from the day of his quest until it is done; the day after it, he has been to the doctor (flags.rafDia: the day it was done)
+const rafMedico=()=>miniFeita('raf')&&flags.rafDia&&diaN()>flags.rafDia?'Fui ao médico ontem. Era a G6PD mesmo. Já estou melhor, e fava nunca mais.':'';
 const LUNCH_FALAS={
   bia:['Finalmente, almoço! Hoje é pão de queijo e descanso.','Leite no café? Lá vai lactose: glicose e galactose. Olha eu estudando no almoço.','Ainda dá tempo de jogar uma partida antes de voltar a estudar.'],
-  rafael:['Hoje eu só assisto à partida. Ainda estou sem força.','Açúcar de mesa é sacarose: glicose mais frutose. Duas colheres, por favor.'],
+  rafael:[()=>rafMedico()||(diaN()>=3&&!miniFeita('raf')?'Hoje eu só assisto à partida. Ainda estou sem força.':'Hoje eu só assisto à partida. Estou guardando energia para estudar.'),'Açúcar de mesa é sacarose: glicose mais frutose. Duas colheres, por favor.'],
   caio:['Comi tanto que a minha glicólise está a mil.','Vou fechar os olhos só cinco minutinhos neste sofá.'],
   julia:['A Profa. Rosa almoça com a gente. Ela conta cada história!','Agora é só descanso. Depois, de volta aos estudos.'],
   davi:['Estudar em grupo rende mais. Fizemos um resumo da regulação da PFK-1.','Agora estamos na xilulose-5-fosfato: é ela que avisa o fígado que tem glicose sobrando.','Amanhã tem prova. Almoço mais tarde.'],
@@ -18237,7 +18239,7 @@ var MINI={
         say([{who:me(),t:'Rafael, o Prof. Kiko acha que é crise hemolítica: suas hemácias estão se rompendo.'},{who:me(),t:'A fava traz oxidantes, e a hemácia precisa de NADPH para se defender. Montei o esquema.'}],
           ()=>miniPerg(QM_RA,{q:'E qual enzima deve estar faltando em mim?',o:['Glicose-6-fosfato-desidrogenase','6-fosfogliconato-desidrogenase','Piruvato-cinase eritrocitária'],c:0,
             dica:'É a enzima que abre a via das pentoses-fosfato, a primeira a produzir NADPH.',
-            ok:'Faz sentido! Vou ligar agora para a minha mãe: ela me leva ao médico ainda hoje. E vou avisar a minha avó: nada de fava. Obrigado de verdade!'},()=>{mqSet('raf',4);p101Premio('raf');}));}}],
+            ok:'Faz sentido! Vou ligar agora para a minha mãe: ela vem me buscar no fim do dia e me leva ao médico. E vou avisar a minha avó: nada de fava. Obrigado de verdade!'},()=>{flags.rafDia=diaN();mqSet('raf',4);p101Premio('raf');}));}}],
     fim:'o Rafael entendeu a crise e vai ao médico'},
   cai:{nome:'A encruzilhada',quem:'caio',dia:4,who:QM_CA,
     oferta:()=>[{who:QM_CA,t:'Prendi um exercício no quadro branco do laboratório: para que serve a glicose-6-fosfato em cada célula?'},
@@ -18458,7 +18460,7 @@ function p101Premio(k){
       {who:QM_DA,t:'É o pezinho da minha irmã, como no teste. Minha mãe fez dois. Eu escrevi o obrigado atrás.'},
       {t:'Você ganhou: PEZINHO DA IRMÃ',item:'pezinho'}],
     raf:[{t:'O Rafael tira do bolso um disquinho vermelho de feltro, com um alfinete atrás.'},
-      {who:QM_RA,t:'Uma hemácia. Minha mãe costurou para eu não esquecer de cuidar do sangue. Ela fez duas. Fica com uma.'},
+      {who:QM_RA,t:'Uma hemácia. Minha mãe costurou quando eu passei na faculdade, para dar sorte. Agora quem cuidou das minhas foi você. Fica com ela.'},
       {t:'Você ganhou: HEMÁCIA DE FELTRO',item:'feltro'}],
     cai:[{t:'O Caio dobra uma folha do resumo e desenha uma bússola. Cada seta é um caminho, e no meio está escrito "glicose-6-fosfato".'},
       {who:QM_CA,t:'Para quando você estiver numa encruzilhada. Eu sempre estou.'},
@@ -20859,7 +20861,7 @@ const LIVRE_LANE={terreo:[392,676,134],andar1:[392,688,108],andar2:[334,470,96]}
 const LIVRE_FALAS={
   bia:[()=>(diaN()===1?'A aula de hoje foi de manhã. Agora aproveito':'Sem aula de Bioquímica hoje, aproveito')+' para revisar a regulação da PFK-1 andando. Dizem que ajuda a memorizar.','A frutose-2,6-bisfosfato ativa a PFK-1: é o sinal de que há glicose sobrando.'],
   julia:['Finalmente achei um carregador! Agora o resumo está salvo.','Estou procurando a Camila: a monitoria dela ajuda muito.'],
-  rafael:['Vou descansar um pouco no sofá antes de voltar a estudar.','A sacarose é glicose mais frutose. Isso eu não esqueço mais.'],
+  rafael:[()=>rafMedico()||'Vou descansar um pouco no sofá antes de voltar a estudar.','A sacarose é glicose mais frutose. Isso eu não esqueço mais.'],
   caio:['Tomei a matéria do Rafael de novo. Desta vez ele acertou a PFK-2!','A convivência é o melhor lugar para estudar em grupo: ninguém pede silêncio.'],
   davi:['A Marina e eu estamos montando um resumo da via das pentoses-fosfato.','A glicose-6-fosfato-desidrogenase é a enzima que controla a via das pentoses-fosfato.'],
   marina:['O Davi e eu estamos revisando para a prova. Quer estudar com a gente?','O NADPH da via das pentoses-fosfato protege a hemácia contra o estresse oxidativo.'],
