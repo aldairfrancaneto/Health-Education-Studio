@@ -12592,7 +12592,7 @@ function tdConfissao(walked){
   setMood('tadeo','normal',30);music.duck(MUS_DRAMA); // (v4.72) drama: the music drops, back when the talk ends
   say((flags.tadeoLiga?[{who:TW_,t:'Calma. Não vim te morder. Vim pedir desculpas.'},
     {who:TW_,t:'Fui amargo com você mais cedo. Você não tem culpa de ter recebido o que eu esperei.'}]
-    :[{who:TW_,t:'Ei, '+gen('calouro','caloura')+'. Tadeo Corniel, 3º ano, monitor deste andar. Vi o selo no seu bolso.'},
+    :[{who:TW_,t:flags.tadeo?'Ei, '+nome1()+'. Vi o selo no seu bolso.':'Ei, '+gen('calouro','caloura')+'. Tadeo Corniel, 3º ano, monitor deste andar. Vi o selo no seu bolso.'},
       {who:TW_,t:'Então a Liga mandou um convite para você. Você não tem culpa de ter recebido o que eu esperei.',run:()=>{flags.tadeo=flags.tadeoLiga=true;}}]).concat([
     {who:me(),t:'Esperou?'},
     {who:TW_,t:'No meu 1º ano, o Malvar me chamou naquela sala. Disse que meu nome estava num livro e que, ao lado dele, tinha escrito: "ainda não".'},
