@@ -1859,7 +1859,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 5.30 &middot; Última atualização: 28 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 5.31 &middot; Última atualização: 28 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -20870,17 +20870,18 @@ function livreTira(o){ // out of its place; seen by the player: out by the stair
     lunchVai('livreV_'+o.key,o.key,o.outfit,o.nome,o.blink,sc,st?st.cx:o.x,st?st.base:o.y,P);}
   wOff(o);
 }
-function livreIni(){
+function livreIni(carga){ // carga (v5.31): a save has just been loaded in the library (a reload, Continue): Ana is already there when the screen opens
   livreMake();lunchMake();livreOn_=true;lunchFora=true;
   try{alunosSaem(scene==='sala101');}catch(_){} // (nobody left at the desks of 101)
-  Object.values(livreAlu).forEach((o,i)=>{if(o.dest==='salaBib'&&scene==='salaBib')return lunchLater(3+i,()=>{if(livreOn_)livrePoe(o,false);});
-    if(scene===o.dest)lunchLater(4+i*2.5,()=>{if(livreOn_&&!tdWhere(o))livrePoe(o,true);});else livrePoe(o,false);});
+  Object.values(livreAlu).forEach((o,i)=>{if(o.dest==='salaBib'&&scene==='salaBib'&&!carga)return lunchLater(3+i,()=>{if(livreOn_)livrePoe(o,false);});
+    if(scene===o.dest&&o.dest!=='salaBib')lunchLater(4+i*2.5,()=>{if(livreOn_&&!tdWhere(o))livrePoe(o,true);});else livrePoe(o,false);});
   updateObjective();
 }
 function livreFim(reset){
   if(!livreOn_&&!reset)return;livreOn_=false;
   Object.values(livreAlu||{}).forEach(o=>{if(reset){const sc=tdWhere(o);if(sc)SCENES[sc].splice(SCENES[sc].indexOf(o),1);wOff(o);}else livreTira(o);});
 }
+{const l0=loadGame;loadGame=function(){const v=l0.apply(this,arguments);try{if(scene==='salaBib'&&!livreOn_&&livreQuer())livreIni(true);}catch(_){}return v;};}
 let livreChk=0;
 function livreTick(dt){
   if(!startTime||!flags||state!=='play')return;
