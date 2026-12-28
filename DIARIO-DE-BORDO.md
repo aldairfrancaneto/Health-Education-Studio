@@ -31,7 +31,8 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 - Peças novas, logo antes de `const music=`: `musZona` (diz a música do momento), `musEst`, `musConc`, `RESPIRO` e `MUS_REUNIAO`. Dentro do módulo: `dirige(dt)`, chamado por `music.tick`, e os campos `base`, `resp`, `seg` e `conc`. Mudaram também `TRACKS`, `TRACK_DB`, `PLAYLISTS`, `pos`, `FADE` (2,5 s), `preloadNext`, `scene`, `stop`, `special` e `duck`.
 - Cada andar tem uma música só. Entre as repetições há 10 s de silêncio, apenas na exploração. Conversa comum não troca de música. Aulas, perguntas e telas de leitura tocam na metade do volume.
 - Fora do módulo: `tdLarissaVem` e `tdInvCh` (furto do livro), a emboscada (35% a 40%), `saidaNoite` (a reunião da Liga com Feast of Alchemy a 35%), `posCreditos` (22 s do tema do Tadeo, depois silêncio até o fim), `mqSet` e `crMusica` (a corrida começa com Ignite the Spark).
-- Não mudaram: os dois duelos com Flash Duel e o silêncio entre eles, jantar, ronda, simulador, duelo dos professores e créditos.
+- Créditos (`creditsBuild`): 10 nomes novos na trilha sonora, 28 no total.
+- Não mudaram: os dois duelos com Flash Duel e o silêncio entre eles, jantar, ronda, simulador, duelo dos professores e a música dos créditos.
 - PC Linux: trazer estas mudanças para os fontes.
 
 ### 2026-12-28 — Notebook Windows — versão 5.30
