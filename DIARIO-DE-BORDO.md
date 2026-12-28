@@ -39,6 +39,7 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 - Missão da Júlia (`MINI.jul`): o primo vem na sexta, depois da prova, e não mais "hoje à tarde". Fala nova também no presente (`p101Premio`).
 - Missão do Caio (`MINI.cai`): com o quadro pronto, o Seu Apagador diz onde o Caio está no momento (`miniOnde` em `apagadorConversa`), e não sempre "na Sala 101".
 - Relógio e roupa da diretora: bastam 3 das 5 missões da turma da 101, em qualquer combinação (`REL_N`, `relTem`, no lugar de `cinco101`). Cena nova: os retratos veem tudo e as penas do papagaio Doutor se acendem (`relFx` fase `penas`). Nomes, presentes e números seguem quem foi ajudado (`REL_P`). `flags.relPres` guarda os presentes que viraram o relógio; os ganhos depois ficam na bolsa (`relUsa`, `slotOn`).
+- Cena da Lupa de Cristal (`lupaFala`): quem dá a notícia à diretora é um retrato. O papagaio só aparece na cena do relógio. As falas das duas cenas mudam conforme a que vier primeiro (`flags.lupa`, `flags.relogio`).
 - PC Linux: trazer estas mudanças para os fontes.
 
 ### 2026-12-28 — Notebook Windows — versão 5.31

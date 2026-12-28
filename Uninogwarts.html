@@ -13517,7 +13517,9 @@ function lupaComeca(){
 function lupaFala(){
   const D=DIRA_W,ob=genero==='f'?'Obrigada':'Obrigado';
   say([{who:D,t:'Não se assuste, '+nome1()+'. Fui eu que chamei você até aqui. A porta da minha sala às vezes encurta o caminho.'},
-    {who:D,t:'O Tiago me contou da Glicose de Ouro. O Prof. Neto, da de Prata. E o Prof. Kiko, da de Bronze.'},
+    {t:'Na parede, um retrato antigo abre um olho.'}, // (v5.32) the portraits bring the news; the parrot is kept for the watch
+    {who:'RETRATO',t:'Ouro do Tiago, prata do Prof. Neto, bronze do Prof. Kiko! Vi tudo da minha moldura!'},
+    {who:D,t:flags.relogio?'Os retratos, de novo. Não perdem nada.':'Eles fingem que cochilam, mas não perdem nada.'},
     {who:D,t:'As três glicoses na mesma semana. Faz muito tempo que um aluno do primeiro ano não consegue isso.'},
     {t:'Uma luz de ouro, uma de prata e uma de bronze sobem da sua bolsa e giram à sua volta.',run:()=>{lupaFx={t:0};tone(523,.3,'sine',.03);}},
     {t:'As três se juntam num clarão. Quando a luz se apaga, uma lupa desce devagar até as suas mãos.'},
@@ -13617,8 +13619,8 @@ function relFala(){
     :[{who:D,t:'Ele volta o tempo de uma folha de lição. A sua lição de glicólise já foi corrigida, então para ela o relógio chegou tarde...'},
       {who:D,t:'Mas guarde. Um relógio assim nunca é presente à toa.'}];
   say([{who:D,t:'Pode chegar, '+nome1()+'. Desta vez a porta trouxe você por causa da turma da Sala 101.'},
-    {who:D,t:'Os retratos desta faculdade fingem que cochilam, mas veem tudo. E, a cada colega que você ajuda, uma pena do Doutor se acende.'}, // (v5.32) the portraits see, the parrot tells
-    {t:'Um retrato pisca para você. No poleiro, '+n+' penas do papagaio brilham.',run:()=>{relFase('penas');P.forEach((k,i)=>tone([784,988,1175,1319,1568][i],.25,'triangle',.03,i*.22));}},
+    {who:D,t:flags.lupa?'Desta vez, quem me avisou não foram os retratos. A cada colega que você ajuda, uma pena do Doutor se acende.':'Os retratos desta faculdade fingem que cochilam, mas veem tudo. E, a cada colega que você ajuda, uma pena do Doutor se acende.'}, // (v5.32) the portraits see, the parrot tells
+    {t:(flags.lupa?'':'Um retrato pisca para você. ')+'No poleiro, '+n+' penas do papagaio brilham.',run:()=>{relFase('penas');P.forEach((k,i)=>tone([784,988,1175,1319,1568][i],.25,'triangle',.03,i*.22));}},
     {who:'DOUTOR',t:P.map(k=>REL_P[k][0]+'!').join(' ')+' '+Mi(n)+' amigos! Currr-rá!'},
     {who:D,t:'Presente feito à mão guarda um pouco do tempo de quem fez. E tempo é uma coisa que eu sei dobrar.'},
     {t:Mi(lst)+' sobem da sua bolsa e giram à sua volta, cada vez mais depressa.',run:()=>{relFase('giro');tone(392,.3,'sine',.03);}},
