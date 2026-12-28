@@ -43,6 +43,9 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 - Tadeo não se apresenta mais duas vezes: em `tdConfissao`, quem já o conhece ouve "Ei, [nome]. Vi o selo no seu bolso."
 - Capacetes de piloto de caça no acelerar e no frear a via (`CACA_G`, `capaceteCaca`, `cacaOn`): branco e vermelho para o jogador, azul e amarelo para o amigo. O desafio da Liga continua com os capacetes de mergulho.
 - Prazo das folhas dito só na segunda e na quinta. Saiu do sino das 7h50 (`classStarts`), do lembrete da Profa. Rosa, de cada entrega (`entregaParcial`), da chegada na sala dos professores, do diário de terça (`AD_HOJE`), do diário da ronda de quarta (`rondaDiario`) e do aviso repetido no fim da aula de quinta (`adFimFalas`).
+- Ícone de ajuda "?" (`#btnAjuda`, `#ajTela`, `AJ_TXT`, `ajTema`, `ajAbre`), ao lado da bolsa e do diário, só com uma
+  atividade aberta. Texto curto de como jogar, um para teclado e outro para toque ou caneta (`ajToque`). Abre com clique,
+  toque ou F1; fecha com ENTENDI, ENTER ou ESC. O jogo inteiro para enquanto ela está aberta. Sem botão no controle.
 - PC Linux: trazer estas mudanças para os fontes.
 
 ### 2026-12-28 — Notebook Windows — versão 5.31

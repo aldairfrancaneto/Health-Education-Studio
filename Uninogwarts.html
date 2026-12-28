@@ -56,7 +56,7 @@
 #corrida .cr-vp{font:400 clamp(10px,1.4vw,13px)/1.2 var(--f-display);color:#ffe08a}
 #corrida .cr-verso p{margin:0;font:400 clamp(23px,3.4vw,33px)/1.15 var(--f-body);color:#fff;text-wrap:balance}
 #corrida .cr-verso .mbtn{padding:12px 18px 10px;font-size:11px;background:var(--cr-ouro)!important;color:var(--cr-noite)!important;border-color:var(--cr-ouro2)!important}
-body:has(#corrida:not([hidden])) :is(#btnPausa,#btnInv){background:var(--cr-noite,#1f1535);color:#e8bf3f;border-color:#e8bf3f}
+body:has(#corrida:not([hidden])) :is(#btnPausa,#btnInv,#btnAjuda){background:var(--cr-noite,#1f1535);color:#e8bf3f;border-color:#e8bf3f}
 #corrida .cr-apr{background:#176b52;border-color:#6fdcae}#corrida .cr-apr .cr-vp{color:#b8f5d8}#corrida .cr-apr p{font-size:clamp(20px,2.8vw,28px)}
 @media (prefers-reduced-motion:reduce){#corrida .cr-casa.erro{animation:none}}
 @media (max-height:560px){
@@ -871,14 +871,17 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 /* Fullscreen and volume buttons: icon-only, top-right corner of the page, same pattern as the other games.
    They never cover the game: fit() reserves a strip above it (#app.strip) when the side margins are too narrow. */
 #app.strip{padding-top:44px}
-#btnTelaCheia,#btnMusica,#btnPausa,#btnInv{position:absolute;top:8px;z-index:2147480500;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;font-size:15px;line-height:1;color:rgba(217,164,65,.8);background:transparent;border:1px solid rgba(217,164,65,.3);border-radius:6px;cursor:pointer;transition:color .15s ease,border-color .15s ease,background .15s ease}
+#btnTelaCheia,#btnMusica,#btnPausa,#btnInv,#btnAjuda{position:absolute;top:8px;z-index:2147480500;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;font-size:15px;line-height:1;color:rgba(217,164,65,.8);background:transparent;border:1px solid rgba(217,164,65,.3);border-radius:6px;cursor:pointer;transition:color .15s ease,border-color .15s ease,background .15s ease}
 #btnTelaCheia{right:10px}
 #btnMusica{right:46px}
 #btnPausa{right:10px}
+#btnAjuda{right:82px}#btnAjuda[hidden]{display:none}#btnAjuda svg{width:16px;height:16px;shape-rendering:crispEdges}
 #btnInv{right:46px}#btnInv svg{width:16px;height:16px;shape-rendering:crispEdges}#btnInv.novo::after{content:'';position:absolute;right:3px;top:3px;width:7px;height:7px;border-radius:50%;background:#e8bf3f;box-shadow:0 0 0 1.5px #2a1a10}
 .hud .inv{display:none} /* (v4.37) the objects live in the inventory screen (the bag button), not along the bottom */
 #invTela{position:fixed;inset:0;z-index:2147480000;display:flex;align-items:center;justify-content:center;background:rgba(12,9,7,.62)}
 #invTela[hidden]{display:none}
+#ajTela{position:fixed;inset:0;z-index:2147480000;display:flex;align-items:center;justify-content:center;background:rgba(12,9,7,.62)}#ajTela[hidden]{display:none}
+#ajTela .inv-painel{width:min(92vw,460px);padding:18px 24px 20px}#ajTela .inv-tit{margin-bottom:12px}#ajTxt{margin:0;color:#efe3c8;font-size:clamp(20px,2.4vw,24px);line-height:1.4;text-align:center;text-wrap:balance}#ajTela .inv-volta{margin-top:16px}
 .inv-painel{background:#2a1f18;border:3px solid #d9a441;border-radius:10px;box-shadow:0 6px 0 rgba(0,0,0,.35);padding:14px 18px 16px;width:min(92vw,470px);max-height:86vh;overflow:auto;box-sizing:border-box}
 .inv-tit{font-family:var(--f-display);font-size:15px;letter-spacing:.1em;color:#e8bf3f;text-align:center;margin:0 0 12px}
 .inv-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:12px 8px}
@@ -910,7 +913,7 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 /* (v3.56) fullscreen and volume only in the Options menu (it clicks these hidden buttons) */
 #btnTelaCheia,#btnMusica{display:none!important}
 #btnPausa svg{width:12px;height:12px;display:block}
-#btnInv:hover,#btnInv:focus-visible,#btnTelaCheia:hover,#btnTelaCheia:focus-visible,#btnPausa:hover,#btnPausa:focus-visible,#btnPausa[aria-pressed="true"],#btnInv[aria-pressed="true"],#btnMusica:hover,#btnMusica:focus-visible,#btnMusica[aria-expanded="true"]{color:var(--accent);border-color:#a8862a;background:rgba(13,8,6,.6);outline:none}
+#btnAjuda:hover,#btnAjuda:focus-visible,#btnAjuda[aria-pressed="true"],#btnInv:hover,#btnInv:focus-visible,#btnTelaCheia:hover,#btnTelaCheia:focus-visible,#btnPausa:hover,#btnPausa:focus-visible,#btnPausa[aria-pressed="true"],#btnInv[aria-pressed="true"],#btnMusica:hover,#btnMusica:focus-visible,#btnMusica[aria-expanded="true"]{color:var(--accent);border-color:#a8862a;background:rgba(13,8,6,.6);outline:none}
 #painelVolume{position:absolute;top:44px;right:10px;z-index:2147480600;display:none;flex-direction:column;gap:11px;align-items:stretch;width:212px;padding:9px 11px 11px;box-sizing:border-box;background:rgba(22,16,13,.97);border:1px solid #a8862a;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.55)}
 #painelVolume.on{display:flex}
 #painelVolume .pv-bloco{display:flex;flex-direction:column;gap:6px}
@@ -1501,6 +1504,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 </div></div>
 <button id="btnTelaCheia" type="button" title="Tela cheia" aria-label="Entrar em tela cheia"><span class="btn-tc-ico" aria-hidden="true">&#9974;</span></button>
 <button id="btnPausa" type="button" title="Diário (pausa o jogo)" aria-label="Abrir o diário e pausar o jogo" aria-pressed="false" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="10" rx=".8" fill="currentColor"/><rect x="3" y="1" width="1" height="10" fill="#0d0806" opacity=".45"/><rect x="5" y="3" width="4" height="1" fill="#0d0806" opacity=".55"/><rect x="5" y="5" width="3" height="1" fill="#0d0806" opacity=".55"/><rect x="9" y="7" width="2" height="3" fill="currentColor"/></svg></button>
+<button id="btnAjuda" type="button" title="Como jogar (F1)" aria-label="Como jogar esta fase" aria-pressed="false" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="4" y="1" width="4" height="1" fill="currentColor"/><rect x="3" y="2" width="2" height="2" fill="currentColor"/><rect x="7" y="2" width="2" height="3" fill="currentColor"/><rect x="6" y="5" width="2" height="1" fill="currentColor"/><rect x="5" y="6" width="2" height="2" fill="currentColor"/><rect x="5" y="9" width="2" height="2" fill="currentColor"/></svg></button>
 <button id="btnInv" type="button" title="Inventário (I)" aria-label="Abrir o inventário" aria-pressed="false" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="4" y="1" width="4" height="1" fill="currentColor"/><rect x="3" y="2" width="1" height="2" fill="currentColor"/><rect x="8" y="2" width="1" height="2" fill="currentColor"/><rect x="2" y="4" width="8" height="7" fill="currentColor"/><rect x="3" y="6" width="6" height="1" fill="#2a1a10"/><rect x="5" y="6" width="2" height="2" fill="#2a1a10"/></svg></button>
 <div id="telaRecarga" hidden></div>
 <script>
@@ -1640,6 +1644,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
   }
 })();
 </script>
+<div id="ajTela" hidden role="dialog" aria-label="Como jogar"><div class="inv-painel"><p class="inv-tit">COMO JOGAR</p><p id="ajTxt"></p><button class="inv-volta" id="ajOk" type="button">ENTENDI</button></div></div>
 <div id="invTela" hidden role="dialog" aria-label="Inventário"><div class="inv-painel"><p class="inv-tit" id="invTit">INVENTÁRIO</p><div class="inv-grade" id="invGrade"></div><p class="inv-info" id="invInfo"></p><p class="inv-dica">I ou ESC para fechar</p></div></div>
 <button id="btnMusica" type="button" title="Volume da música e dos efeitos" aria-label="Volume da música e dos efeitos" aria-haspopup="true" aria-expanded="false">&#128266;</button>
 <div id="painelVolume" role="group" aria-label="Volume da música e dos efeitos">
@@ -14996,6 +15001,8 @@ function onEnter(){
 }
 function onKey(e){
   if(state==='boot')return;
+  if(e.code==='F1'){e.preventDefault&&e.preventDefault();if(!e.repeat){if(ajAberta)invFecha();else ajAbre(true);}return;} // (v5.32) how to play the open activity
+  if(state==='inv'&&ajAberta){e.preventDefault&&e.preventDefault();if(!e.repeat&&/^(Enter|NumpadEnter|Escape|Space|KeyI)$/.test(e.code))invFecha();return;}
   if(state==='inv'){e.preventDefault&&e.preventDefault();if(e.repeat&&!/^(Arrow|Key[WS]$)/.test(e.code))return;const en=e.code==='Enter'||e.code==='NumpadEnter'; // (v4.37) the inventory
     if(invFl){const n=invFolhasN().length;if(e.code==='Escape'||e.code==='Backspace'){invFl=null;invMonta();return;}
       if(/^(ArrowUp|KeyW|ArrowLeft|KeyA)$/.test(e.code)){invFl.sel=(invFl.sel+n)%(n+1);invMonta();return;}if(/^(ArrowDown|KeyS|ArrowRight|KeyD)$/.test(e.code)){invFl.sel=(invFl.sel+1)%(n+1);invMonta();return;} // (v4.84) one more line: "← VOLTAR"
@@ -15376,7 +15383,7 @@ const pzAdiados=new Map();
     window.setInterval=function(fn,ms,...a){if(typeof fn!=='function'||state==='pause')return si0(fn,ms,...a);return si0(()=>{if(state!=='pause')fn(...a);},ms);};}
   window.pzSolta=()=>{const L=[...pzAdiados.values()];pzAdiados.clear();L.forEach(f=>st0(f,0));};}
 function openPause(){
-  if(state==='inv'){$('invTela').hidden=true;state=invVolta||'play';invVolta=null;$('btnInv').setAttribute('aria-pressed','false');}
+  if(state==='inv'){ajSome();$('invTela').hidden=true;state=invVolta||'play';invVolta=null;$('btnInv').setAttribute('aria-pressed','false');}
   if(!PAUSA_DE.has(state))return;
   closeVol();pauseBack=state;pauseAt=performance.now();pzPage=0;pzOp=-1;keys.clear();
   state='pause';diaryOpens++;pauseEl.hidden=false;music.hold(true); // (v4.40) the music stops with the game
@@ -15422,7 +15429,7 @@ pauseBtn.addEventListener('click',e=>{
   e.stopPropagation();pauseBtn.blur();unlockAudio();
   if(state==='pause')closePause();else openPause();
 });
-function syncPauseBtn(){const off=state==='boot'||state==='intro'||pausaAbertura();if(pauseBtn.hidden!==off)pauseBtn.hidden=off;const bi=$('btnInv');if(bi&&bi.hidden!==off)bi.hidden=off;}
+function syncPauseBtn(){const off=state==='boot'||state==='intro'||pausaAbertura();if(pauseBtn.hidden!==off)pauseBtn.hidden=off;const bi=$('btnInv');if(bi&&bi.hidden!==off)bi.hidden=off;const ba=$('btnAjuda'),oa=off||!ajAberta&&!ajTema();if(ba&&ba.hidden!==oa)ba.hidden=oa;}
 /* (v4.37) THE INVENTORY: a screen opened by the bag button (or I). Everything the player gets and keeps goes there,
    each object with its icon (and how many) and a short name under it. Built from the old slots of the HUD, which the
    game still marks; a new object puts a dot on the bag until it is opened. The clock stands still while it is open. */
@@ -15485,13 +15492,56 @@ function invFolhaAbre(){const sel=invFl.sel,n=invFolhasN()[sel];if(n==null||invV
   it.addEventListener('click',e=>{e.stopPropagation();invFl={sel:0};invMonta();});G.insertBefore(it,G.firstChild);
   const fo=G.querySelectorAll('.inv-item');fo.forEach(x=>{if(x!==it&&x.querySelector('.inv-nome')&&x.querySelector('.inv-nome').textContent==='Folhas')x.remove();}); // the loose sheets are in the list
 };}
+/* (v5.32) COMO JOGAR: the "?" beside the bag. It only shows while an activity is open and says, in a sentence or two, what to
+   do in it (never the answer). It uses the bag's own pause (state 'inv'): the clocks stop while it is open. F1. */
+const AJ_TXT={ // [keyboard, touch]
+  folha:['Escolha a resposta com as setas e confirme com ENTER.','Toque na resposta e depois em CONFIRMAR RESPOSTA.'],
+  caca:['Vá até a primeira letra da palavra com as setas e aperte ENTER. Faça o mesmo na última.','Toque na primeira e na última letra da palavra, ou deslize o dedo por cima dela.'],
+  via1:['Ande com as setas. Em cada cartaz, aperte ENTER e depois responda à pergunta.','Toque em cada cartaz para abrir. Depois, responda à pergunta.'],
+  via2:['Leve o submarino com as setas. Em cada enzima, aperte ENTER e escolha a molécula que ela forma.','Toque para onde o submarino deve ir. Em cada enzima, toque nele e escolha a molécula que ela forma.'],
+  emp:['Escolha com as setas a molécula que a enzima forma e confirme com ENTER.','Toque na molécula que a enzima forma e depois em CONFIRMAR.'],
+  reg:['Escolha uma enzima com as setas e aperte ENTER para pôr as moléculas. No fim, vá até LARGAR.','Toque em uma enzima e em CONFIRMAR para pôr as moléculas. No fim, faça o mesmo em LARGAR.'],
+  regl:['Marque até 2 moléculas com as setas e ENTER. Depois, vá até PRONTO. Se nenhuma servir, deixe vazio.','Toque em até 2 moléculas e depois em PRONTO. Se nenhuma servir, deixe vazio.'],
+  duelo:['Escolha com as setas e responda com ENTER antes que o tempo acabe. Para vencer, acerte 4 de 5.','Toque na resposta antes que o tempo acabe. Para vencer, acerte 4 de 5.'],
+  magia:['Aperte ENTER quando o marcador passar pela faixa dourada.','Toque na tela quando o marcador passar pela faixa dourada.'],
+  ordem:['Escolha a próxima ficha com as setas e confirme com ENTER.','Toque na próxima ficha e depois em CONFIRMAR.'],
+  porta:['Passe pelas moléculas com as setas. ENTER troca entre ATIVA e INIBE. No fim, vá até TENTAR ABRIR.','Em cada molécula, toque em ATIVA ou INIBE. No fim, toque em TENTAR ABRIR.'],
+  gulosa:['Escolha um lanche com as setas, aperte ENTER e marque PODE ou EVITAR. No fim, vá até CONFERIR.','Toque em um lanche, leia o rótulo e toque em PODE ou EVITAR. No fim, toque em CONFERIR.'],
+  traca:['Escolha a enzima de cada passo com as setas e confirme com ENTER.','Toque na enzima de cada passo e depois em CONFIRMAR.'],
+  byte:['Ponha as anotações em ordem: escolha a próxima com as setas e confirme com ENTER.','Ponha as anotações em ordem: toque na próxima e depois em CONFIRMAR.'],
+  prancheta:['Preencha as lacunas na ordem: escolha a peça com as setas e confirme com ENTER.','Preencha as lacunas na ordem: toque na peça e depois em CONFIRMAR.'],
+  quadro:['Escolha uma célula com as setas e aperte ENTER. Faça o mesmo com a caixa do que ela precisa.','Toque em uma célula, na caixa do que ela precisa e em CONFIRMAR.'],
+  manual:['Leia a página, escolha uma pergunta com as setas e aperte ENTER.','Leia a página e toque em uma pergunta.'],
+  laudo:['Compare as três bolsas. Em vermelho, os valores fora do esperado.','Compare as três bolsas. Em vermelho, os valores fora do esperado.'],
+  galeria:['Ouça os retratos. Depois, escolha a resposta com as setas e confirme com ENTER.','Ouça os retratos. Depois, toque na resposta e em CONFIRMAR.'],
+  corrida:['Monte a resposta na ordem certa com as setas e ENTER. ESC desfaz.','Toque nas sílabas ou letras na ordem certa. Para desfazer, toque na que você já colocou.'],
+  rua:['Ande com as setas. Siga a pista e chegue antes dos outros trios.','Toque para onde quer andar. Siga a pista e chegue antes dos outros trios.'],
+  ronda:['Ande com as setas, longe da luz das velas. Não deixe o Prof. Malvar ver você.','Toque para onde quer andar, longe da luz das velas. Não deixe o Prof. Malvar ver você.']};
+const ajToque=()=>touchOn||lastPtr==='pen'; // a finger or a pen; keyboard and mouse get the keyboard's text
+let ajAberta=false;
+function ajTema(e){ // the open activity (null: none, and the "?" is hidden)
+  e=e||state;
+  if(e==='quiz')return 'folha';if(e==='emp')return 'emp';if(e==='tdDuel')return 'magia';
+  if(e==='segredo')return !sg||sg.ok?null:AJ_TXT[sg.mode]?sg.mode:null;
+  if(['caca','regl','duelo','gulosa','traca','byte','prancheta','quadro','manual','laudo','galeria','corrida'].includes(e))return e;
+  if(scene==='simGlic'&&rideSt&&(e==='play'||e==='dialog'))return ({trilho:'via1',emp:'via2',reg:'reg'})[rideSt.mode]||null;
+  if(e==='play'&&typeof NOITE!=='undefined'&&NOITE&&!tdCut){if(NOITE.n===3&&NOITE.corre)return 'rua';if(NOITE.n===4&&NOITE.livre)return 'ronda';}
+  return null;}
+function ajAbre(tecla){
+  if(!PAUSA_DE.has(state))return;const k=ajTema();if(!k)return;
+  invVolta=state;state='inv';ajAberta=true;keys.clear();$('ajTxt').textContent=AJ_TXT[k][!tecla&&ajToque()?1:0];$('ajTela').hidden=false;$('btnAjuda').setAttribute('aria-pressed','true');
+  try{tone(520,.06,'square',.03);}catch(_){}}
+function ajSome(){if(!ajAberta)return;ajAberta=false;$('ajTela').hidden=true;$('btnAjuda').setAttribute('aria-pressed','false');}
+$('btnAjuda').addEventListener('click',e=>{e.stopPropagation();e.currentTarget.blur();unlockAudio();if(ajAberta)invFecha();else ajAbre();});
+$('ajOk').addEventListener('click',e=>{e.stopPropagation();invFecha();});
+$('ajTela').addEventListener('click',e=>{e.stopPropagation();if(e.target.id==='ajTela')invFecha();});
 function invAbre(){
   if(state==='pause')closePause();
   if(!PAUSA_DE.has(state))return;
   invVolta=state;state='inv';keys.clear();invSel=0;invMonta();$('invTela').hidden=false;$('btnInv').classList.remove('novo');$('btnInv').setAttribute('aria-pressed','true'); // (v4.72) lit while open, like the pause button
   try{tone(520,.06,'square',.03);}catch(_){}
 }
-function invFecha(){if(state!=='inv')return;invFl=null;$('invTela').hidden=true;$('btnInv').setAttribute('aria-pressed','false');state=invVolta||'play';invVolta=null;try{tone(392,.06,'square',.03);}catch(_){}}
+function invFecha(){if(state!=='inv')return;ajSome();invFl=null;$('invTela').hidden=true;$('btnInv').setAttribute('aria-pressed','false');state=invVolta||'play';invVolta=null;try{tone(392,.06,'square',.03);}catch(_){}}
 $('btnInv').addEventListener('click',e=>{e.stopPropagation();if(state==='inv')invFecha();else invAbre();});
 $('invTela').addEventListener('click',e=>{if(e.target.id==='invTela')invFecha();});
 new MutationObserver(ms=>{for(const m of ms)if(m.target.classList&&m.target.classList.contains('got')&&!(m.oldValue||'').includes('got')&&state!=='boot'&&state!=='intro')$('btnInv').classList.add('novo');})
@@ -15837,7 +15887,7 @@ let last=performance.now(),frameRaw=0;
 function loop(now){
   const raw=Math.min(1,(now-last)/1000),dt=Math.min(.05,raw);last=now;frameRaw=raw;
   tickClock(raw); // the clock follows real time, even when frames come slowly
-  pollPad();syncPauseBtn();if(state==='pause'){music.tick(dt);}else{update(dt);diaryTick(dt);scoreTick(dt);autoTick(raw);}
+  pollPad();syncPauseBtn();if(state==='pause'||(ajAberta&&state==='inv')){music.tick(dt);}else{update(dt);diaryTick(dt);scoreTick(dt);autoTick(raw);}
   if(contEspera>0){ // (v4.68) after a Continue: the world goes on (faster, unseen), the player and the clock stand still
     contEspera-=raw;keys.clear();if(state==='play')for(let i=0;i<3;i++)update(dt);gameMin=contGm;
     if(contEspera<=0){contEspera=0;const f=contDepois;contDepois=null;if(f)f();}}
