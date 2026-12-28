@@ -13273,7 +13273,7 @@ function tdDuelDraw(t){
     pxEllipse(hx,hy,R,R,'#3fa682');pxEllipse(hx,hy,Math.max(1,R-2),Math.max(1,R-2),'#e6fff0');}
   if(D.zap>0){const [hx,hy]=hand(T);fumaca([hx,hy],[ax,ay-12]);luz(ax,ay-10,14,'#2a6a2a',.4);}
   if(D.ph==='diario'&&!D.erg){ // the diary glowing in the hand
-    const bx=ax+(player.dir==='right'?7:-7),by=ay-13;fctx.globalAlpha=.35+.25*Math.sin(t*10); // (v5.17) in front of the avatar, on Tadeo's side (it was 7 px behind)pxEllipse(bx,by+3,7,5,'#fff27a');fctx.globalAlpha=1;
+    const bx=ax+(player.dir==='right'?7:-7),by=ay-13;fctx.globalAlpha=.35+.25*Math.sin(t*10);pxEllipse(bx,by+3,7,5,'#fff27a');fctx.globalAlpha=1; // (v5.17) in front of the avatar, on Tadeo's side (it was 7 px behind)
     r(bx-5,by,11,7,'#1d1612');r(bx-4,by+1,9,5,'#7a2e3e');r(bx,by+1,1,5,'#f2c94c');}
   if(D.erg>0){ // (v4.68) the diary has flown out of the hand: open in the air in front of the player, the golden light out of its pages
     const u=Math.min(1,(1.3-D.erg)/.25),bx=Math.round(ax+(player.dir==='right'?1:-1)*(7+11*u)),by=Math.round(ay-13+(-6)*u+Math.sin(t*6)*1.2); // (v5.17) from the hand in front, out to 18 px: the bigger book does not cover the avatar
