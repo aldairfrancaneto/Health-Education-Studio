@@ -12688,8 +12688,7 @@ function tdLarissaVem(walked){
     {who:LW,t:'Você me ajuda a descobrir quem levou o livro?',choices:tdInvCh()}]);
 }
 const tdInvCh=()=>[{t:'Ajudo. Vamos limpar o nome do Bruno',oferta:1,auto:1,fn:()=>{flags.tdAdia=false;flags.td=5;tdC().selo=true;larissa.wait=4;updatePauseExtra();
-    say([{who:LW,t:'Obrigada. Comece pelo Bruno: pergunte o que ele viu ou ouviu perto da parede.'},{who:LW,t:'Depois, venha me contar. Eu fico no 2º andar, em frente à biblioteca.'}],tdLarVai);}},
-  {t:'Agora não',fn:()=>{flags.tdAdia=true;updatePauseExtra();say([{who:LW,t:'Entendo. Mas não demore: a reunião é hoje, no fim do dia. Estarei em frente à biblioteca, no 2º andar.'}],tdLarVai);}}];
+    say([{who:LW,t:'Obrigada. Comece pelo Bruno: pergunte o que ele viu ou ouviu perto da parede.'},{who:LW,t:'Depois, venha me contar. Eu fico no 2º andar, em frente à biblioteca.'}],tdLarVai);}}]; // (v5.29) no "not now": the player always accepts
 // (v5.29) and she does go there: out by the door or the stairs, round the furniture (tdSync brings her to the 2nd floor when she could be there)
 function tdLarVai(){
   const sc=tdWhere(larissa);if(!sc||sc!==scene||tdMoving(larissa))return;
