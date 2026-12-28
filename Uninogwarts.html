@@ -7823,15 +7823,13 @@ function sideActive(){ // accepted and not finished yet: {k: key (a new key = a 
       :'Vá ao laboratório do térreo: a Larissa e o Gabriel querem mostrar a gravação do seu desafio');}
   else if(td===4&&flags.tdTarefa===2&&!flags.tdLarBye)add_('tdLab2','Avise a Larissa, no laboratório do térreo, que a reserva foi renovada');
   if(td===4&&flags.tdFurto&&flags.tdLarBye)add_('tdVelas','A Larissa subiu para acender as velas da sala oculta. Ela disse que já volta');
-  if(td===5){const v=tdVez(),p=tdPend(),n=TD_ORD.filter(tdContou).length; // (v5.17) only the clue of the moment
-    const CONTE={ouvido:'o que o Bruno ouviu',esconderijo:'o que o Arsenato mostrou',cracha:'o que a Dona Tati disse',deslize:'a frase que o Tadeo deixou escapar'};
-    const t=p.length?'Conte à Larissa, em frente à biblioteca do 2º andar, '+CONTE[p[0]]
-      :v==='ouvido'?'Pergunte ao Bruno, no térreo, o que ele ouviu perto da parede'
-      :v==='esconderijo'?gmDiario()
+  if(td===5){const v=tdVez(),n=TD_ORD.filter(tdAchou).length; // (v5.17) only the clue of the moment
+    const t=v==='ouvido'?'Pergunte ao Bruno, no térreo, o que ele ouviu perto da parede'
       :v==='cracha'?'Pergunte à Dona Tati, na secretaria do térreo, onde o crachá de monitor foi usado hoje'
+      :v==='esconderijo'?gmDiario()
       :v==='deslize'?'Converse com o Tadeo, no 2º andar, sobre o livro que sumiu, e preste atenção no que ele diz'
-      :'Fale com a Larissa, em frente à biblioteca do 2º andar';
-    add_('nome5'+(v||'x')+(p.length?'c':'')+(v==='esconderijo'&&!p.length?'g'+(flags.tdGato||0)+'_'+gmEtapa():''),'O Nome Embaralhado: '+t+' (pistas contadas: '+n+' de 5)');}
+      :'Conte à Larissa, em frente à biblioteca do 2º andar, tudo o que vocês descobriram';
+    add_('nome5'+(v||'x')+(v==='esconderijo'?'g'+(flags.tdGato||0)+'_'+gmEtapa():''),'O Nome Embaralhado: '+t+' (pistas: '+n+' de 5)');}
   if(td===6)add_(flags.tdTrap?'nome7':'nome6',flags.tdTrap?'O Nome Embaralhado: passe três vezes diante da parede do fim do 2º andar e espere escondido no laboratório antigo'
     :'O Nome Embaralhado: encontre o Tadeo, no lado oeste do 2º andar, e deixe que ele copie o seu convite'); // (v5.05)
   ligaActive(add_);miniActive(add_);diaActive(add_,L);
@@ -7970,8 +7968,8 @@ function diaryWhisper(){
   const td=flags.td||0,c=flags.tdC||{};
   if(td>=7)return 'T-A-D-E-O C-O-R-N-I-E-L. Por que essas letras não saem da minha cabeça?';
   if(td===6)return 'Ele vai voltar. Quem não é chamado sempre volta.';
-  if(td===5)return !c.esconderijo?'Gatos sabem onde alguém esperou por muito tempo.':!c.cracha?'O crachá de um monitor abre muitas portas. E toda porta conta para a secretaria.'
-    :!c.ouvido?'Quem estava perto da parede pode ter ouvido mais do que viu.':!c.deslize?'Um mentiroso educado sempre fala uma frase a mais.':'Cinco pistas. A Larissa precisa saber.';
+  if(td===5){const v=tdVez();return v==='esconderijo'?'Gatos sabem onde alguém esperou por muito tempo.':v==='cracha'?'O crachá de um monitor abre muitas portas. E toda porta conta para a secretaria.'
+    :v==='ouvido'?'Quem estava perto da parede pode ter ouvido mais do que viu.':v?'Um mentiroso educado sempre fala uma frase a mais.':'Cinco pistas. A Larissa precisa saber.';}
   if(td>=2&&td<=4&&diaryOpens%2)return 'Quem não é chamado aprende a olhar de lado. (E. M.)';
   if(flags.fundador)return 'E. M.: Edmundo Malvar. O diário foi dele um dia. Mas continua escrevendo sozinho.';
   if(flags.alost===6)return 'Os livros da sala oculta têm as mesmas iniciais da minha última página: E. M. Quem é ele?';
@@ -8079,12 +8077,12 @@ function tdNeeds(o){ // "O Nome Embaralhado": the next steps (null: not this que
     if(o.id==='gabriel'&&!flags.tdLabVi)return true;
     if(o.id==='secretaria'&&tf===1)return true;}
   if(td===5){
-    const v=tdVez(),p=tdPend().length>0; // (v5.17) only the clue of the moment, then Larissa
+    const v=tdVez(); // (v5.17) only the clue of the moment; Larissa at the end
     if(o.id==='bruno')return v==='ouvido'&&!c.ouvido;
     if(o.id==='secretaria')return v==='cracha'&&!c.cracha;
     if(o.id==='tadeo')return v==='deslize'&&!flags.tdSlip;
     if(o.id==='tapecaria')return flags.tdGato===2&&!c.esconderijo;
-    if(o.id==='larissa')return p||!v;
+    if(o.id==='larissa')return !v;
   }
   if(td===6){
     if(o.id==='tadeo')return !flags.tdTrap;
@@ -12332,15 +12330,13 @@ const TW_='TADEO (3º ANO)',BW_='BRUNO (1º ANO)',GW_='GABRIEL (3º ANO)',MW_='P
 const TD_CLUES=['selo','cracha','esconderijo','deslize','ouvido'];
 const tdC=()=>flags.tdC||(flags.tdC={});
 const tdClues=()=>TD_CLUES.filter(k=>tdC()[k]).length;
-/* (v5.17) one clue at a time: the diary shows only the clue of the moment; once found, the player tells Larissa
-   (2nd floor, in front of the library) and she gives the next one. Found = got from the person; told = told to her
-   (the Tadeo's slip: found = flags.tdSlip, told = tdC().deslize). Saved games keep what they have found. */
-const TD_ORD=['selo','ouvido','esconderijo','cracha','deslize'];
-const tdDito=()=>flags.tdDito||(flags.tdDito={selo:true});
-const tdAchou=k=>k==='deslize'?!!flags.tdSlip:!!tdC()[k];
-const tdContou=k=>k==='deslize'?!!tdC().deslize:k==='selo'?!!tdC().selo:!!tdDito()[k];
-const tdVez=()=>TD_ORD.find(k=>!tdContou(k))||null;          // the clue of the moment (null: all told)
-const tdPend=()=>TD_ORD.filter(k=>tdAchou(k)&&!tdContou(k)); // found, not told yet
+/* (v5.29) one clue at a time, and the friend leads: the diary shows only the clue of the moment; once it is found, the
+   adventure friend reasons there and then and says where to go next (TD_AMIGO). Larissa hears everything only once,
+   at the end, in front of the library. Found = got from the person or place (the Tadeo's slip: flags.tdSlip); told to
+   Larissa = tdC().deslize. Saved games keep what they have found (one saved while following the cat goes on with him). */
+const TD_ORD=['selo','ouvido','cracha','esconderijo','deslize'];
+const tdAchou=k=>k==='deslize'?!!flags.tdSlip||!!tdC().deslize:!!tdC()[k];
+const tdVez=()=>tdC().ouvido&&!tdC().esconderijo&&(flags.tdGato===1||flags.tdGato===2)?'esconderijo':TD_ORD.find(k=>!tdAchou(k))||null; // the clue of the moment (null: all found)
 const tdFind=id=>{for(const k in SCENES){const o=SCENES[k].find(q=>q.id===id);if(o)return o;}return null;};
 const tdWhere=o=>{for(const k in SCENES)if(SCENES[k].includes(o))return k;return null;};
 function wOff(o){
@@ -12693,7 +12689,7 @@ function tdLarissaVem(walked){
     {who:LW,t:'Você me ajuda a descobrir quem levou o livro?',choices:tdInvCh()}]);
 }
 const tdInvCh=()=>[{t:'Ajudo. Vamos limpar o nome do Bruno',oferta:1,auto:1,fn:()=>{flags.tdAdia=false;flags.td=5;tdC().selo=true;larissa.wait=4;updatePauseExtra();
-    say([{who:LW,t:'Obrigada. Comece pelo Bruno: pergunte o que ele viu ou ouviu perto da parede.'},{who:LW,t:'Depois, venha me contar. Eu fico no 2º andar, em frente à biblioteca.'}],tdLarVai);}}]; // (v5.29) no "not now": the player always accepts
+    say([{who:LW,t:'Obrigada. Comecem pelo Bruno: perguntem o que ele viu ou ouviu perto da parede.'},{who:LW,t:'Quando tiverem as provas, venham me contar. Eu fico no 2º andar, em frente à biblioteca.'},{who:heW(),t:'Deixa com a gente!'}],tdLarVai);}}]; // (v5.29) no "not now": the player always accepts
 // (v5.29) and she does go there: out by the door or the stairs, round the furniture (tdSync brings her to the 2nd floor when she could be there)
 function tdLarVai(){
   const sc=tdWhere(larissa);if(!sc||sc!==scene||tdMoving(larissa))return;
@@ -13520,7 +13516,7 @@ const NOTA_INF={pergunte:'perguntar',fale:'falar',procure:'procurar','peça':'pe
 const NOTA_TIT=/^(Caderno do Tiago|Bolsas de sangue|O Nome Embaralhado|Bilhete anônimo|O fundador da Liga|Desafio da Liga): /;
 const NOTA_OURO=/Prof(?:a)?\. (?:[A-Z]\. )?[A-ZÀ-Ú][a-zà-ú]+|(?:Dona|Seu) [A-ZÀ-Ú][a-zà-ú]+|\b(?:Larissa|Tadeo|Bruno|Gabriel|Tiago|Caio|Davi|Rafael|Ana|Camila|Pedro|Bruna|Arsenato)\b|Júlia|Sala \d+|(?:térreo|[12]º andar|biblioteca|secretaria|laboratório(?: antigo)?|almoxarifado|sala dos professores)/g;
 function notaTexto(t){
-  let x=t.replace(/\s*\((?:pistas contadas: )?\d+ de \d+\)/g,'').replace('. Prêmio prometido para nota final 7 ou mais','').replace(NOTA_TIT,'');
+  let x=t.replace(/\s*\((?:pistas(?: contadas)?: )?\d+ de \d+\)/g,'').replace('. Prêmio prometido para nota final 7 ou mais','').replace(NOTA_TIT,'');
   for(const k in MINI)if(x.startsWith(MINI[k].nome+': '))x=x.slice(MINI[k].nome.length+2);
   if(/[.?!:](?: |$)/.test(x.replace(/Profa?\. |\b[A-Z]\. /g,'')))return 'Você anota no diário: "'+(x[0].toUpperCase()+x.slice(1)).replace(/"/g,"'")+(/[.?!]$/.test(x)?'':'.')+'"';
   x=x.replace(/[A-Za-zÀ-ú]+/g,w=>NOTA_INF[w.toLowerCase()]||w);
@@ -13770,7 +13766,7 @@ function tdReset(){
 }
 function tdLoad(){ // a saved game: everybody where this step wants them
   if(flags.alost===6&&!flags.td)flags.td=2; // saved before this quest existed
-  if(flags.td===5&&tdC().ouvido&&!tdC().esconderijo&&!flags.tdGato)flags.tdGato=1; // (v5.05) saved before the stubborn cat
+  if(flags.td===5&&tdC().ouvido&&tdC().cracha&&!tdC().esconderijo&&!flags.tdGato)flags.tdGato=1; // (v5.05) saved before the stubborn cat
   Object.assign(GT,{sc:null,pausa:0,still:0,dash:null,subiu:0,tries:{},cool:0});
   TDS={};tdWait=null;tdNicho=false;tdLarUp=tdClock;if(flags.profs&&scene!=='sala101')flags.saiu101=true; // (saved before this flag)
   tdBruPend=flags.alost===6&&!flags.dzAsked;
@@ -13779,27 +13775,24 @@ function tdLoad(){ // a saved game: everybody where this step wants them
 }
 
 /* ---------- the characters' lines at each step ---------- */
-// (v5.17) telling Larissa each clue (TD_CONTA), the next one she asks for (TD_PEDE), and her reminder (TD_LEMBRA)
-const TD_CONTA={
-  ouvido:()=>[{who:me(),t:'O Bruno ouviu os tijolos se mexendo atrás dele, quando descia a escada.'},
-    {who:LW,t:'Os tijolos... Então alguém entrou na sala oculta logo depois que ele saiu.'},
-    {who:me(),t:'E ele disse que o Arsenato desceu a escada atrás dele, chiando, e não saiu mais do térreo.'},
-    {who:LW,t:'O Arsenato? Gato nenhum faz isso à toa.',run:()=>{flags.tdGato=1;flags.tdGatoE=0;}}],
-  esconderijo:()=>[{who:me(),t:'O Arsenato me levou até a tapeçaria daqui do corredor. Atrás dela tem um nicho.'},
-    {who:me(),t:'Lá dentro tem cera verde no chão e um caco de espelho virado para o fim do corredor.'},
-    {who:LW,t:'Então alguém ficou escondido ali, vendo a parede pelo espelho, esperando o Bruno sair.'}],
-  cracha:()=>[{who:me(),t:'A Dona Tati disse que o crachá de monitor do 2º andar só foi usado uma vez hoje: na Sala 204.'},
-    {who:LW,t:'O crachá do monitor do 2º andar... o crachá do Tadeo.'},
-    {who:LW,t:'E é na Sala 204 que o Prof. Malvar guarda as velas verdes. As da sala oculta são claras. Então a cera da cópia veio de lá, do armário do Malvar.'}],
-  deslize:()=>[{who:me(),t:'O Tadeo disse que eu "entendo antes de decorar".'},
-    {who:LW,t:'"Entende antes de decorar"... É exatamente o que o fundador escreveu ao lado do seu nome, no livro. Só quem leu o livro saberia.'}]};
-const TD_PEDE={
-  ouvido:()=>[{who:LW,t:'Fale com o Bruno, no térreo: pergunte o que ele viu ou ouviu perto da parede. Depois me conte.'}],
-  esconderijo:()=>[{who:LW,t:'Vá ao térreo e descubra o que o Arsenato quer. Depois venha me contar.'}],
-  cracha:()=>[{who:LW,t:'Quem anda por toda a escola sem ninguém estranhar? O crachá de monitor deixa rastro.'},
-    {who:LW,t:'Pergunte à Dona Tati, na secretaria do térreo, onde ele foi usado hoje.'}],
-  deslize:()=>[{who:LW,t:'Falta ouvir da boca dele. Converse com o Tadeo sobre o livro e preste atenção em cada palavra.'},
-    {who:LW,t:'Ele faz a ronda aqui no 2º andar.'}]};
+// (v5.29) the friend's reasoning at each clue (it ends with where to go next), and the only talk with Larissa, at the end
+const tdA=t=>({who:heW(),t});
+const TD_AMIGO={
+  cera:()=>[tdA('E alguém copiou o seu selo com cera verde. Verde é a cor das velas do Prof. Malvar, na Sala 204.'),
+    tdA('Para entrar lá, só com crachá. A Dona Tati tem o registro. Vamos à secretaria!')],
+  ouvido:()=>[tdA('Os tijolos se mexeram depois que o Bruno saiu? Então alguém entrou logo atrás dele.'),...TD_AMIGO.cera()],
+  cracha:()=>[tdA('O crachá do monitor do 2º andar... é o do Tadeo! Foi ele que pegou as velas.'),
+    ...(tdC().esconderijo?[tdA('Só falta ouvir da boca dele. O Tadeo faz a ronda no 2º andar. Fale do livro e preste atenção em cada palavra.')] // (an older save: the tapestry came first)
+      :[tdA('Mas como ele sabia a hora certa de entrar na sala oculta?'),
+        tdA('O Bruno disse que o Arsenato desceu atrás dele, chiando. Gato nenhum faz isso à toa. Vamos ver o que ele quer.')])],
+  esconderijo:()=>[tdA('Então foi assim! Ele ficou escondido aqui, vendo a parede pelo espelho, até o Bruno sair.'),
+    ...(tdC().cracha?[tdA('Só falta ouvir da boca dele. O Tadeo faz a ronda aqui no 2º andar. Fale do livro e preste atenção em cada palavra.')]:TD_AMIGO.cera())],
+  deslize:()=>[tdA('(cochichando) "Entende antes de decorar"? É o que está escrito ao lado do seu nome, no livro!'),
+    tdA('(cochichando) Só quem leu o livro sabe disso. Vamos contar tudo à Larissa!')]};
+const tdConta=()=>[{who:me(),t:'Foi o Tadeo. Ele usou o crachá de monitor para pegar as velas verdes do Prof. Malvar e copiou o meu selo.'},
+  tdA('Depois se escondeu atrás da tapeçaria, vendo a parede por um espelho, e entrou quando o Bruno saiu.'),
+  {who:me(),t:'E ele disse que eu "entendo antes de decorar".'},
+  {who:LW,t:'É o que o fundador escreveu ao lado do seu nome. Só quem leu o livro saberia.',run:()=>{tdC().deslize=true;updatePauseExtra();}}];
 // (v5.22) Bruno tells why he was at the Sala 201 basket on Tuesday (only if the player saw it): Tadeo set him up
 function tdBruno201(){
   if(!flags.trTd2B)return [];
@@ -13814,11 +13807,6 @@ function tdBruno201(){
     {who:BW_,t:'Ele armou para mim, '+nome1()+'. Queria que você me visse com a mão no cesto e pensasse que eu roubei as suas folhas.',run:()=>setMood('bruno','angry',10)},
     {who:BW_,t:'Só que é a minha palavra contra a de um monitor. E eu acabei de ser acusado sem provas. Não vou fazer o mesmo com ele.'}];
 }
-const TD_LEMBRA={
-  ouvido:()=>[{who:LW,t:'O Bruno está no térreo. Pergunte o que ele ouviu perto da parede e venha me contar.'}],
-  esconderijo:()=>[{who:LW,t:(flags.tdGatoE||0)>0?'Siga o Arsenato. Ele sabe de alguma coisa.':'O Arsenato está no térreo. Descubra o que ele quer.'}],
-  cracha:()=>[{who:LW,t:'Pergunte à Dona Tati, na secretaria do térreo, onde o crachá de monitor foi usado hoje.'}],
-  deslize:()=>[{who:LW,t:'Converse com o Tadeo sobre o livro, aqui no 2º andar. E preste atenção no que ele diz.'}]};
 {
   const wrap=(o,fn)=>{if(!o)return;const a0=o.act;o._preTd=a0;o.act=function(){if(fn.call(this)===false)return a0.call(this);};};
   const face=o=>{if('meet' in o)stopChat(o);o.wait=4;if(!(o.sitting>0))o.dir=faceTo(o,player);};
@@ -13833,7 +13821,7 @@ const TD_LEMBRA={
         {who:BW_,t:'Agora que você falou... quando eu descia a escada, ouvi os tijolos se mexendo atrás de mim. Achei que fosse a parede se fechando.',
           run:()=>{tdC().ouvido=true;updatePauseExtra();}},
         {who:BW_,t:'E o Arsenato desceu a escada atrás de mim, todo eriçado, chiando. Desde então ele não sai daqui do térreo.'}, // (v5.17) the cat's errand starts with Larissa
-        {who:me(),t:'Vou contar isso à Larissa.'}]);}
+        ...TD_AMIGO.ouvido()]);}
     if(td===4&&!flags.tdFurto&&tdWhere(this)==='salaOculta'){this.dir='up';
       return say([{who:BW_,t:'Shh, não me distrai! Estou caprichando na letra. O seu nome merece.'}]);}
     if(td===6&&flags.tdTrap){this.dir='left';return say([{who:BW_,t:'Vai logo! Eu seguro ele aqui.'}]);}
@@ -13853,13 +13841,9 @@ const TD_LEMBRA={
           {t:'Deixa comigo!',oferta:1,auto:1,fn:()=>{flags.tdTarefa=1;updatePauseExtra();say([{who:LW,t:'Obrigada! É só assinar o livro de reservas. Na volta, me encontre aqui no laboratório.'}]);}},
           {t:'Agora não',fn:()=>say([{who:LW,t:'Tudo bem. Quando puder, é só voltar aqui.'}])}]}]);}
     if(td===4&&flags.tdAdia){face(this);return say([{who:LW,t:'Então? O Bruno continua arrasado. Você me ajuda a descobrir quem levou o livro?',choices:tdInvCh()}]);}
-    if(td===5){face(this); // (v5.17) one clue at a time: the player tells her, she gives the next one
-      const pend=tdPend(),L=[];
-      for(const k of pend)L.push(...TD_CONTA[k]().map((l,i,a)=>i<a.length-1?l:Object.assign({},l,{run:()=>{if(l.run)l.run();if(k==='deslize')tdC().deslize=true;else tdDito()[k]=true;updatePauseExtra();}})));
-      const vez=()=>tdVez();
-      if(L.length)return say(L,()=>{const v=vez();if(!v)return tdPlano();say(TD_PEDE[v]());});
-      if(!vez())return tdPlano();
-      return say(TD_LEMBRA[vez()]());}
+    if(td===5){face(this); // (v5.29) only once, with everything found
+      if(tdVez())return say([{who:LW,t:'Ainda não temos provas suficientes. Continuem procurando. Eu espero aqui.'}]);
+      return tdC().deslize?tdPlano():say(tdConta(),()=>tdPlano());}
     if(td===6){face(this);return say([{who:LW,t:flags.tdTrap?'Vai. Eu e o Gabriel já estamos indo para o laboratório antigo.':'Primeiro, vá falar com o Tadeo, no lado oeste do 2º andar.'}]);}
     if(td>=7&&!flags.tdLarFim){flags.tdLarFim=true;face(this);
       return say([{who:LW,t:'Eu acusei o Bruno sem provas. Nunca mais faço isso.'},{who:LW,t:'(baixinho) E você... o fundador escolheu bem.'}]);}
@@ -13874,7 +13858,7 @@ const TD_LEMBRA={
     if(td===5&&!flags.tdSlip){face(this);this.wait=6;setMood('tadeo','smug',8);
       return say([{who:TW_,t:nome1()+'. Que cara é essa?'},{who:me(),t:'Sumiu um livro. Um livro antigo, muito importante.'},
         {who:TW_,t:'O livro? Que livro? Não sei de livro nenhum, '+nome1()+'.'},
-        {who:TW_,t:'Mas você, pelo jeito, entende antes de decorar. Isso é raro.',run:()=>{flags.tdSlip=true;updatePauseExtra();}}]);}
+        {who:TW_,t:'Mas você, pelo jeito, entende antes de decorar. Isso é raro.',run:()=>{flags.tdSlip=true;updatePauseExtra();}},...TD_AMIGO.deslize()]);}
     if(td===5){face(this);return say([{who:TW_,t:'Boa sorte com o seu livro sumido, '+nome1()+'.'}]);}
     if(td===3||td===4){face(this);return say([{who:TW_,t:'Obrigado por ter me ouvido, '+nome1()+'. Faz tempo que ninguém me ouvia.'}]);}
     return false;
@@ -13895,7 +13879,7 @@ const TD_LEMBRA={
       {who:'DONA TATI',t:'O registro de crachás? Deixa eu ver... Hoje ele só foi usado uma vez: na Sala 204, às '+hhmm(tdVelasMin())+'.'},
       {who:'DONA TATI',t:flags.tdVelasPor==='cafe'?'Engraçado, o professor Malvar tinha descido para a sala dos professores nessa hora. Por quê, aconteceu alguma coisa?'
         :'Engraçado, o professor Malvar estava na ronda do 1º andar nessa hora. Por quê, aconteceu alguma coisa?'},
-      {who:me(),t:'Nada, não. '+gen('Obrigado','Obrigada')+', Dona Tati!',run:()=>{tdC().cracha=true;updatePauseExtra();}}]);
+      {who:me(),t:'Nada, não. '+gen('Obrigado','Obrigada')+', Dona Tati!',run:()=>{tdC().cracha=true;if(!tdC().esconderijo){flags.tdGato=1;flags.tdGatoE=0;}updatePauseExtra();}},...TD_AMIGO.cracha()]);
   });
   wrap(malvar,function(){
     if(flags.alost===6&&fundPronto()&&!flags.fundador)return false; // the revelation first
@@ -23221,7 +23205,7 @@ function goRecomeca(){
     if(P.length)return say([{t:'A porta de entrada da faculdade.'},{who:heW(),t:'Ir embora agora? Ainda falta "'+heTxt(P[0])+'". A faculdade fecha às '+horaFecha()+'.'}]);}
   return e1.call(this);};}}
 /* (v5.17) "O que o Arsenato quer?": replaces the stubborn cat of v5.05 (he blocked the doors, hissing).
-   It starts when the player tells Larissa what Bruno heard. The cat waits at the foot of the ground-floor stairs;
+   It starts with Dona Tati's clue (v5.29: the friend remembers what Bruno said about the cat). The cat waits at the foot of the ground-floor stairs;
    talked to, he leads the way through the rooms the thief went by: the storeroom (a cracked hand mirror, a shard
    missing), the 1st-floor bathroom (drops of green wax under the sink), Sala 103 (a twisted gold thread, kept),
    the auditorium (a burnt match in the last row) and, at last, the tapestry on the 2nd floor (its fringe has a
@@ -23276,14 +23260,16 @@ function gmTick(dt){
     const s_=cat.slide;s_.t+=dt;const u=Math.min(1,s_.t/s_.dur);
     cat.x=s_.fx+(s_.tx-s_.fx)*u;cat.y=s_.fy+(s_.ty-s_.fy)*u;if(Math.abs(s_.tx-s_.fx)>2)cat.face=s_.tx<s_.fx?-1:1;
     cat.moving=true;cat.mode='walk';cat.anim+=dt*7;catSync();
-    if(u>=1||scene!==cat.sc){cat.slide=null;cat.moving=false;s_.then();}
+    if(u>=1||scene!==cat.sc){cat.slide=null;cat.moving=false;if(s_.then)s_.then();}
     return;}
-  if(cat.sc!==N.sc){catPlace(N.sc);[cat.x,cat.y]=N.at;cat.path=[];cat.goal=null;cat.mode='sit';cat.moving=false;catSync();} // (a saved game, or a step skipped)
+  if(cat.sc!==N.sc){catPlace(N.sc);[cat.x,cat.y]=N.k==='inicio'&&scene===N.sc?[352,72]:N.at;cat.path=[];cat.goal=null;cat.mode='sit';cat.moving=false;catSync();} // (a saved game, or a step skipped)
   if(scene!==cat.sc||state!=='play'||fade){cat.moving=false;return;}
   const dP=Math.hypot(player.x-cat.x,player.y-cat.y),dA=Math.hypot(cat.x-N.at[0],cat.y-N.at[1]);
   GM.mia-=dt;
   const mia=(t,perto)=>{if(GM.mia<=0&&(!perto||dP<perto)){GM.mia=t;gatoMia();}};
-  if(N.k==='inicio'){gmOlha();if(dP<160)mia(4.5);return;}
+  if(N.k==='inicio'){
+    if(dA>4){if(!cat.path.length&&(GM.mov-=dt)<=0){GM.mov=.6;gmCaminho(N.at);}if(cat.path.length)return gatoPasso(34,dt);}
+    gmOlha();if(dP<160)mia(4.5);return;}
   if(dA>4){ // on his way: he walks only while the player comes along
     if(N.k!=='pista'&&dP>96){gmOlha();mia(4);return;}
     if(!cat.path.length&&(GM.mov-=dt)<=0){GM.mov=.6;gmCaminho(N.at);} // (v5.29) always by the floor, never straight through the furniture
@@ -23312,9 +23298,9 @@ gatoGuia=function(){return false;}; // the stubborn cat of v5.05 is off
       .concat(gmAmigo('Acho que ele quer que a gente vá com ele.')),()=>gmAvanca());}
   if(N.k==='pista')return say([{t:'O Arsenato mia e olha para o chão, ao lado dele.'}]);
   say([{t:'O Arsenato mia e olha para '+(N.para||'o corredor')+'.'}]);};}
-// the old save of the stubborn cat: the errand waits for Larissa to hear about Bruno
+// the old save of the stubborn cat: the errand waits for what Bruno has to say
 {const l0=tdLoad;tdLoad=function(){const r_=l0.apply(this,arguments);
-  if(flags.td===5&&flags.tdGato===1&&!tdContou('ouvido'))flags.tdGato=0;
+  if(flags.td===5&&flags.tdGato===1&&!tdC().ouvido)flags.tdGato=0;
   if(flags.tdGato===1&&flags.tdGatoE==null)flags.tdGatoE=0;
   if(gmOn())cat.sc=null;return r_;};}
 
@@ -23376,7 +23362,7 @@ gmPista('salaAud','gmFosforo','Palito de fósforo',176,188,(x,y)=>{ // a burnt m
         {t:'Você levanta a ponta do tecido. Atrás dela há um nicho escuro na pedra.'},
         {t:'No chão do nicho, gotas de cera verde. Na parede, preso numa fresta, um caco de espelho virado para o fim do corredor.'},
         {who:me(),t:'Daqui ninguém vê a parede... mas o espelho vê.'+(flags.tdVi?' Era o brilho que eu vi!':''),run:()=>{c.esconderijo=true;setMood('player','surprised',4);updatePauseExtra();}},
-        {t:'O Arsenato mia uma vez e vai embora pelo corredor.',run:()=>{flags.tdGato=3;Object.assign(cat,{mode:'sit',modeT:1,floorT:CAT_EVERY-8});gatoMia();updatePauseExtra();}}]);
+        {t:'O Arsenato mia uma vez e vai embora pelo corredor.',run:()=>{flags.tdGato=3;Object.assign(cat,{mode:'sit',modeT:1,floorT:CAT_EVERY-8});gatoMia();updatePauseExtra();}},...TD_AMIGO.esconderijo()]);
       if(td===5&&!c.esconderijo&&flags.tdFurto)return say([{t:'Uma tapeçaria antiga com um unicórnio bordado. A ponta de baixo está solta, e falta um pedaço da franja.'}]);
       return a0.apply(this,arguments);};}}
 /* (v5.17) THE RECOVERY (recuperação). The grade is below 7 (the duel with Tadeo before the hand-in or not): no game
