@@ -5646,10 +5646,10 @@ add({id:'caldeiraoProf',name:'Caldeirão do professor',cx:192,top:70,base:112,so
         {who:me(),t:'É a minha folha da reação 3!'}],()=>sheetPile(list,'mesinha'));}});
   Object.defineProperty(o,'name',{get:()=>pileGone(list)?'Mesinha':'Folha da atividade'});
 }
-// (v5.22) two iron candlesticks between the benches (the same as the old lab's): they give a little more light (luz204)
+// (v5.22) two iron candlesticks between the benches (the same as the old lab's): they give a little more light (luz204). (v5.29) green wax: only Malvar's candles are green, the old lab's are cream
 const VELAS204=[[130,154],[254,154]];
 VELAS204.forEach(([x,b],i)=>add({id:'vela204'+i,name:'',deco:true,cx:x,top:b-26,base:b,solid:{x:x-3,y:b-4,w:6,h:4},zone:{x:-99,y:-99,w:0,h:0},
-  draw:()=>{r(x-1,b-18,2,15,'#5d646a');r(x-3,b-3,6,3,'#2c3236');r(x-3,b-19,6,1,'#5d646a');r(x-1,b-24,3,5,'#efe3c8');r(x-1,b-24,1,5,'#d8c79a');px(x,b-25,'#3a2414');},
+  draw:()=>{r(x-1,b-18,2,15,'#5d646a');r(x-3,b-3,6,3,'#2c3236');r(x-3,b-19,6,1,'#5d646a');r(x-1,b-24,3,5,'#3fae55');r(x-1,b-24,1,5,'#2c7d3c');px(x,b-25,'#3a2414');},
   fx(t){const f=Math.floor(t*7+1.9*i)%3,y=b-26;r(x,y-f%2,2,3,'#e8913a');px(x+(f===1?1:0),y-2,'#f2c94c');px(x,y-3+(f===2?1:0),'#fff27a');}}));
 add({id:'barrilPocoes',name:'Barril',cx:358,top:84,base:108,solid:{x:350,y:98,w:16,h:10},
   draw:()=>{if(t3Img(T3_BARRIL_IMG,346,78))return;r(350,86,16,22,'#7a522f');r(350,86,16,1,'#a87445');r(350,90,16,2,'#3a3a3a');r(350,102,16,2,'#3a3a3a');r(352,86,1,22,'#5a3d24');r(362,86,1,22,'#5a3d24');pxEllipse(358,86,8,2,'#5a3d24');},
