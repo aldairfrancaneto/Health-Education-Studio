@@ -26,6 +26,10 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-28 — Notebook Windows — versão 5.30
+- Duelo com o Tadeo, primeira parte: o diário volta a brilhar na mão do jogador e não fica mais transparente (em tdDuelDraw, um comentário no meio da linha engolia o código do brilho).
+- PC Linux: trazer esta mudança para os fontes.
+
 ### 2026-12-28 — Notebook Windows — versão 5.29
 - Caçada das pistas do Tadeo: o amigo de aventura raciocina a cada pista e diz o próximo lugar (TD_AMIGO). Nova ordem: Bruno, Dona Tati, Arsenato/tapeçaria, Tadeo e só no fim a Larissa (tdConta). Saíram TD_CONTA, TD_PEDE, TD_LEMBRA, tdDito, tdPend e tdContou; tdVez agora olha o que foi achado. O diário mostra "(pistas: n de 5)". Jogos salvos no meio continuam sem perder pistas.
 - Duelo com o Tadeo: segunda parte contra o Lorde Cianeto (ld*), música da vitória bem baixinha e conversa final em 15 caixas. O amigo só volta às cores normais quando o duelo inteiro acaba.
