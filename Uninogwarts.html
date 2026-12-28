@@ -13531,7 +13531,12 @@ const cinco101=()=>!!flags&&Object.keys(P101_PREMIO).every(k=>!!flags[k]||(typeo
     return g0.call(this,'salaDiretor',W-30,124,'left','SALA DA DIRETORA');
   }
   return g0.call(this,name,x,y,dir,label);};}
-{const u0=update;update=function(dt){u0(dt);if(relFx)relFx.t+=dt;};}
+/* (v5.29) the two spells of the scene go step by step with the lines: each step stays on screen for as long as its line is
+   read, and the turning point of each spell (the flash, the last knot) plays alone, with the dialog box closed.
+   giro -> junta -> [clarao] -> desce (the watch) ... trama -> [fecha] -> dobrada -> veste (the robe) */
+function relFase(f,fim,fn){relFx={f,t:0,a:relFx?relFx.a:0,fim:fim||0,fn};}
+{const u0=update;update=function(dt){u0(dt);const F=relFx;if(!F)return;F.t+=dt;F.a+=dt*({giro:Math.min(8,2.5+F.t*1.3),junta:9,clarao:12,trama:3,fecha:10}[F.f]||2);
+  if(F.fn&&F.t>=F.fim){const fn=F.fn;F.fn=null;fn();}};}
 {const d0=diraTick;diraTick=function(dt){if(relCena)return;return d0(dt);};}
 function relComeca(){
   state='tdcut';keys.clear();tGo=null;player.moving=false;player.dir='left';
@@ -13554,17 +13559,21 @@ function relFala(){
   say([{who:D,t:'Pode chegar, '+nome1()+'. Desta vez a porta trouxe você por causa da turma da Sala 101.'},
     {who:D,t:'A Júlia, o Davi, o Rafael, o Caio e a Ana passaram por aqui. Cada um veio me contar, do seu jeito, como você ajudou.'},
     {who:D,t:'Presente feito à mão guarda um pouco do tempo de quem fez. E tempo é uma coisa que eu sei dobrar.'},
-    {t:'O rótulo, o pezinho, a hemácia, a bússola e o marcador sobem da sua bolsa e giram à sua volta, cada vez mais depressa.',run:()=>{relFx={t:0};tone(392,.3,'sine',.03);}},
-    {t:'Os cinco se juntam num redemoinho dourado. Quando a luz se apaga, um relógio de bolso desce devagar até as suas mãos, preso a uma corrente.'},
+    {t:'O rótulo, o pezinho, a hemácia, a bússola e o marcador sobem da sua bolsa e giram à sua volta, cada vez mais depressa.',run:()=>{relFase('giro');tone(392,.3,'sine',.03);}},
+    {t:'Os cinco se juntam num redemoinho dourado.',run:()=>{relFase('junta');[392,494,587,784].forEach((f,i)=>tone(f,.25,'sine',.025,i*.12));}}],
+  ()=>{state='tdcut';relFase('clarao',1,()=>{
+  say([{t:'Quando a luz se apaga, um relógio de bolso desce devagar até as suas mãos, preso a uma corrente.',run:()=>{relFase('desce');}},
     {who:D,t:'Um relógio de bolso, à moda antiga. Quando você aperta a coroa, os ponteiros andam para trás.'},
     ...uso,
     {t:'Você ganhou: RELÓGIO DE BOLSO',item:'relogio',run:()=>{relFx=null;Object.keys(P101_PREMIO).forEach(k=>{try{$('slot-'+k).classList.remove('got');}catch(_){}});}},
     {who:D,t:'E tem mais uma coisa. A turma pediu para eu não esquecer.'},
-    {t:'A diretora abre o armário atrás da mesa e tira uma roupa dobrada, azul-escura, com acabamento dourado nas mangas.'},
+    {t:'A diretora gira a mão no ar, e fios de luz azul-escura começam a se trançar sozinhos.',run:()=>{relFase('trama');[523,659,587,740].forEach((f,i)=>tone(f,.3,'sine',.022,i*.16));}}],
+  ()=>{state='tdcut';relFase('fecha',1,()=>{
+  say([{t:'Em segundos, viram uma roupa dobrada, com acabamento dourado nas mangas.',run:()=>{relFase('dobrada');}},
     {who:D,t:'Uma roupa de '+RP+'. Sem chapéu: '+(flags.chapeuPego?'esse você já tem, e ele fala demais.':'chapéu é coisa que escolhe a gente, não o contrário.')},
     ...(am?[{who:D,t:'Tem uma para '+(amigoGirl()?'a ':'o ')+am+' também. Assim vocês andam combinando.'}]:[]),
-    {t:'Você veste a roupa por cima do uniforme. O tecido é leve, e as mangas largas balançam quando você anda.',run:()=>{flags.mantoPego=true;}},
-    {t:'Você ganhou: ROUPA DE '+RP.toUpperCase(),item:'manto'},
+    {t:'Você veste a roupa por cima do uniforme. O tecido é leve, e as mangas largas balançam quando você anda.',run:()=>{flags.mantoPego=true;relFase('veste',.8,()=>{if(!flags.manto)giveItem('manto');tone(988,.25,'triangle',.03);for(let i=0;i<12;i++)lupaFxPart(player.x,player.y-12);});}}, // (the clothes change with this line, not with the next one)
+    {t:'Você ganhou: ROUPA DE '+RP.toUpperCase(),item:'manto',run:()=>{relFx=null;}},
     {who:D,t:'Quando quiser tirar, guarde no seu armário, lá no térreo.'},
     {who:me(),t:ob+', diretora!'},
     {who:D,t:'Agora pode seguir o seu caminho. A porta leva você aonde você ia.'}],()=>{
@@ -13572,27 +13581,45 @@ function relFala(){
       tdMove(player,[[280,152],[280,124],[340,124]],60,()=>{
         const C=relCena;
         if(C.dira){dira=C.dira;if(C.dSc&&C.dSc!=='salaDiretor')diraPlace(C.dSc,C.dx,C.dy,C.dDir);}else diraReset();relCena=null;updatePauseExtra();
-        state='play';goScene(...C.volta);});});
+        state='play';goScene(...C.volta);});});});});});});
 }
 function relFxDraw(t){
   if(!relFx)return;
-  const T=relFx.t,cx=Math.round(player.x),cy=Math.round(player.y)-12,C=['#e8bf3f','#4a6fb0','#c0392b','#efe3c8','#8fb7e8'];
+  const F=relFx,T=F.t,A=F.a,cx=Math.round(player.x),cy=Math.round(player.y)-12,C=['#e8bf3f','#4a6fb0','#c0392b','#efe3c8','#8fb7e8'];
   const luz=(x,y,R,c,a)=>{fctx.globalCompositeOperation='lighter';fctx.globalAlpha=a;pxEllipse(x,y,R,Math.round(R*.8),c);fctx.globalAlpha=1;fctx.globalCompositeOperation='source-over';};
-  if(T<2.2){ // the five gifts rise and circle the player, ever faster, closing in over the head
-    const u=Math.min(1,T/2.2),R=18*(1-u*u),h=-u*22;
-    for(let i=0;i<5;i++){const a=T*(4+u*6)+i*Math.PI*2/5,x=Math.round(cx+Math.cos(a)*R),y=Math.round(cy+h+Math.sin(a)*R*.45);
+  if(F.f==='giro'||F.f==='junta'){ // the five gifts rise and circle the player; then they close in over the head, in a golden whirl
+    const j=F.f==='junta',u=Math.min(1,T/(j?1.1:.9)),R=j?20-12*u:20*u,h=j?-4-24*u:-4*u;
+    if(j){luz(cx,cy+h,Math.round(8+6*u),'#806010',.45);for(let i=0;i<16;i++){const a=A-i*.32,q=R+2+i*.35;px(Math.round(cx+Math.cos(a)*q),Math.round(cy+h+Math.sin(a)*q*.5),i%3?'#e8bf3f':'#fff27a');}}
+    for(let i=0;i<5;i++){const a=A+i*Math.PI*2/5,x=Math.round(cx+Math.cos(a)*R),y=Math.round(cy+h+Math.sin(a)*R*.45);
       luz(x,y,5,'#806010',.3);r(x-2,y-2,4,4,'#1d1612');r(x-1,y-1,2,2,C[i]);px(x-2,y-1,C[i]);px(x+1,y,C[i]);}
-  }else if(T<2.7){ // the flash
-    const k=1-(T-2.2)/.5;if(!relFx.boom){relFx.boom=1;for(let i=0;i<20;i++)lupaFxPart(cx,cy-22);tone(1319,.25,'triangle',.04);}
-    luz(cx,cy-22,Math.round(14+10*(1-k)),'#a08030',.6*k);fctx.globalAlpha=k*.35;r(camX,camY,W,H,'#fff7d0');fctx.globalAlpha=1;
+  }else if(F.f==='clarao'){ // the flash
+    const k=Math.max(0,1-T);if(!F.boom){F.boom=1;for(let i=0;i<24;i++)lupaFxPart(cx,cy-28);tone(1319,.3,'triangle',.04);}
+    luz(cx,cy-28,Math.round(14+16*(1-k)),'#a08030',.7*k);fctx.globalAlpha=k*.45;r(camX,camY,W,H,'#fff7d0');fctx.globalAlpha=1;
   }
-  if(T>=2.4){ // the pocket watch comes down to the hands, on its chain; the hands turn backwards
-    const u=Math.min(1,(T-2.4)/1.3),y=Math.round(cy-22+u*14+Math.sin(T*4)*(1-u)),x=cx;
-    luz(x,y,9,'#806010',.35);
+  if(F.f==='desce'||F.f==='clarao'&&T>.45){ // the pocket watch comes down to the hands, on its chain; the hands turn backwards
+    const u=F.f==='desce'?Math.min(1,T/3):0,y=Math.round(cy-32+u*26+Math.sin(T*3)*1.2),x=cx;
+    luz(x,y,Math.round(11+Math.sin(T*4)*2),'#806010',.45);
     for(let i=0;i<4;i++)px(x+4+i,y-5-i%2,'#c99a2e');
     r(x-1,y-6,2,1,'#8a6a1e');pxEllipse(x,y,5,5,'#8a6a1e');pxEllipse(x,y,4,4,'#e8bf3f');pxEllipse(x,y,3,3,'#f4f0dc');
     const a=-T*3;r(x,y,1,1,'#1d1612');for(let j=1;j<=2;j++)px(Math.round(x+Math.sin(a)*j),Math.round(y-Math.cos(a)*j),'#1d1612');px(x+1,y,'#1d1612');
     if(Math.floor(T*8)%3===0)px(x+Math.round(Math.sin(T*9)*7),y+Math.round(Math.cos(T*7)*5),'#fff27a');
+  }
+  const mx=Math.round((dirA.x+player.x)/2),my=cy-26; // the robe takes shape between the two
+  if(F.f==='trama'||F.f==='fecha'){ // threads of light, from her hand, plaiting themselves
+    const z=F.f==='fecha',u=z?1:Math.min(1,T/1.4),q=z?Math.max(0,1-T/.7):1,n=Math.ceil(u*34);
+    luz(mx,my,Math.round(9+4*u),'#2a3a90',.5);
+    if(!z)for(let k=0;k<=9;k++){const v=k/9;if((k+Math.floor(T*12))%3)px(Math.round(dirA.x+6+(mx-dirA.x-6)*v),Math.round(dirA.y-12+(my-dirA.y+12)*v-Math.sin(v*Math.PI)*4),'#8fb7e8');}
+    for(let i=0;i<4;i++)for(let k=0;k<n;k++){const a=A*.8+i*Math.PI/2+k*.085,R=(2+k*.45)*q;
+      px(Math.round(mx+Math.cos(a)*R),Math.round(my+Math.sin(a)*R*.7),i===3?'#ffd95e':['#4f6cff','#7f9bff','#a9c4ff'][i]);}
+    if(z&&T>.6){if(!F.boom){F.boom=1;for(let i=0;i<16;i++)lupaFxPart(mx,my);tone(1175,.3,'triangle',.035);}luz(mx,my,Math.round(10+20*(T-.6)),'#6070c0',Math.max(0,1-(T-.6)*1.4));}
+  }
+  if(F.f==='dobrada'||F.f==='fecha'&&T>.65||F.f==='veste'&&T<.8){ // the folded robe, floating; then it goes to the player
+    const v=F.f==='veste'?Math.min(1,T/.8):0,x=Math.round(mx+(cx-mx)*v),y=Math.round(my+(cy+2-my)*v+(F.f==='dobrada'?Math.sin(T*2.6)*1.5:0));
+    luz(x,y,13,'#2a3a90',.45);
+    r(x-8,y-6,16,1,'#141a45');r(x-9,y-5,18,11,'#141a45');r(x-8,y-5,16,10,'#3b4fb8');r(x-8,y-5,16,2,'#5a70dc');r(x-8,y,16,1,'#27368a');r(x-8,y+4,16,1,'#27368a');
+    for(let i=0;i<3;i++){px(x-3+i,y-5+i,'#ffd95e');px(x+2-i,y-5+i,'#ffd95e');} // folded cloth, the golden collar on top
+    r(x-8,y+1,4,2,'#ffd95e');r(x+4,y+1,4,2,'#ffd95e');r(x-8,y+3,4,1,'#c48f28');r(x+4,y+3,4,1,'#c48f28'); // the golden cuffs
+    if(Math.floor(T*6)%3===0)px(x+Math.round(Math.sin(T*9)*10),y+Math.round(Math.cos(T*7)*7),'#cfe0ff');
   }
 }
 function relPode(){return !!quiz&&!!quiz.inv&&!!flags.relogio&&!flags.review&&!quiz.relOld&&!isLiga(quiz.n)&&!adQ(quiz.n)&&!!ansOf(quiz.n)&&relPrazo()&&relResta()>0;}
