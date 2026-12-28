@@ -17981,6 +17981,8 @@ const VISIT={
    Whoever the player sees leaves on foot (a temporary figure), and arrives on foot where the player is; nobody appears
    or vanishes in sight. At 13h30 everybody goes back to Sala 101 for the afternoon class. */
 const LUNCH_MIN=12*60,LUNCH_END=13*60+30,ROSA_LUNCH=[552,348],NETO_LUNCH=[192,94];
+// (v5.32) Ana only explains the sorbitol after the player has explained it to her
+const anaCatarata=t=>miniFeita('san')?t:'Estou lendo sobre o diabetes, por causa da minha avó. Este capítulo é difícil.';
 const LUNCH_FALAS={
   bia:['Finalmente, almoço! Hoje é pão de queijo e descanso.','Leite no café? Lá vai lactose: glicose e galactose. Olha eu estudando no almoço.','Ainda dá tempo de jogar uma partida antes de voltar a estudar.'],
   rafael:['Hoje eu só assisto à partida. Ainda estou sem força.','Açúcar de mesa é sacarose: glicose mais frutose. Duas colheres, por favor.'],
@@ -17988,7 +17990,7 @@ const LUNCH_FALAS={
   julia:['A Profa. Rosa almoça com a gente. Ela conta cada história!','Agora é só descanso. Depois, de volta aos estudos.'],
   davi:['Estudar em grupo rende mais. Fizemos um resumo da regulação da PFK-1.','Agora estamos na xilulose-5-fosfato: é ela que avisa o fígado que tem glicose sobrando.','Amanhã tem prova. Almoço mais tarde.'],
   marina:['Aproveitei o almoço para revisar as 10 reações com o Davi.','Depois da glicólise, passamos para o NADPH. Ele doa elétrons para construir ácidos graxos e colesterol.','Depois das 13h30, a gente volta a estudar lá em cima.'],
-  ana:['Psiu. A Dona Lúcia já me olhou feio duas vezes.','Este capítulo explica a catarata no diabetes: a aldose-redutase transforma glicose em sorbitol, e o sorbitol puxa água.','Na biblioteca o almoço é um sanduíche escondido e um capítulo de glicólise.']};
+  ana:['Psiu. A Dona Lúcia já me olhou feio duas vezes.',()=>anaCatarata('Este capítulo explica a catarata no diabetes: a aldose-redutase transforma glicose em sorbitol, e o sorbitol puxa água.'),'Na biblioteca o almoço é um sanduíche escondido e um capítulo de glicólise.']};
 const LUNCH_DEST={bia:'terreo',rafael:'terreo',caio:'terreo',julia:'terreo',davi:'andar2',marina:'andar2',ana:'salaBib'};
 var lunchOn=false,lunchFora=false,lunchQ=[],lunchAlu=null;
 const rosaOnde=()=>lunchOn?'no térreo, com os alunos':profNaSala()?'na sala dos professores (1º andar)':'na Sala 101';
@@ -18003,7 +18005,7 @@ function lunchMake(){
       const x=290,y=86,solid={x:x-5,y:y-4,w:10,h:4}; // (v5.18: 86, behind the table, not on it) (v5.17) higher: at 104 the chairs hid all but the top of her head
       lunchAlu[key]={id:'lunch_'+key,key,outfit,nome,blink,dest,name:nome,cx:x,top:y-26,base:y,solid,zone:{x:x-16,y:y-14,w:32,h:44},talk:0,
         sprite:t=>({c:personSprite(key,outfit,'down',0,blinkAt(t,blink)).c,x:x-8,y:y-23}),
-        act(){if(miniFala(key))return;say([{who:NAME,t:falas[this.talk++%falas.length]}]);}};
+        act(){if(miniFala(key))return;const f=falas[this.talk++%falas.length];say([{who:NAME,t:typeof f==='function'?f():f}]);}};
       return;
     }
     const o=dest==='terreo'?wanderer('terreo','lunch_'+key,nome,440,676,134,walkLook(key,outfit,blink),falas)
@@ -18249,10 +18251,10 @@ var MINI={
           ()=>miniPerg(QM_CA,{q:'Perfeito. Só para fechar: qual dessas três a via das pentoses-fosfato NÃO entrega?',o:['NADPH','Ribose-5-fosfato','ATP'],c:2,
             dica:'O objetivo dessa via é construir e proteger, não gerar energia.',ok:'Isso! O ATP vem da glicólise. Vou copiar tudo no meu resumo. Valeu!'},()=>{mqSet('cai',3);p101Premio('cai');}));}}],
     fim:'você fechou o quadro do Caio'},
-  san:{nome:'A catarata da avó',quem:'ana',dia:2,who:QM_AN,precisa:()=>['jul','dav','raf','cai'].some(miniFeita), // (v2.95) the sorbitol pathway, instead of the xylulose-5-phosphate sensor
+  san:{nome:'A catarata da avó',quem:'ana',dia:2,who:QM_AN, // (v5.32) no longer waits for another student's quest // (v2.95) the sorbitol pathway, instead of the xylulose-5-phosphate sensor
     oferta:()=>[{who:QM_AN,t:'Minha avó tem diabetes e acabou de descobrir catarata nos dois olhos. O oftalmologista disse que uma coisa leva à outra.'},
       {who:QM_AN,t:'Ele falou de um tal de sorbitol, mas eu não entendi como a glicose consegue embaçar o cristalino.'},
-      {who:QM_AN,t:'Salvei as minhas anotações na área de trabalho comum dos computadores da biblioteca. Você abre, põe o caminho em ordem e depois me explica?'}],
+      {who:QM_AN,t:'Anotei o que ele explicou, mas ficou tudo fora de ordem. Já tentei arrumar e não consegui. O arquivo está nos computadores da biblioteca. Você põe o caminho em ordem e depois me explica?'}],
     sim:'Ponho, sim',aceito:'Obrigada! A biblioteca fica no 2º andar. O arquivo se chama "catarata da vó". O caminho começa com a glicose alta no sangue.',nao:'Tudo bem. Se puder depois, me avise.',
     lembra:'Já abriu as minhas anotações nos computadores da biblioteca?',
     passos:[null,{alvo:'bibComputadores',t:'ponha em ordem a via do sorbitol no arquivo da Ana, nos computadores da biblioteca (2º andar)',tar:'sorbitol'},
@@ -18462,7 +18464,7 @@ function p101Premio(k){
       {who:QM_CA,t:'Para quando você estiver numa encruzilhada. Eu sempre estou.'},
       {t:'Você ganhou: BÚSSOLA DE PAPEL',item:'bussola'}],
     san:[{t:'A Ana abre o caderno e tira um marcador de página bordado, com uma florzinha azul.'},
-      {who:QM_AN,t:'Foi a minha avó que bordou, antes de a vista piorar. Ela quase não enxerga para bordar, mas fez questão de terminar este. Quero que fique com você.'},
+      {who:QM_AN,t:'Foi a minha avó que bordou. Ela quase não enxerga mais, mas fez questão de terminar este. Quero que fique com você.'},
       {t:'Você ganhou: MARCADOR BORDADO',item:'marcador'}]}[k];
   const it=P&&P[P.length-1].item;if(!P||flags[it])return;
   say(P,()=>updatePauseExtra());
@@ -20861,7 +20863,7 @@ const LIVRE_FALAS={
   caio:['Tomei a matéria do Rafael de novo. Desta vez ele acertou a PFK-2!','A convivência é o melhor lugar para estudar em grupo: ninguém pede silêncio.'],
   davi:['A Marina e eu estamos montando um resumo da via das pentoses-fosfato.','A glicose-6-fosfato-desidrogenase é a enzima que controla a via das pentoses-fosfato.'],
   marina:['O Davi e eu estamos revisando para a prova. Quer estudar com a gente?','O NADPH da via das pentoses-fosfato protege a hemácia contra o estresse oxidativo.'],
-  ana:['Psiu. A biblioteca é o único lugar onde eu consigo me concentrar.','Este capítulo explica a catarata no diabetes: a aldose-redutase transforma glicose em sorbitol.']};
+  ana:['Psiu. A biblioteca é o único lugar onde eu consigo me concentrar.',()=>anaCatarata('Este capítulo explica a catarata no diabetes: a aldose-redutase transforma glicose em sorbitol.')]};
 var livreOn_=false,livreAlu=null;
 function livreDia(){return !!startTime&&!!flags&&typeof adOn==='function'&&adOn()&&(diaN()===2||diaN()===3||diaN()===4||(diaN()===1&&gameMinutes()>=LUNCH_END));} // (v4.12) day 4: after the class // (v4.11) day 1 too, after lunch: no class in 101 in the afternoon
 function livreQuer(){return livreDia()&&!lunchOn&&!aulaOn&&!adCena&&adFeita(diaN())&&!diaVirando&&!diaTelaOn;}
@@ -20872,7 +20874,7 @@ function livreMake(){
     if(dest==='salaBib'){const x=290,y=86; // (v5.18: 86) (v5.17) higher, as at lunch
       livreAlu[key]={id:'livre_'+key,key,outfit,nome,blink,dest,name:nome,cx:x,top:y-26,base:y,solid:{x:x-5,y:y-4,w:10,h:4},zone:{x:x-16,y:y-14,w:32,h:44},talk:0,
         sprite:t=>({c:personSprite(key,outfit,'down',0,blinkAt(t,blink)).c,x:x-8,y:y-23}),
-        act(){if(miniFala(key))return;say([{who:NAME,t:falas[this.talk++%falas.length]}]);}};
+        act(){if(miniFala(key))return;const f=falas[this.talk++%falas.length];say([{who:NAME,t:typeof f==='function'?f():f}]);}};
       return;}
     const [x0,x1,y]=LIVRE_LANE[dest],o=wanderer(dest,'livre_'+key,nome,x0,x1,y,walkLook(key,outfit,blink),falas);
     wOff(o);Object.assign(o,{key,outfit,nome,blink,dest,lunch:dest==='terreo',study:dest==='andar2'});livreAlu[key]=o;
