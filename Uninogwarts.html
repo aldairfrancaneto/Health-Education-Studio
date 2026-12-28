@@ -13291,7 +13291,7 @@ function tdDuelDraw(t){
   if(D.ph==='ok'||D.ph==='abalo'){const k_=D.ph==='ok'?1.6:.7;if(D.t<k_){fctx.globalAlpha=Math.max(0,1-D.t/k_)*(D.ph==='ok'?1:.6);r(camX,camY,W,H,'#fff7d0');fctx.globalAlpha=1;}}
 }
 function tdVitoria(){
-  const O=tdOc,T=O.T,L=O.L,G=O.G;setMood('tadeo','angry',30);pfMomento('tadeo'); // (v4.68)
+  const O=tdOc,T=O.T,L=O.L,G=O.G;O.amClaro=true;setMood('tadeo','angry',30);pfMomento('tadeo'); // (v4.68)
  T.dir='down';music.duck(0); // silence for the notebook and LORDE CIANETO
   say([{t:'Uma luz dourada enche a sala pela terceira vez. O Tadeo bate contra o caldeirão, cobre os olhos, e a varinha escapa da mão dele.',
       run:()=>{tdFall(T.x+7,T.y-14,T.y+10,'wand','#5a3d24',0,28);tone(1800,.04,'triangle',.02,.35);}},
@@ -15613,7 +15613,7 @@ function drawPortaSulFrente(){
   fctx.drawImage(bg,R[0],R[1],R[2],R[3],R[0],R[1],R[2],R[3]);
 }
 // (v5.17) hiding behind the old bench (the trap in the old lab): half seen, so it looks like hiding
-const escAlfa=am=>!tdOc||scene!=='salaOculta'?1:(am?tdOc.amHide:tdOc.esc)?.5:1;
+const escAlfa=am=>!tdOc||scene!=='salaOculta'?1:(am?tdOc.amHide&&!tdOc.amFree&&!tdOc.amClaro:tdOc.esc)?.5:1; // (v5.29) amClaro: the duel is over, the friend back in full colour
 function render(t){
   fctx=fctx0;g=fctx;splits=[];
   let [fx_,fy_]=camFocus();{const c_=typeof regCam==='function'?regCam():null;if(c_!=null)fx_=c_;} // (v3.07) the regulation rides
