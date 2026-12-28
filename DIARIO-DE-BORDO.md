@@ -26,6 +26,15 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-28 — Notebook Windows — próxima versão (5.32), ainda não publicada
+- Padrão novo em todo o jogo: primeiro escolher, depois CONFIRMAR, também no toque. Vale para a pergunta do Percorrer a via (falas com `conf:true` começam com `dialog.ch=-1`), Acelerar/Frear a via e Liga (`R.esc`, `R.confRc` em `drawRegTray`), Dona Traça, Seu Byte, Dona Prancheta, quadro do Seu Apagador e fichas do bilhete anônimo (`sg.esc`). Ficaram de fora os duelos, o manual e as sílabas da corrida.
+- Dona Gulosa: cada lanche cai uma vez só (`st.indo`), e o jogador sempre escolhe o próximo.
+- Sala 101: professores à espera da aula mais altos atrás da mesa (`PROF_SY`). Laboratório: vidros da bancada no lugar (`drawLabBench`).
+- Percorrer a via, fases 1 e 2: o triplo da distância até a primeira atividade (`VIA_D`, `viaIni`, `viaCam0`, `GLIC_W`, `TUN_X`, `BKW`, `bgLarg`). Acelerar/Frear e Liga mantêm a distância antiga.
+- Acelerar/Frear a via e Liga: saíram as duas setas laranjas (`R.arRc`). Nas fases de acelerar, o carrinho tem uma turbina com fogo (`drawTurbina`).
+- A Grande Corrida: música já na largada (60%) e volume normal na corrida (era 45%); pódio a 33% (era 15%), tudo em `crMusica`. Tambores de 3 segundos (`crTambor`). A fumaça do Lorde Cianeto tem o mesmo verde do duelo (`ldFumCor`) e luz própria depois que ele some.
+- PC Linux: trazer estas mudanças para os fontes.
+
 ### 2026-12-28 — Notebook Windows — versão 5.31
 - Trilha por momento do jogo, com 11 músicas da pasta que ainda não tocavam. Tudo é áudio HTML, no módulo `music`: nada depende do Phaser nem mexe nele.
 - Peças novas, logo antes de `const music=`: `musZona` (diz a música do momento), `musEst`, `musConc`, `RESPIRO` e `MUS_REUNIAO`. Dentro do módulo: `dirige(dt)`, chamado por `music.tick`, e os campos `base`, `resp`, `seg` e `conc`. Mudaram também `TRACKS`, `TRACK_DB`, `PLAYLISTS`, `pos`, `FADE` (2,5 s), `preloadNext`, `scene`, `stop`, `special` e `duck`.
