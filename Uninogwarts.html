@@ -12719,16 +12719,10 @@ function tdPlano(){
   say([{who:LW,t:'Cinco pistas, e todas levam ao Tadeo. Mas não dá para denunciar o roubo de um livro que estava numa sala que não existe. E ele negaria tudo.'},
     {who:LW,t:'Só que ele acha que a tinta do livro só obedece lá dentro. Aposto que ele tentou escrever o nome aqui fora e as letras sumiram. Ele vai ter que voltar.'},
     {who:LW,t:'E a cópia de cera derrete na parede morna: para entrar de novo, ele vai precisar do seu selo outra vez.'},
-    {who:LW,t:'Não basta aparecer na frente dele. Ele precisa de um motivo para voltar e de uma chance para isso.'}, // (v5.05) the baits
-    {who:LW,t:'Não conte nada de cara. Vá falar com ele e deixe que ele pergunte: ele vai querer saber como anda a procura.'}, // (v5.17) he fishes, the player lets it slip
-    {who:LW,t:'Aí, como quem não quer nada, deixe escapar que a tinta do livro só obedece lá dentro. Ele vai entender por que as letras sumiram.'},
-    {who:LW,t:'E que eu e o Gabriel fomos procurar o livro na biblioteca, sem hora para voltar. Que a sala oculta ficou vazia.'},
-    {who:LW,t:'Com o motivo e a chance na mão, ele vai pedir o seu convite.'},
-    {who:LW,t:'Deixe-o copiar. Eu e o Gabriel entramos antes e nos escondemos no laboratório antigo. Quando ele aparecer, saia '+gen('sozinho','sozinha')+' primeiro. Faça ele falar. Precisamos ouvir da boca dele.'},
-    {who:me(),t:'E o Bruno?'},
-    {who:LW,t:'O Bruno vai distrair o Tadeo enquanto você passa pela parede. E fica de vigia na escada.'},
+    {who:LW,t:'Vá falar com ele. Quando ele pedir o seu convite, deixe-o copiar. Eu e o Gabriel vamos estar escondidos no laboratório antigo.'}, // (v5.29) shorter: the talk with Tadeo (tdConvite2) says the rest by itself
+    {who:LW,t:'Quando ele aparecer, saia '+gen('sozinho','sozinha')+' primeiro e faça ele falar. Precisamos ouvir da boca dele.'},
     {who:LW,t:'Aceita o plano? Quem vai ficar frente a frente com ele é você.',choices:[
-      {t:'Aceito',oferta:1,auto:1,fn:()=>{flags.td=6;updatePauseExtra();say([{who:LW,t:'Então vai. O Tadeo fica no lado oeste do 2º andar. Solte as iscas e deixe ele ver o seu convite.'}]);}},
+      {t:'Aceito',oferta:1,auto:1,fn:()=>{flags.td=6;updatePauseExtra();say([{who:LW,t:'Então vai. O Tadeo fica no lado oeste do 2º andar.'}]);}},
       {t:'Agora não',fn:()=>say([{who:LW,t:'Tudo bem. Quando estiver '+gen('pronto','pronta')+', fale comigo. Só não deixe para o fim do dia.'}])}]}]);
 }
 function tdConvite2(t_){
@@ -13827,7 +13821,7 @@ const TD_LEMBRA={
       if(L.length)return say(L,()=>{const v=vez();if(!v)return tdPlano();say(TD_PEDE[v]());});
       if(!vez())return tdPlano();
       return say(TD_LEMBRA[vez()]());}
-    if(td===6){face(this);return say([{who:LW,t:flags.tdTrap?'Vai. Eu e o Gabriel já estamos indo para o laboratório antigo.':'Primeiro, vá falar com o Tadeo, no lado oeste do 2º andar. Deixe que ele pergunte, e aí conte da tinta e da sala vazia.'}]);}
+    if(td===6){face(this);return say([{who:LW,t:flags.tdTrap?'Vai. Eu e o Gabriel já estamos indo para o laboratório antigo.':'Primeiro, vá falar com o Tadeo, no lado oeste do 2º andar.'}]);}
     if(td>=7&&!flags.tdLarFim){flags.tdLarFim=true;face(this);
       return say([{who:LW,t:'Eu acusei o Bruno sem provas. Nunca mais faço isso.'},{who:LW,t:'(baixinho) E você... o fundador escolheu bem.'}]);}
     return false;
