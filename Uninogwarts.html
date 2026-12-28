@@ -9413,6 +9413,31 @@ function capaceteMergulho(c,s,x,cy,K){
   c.fillStyle='#9aa2a9';c.fillRect(X-R*.98,base,R*1.96,ch*.9);c.fillStyle='#c9d0d6';c.fillRect(X-R*.98,base,R*1.96,Math.max(1,ch*.3));
   c.restore();
 }
+/* (v5.32) ACELERAR and FREAR A VIA (not the Liga): fighter pilots' helmets, painted shell, dark visor, oxygen mask with
+   its hose. Drawn facing right, turned for the left; the player's is white and red, the friend's blue and yellow. */
+const CACA_G=[
+'......oooooo......',
+'....ooLLLLLLoo....',
+'...oLLLLRRWWWWo...',
+'..oLLWWWRRWWWWoo..',
+'.oLWWWWWRRWWooooo.',
+'.oLWWWWWRRWoVVVVvo',
+'.oWWWWWWRRoVllVVvo',
+'.oWWooooWWoVlVVVvo',
+'.oWoKkkKoWWoVVVvvo',
+'.oWokmmkowwoooooo.',
+'.owoKkkKowwonnNNNo',
+'..owoooowwwonNMMNo',
+'..owwwwwwwoonNMMNo',
+'...oowwwoohooNNNo.',
+'.....ooo.ohhoooo..',
+'..........ohho....'];
+const CACA_COR=[{L:'#ffffff',W:'#e4e8ec',w:'#a9b2ba',R:'#d0352b'},{L:'#7fa6cf',W:'#3f6d9c',w:'#28486b',R:'#f2c94c'}];
+const cacaCv={};
+function capaceteCaca(q,esq){ // q: 0 the player, 1 the friend
+  const k=q+(esq?'e':'');if(cacaCv[k])return cacaCv[k];const [c,x_]=mk(18,16),P=Object.assign({o:'#1d1612',V:'#1b2a40',v:'#35597c',l:'#c8efff',K:'#6a737b',k:'#3a4248',m:'#1d2226',n:'#dfe5e9',N:'#8f9aa3',M:'#4a535b',h:'#4a5259'},CACA_COR[q]);
+  P.m='#2f363c';CACA_G.forEach((l,y)=>[...l].forEach((z,x)=>{if(z!=='.'){x_.fillStyle=P[z];x_.fillRect(esq?17-x:x,y,1,1);}}));return cacaCv[k]=c;}
+const cacaOn=()=>!!rideSt&&rideSt.mode==='reg'&&rideSt.liga==null;
 /* (v5.32) the turbine behind the car, only when the pathway is being accelerated: a small pilot flame while the player
    fits the chips, a long roaring one during the run, sparks left on the rail; after a crash it only coughs smoke */
 function drawTurbina(X,top,d,t){
@@ -9443,8 +9468,9 @@ function drawRide(t){
   const rider=(as,x)=>{const d_=drawAs;drawAs=as;
     try{const c=personSprite('player',lookCoat(as)?'coat':'shirt',face,0,blinkAt(t,as===look?0:1.7),17);
       riders.push({spr:{c:c.c,x:x-8,y:seat-17},x,hat:flags.chapeu&&as!=='amigo'&&!(rideSt&&(rideSt.mode==='trilho'||rideSt.mode==='reg'))});}finally{drawAs=d_;}};
-  if(two)rider(other,X-7*d);
-  rider(look,two?X+5*d:X);
+  const jet=cacaOn();
+  if(two)rider(other,X-(jet?8:7)*d);
+  rider(look,two?X+(jet?6:5)*d:X);
   const clipB=Y-4-bob;
   const amarelo=!!rideSt&&rideSt.mode==='trilho',DR=17.5,DH=26,topC=Y-12-bob; // (v4.68) the glass capsule: tall, with nearly straight sides
   const domeH=dx=>Math.round(DH*Math.pow(Math.max(0,1-Math.pow(Math.abs(dx)/DR,4)),.25));
@@ -9452,19 +9478,23 @@ function drawRide(t){
   // scene's layer: the whole scene spun and froze). The riders go on the same canvas, scaled about the feet.
   const tr_=g.getTransform();
   if(tr_.b!==0||tr_.c!==0||tr_.a!==1||tr_.d!==1){
-    g.save();g.beginPath();g.rect(X-20,-999,40,clipB+999);g.clip();g.imageSmoothingEnabled=false;
+    g.save();g.beginPath();if(jet)g.rect(X-20,seat-8*K,40,clipB-seat+8*K);else g.rect(X-20,-999,40,clipB+999);g.clip();g.imageSmoothingEnabled=false;
     for(const q of riders){const cv_=q.spr.c,ox=cv_._ox||0,oy=cv_._oy||0,Yf=seat-1;
       g.drawImage(cv_,q.x+(q.spr.x-ox-q.x)*K,(Yf+1)+(q.spr.y-oy-(Yf+1))*K,cv_.width*K,cv_.height*K);}
+    if(jet){g.restore();g.save();g.beginPath();g.rect(X-20,-999,40,clipB+999);g.clip();g.imageSmoothingEnabled=false;}
+    if(jet)riders.forEach((q,i)=>g.drawImage(capaceteCaca(two&&i===0?1:0,d<0),q.x-(d>0?8.5:9.5)*K,seat-19.6*K,18*K,16*K)); // (they stay on in the fall)
     g.restore();
   }else splitHere(c=>{const s=cv.width/W;c.save();c.beginPath();
     if(amarelo){c.moveTo((X-17-camX)*s,(clipB-camY)*s);for(let dx=-17;dx<=17;dx++)c.lineTo((X+dx-camX)*s,(topC-domeH(dx)+1-camY)*s);c.lineTo((X+17-camX)*s,(clipB-camY)*s);c.closePath();} // inside the glass only
+    else if(jet){const y0=Math.round((seat-8*K-camY)*s);c.rect(Math.round((X-20-camX)*s),y0,Math.round(40*s),Math.round((clipB-camY)*s)-y0);}
     else c.rect(Math.round((X-20-camX)*s),0,Math.round(40*s),Math.round((clipB-camY)*s));
     c.clip();
     for(const q of riders){paperHi(c,s,q.spr,q.x,seat-1,K);
       if(q.hat){const hc=hatCanvas('side',face==='left'),tp=seat-17*K;c.imageSmoothingEnabled=false;
         c.drawImage(hc,Math.round((q.x-15*K-camX)*s),Math.round((tp-20*K-camY)*s),Math.round(hc.width*K*s),Math.round(hc.height*K*s));}}
     c.restore();
-    if(rideSt&&rideSt.mode==='reg')for(const q of riders)capaceteMergulho(c,s,q.x+CAP_DX*d,seat-17*K+CAP_CY*K,K);});
+    if(jet)riders.forEach((q,i)=>{const h=capaceteCaca(two&&i===0?1:0,d<0);c.imageSmoothingEnabled=false;c.drawImage(h,Math.round((q.x-(d>0?8.5:9.5)*K-camX)*s),Math.round((seat-19.6*K-camY)*s),Math.round(18*K*s),Math.round(16*K*s));});
+    else if(rideSt&&rideSt.mode==='reg')for(const q of riders)capaceteMergulho(c,s,q.x+CAP_DX*d,seat-17*K+CAP_CY*K,K);});
   if(!(tr_.b!==0||tr_.c!==0||tr_.a!==1||tr_.d!==1))g=fctx;
   if(rideSt&&rideSt.mode==='reg'&&rideSt.sc&&rideSt.sc.dir==='ativ')drawTurbina(X,topC,d,t);
   // the car

@@ -41,6 +41,7 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 - Relógio e roupa da diretora: bastam 3 das 5 missões da turma da 101, em qualquer combinação (`REL_N`, `relTem`, no lugar de `cinco101`). Cena nova: os retratos veem tudo e as penas do papagaio Doutor se acendem (`relFx` fase `penas`). Nomes, presentes e números seguem quem foi ajudado (`REL_P`). `flags.relPres` guarda os presentes que viraram o relógio; os ganhos depois ficam na bolsa (`relUsa`, `slotOn`).
 - Cena da Lupa de Cristal (`lupaFala`): quem dá a notícia à diretora é um retrato. O papagaio só aparece na cena do relógio. As falas das duas cenas mudam conforme a que vier primeiro (`flags.lupa`, `flags.relogio`).
 - Tadeo não se apresenta mais duas vezes: em `tdConfissao`, quem já o conhece ouve "Ei, [nome]. Vi o selo no seu bolso."
+- Capacetes de piloto de caça no acelerar e no frear a via (`CACA_G`, `capaceteCaca`, `cacaOn`): branco e vermelho para o jogador, azul e amarelo para o amigo. O desafio da Liga continua com os capacetes de mergulho.
 - PC Linux: trazer estas mudanças para os fontes.
 
 ### 2026-12-28 — Notebook Windows — versão 5.31
