@@ -36,6 +36,7 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 - Folhas e provas: Mystic Alchemy no lugar de Clinical Reasoning (`TRACKS.myst`, `TRACK_DB`, `PLAYLISTS.prova` e a lista dos créditos). O arquivo novo está em `Músicas dos jogos/`.
 - Missão da Ana (`MINI.san`): não depende mais de outra missão concluída (`precisa` saiu), é oferecida desde a terça. Falas novas no pedido e no presente. Ela só explica o sorbitol depois da missão (`anaCatarata`, usada em `LUNCH_FALAS` e `LIVRE_FALAS`).
 - Missão do Rafael (`MINI.raf`): falas novas no final e no presente. Ele só diz que está sem força no almoço de quarta em diante, até a missão terminar. No dia seguinte à missão, conta que foi ao médico (`rafMedico`, `flags.rafDia`).
+- Missão da Júlia (`MINI.jul`): o primo vem na sexta, depois da prova, e não mais "hoje à tarde". Fala nova também no presente (`p101Premio`).
 - PC Linux: trazer estas mudanças para os fontes.
 
 ### 2026-12-28 — Notebook Windows — versão 5.31
