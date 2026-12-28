@@ -16253,10 +16253,11 @@ function creditsBuild(){
    ['Fichas do bilhete anônimo',fichaCount()+' de 10']].concat(flags.diaAntigo?[]:[['Dias na faculdade','4 (de segunda a quinta)']]).forEach(([a,b])=>{const r_=el('div','cr-dado');r_.appendChild(el('span','',a));r_.appendChild(el('b','',b));fic.appendChild(r_);});
   R.appendChild(fic);
   sec('OS PROFESSORES');
+  R.appendChild(pessoa(crSprite('diretora',crFind('diretora')),'Profa. Ana Carolina Arcanjo','diretora da Saint Krebs'));
   grade([['aldair','Prof. Neto','Bioquímica',aldair],['heloisa','Profa. Rosa','Bioquímica',heloisa],['kido','Prof. Kiko','Histologia',crFind('kido')],
     ['malvar','Prof. Edmundo Malvar','Poções · fundador da Liga de Metabolismo',malvarR]],'quatro');
   sec('OS ALUNOS');
-  grade([['diretora','Profa. Ana Carolina Arcanjo','diretora da Saint Krebs',crFind('diretora')],['marina','Marina','sua colega de estudos',crFind('marina')],['larissa','Larissa','2º ano · Liga de Metabolismo',larissa],
+  grade([['marina','Marina','sua colega de estudos',crFind('marina')],['larissa','Larissa','2º ano · Liga de Metabolismo',larissa],
     ['bruno','Bruno','1º ano · Liga de Metabolismo',crFind('bruno')],['tiago','Tiago','1º ano · o dono do caderno laranja',crFind('tiago')],
     ['camila','Camila','monitora de Bioquímica',crFind('camila')],['gabriel','Gabriel','3º ano · o rei do Duelo Relâmpago',crFind('gabriel')],
     ['lucas','Lucas','2º ano · o caderno de capa preta',crFind('lucas')],['pedro','Pedro','veterano · guardião das lendas',crFind('pedro')],
@@ -16269,7 +16270,9 @@ function creditsBuild(){
   sec('OS FANTASMAS');
   grade([['zeca','Zeca','fantasma · mais de cem anos de casa',ghZ],['tiburcio','Tibúrcio','fantasma · desconfia até do próprio lençol',ghT]]);
   sec('TRILHA SONORA');
-  const tr=el('div','cr-lista');['Laboratory of the Archmage','Courtyard of Enchantment','Alchemy & Arcana Academy','Whimsical Courtyard Echoes','Feast of Alchemy','Duel of Arcana']
+  const tr=el('div','cr-lista');['Laboratory of the Archmage','Courtyard of Enchantment','Alchemy & Arcana Academy','Whimsical Courtyard Echoes','Feast of Alchemy','Duel of Arcana',
+    'Whispers in the Dark','Spectral Apparition','Dimly Lit Dungeon Lab','Flash Duel','Academy Overworld Theme','Arcade Rock Groove','Galactic Armor Theme','Blade of Destiny',
+    'Chrome Hero Groove','Crimson Card Knight','Metal Hero Action','Starlight Metal Knight']
     .forEach(t=>tr.appendChild(el('div','',t)));R.appendChild(tr);
   sec('AGRADECIMENTO ESPECIAL');
   R.appendChild(el('div','cr-esp','Ana Carolina da Silva Fernandes'));
@@ -16296,7 +16299,7 @@ function creditsStart(){
   crRun={done:false};
   (function step(now){
     if(!crRun||crRun.done)return;
-    const dt=Math.min(.05,(now-last)/1000);last=now;y-=dt*H/13; // one screen every 13 s (time to read)
+    const dt=Math.min(.05,(now-last)/1000);last=now;y-=dt*H/16.5; // one screen every 16.5 s (it was 13: slower, asked by the author)
     R.style.transform='translateY('+y.toFixed(1)+'px)';
     if(y<-R.offsetHeight-10)return creditsEnd();
     requestAnimationFrame(step);
