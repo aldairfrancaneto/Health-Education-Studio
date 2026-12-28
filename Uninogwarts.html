@@ -16224,7 +16224,7 @@ function crSprite(who,o){ // a character's in-game sprite on a small canvas (wan
   let c=null;
   try{
     if(who==='player')c=personSprite('player',flags.jaleco?'coat':'shirt','down',0,false).c;
-    else if(who==='cida')c=personSprite('cida','shirt','down',0,false).c;
+    else if(who==='cida'||who==='zelador')c=personSprite(who,'shirt','down',0,false).c;
     else if(who==='marina')c=personSprite('marina','skirt','down',0,false).c; // (her own sprite is hidden once she leaves her chair in the corridor)
     else if(o&&o.sprite){const tmp=Object.assign(Object.create(o),{x:8,y:23,dir:'down',anim:0,moving:false,sitting:0,hushed:false});const s_=o.sprite.call(tmp,0);c=s_&&s_.c;}
     else c=personSprite(who,'coat','down',0,false).c;
