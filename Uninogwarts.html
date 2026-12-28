@@ -180,6 +180,7 @@ canvas{display:block;width:100%;height:100%;image-rendering:auto}
 #dlg-text>span{grid-area:1/1}#dlg-text>.dg{visibility:hidden}
 #dlg-text>span{text-wrap:pretty}#dlg-text .dg-resto{font-style:inherit;visibility:hidden} /* (v4.72) better spread words: no lonely word on the last line */
 #dialog.item #dlg-text{color:var(--accent)}
+#dlg-text .dw.ouro{color:#ffd76a} /* (v5.29) the diary's note: people and places in gold */
 #dlg-next{position:absolute;right:calc(var(--u)*4);bottom:calc(var(--u)*2.5);font-family:var(--f-display);font-size:calc(var(--u)*3);color:var(--accent);animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
 
@@ -7832,7 +7833,7 @@ function sideActive(){ // accepted and not finished yet: {k: key (a new key = a 
       :'Fale com a Larissa, em frente à biblioteca do 2º andar';
     add_('nome5'+(v||'x')+(p.length?'c':'')+(v==='esconderijo'&&!p.length?'g'+(flags.tdGato||0)+'_'+gmEtapa():''),'O Nome Embaralhado: '+t+' (pistas contadas: '+n+' de 5)');}
   if(td===6)add_(flags.tdTrap?'nome7':'nome6',flags.tdTrap?'O Nome Embaralhado: passe três vezes diante da parede do fim do 2º andar e espere escondido no laboratório antigo'
-    :'O Nome Embaralhado: encontre o Tadeo, no lado oeste do 2º andar, e solte as iscas da Larissa'); // (v5.05)
+    :'O Nome Embaralhado: encontre o Tadeo, no lado oeste do 2º andar, e deixe que ele copie o seu convite'); // (v5.05)
   ligaActive(add_);miniActive(add_);diaActive(add_,L);
   return L;
 }
@@ -13513,6 +13514,44 @@ function lupaFala(){
         const volta=()=>{if(C.dira){dira=C.dira;if(C.dSc&&C.dSc!=='salaDiretor')diraPlace(C.dSc,C.dx,C.dy,C.dDir);}else diraReset();lupaCena=null;updatePauseExtra();};
         volta();state='play';goScene(...C.volta);});});
 }
+/* (v5.29) THE NOTE IN THE TALK: a new step of a mission used to go to the diary in silence, and nobody saw it. Now, as soon as
+   the talk is over, one last box says what the player writes down ("Você anota no diário: ..."), people and places in gold.
+   It waits for a calm moment; a step already done by then is not said. The clues of the crumpled sheets (each answered sheet
+   changes that line), the cat's way (he is right there) and the notes that ask for nothing stay quiet. */
+const NOTA_INF={pergunte:'perguntar',fale:'falar',procure:'procurar','peça':'pedir',devolva:'devolver',escolha:'escolher',complete:'completar',conte:'contar',ache:'achar',ponha:'pôr',caminhe:'caminhar',
+  atravesse:'atravessar',veja:'ver','vença':'vencer',busque:'buscar',leve:'levar',leia:'ler',descubra:'descobrir',volte:'voltar',acerte:'acertar',assine:'assinar',avise:'avisar','vá':'ir',encontre:'encontrar',
+  deixe:'deixar',passe:'passar',espere:'esperar',entregue:'entregar',responda:'responder',mostre:'mostrar',resolva:'resolver',monte:'montar',explique:'explicar',pegue:'pegar',converse:'conversar',preste:'prestar',termine:'terminar'};
+const NOTA_TIT=/^(Caderno do Tiago|Bolsas de sangue|O Nome Embaralhado|Bilhete anônimo|O fundador da Liga|Desafio da Liga): /;
+const NOTA_OURO=/Prof(?:a)?\. (?:[A-Z]\. )?[A-ZÀ-Ú][a-zà-ú]+|(?:Dona|Seu) [A-ZÀ-Ú][a-zà-ú]+|\b(?:Larissa|Tadeo|Bruno|Gabriel|Tiago|Caio|Davi|Rafael|Ana|Camila|Pedro|Bruna|Arsenato)\b|Júlia|Sala \d+|(?:térreo|[12]º andar|biblioteca|secretaria|laboratório(?: antigo)?|almoxarifado|sala dos professores)/g;
+function notaTexto(t){
+  let x=t.replace(/\s*\((?:pistas contadas: )?\d+ de \d+\)/g,'').replace('. Prêmio prometido para nota final 7 ou mais','').replace(NOTA_TIT,'');
+  for(const k in MINI)if(x.startsWith(MINI[k].nome+': '))x=x.slice(MINI[k].nome.length+2);
+  if(/[.?!:](?: |$)/.test(x.replace(/Profa?\. |\b[A-Z]\. /g,'')))return 'Você anota no diário: "'+(x[0].toUpperCase()+x.slice(1)).replace(/"/g,"'")+(/[.?!]$/.test(x)?'':'.')+'"';
+  x=x.replace(/[A-Za-zÀ-ú]+/g,w=>NOTA_INF[w.toLowerCase()]||w);
+  if(!/^(?:Prof|Dona|Seu|[A-ZÀ-Ú]\w+ \d)/.test(x))x=x[0].toLowerCase()+x.slice(1);
+  return 'Você anota no diário: '+x+'.';
+}
+let notaFila=[],notaCalma=0,notaFalou=0;
+const notaVale=k=>!/^(?:x:(?:tdVelas|diaFim)|main:Atividade corrigida)/.test(k)&&!(/^x:nome5esconderijog/.test(k)&&(flags.tdGato===2||gmEtapa()>0));
+const notaAtivos=()=>new Map([...(curObj?[['main:'+curObj,curObj]]:[]),...sideActive().map(e=>['x:'+e.k,e.t])]);
+{const d0=diaryCheck;diaryCheck=function(){
+  const antes=new Set(diaryKnown),r=d0.apply(this,arguments);
+  if(startTime&&!endTime)for(const k of diaryKnown)if(!antes.has(k)&&notaVale(k)&&(!k.startsWith('main:')||(!/^main:Folhas:/.test(k)&&(dialog||notaFalou>0))))notaFila.push(k);
+  return r;};}
+{const r0=diaryReset;diaryReset=function(){notaFila=[];return r0.apply(this,arguments);};}
+{const u0=update;update=function(dt){u0(dt);
+  notaFalou=dialog?2:Math.max(0,notaFalou-dt);
+  if(!notaFila.length)return;
+  if(!startTime||endTime||state!=='play'||dialog||fade||onArrive||tdCut||abord||aulaAssento||relCena||lupaCena||tdOc||(typeof adCena!=='undefined'&&adCena)||(typeof NOITE!=='undefined'&&NOITE)||(typeof diaTelaOn!=='undefined'&&diaTelaOn)
+    ||REC.on||entfOn()||isCor(scene)||scene==='salaSim'||scene==='simGlic'||tdMoving(player)){notaCalma=0;return;}
+  if((notaCalma+=dt)<.3)return;
+  const A=notaAtivos(),L=[...new Set(notaFila)].filter(k=>A.has(k)).map(k=>notaTexto(A.get(k)));notaFila=[];notaCalma=0;
+  if(L.length)say([...new Set(L)].slice(-2).map(t=>({t,nota:1,run:()=>{try{sfx.ink();}catch(_){}}})));};}
+{const r0=renderDialog;renderDialog=function(){
+  const r=r0.apply(this,arguments),L=dialog&&dialog.lines[dialog.i],el=$('dlg-text').lastChild;
+  if(L&&L.nota&&el&&el._tw&&!el._ouro){el._ouro=1;
+    for(const m of L.t.matchAll(NOTA_OURO))for(const [i,sp] of el._tw)if(i<m.index+m[0].length&&i+sp.textContent.length>m.index)sp.classList.add('ouro');}
+  return r;};}
 /* (v5.20) THE POCKET WATCH (the director's reward for the five gifts of the class of 101): on a glycolysis sheet already
    answered, before the deadline, it turns the time of that sheet back: blank again, to be answered once more (a sheet
    already handed in stays with the professors, with the new answer). Three times a day; a turn only counts when the
@@ -13919,7 +13958,7 @@ function topicMenu(o,who,greet,topics){
     const a0=tadeo.act,TW2='TADEO (3º ANO)',folha=()=>!trilhaOn()&&!!flags.tadeo&&!provas[10]&&!flags.graded&&searchOn();
     const others=[
       {label:()=>'O livro que sumiu',ok:()=>flags.td===5&&!flags.tdSlip},
-      {label:()=>'As iscas da Larissa',ok:()=>flags.td===6&&!flags.tdTrap},
+      {label:()=>'A procura pelo livro',ok:()=>flags.td===6&&!flags.tdTrap},
       {label:()=>'Só conversar',ok:()=>(flags.td||0)<3&&((flags.alost===6&&!flags.tadeoLiga)||!flags.tadeoDiario)}];
     tadeo.act=function(){
       if(!folha())return a0.call(this);
