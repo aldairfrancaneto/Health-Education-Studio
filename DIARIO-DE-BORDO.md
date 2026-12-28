@@ -33,6 +33,7 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 - Percorrer a via, fases 1 e 2: o triplo da distância até a primeira atividade (`VIA_D`, `viaIni`, `viaCam0`, `GLIC_W`, `TUN_X`, `BKW`, `bgLarg`). Acelerar/Frear e Liga mantêm a distância antiga.
 - Acelerar/Frear a via e Liga: saíram as duas setas laranjas (`R.arRc`). Nas fases de acelerar, o carrinho tem uma turbina com fogo (`drawTurbina`).
 - A Grande Corrida: música já na largada (60%) e volume normal na corrida (era 45%); pódio a 33% (era 15%), tudo em `crMusica`. Tambores de 3 segundos (`crTambor`). A fumaça do Lorde Cianeto tem o mesmo verde do duelo (`ldFumCor`) e luz própria depois que ele some.
+- Folhas e provas: Mystic Alchemy no lugar de Clinical Reasoning (`TRACKS.myst`, `TRACK_DB`, `PLAYLISTS.prova` e a lista dos créditos). O arquivo novo está em `Músicas dos jogos/`.
 - PC Linux: trazer estas mudanças para os fontes.
 
 ### 2026-12-28 — Notebook Windows — versão 5.31

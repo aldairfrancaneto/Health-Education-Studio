@@ -14749,7 +14749,7 @@ function drawTopHat(x,y,dir){
    Changing zone cross-fades; coming back, the zone's track resumes where it stopped.
    The MP3s live in the folder next to the game; without them the game simply runs silent. */
 const MUSIC_DIRS=['Músicas dos jogos/',''];
-const TRACKS={clin:'Clinical Reasoning (MP3).mp3',foc:'Arcane Focus - Calm Version.mp3',dna:'Double Helix Beat.mp3',retro:'Retro Doctor Quest.mp3',pix:'Pixel Health Arcade.mp3',ign:'Ignite the Spark - Energetic Version.mp3',duv1:'Duel of Arcana -  V1.mp3',acute:'Acute Flare-Up (MP3).mp3',chron:'Chronic Progression (MP3).mp3',pip:'Pipipi Popopo (Instrumental Rock).mp3',apo:'Apoptosis Cascade (MP3).mp3',
+const TRACKS={myst:'Mystic Alchemy.mp3',foc:'Arcane Focus - Calm Version.mp3',dna:'Double Helix Beat.mp3',retro:'Retro Doctor Quest.mp3',pix:'Pixel Health Arcade.mp3',ign:'Ignite the Spark - Energetic Version.mp3',duv1:'Duel of Arcana -  V1.mp3',acute:'Acute Flare-Up (MP3).mp3',chron:'Chronic Progression (MP3).mp3',pip:'Pipipi Popopo (Instrumental Rock).mp3',apo:'Apoptosis Cascade (MP3).mp3',
   lab:'Laboratory of the Archmage (MP3).mp3',cour:'Courtyard of Enchantment.mp3',
   alc:'Alchemy & Arcana Academy (MP3).mp3',whim:'Whimsical Courtyard Echoes.mp3',
   duel:'Duel of Arcana - V2.mp3', // the finale's duel (looped)
@@ -14758,9 +14758,9 @@ const TRACKS={clin:'Clinical Reasoning (MP3).mp3',foc:'Arcane Focus - Calm Versi
   feast:'Feast of Alchemy (MP3).mp3', // (v4.99) the dinner in the Salão Nobre (night 1)
   aow:'Academy Overworld Theme (MP3).mp3',arc:'Arcade Rock Groove (Instrumental).mp3',gal:'Galactic Armor Theme (Instrumental).mp3',blade:'Blade of Destiny (Instrumental).mp3',star:'Starlight Metal Knight (Instrumental).mp3',dun:'Dimly Lit Dungeon Lab (MP3).mp3'}; // (v3.41) aow: only in the simulator (salaSim, simGlic); dun: the old lab and its candle corridors
 // (v4.98) the recordings do not have the same loudness (up to 5 dB apart): each one is lowered to the level of the quietest (Spectral Apparition, -21.9 dB)
-const TRACK_DB={acute:-21.2,apo:-20.1,chron:-20.1,clin:-16.5,dna:-17.5,duv1:-17.4,foc:-17.4,ign:-17.1,pip:-18.1,pix:-19.7,retro:-19.9,lab:-19.3,cour:-21,alc:-18.8,whim:-20,duel:-18.4,whisp:-17.4,spec:-21.9,flash:-17.6,aow:-19.7,arc:-18.9,gal:-16.1,blade:-15.8,star:-17.1,dun:-16.9,feast:-17.7};
+const TRACK_DB={acute:-21.2,apo:-20.1,chron:-20.1,myst:-16.2,dna:-17.5,duv1:-17.4,foc:-17.4,ign:-17.1,pip:-18.1,pix:-19.7,retro:-19.9,lab:-19.3,cour:-21,alc:-18.8,whim:-20,duel:-18.4,whisp:-17.4,spec:-21.9,flash:-17.6,aow:-19.7,arc:-18.9,gal:-16.1,blade:-15.8,star:-17.1,dun:-16.9,feast:-17.7};
 const trackGain=k=>k in TRACK_DB?Math.pow(10,(-21.9-TRACK_DB[k])/20):1;
-const PLAYLISTS={titulo:['alc'],foco:['foc'],prova:['clin'],dna:['dna'],missao:['retro'],mini:['pix'],raio:['duv1'],furto:['acute'],pistas:['chron'],gato:['pip'],trama:['apo'],terreo:['cour'],andar1:['whim'],andar2:['lab'],oculta:['dun'],sim:['aow','arc'],simVia:['aow','arc'],simReg:['gal','arc'],simLiga:['blade','aow'],ronda:['whisp','spec']}; // (v4.46) ronda: one playlist for the whole round, it goes on across the floors // (v3.41) Academy Overworld Theme only in the simulator, alone
+const PLAYLISTS={titulo:['alc'],foco:['foc'],prova:['myst'],dna:['dna'],missao:['retro'],mini:['pix'],raio:['duv1'],furto:['acute'],pistas:['chron'],gato:['pip'],trama:['apo'],terreo:['cour'],andar1:['whim'],andar2:['lab'],oculta:['dun'],sim:['aow','arc'],simVia:['aow','arc'],simReg:['gal','arc'],simLiga:['blade','aow'],ronda:['whisp','spec']}; // (v4.46) ronda: one playlist for the whole round, it goes on across the floors // (v3.41) Academy Overworld Theme only in the simulator, alone
 const MUSIC_ZONE={salaOculta:'oculta',salaCorredor:'oculta',salaCorredor2:'oculta',salaSim:'sim',simGlic:'sim'}; // (the music only: SCENE_ZONE still says they are on the 2nd floor)
 const SCENE_ZONE={terreo:'terreo',salaLab:'terreo',andar1:'andar1',sala101:'andar1',sala103:'andar1',andar2:'andar2',sala201:'andar2',sala204:'andar2',salaOculta:'andar2',salaCorredor:'andar2',salaCorredor2:'andar2',salaSim:'terreo',simGlic:'terreo'};
 /* (v5.31) the director: from the moment of the game to its playlist (class, exam, quest, minigame, the clue hunt...).
@@ -16323,7 +16323,7 @@ function creditsBuild(){
   const tr=el('div','cr-lista');['Laboratory of the Archmage','Courtyard of Enchantment','Alchemy & Arcana Academy','Whimsical Courtyard Echoes','Feast of Alchemy','Duel of Arcana',
     'Whispers in the Dark','Spectral Apparition','Dimly Lit Dungeon Lab','Flash Duel','Academy Overworld Theme','Arcade Rock Groove','Galactic Armor Theme','Blade of Destiny',
     'Chrome Hero Groove','Crimson Card Knight','Metal Hero Action','Starlight Metal Knight',
-    'Arcane Focus','Clinical Reasoning','Double Helix Beat','Retro Doctor Quest','Pixel Health Arcade','Ignite the Spark','Acute Flare-Up','Chronic Progression','Pipipi Popopo','Apoptosis Cascade']
+    'Arcane Focus','Mystic Alchemy','Double Helix Beat','Retro Doctor Quest','Pixel Health Arcade','Ignite the Spark','Acute Flare-Up','Chronic Progression','Pipipi Popopo','Apoptosis Cascade']
     .forEach(t=>tr.appendChild(el('div','',t)));R.appendChild(tr);
   sec('AGRADECIMENTO ESPECIAL');
   R.appendChild(el('div','cr-esp','Ana Carolina da Silva Fernandes'));
