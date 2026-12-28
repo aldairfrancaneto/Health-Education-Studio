@@ -12821,7 +12821,7 @@ function tdHiss(){for(let i=0;i<6;i++)tone(2600+Math.random()*1800,.04,'sawtooth
 function tdFxTick(dt){
   if(tdShake>0)tdShake-=dt;
   const O=tdOc;if(!O)return;
-  tdHopTick(dt);
+  tdHopTick(dt);ldFumTick(dt);
   for(const m of O.tm.slice())if(tdClock>=m.t){O.tm.splice(O.tm.indexOf(m),1);m.fn();}
   if(O.bang)O.bang.t-=dt;
   const V=O.vela;
@@ -13161,7 +13161,7 @@ function tdRecover(lv){ // back on their feet (after a light, or after a miss)
   else if(lv===2&&(Math.abs(G.x-TD_DS.G[0])>2||Math.abs(G.y-TD_DS.G[1])>2))tdHop(G,...TD_DS.G,10,.5,-1,()=>{G.dir='left';});
 }
 function tdDuelTick(dt){
-  const D=tdDuel;if(!D)return;D.t+=dt;D.hit=Math.max(0,D.hit-dt);D.zap=Math.max(0,(D.zap||0)-dt);tdArteTick(D,dt);D.ray=Math.max(0,(D.ray||0)-dt);D.erg=Math.max(0,(D.erg||0)-dt);
+  const D=tdDuel;if(!D)return;if(D.ld)return ldTick(dt);D.t+=dt;D.hit=Math.max(0,D.hit-dt);D.zap=Math.max(0,(D.zap||0)-dt);tdArteTick(D,dt);D.ray=Math.max(0,(D.ray||0)-dt);D.erg=Math.max(0,(D.erg||0)-dt);
   const O=tdOc,T=O.T,AC=TD_ACRO[D.lv];
   tdDuelSway(D,D.ph==='luta'||D.ph==='diario'&&!T.hop);
   if(D.ph==='luta'){
@@ -13194,6 +13194,7 @@ function tdArteTick(D,dt){ // (v4.68) the room's light follows the fight
 function tdVento(n){const O=tdOc;O.apag=O.apag||{};for(let k=0;k<n;k++){const i=Math.floor(Math.random()*OC_CANDLES.length);O.apag[i]=2.5+Math.random()*2;}} // (v4.68)
 function tdMarca(x,y,r,c){const O=tdOc;O.marcas=O.marcas||[];O.marcas.push({x:Math.round(x),y:Math.round(y),r,c,u:0});if(O.marcas.length>9)O.marcas.shift();} // (v4.68)
 function tdDuelHit(){
+  if(tdDuel&&tdDuel.ld)return ldHit();
   const D=tdDuel;if(!D||D.ph!=='diario'||D.hit>0)return;D.hit=.3;
   const T=tdOc.T;
   if(Math.abs(D.p-.5)<TD_LV[D.lv].z){D.ray=.7;D.erg=1.3;setMood('player','surprised',1.6);tdVento(2);tdMarca(T.x,T.y+2,8,'#f2c94c'); // (v4.68) a hit: the diary flies out of the hand and answers on its own
@@ -13216,7 +13217,7 @@ function tdPlayerDownDraw(px_,py_){ // (v4.68) the player thrown to the floor (t
   g=fctx;
 }
 function tdDuelDraw(t){
-  const D=tdDuel;if(!D||!tdOc)return;
+  const D=tdDuel;if(!D||!tdOc)return;if(D.ld)return ldDraw(t);
   const T=tdOc.T,L=tdOc.L,G=tdOc.G,hand=tdHand;
   const beam=(a,b,c1,c2)=>{const n=Math.max(4,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/2));
     for(let i=0;i<=n;i++){const u=i/n,x=Math.round(a[0]+(b[0]-a[0])*u),y=Math.round(a[1]+(b[1]-a[1])*u+Math.sin(u*9+t*30)*1.2);px(x,y,(i+Math.floor(t*20))%3?c1:c2);}};
@@ -13291,7 +13292,7 @@ function tdDuelDraw(t){
   if(D.ph==='ok'||D.ph==='abalo'){const k_=D.ph==='ok'?1.6:.7;if(D.t<k_){fctx.globalAlpha=Math.max(0,1-D.t/k_)*(D.ph==='ok'?1:.6);r(camX,camY,W,H,'#fff7d0');fctx.globalAlpha=1;}}
 }
 function tdVitoria(){
-  const O=tdOc,T=O.T,L=O.L,G=O.G;O.amClaro=true;setMood('tadeo','angry',30);pfMomento('tadeo'); // (v4.68)
+  const O=tdOc,T=O.T,L=O.L,G=O.G;setMood('tadeo','angry',30);pfMomento('tadeo'); // (v4.68)
  T.dir='down';music.duck(0); // silence for the notebook and LORDE CIANETO
   say([{t:'Uma luz dourada enche a sala pela terceira vez. O Tadeo bate contra o caldeirão, cobre os olhos, e a varinha escapa da mão dele.',
       run:()=>{tdFall(T.x+7,T.y-14,T.y+10,'wand','#5a3d24',0,28);tone(1800,.04,'triangle',.02,.35);}},
@@ -13299,9 +13300,8 @@ function tdVitoria(){
       run:()=>{tdFall(T.x+16,T.y-12,T.y+9,'caderno','#1f4a33');setMood('player','worried',8);}}],()=>versoFolha(0, // (v4.14) the open notebook on the screen: only the letters
       'TADEO CORNIEL\nODETA CORNIEL\nNOTIE DORACEL\nCORNIEL TADEO\nLEONI DOCTERA\nLORDE CIANETO',false,()=>{state='tdcut';say([
     {t:'Até a última linha: LORDE CIANETO.',run:()=>{const n=O.pt.find(p=>p.k==='caderno');if(n)tdSparks(n.x,n.y-2,5,'#a12a22');}},
-    {who:TW_,t:'Um dia esse nome vai significar alguma coisa. E você vai lembrar que estava aqui quando ele nasceu.'}],tdVitoriaFim);},{cls:'caderno',aspas:false,vel:1.6}));
-  function tdVitoriaFim(){const O=tdOc,T=O.T,L=O.L,G=O.G;state='tdcut';
-    music.duck(1);music.scene(scene); // the floor's music comes back as Malvar arrives
+    {who:TW_,t:'Um dia esse nome vai significar alguma coisa. E você vai lembrar que estava aqui quando ele nasceu.'}],()=>ldIni(tdVitoriaFim));},{cls:'caderno',aspas:false,vel:1.6}));
+  function tdVitoriaFim(){const O=tdOc,T=O.T,L=O.L,G=O.G;state='tdcut';O.amClaro=true;music.duck(0);
     const bS=TDS.bruno,vem=Math.max(tdClock+1,bS?bS.t+tdTravel(bS.sc,'sala204')+tdTravel('sala204','salaOculta'):0,tdArrive('malvar','salaOculta'));
     tdAfter(vem,()=>{ // Bruno ran to Sala 204 for Malvar, and both came back here: Bruno first, running
     const M=tdNpc('ocMalvar','Prof. Malvar (Poções)','malvar','coat',192,240,'up',1.7),B=tdNpc('ocBruno','Bruno (1º ano)','bruno','hoodie',192,240,'up',1.7);
@@ -13328,20 +13328,19 @@ function tdVitoria(){
             tdLater(1.2,()=>tdMove(T,[[150,172],[192,208]],18,()=>{T.dir='up';setMood('tadeo','normal',8);
               say([{t:'Na porta, o Tadeo para e olha para trás. Primeiro para o livro... depois para você.'},
                 {who:MW_,t:'(do corredor) Corniel.'}],()=>{state='tdcut';
-                tdMove(T,[[192,246]],22,()=>{tdOff(T);
+                tdMove(T,[[192,246]],22,()=>{tdOff(T);music.special(LD_MUS.k);music.duck(LD_MUS.v);
                   say([{t:'Na porta, você ainda ouve:'},
                     {who:MW_,t:'Eu também nunca fui convidado para nada, Corniel. Por isso fundei a Liga. Não me faça me arrepender de não ter mandado você embora.'}],()=>{state='tdcut';
                     // the candle Tadeo dropped: Gabriel stamps it out; Larissa hugs Bruno, who sits on the floor, laughing
                     const V=O.vela;
                     tdMove(G,[[V?V.x-6:180,V?V.y+1:176]],34,()=>{G.dir='right';
                       if(V){V.st='apagada';V.fumo=3;tdSmoke(V.x+5,V.y-3,5);tdHiss();}
-                      say([{t:'O Gabriel pisa na vela caída. A chama morre num fio de fumaça.'}],()=>{state='tdcut';
+                      tdLater(.6,()=>{state='tdcut';
                         tdMove(B,[[150,160]],30,()=>{B.dir='right';}); // (v4.14) onto the yellow rug, away from the door
                         tdMove(L,[[L.x,Math.min(L.y,180)],[162,160]],38,()=>{L.dir='left';B.dir='right';setMood('bruno','happy',30);setMood('larissa','happy',30);
                           for(let i=0;i<5;i++)tdPart({x:B.x+5+Math.random()*4-2,y:B.y-22,vy:-10-Math.random()*6,vx:(Math.random()-.5)*8,life:1+Math.random()*.5,age:-i*.15,c:i%2?'#f2c94c':'#ef9fb0',k:'dot'});
-                          say([{t:'A Larissa abraça o Bruno.'},
-                            {t:'O Bruno ri de alívio, ainda meio sem acreditar.',run:()=>{B.dir=faceTo(B,player);setMood('bruno','happy',30);}},
-                            {who:BW_,t:'Valeu, '+nome1()+'. De verdade.'}],tdEpilogo);});});});});});});}));});});});});});}
+                          say([{t:'A Larissa abraça o Bruno, que ri de alívio, ainda meio sem acreditar.'},
+                            {who:BW_,t:'Valeu, '+nome1()+'. Eu achei que ia ser expulso da Liga. E aí você, sem varinha, encarou um monitor do 3º ano.',run:()=>{B.dir=faceTo(B,player);setMood('bruno','happy',30);}}],tdEpilogo);});});});});});});}));});});});});});}
 }
 /* the end of the arc, among friends (a quiet last scene after the battle): who was brave, the name that stayed in the
    book, the candle lit again, the meeting at the end of the day. The game goes on until the player goes home. */
@@ -13351,44 +13350,30 @@ function tdEpilogo(){
   tdMove(G,[[186,146]],30,()=>{G.dir='down';});
   const glowBook=()=>{sfx.ink();for(let i=0;i<16;i++)tdPart({x:266+Math.random()*16,y:104+Math.random()*4,vy:-5-Math.random()*9,vx:(Math.random()-.5)*6,life:1.2+Math.random()*.8,age:-i*.08,c:i%3?'#f2c94c':'#fff27a',k:'dot'});};
   const parte2=()=>say([
-    {t:'O Bruno abre o Livro dos Convites, com o canto ainda chamuscado, e passa as páginas até a última.',run:()=>sfx.pencil()},
-    {who:BW_,t:'Eu escrevi o seu nome aqui antes de tudo acontecer. Será que a tinta...'},
+    {who:BW_,t:'O livro! Eu escrevi o seu nome aqui antes de tudo acontecer. Será que a tinta...',run:()=>sfx.pencil()},
     {t:'Na última linha, as letras brilham, douradas: '+(jogHist()||nome1()).trim().toUpperCase()+'. Nenhuma delas sumiu.',run:glowBook},
     {who:GW_,t:gen('Bem-vindo','Bem-vinda')+' à Liga de Metabolismo, '+nome1()+'. Agora é oficial.',run:()=>setMood('player','happy',10)},
-    {who:LW,t:'Falta uma coisa.',run:()=>{
+    {t:'A Larissa pega a vela caída, recoloca no candelabro e a acende de novo.',run:()=>{
       tdMove(L,[[V?V.x+2:180,V?V.y:176]],40,()=>{if(V)V.st='sumiu';tone(1320,.05,'triangle',.02); // she picks up the candle
         tdMove(L,[[206,112]],40,()=>{L.dir='up';if(V)V.st='volta';tdSparks(205,80,6,'#f2c94c');tone(660,.12,'triangle',.03);tone(990,.16,'triangle',.025,.1);});});}},
-    {t:'A Larissa recoloca a vela no candelabro e a acende de novo.'},
-    {who:LW,t:'A reunião da Liga é hoje, no fim do dia. E, pela primeira vez em muito tempo, a gente vai ter uma história de verdade para contar.'},
-    {who:BW_,t:'E o Tadeo?'},
-    {who:GW_,t:'Detenção na 204, o semestre inteiro, com o Malvar. Sinceramente? Não sei de quem eu tenho mais pena.',run:()=>setMood('gabriel','happy',8)},
-    {who:me(),t:'Sabe... acho que ele só queria que alguém escolhesse ele.'},
+    {who:me(),t:'Acho que o Tadeo só queria que alguém escolhesse ele.'},
     {who:LW,t:'Todo mundo quer ser escolhido. O que mostra quem a gente é... é o que a gente faz quando não é.',run:()=>{if(!tdMoving(L))L.dir=faceTo(L,player);}},
-    {who:GW_,t:'Tá bom, chega de filosofia. Quem topa um pão de queijo na cantina? Hoje eu pago. Só hoje.'},
-    {who:BW_,t:'Eu topo!',run:()=>{setMood('bruno','happy',10);O.bang={o:B,t:1};}}],tdArcoFim);
+    {who:GW_,t:'Hoje tem reunião da Liga, e com uma história de verdade para contar. Mas antes, pão de queijo na cantina. Eu pago. Só hoje.',run:()=>{setMood('gabriel','happy',8);setMood('bruno','happy',10);O.bang={o:B,t:1};}}],tdArcoFim);
   const AMW=String(amigoNome()||'').toUpperCase();
-  say([{t:'Por um momento, ninguém diz nada. Só se ouve o estalo das velas.'},
-    {t:'De trás da bancada antiga, '+amigoNome()+' sai devagar, sacudindo a poeira da roupa.',run:()=>{O.amWalk=[[104,150],[206,198]];O.amThen=()=>{O.amFree=true;};}},
+  say([{who:me(),t:'Eu não encarei ninguém. Quem duelou foram vocês.'},
+    {who:LW,t:'Fomos nós três juntos. Mas quem desfez aquela fumaça foi a luz do seu diário.',run:()=>{O.amWalk=[[104,150],[206,198]];O.amThen=()=>{O.amFree=true;};}}, // the friend leaves the bench meanwhile
     {who:AMW,t:tdAmLine(),run:()=>{if(!O.amWalk&&O.ap)O.ap.dir=faceTo(O.ap,player);}},
-    {who:LW,t:'E você, '+amigoNome()+', ficou firme no esconderijo o tempo todo, sem fazer um barulho. Isso também é coragem.',run:()=>setMood('larissa','happy',6)},
-    {who:GW_,t:'Bom... alguém mais acha que isso devia valer ponto extra na Liga?'},
-    {who:LW,t:'Gabriel!',run:()=>setMood('larissa','happy',10)},
-    {who:BW_,t:'Mais cedo eu achei que ia ser expulso da Liga. E aí '+gen('um calouro','uma caloura')+' sem varinha encarou um monitor do 3º ano.',
-      run:()=>{B.dir=faceTo(B,player);}},
-    {who:me(),t:'Eu não encarei ninguém. Quem duelou foram vocês.'},
-    {who:LW,t:'Não foi a nossa varinha que derrubou o Tadeo, '+nome1()+'. Foi a luz do seu diário. Três vezes.'},
-    {who:GW_,t:'Três anos de Liga e eu nunca vi um diário fazer aquilo.'},
-    {t:'Você abre o diário. As páginas ainda estão mornas. Devagar, a tinta dourada escreve uma frase nova:',
+    {who:LW,t:'Ficar firme lá, sem fazer um barulho, também é coragem, '+amigoNome()+'.',run:()=>setMood('larissa','happy',6)},
+    {t:'Você abre o diário, ainda morno. Devagar, a tinta dourada escreve uma frase nova:',
       run:()=>{for(let i=0;i<10;i++)tdPart({x:player.x+Math.random()*10-5,y:player.y-14,vy:-6-Math.random()*8,vx:(Math.random()-.5)*8,life:1+Math.random()*.6,age:-i*.1,c:i%2?'#fff27a':'#f2c94c',k:'dot'});sfx.ink();}},
-    {who:'DIÁRIO',t:'"Ter coragem não é deixar de ter medo. É ficar quando todos esperam que você fuja." E. M.'},
-    {who:LW,t:'O Prof. Malvar ficou de olho em você o dia inteiro. Do jeito dele... mas ficou.'},
-    {who:BW_,t:'Ah! O livro!',run:()=>tdMove(B,[[200,168],[262,134]],50,()=>{B.dir='up';})}],
-    ()=>{state='tdcut';const go=()=>{if(tdMoving(B))return tdLater(.2,go);B.dir='up';
+    {who:'DIÁRIO',t:'"Ter coragem não é deixar de ter medo. É ficar quando todos esperam que você fuja." E. M.'}],
+    ()=>{state='tdcut';tdMove(B,[[200,168],[262,134]],50,()=>{B.dir='up';});const go=()=>{if(tdMoving(B))return tdLater(.2,go);B.dir='up';
       tdMove(player,[[242,142]],40,()=>{player.dir='up';});tdMove(G,[[208,152]],34,()=>{G.dir='right';});parte2();};go();});
 }
 function tdArcoFim(){ // the arc is over: with the lesson already passed this scene closes the game; if not, everybody back to their day
   const O=tdOc;flags.td=7;flags.tdTrap=false;updateObjective();updatePauseExtra();scoreCheck();
   if(storyDone()){saidaOn=true;return saidaSaem();}
+  music.duck(1);music.scene(scene);
   const swap=(t_,o)=>{if(!o)return;tdOff(t_);
     wOn(o,'salaOculta',t_.x,t_.y,t_.dir,false);o.wait=3;o._dest=undefined;o._dep=null;};
   swap(O.L,larissa);swap(O.G,tdGabObj);swap(O.B,tdBruno());
@@ -15742,7 +15727,7 @@ function render(t){
       pxText(name,bx+3+(kl?pxW(kl)+5:0),by+3,'#efe3c8');
     }
   }
-  tdOcDraw(t);
+  tdOcDraw(t);ldFumDraw();
   if(state==='tdDuel')tdDuelDraw(t);
   abordDraw();lupaFxDraw(t);relFxDraw(t);
   diaLuz(); // the late-afternoon light (see "the days")
@@ -24179,6 +24164,218 @@ function crFim(k){
 }
 function corridaDiario(){const C=flags.corrida;
   return C&&C.i>0?[{m:'★',t:CR_PISTAS[C.i-1].v}]:[{m:'★',t:CR_PISTAS[0].q}];}
+/* ===== the second half of the duel: LORDE CIANETO =====
+   Tadeo has lost his wand and the notebook has given his other name away. The smoke comes out of his own body, he puts on the
+   hood of the race's dark figure, and the duel goes on: Larissa and Gabriel keep fighting, the player keeps the same timing bar.
+   1: a cloud drifts over the bar. 2: three figures, three markers, only the real one's marker is steady.
+   3: three hits in a row while the golden zone jumps about. A miss repeats only that round. ===== */
+const LD_LV=[{dur:3.4,sp:1.05,z:.085},{dur:3.6,sp:.9,z:.08},{dur:2.8,sp:1.15,z:.08}];
+const LD_DS=[{T:[112,150],L:[272,140],G:[282,184]},{T:[112,150],L:[262,132],G:[270,188]},{T:[112,150],L:[214,116],G:[224,152]}];
+const LD_TRES=[[112,126],[134,158],[108,192]]; // the three figures' places (the real one changes place every time)
+const LD_ACRO=[[[1,'G','esq'],[1.8,'L','salto'],[2.4,'G','giro']],[],[[1.2,'L','giro'],[1.7,'G','salto']]];
+const LD_W='LORDE CIANETO';
+const LD_MUS={k:'feast',v:.15}; // the music after the victory
+const ldSprite=function(t){
+  const p=this.vp||'para';if(p!==this._pu){this._pu=p;this._pt=t;}const u=Math.max(0,t-this._pt);
+  const z=crSombra(this.dir==='left',p==='corre'?Math.floor(t*11):p==='caido'?Math.min(4,Math.floor(u*11)):Math.floor(u*9),p);
+  return {c:z.c,x:Math.round(this.x)-z.ox,y:Math.round(this.y)-z.oy-Math.round(this.jz||0)};};
+function ldVeste(o){if(!o._sp0)o._sp0=o.sprite;o.sprite=ldSprite;o.lorde=true;o.vp='para';}
+function ldDespe(o){if(o._sp0)o.sprite=o._sp0;o._sp0=null;o.lorde=false;}
+// the smoke: soft dark puffs that rise and thin out
+function ldFum(x,y,n,f){const O=tdOc;if(!O)return;O.lf=O.lf||[];for(let i=0;i<n&&O.lf.length<260;i++){const a=Math.random()*6.283,v=(4+Math.random()*24)*(f||1);
+  O.lf.push({x:x+(Math.random()-.5)*12,y:y-12+(Math.random()-.5)*20,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.6-10,t:0,d:.6+Math.random()*.8,r:2+Math.random()*4,g:Math.random()<.22});}}
+function ldFumTick(dt){const O=tdOc;if(!O)return;
+  const quem=[O.T,...(O.LF||[])].filter(o=>o&&o.lorde&&o.vp!=='caido');
+  O.lfE=(O.lfE||0)+dt;if(quem.length&&O.lfE>.09){O.lfE=0;for(const o of quem)O.lf=(O.lf||[]).concat({x:o.x+(Math.random()-.5)*20,y:o.y-3-Math.random()*14,vx:(Math.random()-.5)*8,vy:-12-Math.random()*10,t:0,d:.7+Math.random()*.6,r:1.5+Math.random()*2.5,g:Math.random()<.25});}
+  if(!O.lf||!O.lf.length)return;for(const p of O.lf){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt*2;}O.lf=O.lf.filter(p=>p.t<p.d);}
+function ldFumDraw(){const O=tdOc;if(!O||!O.lf||scene!=='salaOculta')return;
+  for(const p of O.lf){const u=p.t/p.d,R=Math.max(1,Math.round(p.r*(1-u*.7))),X=Math.round(p.x),Y=Math.round(p.y),c=u<.3?(p.g?'#2ee6a0':'#12b878'):u<.65?'#0c8f5c':'#0a5c40';
+    r(X-R,Y-R+1,R*2,R*2-2,c);r(X-R+1,Y-R,R*2-2,R*2,c);if(u<.5)px(X-1,Y-1,p.g?'#e0fff0':'#7dffc4');}}
+function ldLimpa(){const O=tdOc;for(const f of O.LF||[]){ldFum(f.x,f.y,16);const i=SCENES.salaOculta.indexOf(f);if(i>=0)SCENES.salaOculta.splice(i,1);const j=tdTemp.indexOf(f);if(j>=0)tdTemp.splice(j,1);}O.LF=[];}
+function ldPlaca(o,p,h){if(Math.abs(o.x-p[0])>2||Math.abs(o.y-p[1])>2)tdHop(o,p[0],p[1],h||12,.55,1,()=>{o.dir=o===tdOc.T?'right':'left';});}
+// the change: the smoke covers Tadeo and the hood comes out of it
+function ldIni(then){ // first the spell, shouted; the smoke answers it
+  const T=tdOc.T;setMood('tadeo','angry',12);T.dir='down';
+  say([{who:TW_,t:'NOMEN MUTO! VENENUM SURGE!',run:()=>{tdShake=.35;tdVento(3);ldFum(T.x,T.y+6,16,.7);[196,185,147,98].forEach((f,i)=>tone(f,.3,'sawtooth',.035,i*.13));tone(55,.7,'triangle',.07);}}],()=>ldMuda(then));
+}
+function ldMuda(then){
+  const O=tdOc,T=O.T,L=O.L,G=O.G;state='tdcut';setMood('player','worried',8);T.dir='down';
+  try{crGargalha();}catch(_){}
+  for(let i=0;i<9;i++)tdLater(.1+i*.12,()=>{ldFum(T.x,T.y,14,.6);if(i%3===0)tone(80+i*14,.16,'sawtooth',.03);});
+  tdLater(1.15,()=>{ldVeste(T);T.vp='grita';T.dir='right';ldFum(T.x,T.y,40,1.8);tdShake=.4;tone(60,.4,'triangle',.07);tdVento(4);});
+  tdLater(2.3,()=>{T.vp='para';
+    say([...(flags.noiteCorrida?[{who:String(amigoNome()||'').toUpperCase(),t:'É o vulto da corrida! Era ele!'}]:[]),
+      {who:LD_W,t:'Varinhas são para alunos. Eu sou o veneno. MUAHAHAHA!',run:()=>{T.vp='grita';try{crGargalha();}catch(_){}ldFum(T.x,T.y,20,1.4);}}],
+      ()=>{state='tdcut';music.special('flash');T.vp='para';ldLugares(0);tdLater(1,()=>ldStart(0,then));});});
+}
+function ldLugares(lv){const O=tdOc,S=LD_DS[lv];ldPlaca(O.T,S.T,14);ldPlaca(O.L,S.L);ldPlaca(O.G,S.G);tdMove(player,[TD_DS.P],70,()=>{player.dir='left';});}
+function ldStart(lv,then){tdDuel={ld:true,ph:'luta',t:0,lv,dur:LD_LV[lv].dur,then,hit:0,p:0,tries:0,acro:0,rec:false,z0:.5,c:0,dk:0};state='tdDuel';keys.clear();}
+function ldDivide(){ // three figures out of one: the real one may be any of them
+  const O=tdOc,T=O.T;ldLimpa();const v=LD_TRES.slice().sort(()=>Math.random()-.5);ldFum(T.x,T.y,30,1.6);
+  T.x=v[0][0];T.y=v[0][1];T._bx=null;syncW(T);T.vp='grita';
+  O.LF=[1,2].map(i=>{const f=tdNpc('ocFalso'+i,'','tadeo','shirt',v[i][0],v[i][1],'right',1);ldVeste(f);f.vp='grita';SCENES.salaOculta.push(f);return f;});
+  for(const o of [T,...O.LF])ldFum(o.x,o.y,18,1.3);tdShake=.25;tone(180,.2,'sawtooth',.04);tone(120,.25,'triangle',.05,.08);try{crGargalha();}catch(_){}
+}
+function ldTick(dt){
+  const D=tdDuel,O=tdOc,T=O.T,L=O.L,G=O.G;D.t+=dt;for(const k of ['hit','zap','ray','erg','pulso'])D[k]=Math.max(0,(D[k]||0)-dt);
+  tdArteTick(D,dt);tdDuelSway(D,D.ph==='luta'||D.ph==='diario'&&!T.hop);
+  if(D.ph==='luta'){
+    if(!D.pos){D.pos=true;T.vp='grita';if(D.lv!==1||!(O.LF||[]).length)ldLugares(D.lv);if(D.lv===2){try{crGargalha();}catch(_){}}}
+    if(D.lv===1&&!D.div&&D.t>=.8&&!T.hop){D.div=true;ldDivide();}
+    const AC=LD_ACRO[D.lv];while(D.acro<AC.length&&D.t>=AC[D.acro][0]){const [at,w,k]=AC[D.acro++];if(at<D.dur-.9)tdAcro(O[w],k);}
+    if(D.t>=D.dur&&!tdBusy()){D.ph='queda';D.t=0;tdVento(1);sfx.bump();
+      if(D.lv===0){L.down=true;tdMarca(318,194,7,'#12b878');tdMove(L,[[318,192]],150,()=>{tdDust(318,192,12);tdShake=.35;tone(70,.18,'triangle',.06);});}
+      else if(D.lv===1){O.LF[0].vp='caido';ldFum(O.LF[0].x,O.LF[0].y,8);O.LF[1].vp='para';for(let i=0;i<3;i++)tone(170-i*20,.06,'sawtooth',.04,.25+i*.2);}
+      else{tdShake=.4;tone(90,.5,'sawtooth',.04);}}
+  }
+  else if(D.ph==='queda'&&D.t>=1.5&&!tdBusy()){D.ph='diario';D.t=0;D.c=0;D.z0=.5;for(const o of [T,...(O.LF||[])]){o.vp='grita';}setMood('player','worried',4);tone(180,.25,'sawtooth',.03);}
+  else if(D.ph==='diario'){const f=q=>{const u=q%2;return u<1?u:2-u;},s=LD_LV[D.lv].sp;D.p=f(D.t*s);
+    if(D.lv===1)D.pf=[f(D.t*s*1.13+.7),f(D.t*s*.88+1.35)];if(D.lv===0)D.nv=[[.5+Math.sin(D.t*1.15+1.9)*.27,.2],[.5+Math.sin(D.t*.8-1.2)*.43,.11]];}
+  else if(D.ph==='abalo'){
+    if(D.t>=.8&&!D.rec){D.rec=true;T.vp='para';if(D.lv===0)tdRecover(0);}
+    if(D.t>=2&&!D.back&&!T.hop){D.back=true;ldLugares(D.lv+1);}
+    if(D.back&&!tdBusy()){D.lv++;Object.assign(D,{ph:'luta',t:0,dur:LD_LV[D.lv].dur,acro:0,rec:false,back:false,pos:false,div:false});}
+  }
+  else if(D.ph==='falha'){
+    if(D.t>=.5&&!D.rec){D.rec=true;if(D.lv===0)tdRecover(0);if(D.lv===1)ldLimpa();}
+    if(D.t>=1.5&&D.pDown){D.pDown=false;tone(330,.06,'triangle',.025);tdMove(player,[[D.px0,D.py0]],70,()=>{player.dir='left';});}
+    if(D.t>=2.1&&!D.pDown&&!tdBusy()&&!tdMoving(player))Object.assign(D,{ph:'luta',t:0,dur:D.lv===1?2.6:1.8,acro:9,rec:false,pos:false,div:false,c:0});
+  }
+  else if(D.ph==='fim'){tdShake=Math.max(tdShake,.05);if(Math.random()<dt*14)ldFum(T.x,T.y,3,2);
+    if(D.t>=3.1){D.ph='ok';D.t=0;D.erg=0;O.L.dir=O.G.dir='left';tdShake=.5;tdVento(3);[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,.35,'triangle',.05,i*.07));
+      T.vp='corre';tdHop(T,96,134,16,.7,-1,()=>{T.vp='caido';sfx.bump();tdShake=.35;tdDust(T.x,T.y,10);tone(70,.25,'triangle',.07); // he steps on his own cape
+        tdLater(1.1,()=>{ldFum(T.x,T.y,60,2);ldDespe(T);T.down=true;tone(420,.12,'triangle',.04);tone(140,.3,'triangle',.05,.06);});
+        tdLater(3,()=>{T.down=false;T.dir='down';D.fechou=true;});});}
+  }
+  else if(D.ph==='ok'&&D.fechou&&!tdBusy()){const f=D.then;tdDuelSway(D,false);tdDuel=null;state='play';f();}
+}
+function ldHit(){
+  const D=tdDuel,O=tdOc,T=O.T;if(D.ph!=='diario'||D.hit>0)return;D.hit=.3;
+  if(Math.abs(D.p-D.z0)<LD_LV[D.lv].z){
+    if(D.lv===2&&D.c<2){D.c++;D.pulso=.9;tone(523+D.c*130,.2,'triangle',.05);tone(784+D.c*130,.2,'triangle',.04,.07);tdSparks(T.x+8,T.y-14,10,'#fff27a');tdShake=.15;
+      const a=D.z0;do D.z0=.16+Math.random()*.68;while(Math.abs(D.z0-a)<.24||Math.abs(D.z0-D.p)<.2);return;}
+    D.erg=1.3;setMood('player','surprised',1.6);tdVento(2);[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.05,i*.08));tdShake=.3;
+    if(D.lv===2){D.c=3;D.ph='fim';D.t=0;D.erg=3.4;return;}
+    D.ray=.9;tdMarca(T.x,T.y+2,8,'#f2c94c');tdSparks(T.x,T.y-12,14,'#fff27a');ldFum(T.x,T.y,20,1.6);if(D.lv===1)ldLimpa();
+    D.ph='abalo';D.t=0;D.rec=false;D.back=false;T.vp='corre';
+    tdHop(T,Math.max(94,T.x-20),T.y+3,12,.55,-1,()=>{T.dir='right';T.vp='caido';tdShake=.25;tone(80,.18,'triangle',.05);});
+  }else{D.ph='falha';D.t=0;D.rec=false;D.tries++;D.c=0;sfx.bump();
+    D.zap=.45;D.px0=TD_DS.P[0];D.py0=TD_DS.P[1];D.pDown=true;tdVento(1);tdMarca(player.x+10,player.y+3,7,'#12b878');setMood('player','worried',3);tdShake=.3;tone(70,.18,'triangle',.06);ldFum(player.x,player.y,18,1.4);
+    tdMove(player,[[Math.min(player.x+18,350),player.y+4]],160,()=>tdDust(player.x,player.y,8));}
+}
+function ldDraw(t){
+  const D=tdDuel,O=tdOc;if(!D||!O)return;const T=O.T,L=O.L,G=O.G,F=O.LF||[],hand=tdHand,lv=D.lv;
+  const luz=(x,y,R,c,a)=>{fctx.globalCompositeOperation='lighter';fctx.globalAlpha=a;pxEllipse(Math.round(x),Math.round(y),R,Math.round(R*.75),c);fctx.globalAlpha=1;fctx.globalCompositeOperation='source-over';};
+  const perp=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return [dx,dy,-dy/l,dx/l,l];};
+  const meio=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+  const reta=(a,b,c1,c2)=>{const n=Math.max(4,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/2));for(let i=0;i<=n;i++){const u=i/n;px(Math.round(a[0]+(b[0]-a[0])*u),Math.round(a[1]+(b[1]-a[1])*u+Math.sin(u*9+t*30)*1.2),(i+Math.floor(t*20))%3?c1:c2);}};
+  const espiral=(a,b)=>{const [dx,dy,nx,ny,l]=perp(a,b),n=Math.max(6,Math.round(l/1.5));for(let i=0;i<=n;i++){const u=i/n,x=a[0]+dx*u,y=a[1]+dy*u,o=Math.sin(u*16-t*22)*2.4;px(Math.round(x+nx*o),Math.round(y+ny*o),'#ef6a5c');px(Math.round(x-nx*o),Math.round(y-ny*o),'#ffd0c8');}
+    luz((a[0]+b[0])/2,(a[1]+b[1])/2,Math.min(26,l/2+6),'#6a1a12',.18);};
+  const raio=(a,b)=>{const [dx,dy,nx,ny,l]=perp(a,b),K=Math.max(3,Math.round(l/9)),sd=Math.floor(t*14),rnd=i=>{const v=Math.sin((sd*31+i*17)*12.9898)*43758.5453;return v-Math.floor(v)-.5;};let pa=a;
+    for(let k=1;k<=K;k++){const u=k/K,j=k<K?rnd(k)*7:0,pb=[a[0]+dx*u+nx*j,a[1]+dy*u+ny*j];reta(pa,pb,'#5fb4f0','#e6f8ff');pa=pb;}luz((a[0]+b[0])/2,(a[1]+b[1])/2,Math.min(28,l/2+6),'#123a6a',.2);};
+  // an arm of smoke out of his body: loose puffs rolling along a twisting path, wider and thinner towards the tip
+  const bruma=(P)=>{ // [x,y,radius,seed]: a soft veil, the dark mass, the lit side of some puffs
+    fctx.globalAlpha=.4;for(const [x,y,q] of P)pxEllipse(x,y,q+3,q+2,'#075c40');fctx.globalAlpha=.88;for(const [x,y,q] of P)pxEllipse(x,y,q,q,'#0b8f5c');
+    fctx.globalAlpha=.9;for(const [x,y,q,i] of P)if(q>2)pxEllipse(x-1,y-1,q-1,q-2,i%4===0?'#0fa86c':'#17c784');for(const [x,y,q,i] of P)if(q>3&&i%3!==1)pxEllipse(x-1,y-2,q-3,Math.max(1,q-4),i%5===0?'#a8ffd8':'#4df5b0');
+    fctx.globalCompositeOperation='lighter';fctx.globalAlpha=.07+.02*Math.sin(t*9);P.forEach(([x,y,q],i)=>{if(i%3===0)for(const k of [6,11])pxEllipse(x,y,q+k,q+k-2,'#10c080');});fctx.globalCompositeOperation='source-over';fctx.globalAlpha=1;};
+  const braco=(a0,b,s,R)=>{const l0=Math.hypot(b[0]-a0[0],b[1]-a0[1])||1,a=meio(a0,b,Math.min(.4,13/l0)),[dx,dy,nx,ny,l]=perp(a,b),n=Math.max(4,Math.round(l/4.2)),P=[],an=t*3.2;
+    for(let j=0;j<=n;j++){const u=((j+an%1)/(n+1)),i=j-Math.floor(an)+9999,h=k=>{const v=Math.sin(i*k+s*7.3)*43758.5453;return v-Math.floor(v);}; // each puff keeps its own shape while it travels to the tip
+      const e=Math.sin(Math.PI*Math.min(1,u*.9))*Math.min(8,l/7),o=Math.sin(u*5-t*2.6+s)*e+(h(12.98)-.5)*(3+7*u),q=Math.max(1,Math.round((R-1+h(78.2)*3.4)*(u>.9?1.4-u*.5:1)*Math.min(1,.5+u*3)));
+      P.push([Math.round(a[0]+dx*u+nx*o),Math.round(a[1]+dy*u+ny*o-u*(1-u)*8),q,i]);}
+    bruma(P);for(let j=0;j<5;j++){const p=P[(j*3+Math.floor(t*7))%P.length];px(p[0]+((j*5)%7)-3,p[1]-p[2]-(j%3),j%2?'#7dffc4':'#ffffff');}};
+  const choque=m=>{luz(m[0],m[1],8+Math.round(2*Math.sin(t*20)),'#806040',.35);for(let i=0;i<9;i++){const a=t*9+i*.7,s=3+((i*7+Math.floor(t*30))%6);px(Math.round(m[0]+Math.cos(a)*s),Math.round(m[1]+Math.sin(a)*s),['#4df5b0','#ef6a5c','#5fb4f0','#fff27a','#c8ffe6'][i%5]);}};
+  const corpo=o=>[o.x,o.y-15-(o.jz||0)];
+  const giro=k=>{if(k<.05)return;const P=[];for(let i=0;i<34;i++){const a=i*.62-t*4.5,R=(15+i*.7)*k;if(Math.sin(a)>0&&i>6&&i<26&&Math.abs(Math.cos(a))<.55)continue;P.push([Math.round(T.x+Math.cos(a)*R),Math.round(T.y+4-i*1.25+Math.sin(a)*R*.4),2+(i*7)%4,i]);}bruma(P);};
+  // ---- the diary's magic: a golden seal opens behind the book, and out of the pages comes an arc of light, two ribbons twisting round a bright core, with loose pages and stars carried along ----
+  const estrela=(x,y,n,c,m)=>{x=Math.round(x);y=Math.round(y);px(x,y,m||'#ffffff');for(let i=1;i<=n;i++){px(x+i,y,c);px(x-i,y,c);px(x,y+i,c);px(x,y-i,c);}};
+  const linha=(x0,y0,x1,y1,c)=>{const n=Math.max(1,Math.round(Math.hypot(x1-x0,y1-y0)));for(let i=0;i<=n;i++)px(Math.round(x0+(x1-x0)*i/n),Math.round(y0+(y1-y0)*i/n),c);};
+  const halo=(x,y,R,a,c)=>{for(const q of [1,.72,.46])luz(x,y,Math.max(1,Math.round(R*q)),c||'#8a6414',a);};
+  const selo=(x,y,R,k)=>{if(k<=0)return;R*=k;halo(x,y,R*1.25,.16);
+    const n=Math.round(R*3.4);for(let i=0;i<n;i++){const a=i/n*6.283;px(Math.round(x+Math.cos(a)*R),Math.round(y+Math.sin(a)*R),(i+Math.floor(t*12))%9<2?'#ffffff':'#f2c94c');}
+    const R2=R*.8;for(let i=0;i<n;i++){if(i%6<2)continue;const a=i/n*6.283-t*1.4;px(Math.round(x+Math.cos(a)*R2),Math.round(y+Math.sin(a)*R2),'#c9962e');}
+    const V=[...Array(6)].map((_,i)=>[x+Math.cos(i*1.0472+t*.9)*R2,y+Math.sin(i*1.0472+t*.9)*R2]); // a six-sided ring, like glucose's
+    V.forEach((p,i)=>{const q=V[(i+1)%6],w=V[(i+2)%6];linha(p[0],p[1],q[0],q[1],'#e0b040');linha(p[0],p[1],w[0],w[1],'#8a6420');});V.forEach((p,i)=>estrela(p[0],p[1],(Math.floor(t*8)+i)%3?1:2,'#fff27a'));
+    for(let i=0;i<8;i++){const a=i*.785-t*.6,q=R+3+2*Math.sin(t*7+i);px(Math.round(x+Math.cos(a)*q),Math.round(y+Math.sin(a)*q),'#fff7d0');}};
+  const arco=(a,c,b)=>u=>{const v=1-u;return [v*v*a[0]+2*v*u*c[0]+u*u*b[0],v*v*a[1]+2*v*u*c[1]+u*u*b[1]];};
+  const fita=(F_,v,w,cs,gr)=>{ // along the path F_, up to v
+    const A=F_(0),M=F_(.5),B=F_(1),l=Math.hypot(M[0]-A[0],M[1]-A[1])+Math.hypot(B[0]-M[0],B[1]-M[1]),n=Math.max(2,Math.round(l*1.25)),at=u=>{const p=F_(u),q=F_(Math.min(1,u+.01)),o=F_(Math.max(0,u-.01)),dx=q[0]-o[0],dy=q[1]-o[1],d=Math.hypot(dx,dy)||1;return [p[0],p[1],-dy/d,dx/d];};
+    const P=[];for(let i=0;i<=n*v;i++)P.push([...at(i/n),i,Math.min(1,i/9)*Math.min(1,.35+(n*v-i)/12)]);
+    for(let i=0;i<P.length;i+=5)halo(P[i][0],P[i][1],w*2.1,.045);
+    const fio=(fase,cor,tras)=>{for(const [x,y,nx,ny,i,e] of P){const g_=i*.17-t*15+fase,o=Math.sin(g_)*w*e;if((Math.cos(g_)<0)!==tras)continue;const X=Math.round(x+nx*o),Y=Math.round(y+ny*o);px(X,Y,tras?cor[1]:cor[0]);if(gr)r(X-1,Y-1,2,3,tras?cor[1]:cor[0]);if(!tras)px(Math.round(x+nx*(o*.86)),Math.round(y+ny*(o*.86)),cor[2]);}};
+    cs.forEach((c,k)=>fio(k*6.283/cs.length,c,true));
+    for(const [x,y,nx,ny,i,e] of P){const h=e*(1.6+.7*Math.sin(i*.3-t*26));for(let d=-Math.ceil(h);d<=Math.ceil(h);d++)if(Math.abs(d)<=h+.4)px(Math.round(x+nx*d),Math.round(y+ny*d),Math.abs(d)<1?'#ffffff':Math.abs(d)<2?'#fff7d0':'#ffdf6a');}
+    cs.forEach((c,k)=>fio(k*6.283/cs.length,c,false));
+    for(let k=0;k<9;k++){const u=(k/9+t*.85)%1;if(u>v)continue;const p=at(u),o=Math.sin(k*2.4+t*5)*(w+3);estrela(p[0]+p[2]*o,p[1]+p[3]*o,(k+Math.floor(t*10))%3?1:2,k%2?'#fff27a':'#ffdf6a');}
+    return P;};
+  const OURO=[['#ffdf6a','#a8741c','#fff7d0'],['#f2c94c','#8a5c14','#ffeFA0']];
+  const folhas=(F_,v)=>{for(let k=0;k<5;k++){const u=(k/5+t*.42)%1;if(u>v||u<.06)continue;const p=F_(u),g_=t*7+k*1.9,x=Math.round(p[0]+Math.sin(t*3+k*2.2)*11),y=Math.round(p[1]+Math.cos(t*3.4+k*1.7)*9),h=1+Math.round(Math.abs(Math.cos(g_))*2),b=Math.round(Math.sin(g_));
+    r(x-3,y-h,7,h*2+1,'#8a6420');r(x-2,y-h+(h>1?1:0),5,Math.max(1,h*2-1),'#fff7e0');if(h>1){r(x-1,y-1+b*0,3,1,'#c9a860');if(h>2)r(x-1,y+1,3,1,'#c9a860');}}};
+  const flor=(x,y,q)=>{halo(x,y,20*q,.2,'#a07818');for(let j=0;j<3;j++){const u=(t*1.5+j/3)%1,R=4+u*24*q,n=Math.round(R*2.4);for(let i=0;i<n;i++)if((i+j)%3)px(Math.round(x+Math.cos(i/n*6.283)*R),Math.round(y+Math.sin(i/n*6.283)*R*.8),u<.45?'#fff7d0':u<.75?'#f2c94c':'#8a6420');}
+    for(let i=0;i<12;i++){const a=i*.5236+t*1.3,L_=(i%2?8:15)*q*(.8+.3*Math.sin(t*19+i*2));for(let d=2;d<L_;d++)px(Math.round(x+Math.cos(a)*d),Math.round(y+Math.sin(a)*d),d<L_*.45?'#ffffff':d<L_*.75?'#fff27a':'#f2c94c');}pxEllipse(Math.round(x),Math.round(y),Math.max(1,Math.round(4*q)),Math.max(1,Math.round(4*q)),'#ffffff');};
+  const act=o=>!o.down&&!o.hop&&!tdMoving(o),ax=Math.round(player.x),ay=Math.round(player.y),alvo=[ax-4,ay-13];
+  {const k=(D.dk||0)*(1-Math.min(1,(D.ray||0)/.5))*.42;if(k>0){fctx.globalAlpha=k;r(camX,camY,W,H,'#0a0612');fctx.globalAlpha=1;}}
+  for(const o of [L,G])if(!o.down&&!o.rot){const [x,y]=hand(o),s=o.dir==='left'?-1:1;px(x,y,'#5a3d24');px(x+s,y-1,'#5a3d24');px(x+2*s,y-2,'#efe3c8');}
+  if(D.ph==='luta'&&act(T)&&D.pos){
+    if(lv===1&&F.length){ // one figure each; the third one is left to the player
+      [[L,F[0],espiral],[G,F[1],raio]].forEach(([o,f,m],i)=>{if(!act(o))return;const p=meio(corpo(f),hand(o),.42);braco(corpo(f),p,i*2,4);m(hand(o),p);choque(p);});
+      braco(corpo(T),meio(corpo(T),alvo,.3+.2*Math.min(1,D.t/3)),5,4);}
+    else if(lv!==1){const cs=[G,L].filter(act);if(cs.length){const av=[cs.reduce((a,o)=>a+hand(o)[0],0)/cs.length,cs.reduce((a,o)=>a+hand(o)[1],0)/cs.length],p=meio(corpo(T),av,lv===2?.45:cs.length>1?.5:.66);
+      if(lv===2)giro(.6+.4*Math.min(1,D.t/2));braco(corpo(T),p,0,5);braco(corpo(T),[p[0],p[1]+3],3.2,4);if(cs.includes(G))raio(hand(G),p);if(cs.includes(L))espiral(hand(L),p);choque(p);}}
+  }
+  if(D.ph==='queda'){
+    if(lv===0){const p=[L.x-2,L.y-8];braco(corpo(T),p,1,5);if(act(G)){const q=meio(corpo(T),hand(G),.6);braco(corpo(T),q,4,4);raio(hand(G),q);choque(q);}
+      for(let i=0;i<12;i++){const a=i*.52+t*5;pxEllipse(Math.round(L.x+Math.cos(a)*13),Math.round(L.y-5+Math.sin(a)*6),3,3,i%2?'#17c784':'#0b8f5c');}}
+    else if(lv===1){const f=F[1];if(f&&D.t>.2)pxText('COF! COF!',Math.round(f.x),Math.round(f.y)-44,'#efe3c8','center');braco(corpo(T),meio(corpo(T),alvo,.5),5,4);}
+    else{giro(1+.12*Math.sin(t*9));for(const o of [L,G])if(act(o)){const q=meio(corpo(T),hand(o),.45);(o===L?espiral:raio)(hand(o),q);choque(q);}}
+  }
+  if(D.ph==='diario'){const k=Math.min(.78,.5+D.t*.12)+.03*Math.sin(t*5);
+    if(lv===2){giro(1+.1*Math.sin(t*9)-.22*D.c);for(const o of [L,G])if(act(o)){const q=meio(corpo(T),hand(o),.45-.09*D.c);(o===L?espiral:raio)(hand(o),q);choque(q);}}
+    else if(act(G)&&lv===0){const q=meio(corpo(T),hand(G),.6);braco(corpo(T),q,4,4);raio(hand(G),q);choque(q);}
+    for(const [i,o] of [T,...F].entries())braco(corpo(o),meio(corpo(o),alvo,k-(lv===2?.12*D.c:0)),i*2+1,5);
+    luz(ax,ay-12,20,'#806010',.28);}
+  if(D.zap>0)for(const o of [T])braco(corpo(o),[ax,ay-12],1,6);
+  if(D.ph==='diario'&&!D.erg){const bx=ax+(player.dir==='right'?7:-7),by=ay-13;fctx.globalAlpha=.35+.25*Math.sin(t*10);pxEllipse(bx,by+3,7,5,'#fff27a');fctx.globalAlpha=1;
+    r(bx-5,by,11,7,'#1d1612');r(bx-4,by+1,9,5,'#7a2e3e');r(bx,by+1,1,5,'#f2c94c');}
+  if(D.pulso>0&&D.ph==='diario'){const k=Math.min(1,D.pulso/.25),F_=arco([ax-22,ay-10],[ax-40,ay-18],[T.x+12,T.y-16]),v=Math.min(1,(.9-D.pulso)/.2);selo(ax-23,ay-10,13,Math.min(1,(.9-D.pulso)/.15)*k);fita(F_,v,5*k,OURO);if(v>=1)flor(T.x+12,T.y-16,.8*k);}
+  if(D.erg>0){ // the diary open in the air, as in the first half
+    const u=Math.min(1,D.ph==='fim'?D.t/.25:(1.3-D.erg)/.25),bx=Math.round(ax+(player.dir==='right'?1:-1)*(7+11*u)),by=Math.round(ay-13-6*u+Math.sin(t*6)*1.2);
+    selo(bx,by+5,24,D.ph==='fim'?Math.min(1,D.t/.45):Math.min(1,u*1.2)*Math.min(1,D.erg/.25));
+    r(bx-13,by-2,27,14,'#1d1612');r(bx-12,by-1,12,12,'#f6ead0');r(bx+1,by-1,12,12,'#f6ead0');r(bx,by-1,1,13,'#7a2e3e');r(bx-12,by+11,25,1,'#7a2e3e');for(let i=0;i<4;i++){r(bx-11,by+1+i*2,8,1,'#c9b48a');r(bx+3,by+1+i*2,8,1,'#c9b48a');}
+    for(let i=0;i<4;i++)px(bx+Math.round(Math.sin(t*9+i*1.7)*15),by+5+Math.round(Math.cos(t*7+i*2.3)*9),i%2?'#fff27a':'#ffffff');
+    if(D.ray>0){const c=[T.x,T.y-14],F_=arco([bx-6,by+5],[(bx+c[0])/2-14,by-14],c),v=Math.min(1,(.9-D.ray)/.22);fita(F_,v,6,OURO);folhas(F_,v);if(v>=1)flor(c[0],c[1],1);}
+    if(D.ph==='fim'){ // the arc of gold meets the red and the blue, and the three go on as one
+      const J=[T.x+38,T.y-20],c=[T.x+1,T.y-15],v=Math.max(0,Math.min(1,(D.t-.45)/.4)),F_=arco([bx-6,by+5],[bx-34,by+4],J);giro(Math.max(0,1-Math.max(0,D.t-1.3)/1.5));
+      espiral(hand(L),meio(hand(L),J,Math.min(1,D.t/.6)));raio(hand(G),meio(hand(G),J,Math.min(1,D.t/.6)));
+      if(v>0){fita(F_,v,6,OURO);folhas(F_,v);}
+      if(D.t>1.1){const w=Math.min(1,(D.t-1.1)/.25);fita(u=>meio(J,c,u),w,12,[['#ff5a4a','#a8281c','#ffd0c8'],['#4ab4ff','#1c5c9c','#e6f8ff']],true);if(w>=1)flor(c[0],c[1],1+Math.min(.7,(D.t-1.3)*.5));}
+      if(v>=1)flor(J[0],J[1],.7);}
+  }
+  const msg=D.ph==='luta'?['LARISSA E GABRIEL CONTRA O LORDE CIANETO',F.length?'ELE SE DIVIDIU EM TRÊS!':null,'ELE JUNTA TODA A FUMAÇA!'][lv]
+    :D.ph==='queda'?['A FUMAÇA ENGOLIU A LARISSA!','QUAL DELES É O VERDADEIRO?','OS TRÊS JUNTOS! ACERTE TRÊS VEZES!'][lv]
+    :D.ph==='falha'?'O DIÁRIO REAGIU TARDE... VOCÊ FOI AO CHÃO!'
+    :D.ph==='abalo'?['A LUZ ACERTOU! MAS A FUMAÇA VOLTA...','OS FALSOS SUMIRAM! SÓ RESTA ELE!'][lv]:null;
+  if(msg){const w=pxW(msg)+10;r(192-(w>>1),8,w,11,'#1d1612');r(192-(w>>1)+1,9,w-2,9,'#3a2414');pxText(msg,192,11,'#f2c94c','center');}
+  if(D.ph==='diario'){
+    const bx=92,by=44,bw=200,zw=Math.round(LD_LV[lv].z*2*bw),zx=Math.round(bx+D.z0*bw-zw/2),k=padOn?'A':touchOn?'TOQUE':'ENTER';
+    r(bx-6,by-22,bw+12,40,'#1d1612');r(bx-5,by-21,bw+10,38,'#2a1d14');
+    pxText(['A FUMAÇA ESCONDE A BARRA! APERTE NA HORA CERTA','SIGA O MARCADOR QUE NÃO TREME','ACERTE TRÊS VEZES SEGUIDAS'][lv],192,by-17,'#fff27a','center');
+    r(bx,by-6,bw,9,'#0b0806');r(zx,by-6,zw,9,D.pulso>.6?'#fff27a':'#a8862a');r(zx,by-6,zw,1,'#f2c94c');
+    const marca=(p,x,y)=>r(Math.round(bx+p*bw)-1+x,by-9+y,3,15,'#ffffff');
+    if(lv===1)D.pf&&D.pf.forEach((p,i)=>marca(p,Math.round(Math.sin(t*47+i*2)*2),Math.round(Math.cos(t*39+i)*1.6)));
+    marca(D.p,0,0);
+    if(lv===0&&D.nv)for(const [k,[m,w]] of D.nv.entries()){ // a solid heart, so that nothing shows through, and loose puffs of every size around it
+      const N=Math.round(w*bw/2.6),ct=bx+m*bw,h=(i,z)=>{const v=Math.sin(i*z+k*5.1)*43758.5453;return v-Math.floor(v);},dentro=x=>x>bx-3&&x<bx+bw+3,P=[];
+      for(let i=0;i<=N;i++){const e=i===0||i===N?3:0,x=Math.round(ct+(i/N*2-1)*(w*bw-8));if(!dentro(x))continue;pxEllipse(x,by-2,8-e,9-e,'#0b8f5c');
+        P.push([x+Math.round(h(i,12.9)*4-2),Math.round(by-2+(h(i,31.7)-.5)*7+Math.sin(t*2.6+i*1.9)*1.6),Math.round(4+h(i,78.2)*5+Math.sin(t*2+i*2.3)*.8),i]);
+        if(i%2)P.push([x+Math.round(h(i,5.3)*8-4),Math.round(by-2+(i%4<2?-7:6)+Math.sin(t*3.1+i)*1.5),Math.round(2+h(i,47.1)*3),i+3]);}
+      bruma(P);}
+    pxText(k,192,by+8,'#a9c7d2','center');
+    pxText(lv===2?'ACERTO '+Math.min(3,D.c+1)+' DE 3':'RODADA '+(lv+1)+' DE 3',bx,by+8,'#f2c94c');
+    for(let i=0;i<3;i++){const x=bx+bw-24+i*9;r(x,by+7,7,7,'#1d1612');r(x+1,by+8,5,5,i<(lv===2?D.c:lv)?'#fff27a':'#3a2414');}
+  }
+  if(D.ph==='ok'||D.ph==='abalo'){const k_=D.ph==='ok'?1.6:.7;if(D.t<k_){fctx.globalAlpha=Math.max(0,1-D.t/k_)*(D.ph==='ok'?1:.6);r(camX,camY,W,H,'#fff7d0');fctx.globalAlpha=1;}}
+}
+
 /* the end of the game's code: Phaser starts the frames, and the closure opened in 000-inicio.js closes */
 window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
 })();
