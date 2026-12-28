@@ -46,6 +46,7 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 - Ícone de ajuda "?" (`#btnAjuda`, `#ajTela`, `AJ_TXT`, `ajTema`, `ajAbre`), ao lado da bolsa e do diário, só com uma
   atividade aberta. Texto curto de como jogar, um para teclado e outro para toque ou caneta (`ajToque`). Abre com clique,
   toque ou F1; fecha com ENTENDI, ENTER ou ESC. O jogo inteiro para enquanto ela está aberta. Sem botão no controle.
+- Ronda da noite: com a bolsa aberta, o jogo também para (o Prof. Malvar continuava andando).
 - PC Linux: trazer estas mudanças para os fontes.
 
 ### 2026-12-28 — Notebook Windows — versão 5.31

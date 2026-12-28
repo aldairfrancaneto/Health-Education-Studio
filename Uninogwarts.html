@@ -15887,7 +15887,7 @@ let last=performance.now(),frameRaw=0;
 function loop(now){
   const raw=Math.min(1,(now-last)/1000),dt=Math.min(.05,raw);last=now;frameRaw=raw;
   tickClock(raw); // the clock follows real time, even when frames come slowly
-  pollPad();syncPauseBtn();if(state==='pause'||(ajAberta&&state==='inv')){music.tick(dt);}else{update(dt);diaryTick(dt);scoreTick(dt);autoTick(raw);}
+  pollPad();syncPauseBtn();if(state==='pause'||(state==='inv'&&(ajAberta||(NOITE&&NOITE.n===4)))){music.tick(dt);}else{update(dt);diaryTick(dt);scoreTick(dt);autoTick(raw);}
   if(contEspera>0){ // (v4.68) after a Continue: the world goes on (faster, unseen), the player and the clock stand still
     contEspera-=raw;keys.clear();if(state==='play')for(let i=0;i<3;i++)update(dt);gameMin=contGm;
     if(contEspera<=0){contEspera=0;const f=contDepois;contDepois=null;if(f)f();}}
