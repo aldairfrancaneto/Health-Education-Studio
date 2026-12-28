@@ -42,6 +42,7 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 - Cena da Lupa de Cristal (`lupaFala`): quem dá a notícia à diretora é um retrato. O papagaio só aparece na cena do relógio. As falas das duas cenas mudam conforme a que vier primeiro (`flags.lupa`, `flags.relogio`).
 - Tadeo não se apresenta mais duas vezes: em `tdConfissao`, quem já o conhece ouve "Ei, [nome]. Vi o selo no seu bolso."
 - Capacetes de piloto de caça no acelerar e no frear a via (`CACA_G`, `capaceteCaca`, `cacaOn`): branco e vermelho para o jogador, azul e amarelo para o amigo. O desafio da Liga continua com os capacetes de mergulho.
+- Prazo das folhas dito só na segunda e na quinta. Saiu do sino das 7h50 (`classStarts`), do lembrete da Profa. Rosa, de cada entrega (`entregaParcial`), da chegada na sala dos professores, do diário de terça (`AD_HOJE`), do diário da ronda de quarta (`rondaDiario`) e do aviso repetido no fim da aula de quinta (`adFimFalas`).
 - PC Linux: trazer estas mudanças para os fontes.
 
 ### 2026-12-28 — Notebook Windows — versão 5.31

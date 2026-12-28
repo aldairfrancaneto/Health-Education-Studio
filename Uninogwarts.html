@@ -5124,7 +5124,7 @@ const heloisa=add({id:'heloisa',name:'Profa. Rosa',talk:0,cx:214,top:78,base:104
     const L=[[{who:'PROFA. ROSA',t:'Bom dia, '+nome1()+'! '+(profNaSala()?'Que bom te ver por aqui.':'Que bom te ver aqui na 101 hoje.')},
        ...(pedir?sheetsTalk('PROFA. ROSA'):[]),
        ...(flags.diaAntigo?[{who:'PROFA. ROSA',t:'Lembre: cada folha só pode ser respondida uma vez. Quando estiver com as 10, eu e o professor Neto corrigimos aqui na mesa, a partir das 9h30. O prazo é o fim da aula, 11h30.'}]
-         :flags.profs?[{who:'PROFA. ROSA',t:'Lembre: o prazo das folhas encerra '+(diaN()>=4?'hoje':'quinta')+', às 11h30.'}]:[])], // (v3.68) short, and not right after the talk that already gives the deadline
+         :[])], // (v5.32) no reminder of the deadline here
       [{who:'PROFA. ROSA',t:'Já viu os cartazes das reações 1 e 2 na parede, ao lado do quadro? Eles resumem o começo da glicólise.'}],
       [{who:'PROFA. ROSA',t:'A reação 2 é reversível: a fosfo-hexose-isomerase converte glicose-6-fosfato em frutose-6-fosfato, que tem um anel de cinco lados.'}],
       [{who:'PROFA. ROSA',t:'A via das pentoses-fosfato não gasta ATP a mais: a glicose-6-fosfato já chega fosforilada desde a reação 1.'}],
@@ -7902,7 +7902,7 @@ function pzEntradas(id){
 function rondaDiario(){
   const falta=[1,2,3,4,5,6,7,8,9,10].filter(n=>!trAchou(n)).length;
   return [{m:'☾',t:'A ronda de quarta à noite: descer do 2º andar até o térreo, sem jaleco e escondido do Prof. Malvar, procurando pistas com '+amigoNome()+'.'},
-    {m:'?',t:falta>1?'Quem está com as '+falta+' folhas da glicólise que ainda faltam?':'Quem está com a folha da glicólise que ainda falta? O prazo termina amanhã, às 11h30.'},
+    {m:'?',t:falta>1?'Quem está com as '+falta+' folhas da glicólise que ainda faltam?':'Quem está com a folha da glicólise que ainda falta?'},
     {m:'?',t:'Quem jogou as minhas folhas fora? No jantar, desconfiamos do Seu Antônio, que passa a noite no térreo, e da Dona Tati, dos achados e perdidos.'},
     {m:'?',t:'Quem está me ajudando a recuperar as folhas, com as adivinhações no verso?'+(trAchou(5)?' Alguém escreveu "levamos", no plural.':'')}];
 }
@@ -17833,11 +17833,11 @@ function profCafeTick(){
       {who:'PROF. NETO',t:'À tarde ficamos na sala dos professores. Pode trazer as folhas que já respondeu, aos poucos.'}],()=>{updateObjective();try{saveGame();}catch(_){}});}
   if(profD4()&&profSalaDentro()&&scene==='salaProf'&&state==='play'&&!fade&&!dialog&&!flags.salaD4){flags.salaD4=true;flags.cafeVisto=true; // (v4.14)
     say([{who:'PROFA. ROSA',t:'Entre, '+nome1()+'!'},
-      {who:'PROF. NETO',t:'Estamos aqui esperando as folhas. O prazo é hoje, às 11h30.'}],()=>{updateObjective();try{saveGame();}catch(_){}});}
+      {who:'PROF. NETO',t:'Estamos aqui esperando as folhas.'}],()=>{updateObjective();try{saveGame();}catch(_){}});}
   if((profCafe||profSalaDentro())&&scene==='salaProf'&&state==='play'&&!fade&&!dialog&&!flags.cafeVisto){flags.cafeVisto=true;
     if(profSalaDentro())say([{who:'PROFA. ROSA',t:'Bom dia, '+nome1()+'! Entre, entre.'}, // (v3.87) days 2-3: no Biochemistry class, they stay here
       {who:'PROF. NETO',t:'Hoje não temos aula de Bioquímica. Ficamos aqui, na sala dos professores, o dia todo.'},
-      {who:'PROFA. ROSA',t:'Pode trazer as folhas que já respondeu, aos poucos. O prazo encerra quinta, às 11h30.'}],()=>{updateObjective();try{saveGame();}catch(_){}});
+      {who:'PROFA. ROSA',t:'Pode trazer as folhas que já respondeu, aos poucos.'}],()=>{updateObjective();try{saveGame();}catch(_){}});
     else say([{who:'PROFA. ROSA',t:'Bom dia, '+nome1()+'! Entre, entre.'},{who:'PROF. NETO',t:'Estamos terminando o café. Encontre a gente na Sala 101, pouco antes das 7h50.'}],()=>{updateObjective();try{saveGame();}catch(_){}});}
 }
 {const u0=update;update=function(dt){u0(dt);try{profCafeTick();}catch(_){}};}
@@ -20568,11 +20568,9 @@ function entregaParcial(W){
   say([{who:me(),t:lst.length===1?'Trouxe a folha que eu já respondi.':'Trouxe as '+lst.length+' folhas que eu já respondi.'},
     {t:'Você entrega '+(lst.length===1?'a folha da reação '+lst[0]:'as folhas das reações '+lst.slice(0,-1).join(', ')+' e '+lst[lst.length-1])+'.'}].concat(juntos?[
     {who:W,t:'Ótimo, '+nome1()+'! Pode deixar com a gente. Já são '+E+' de '+QUIZ_N+'.'},
-    {who:O,t:first?'Só vamos corrigir quando chegarem as '+QUIZ_N+'. Assim a nota sai de uma vez, sem susto pela metade.':'Continue assim. Quando chegarem todas, a gente corrige.'},
-    {who:W,t:'O prazo é '+(diaN()>=4?'hoje':'quinta')+', às 11h30.'}]:[
+    {who:O,t:first?'Só vamos corrigir quando chegarem as '+QUIZ_N+'. Assim a nota sai de uma vez, sem susto pela metade.':'Continue assim. Quando chegarem todas, a gente corrige.'}]:[
     {who:W,t:'Ótimo, '+nome1()+'! Pode deixar comigo. Já são '+E+' de '+QUIZ_N+'.'},
-    {who:W,t:first?'Eu e '+Onome+' só vamos corrigir quando chegarem as '+QUIZ_N+'. Assim a nota sai de uma vez, sem susto pela metade.':'Continue assim. Quando chegarem todas, eu e '+Onome+' corrigimos juntos.'},
-    {who:W,t:'O prazo é '+(diaN()>=4?'hoje':'quinta')+', às 11h30.'}]),updateObjective);
+    {who:W,t:first?'Eu e '+Onome+' só vamos corrigir quando chegarem as '+QUIZ_N+'. Assim a nota sai de uma vez, sem susto pela metade.':'Continue assim. Quando chegarem todas, eu e '+Onome+' corrigimos juntos.'}]),updateObjective);
 }
 for(const [o,W] of [[aldair,'PROF. NETO'],[heloisa,'PROFA. ROSA']]){const a0=o.act;
   o.act=function(){
@@ -20733,7 +20731,6 @@ function adFimFalas(d,ok){
   const e=adProx(),L=res.slice();
   if(e){const dc=AD_DICA[e.n]||['',''];
     L.push(ok>=2||(d===3&&e.n===9)?{who:A.fala,t:d===3&&e.n===9?nome1()+', antes que eu me esqueça: você já passou no seu armário hoje? Vi alguém mexendo na fresta da porta dele. Quando me viu, saiu depressa.':dc[0]}:{who:A.fala,t:'Ah, ouvi falar de papel amassado em algum lugar do '+dc[1]+'. Mas não lembro onde.'});} // (v5.19) Wednesday: Prof. Kiko tells the player about the locker whatever the score
-  else if(d===4&&!flags.graded)L.push({who:R,t:'E não se esqueça: recebemos as folhas até hoje, às 11h30.'});
   L.push(...({
     1:[{who:N,t:'Por hoje é só de aula. Dúvidas sobre as folhas, estamos aqui na 101 a manhã toda.'}],
     2:[{who:D,t:'Obrigada, Prof. Malvar. Até a próxima, turma!'},{t:'A turma deixa o auditório aos poucos. O Prof. Malvar sai sem olhar para trás.'}],
@@ -21165,7 +21162,7 @@ DIA_FEITOS.splice(DIA_FEITOS.findIndex(x=>x[0]==='cracha')+1,0, // (right after 
   ['aula3',()=>adOn()&&!!(flags.aulaD||{})[3],'tive aula de Histologia e Bioquímica com o Prof. Kiko e o Prof. Neto: a hemácia'],
   ['aula4',()=>adOn()&&!!(flags.aulaD||{})[4],'tive aula sobre o ciclo de Cori com a Profa. Rosa e a Diretora']);
 // the page of a new day tells the class of that day
-var AD_HOJE={2:'Hoje, às 14h, tem aula de Poções e Fisiologia com o Prof. Malvar e a Diretora, no auditório. O prazo das folhas é quinta, às 11h30, e a prova, na sexta. Hoje a faculdade só fecha às 20h.',
+var AD_HOJE={2:'Hoje, às 14h, tem aula de Poções e Fisiologia com o Prof. Malvar e a Diretora, no auditório. Hoje a faculdade só fecha às 20h.',
   3:'Hoje, às 9h, tem aula de Histologia e Bioquímica com o Prof. Kiko e o Prof. Neto, no laboratório.',
   4:'Hoje tem aula da Profa. Rosa com a Diretora, às 7h50, na Sala 101. E termina o prazo das folhas: até as 11h30. No fim do dia, a reunião da Liga.'};
 {const dp=diaPagina;diaPagina=function(n){const pg=dp(n);try{if(adOn()&&AD_HOJE[n]&&DIA_HOJE[n])pg.hoje=pg.hoje.replace(DIA_HOJE[n],AD_HOJE[n]);}catch(_){}return pg;};}
@@ -21187,9 +21184,8 @@ function diaIniFim(){ // a day that opens after 7h50: the bell and the professor
   if(!adOn())return cs();
   flags.bell8=true;bell();recessEnd();profsStand();
   const d=diaN(),A=AD_DIA[d];
-  if(A&&A.min===CLASS_MIN&&!adFeita(d))return say([{t:'O sino mágico da faculdade toca. São 7h50: a aula de '+A.nome+' com '+A.dupla+' começou na Sala 101.'},
-    {t:'Depois da aula, o Prof. Neto e a Profa. Rosa ficam na 101 tirando dúvidas e recebendo as folhas, aos poucos, até '+(d>=4?'hoje':'quinta')+' às 11h30.'}]);
-  if(profSalaOn())return say([{t:'O sino mágico da faculdade toca. São 7h50.'},{t:'Hoje não há aula de Bioquímica. O Prof. Neto e a Profa. Rosa ficam na sala dos professores, no 1º andar, e recebem as folhas lá, aos poucos, até quinta às 11h30.'}]); // (v3.87)
+  if(A&&A.min===CLASS_MIN&&!adFeita(d))return say([{t:'São 7h50. A aula começou na Sala 101.'}]); // (v5.32) the deadline is told only on Monday (the talk about the sheets) and on Thursday
+  if(profSalaOn())return say([{t:'O sino mágico da faculdade toca. São 7h50.'},{t:'Hoje não há aula de Bioquímica. O Prof. Neto e a Profa. Rosa ficam na sala dos professores, no 1º andar, e recebem as folhas lá, aos poucos.'}]); // (v3.87)
   say([{t:'O sino mágico da faculdade toca. São 7h50.'},{t:'O Prof. Neto e a Profa. Rosa passam a manhã na Sala 101 tirando dúvidas e recebendo as folhas, aos poucos, até quinta às 11h30.'}]);
 };}
 /* ---------- (v4.17) THE TWO NIGHTS ----------
