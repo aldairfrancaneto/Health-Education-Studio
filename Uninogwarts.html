@@ -12517,7 +12517,7 @@ function tdSync(force){
   else if(td===4&&flags.tdAdia)tdGo(larissa,'andar2',{laneL:[334,470,96]},force); // waiting for the player's answer
   else if(td===4&&flags.tdLarSai){if(lw&&lw!==scene&&!tdMoving(larissa))wOff(larissa);} // upstairs until she comes back (tdLarReady)
   else if(td===6||oc)tdGo(larissa,null,null,force);                       // hidden in the old lab
-  else if(flags.alost===6&&(!lw||(TD_POS[lw]||[0,0])[1]>0))tdGo(larissa,'andar2',{laneL:[334,470,96]},force); // home: in front of the library
+  else if(flags.alost===6&&(!lw||(TD_POS[lw]||[0,0])[1]>0||td===5&&lw!=='andar2'))tdGo(larissa,'andar2',{laneL:[334,470,96]},force); // home: in front of the library
   // the cat waits at the tapestry while the hiding place is still a secret (v5.05: only after he led the player there)
   if(td===5&&flags.tdGato===2&&!tdC().esconderijo&&typeof cat!=='undefined'&&!cat.slide&&!tdCatPin()){
     const sit=()=>{catPlace('andar2');Object.assign(cat,{x:480,y:74,goal:null,slide:null,path:[],mode:'sit',modeT:9,face:-1});catSync();};
@@ -12688,8 +12688,19 @@ function tdLarissaVem(walked){
     {who:LW,t:'Você me ajuda a descobrir quem levou o livro?',choices:tdInvCh()}]);
 }
 const tdInvCh=()=>[{t:'Ajudo. Vamos limpar o nome do Bruno',oferta:1,auto:1,fn:()=>{flags.tdAdia=false;flags.td=5;tdC().selo=true;larissa.wait=4;updatePauseExtra();
-    say([{who:LW,t:'Obrigada. Comece pelo Bruno: pergunte o que ele viu ou ouviu perto da parede.'},{who:LW,t:'Depois, venha me contar. Eu fico no 2º andar, em frente à biblioteca.'}]);}},
-  {t:'Agora não',fn:()=>{flags.tdAdia=true;updatePauseExtra();say([{who:LW,t:'Entendo. Mas não demore: a reunião é hoje, no fim do dia. Estarei em frente à biblioteca, no 2º andar.'}]);}}];
+    say([{who:LW,t:'Obrigada. Comece pelo Bruno: pergunte o que ele viu ou ouviu perto da parede.'},{who:LW,t:'Depois, venha me contar. Eu fico no 2º andar, em frente à biblioteca.'}],tdLarVai);}},
+  {t:'Agora não',fn:()=>{flags.tdAdia=true;updatePauseExtra();say([{who:LW,t:'Entendo. Mas não demore: a reunião é hoje, no fim do dia. Estarei em frente à biblioteca, no 2º andar.'}],tdLarVai);}}];
+// (v5.29) and she does go there: out by the door or the stairs, round the furniture (tdSync brings her to the 2nd floor when she could be there)
+function tdLarVai(){
+  const sc=tdWhere(larissa);if(!sc||sc!==scene||tdMoving(larissa))return;
+  const X0=334,X1=470,Y=96;if(sc==='andar2'&&larissa.y===Y&&larissa.x>=X0&&larissa.x<=X1)return; // (already there)
+  stopChat(larissa);larissa.tx=null;larissa.wait=60;
+  for(const k in WANDER){const i=WANDER[k].indexOf(larissa);if(i>=0)WANDER[k].splice(i,1);}
+  if(sc==='andar2'){const x=Math.max(X0,Math.min(X1,larissa.x));
+    return tdMove(larissa,tdRota(larissa,[[x,Y]]),50,()=>{larissaMove('andar2',X0,X1,Y);larissa.x=x;syncW(larissa);});}
+  const [ex,ey]=tdEntry(sc,'andar2'),P=(TD_POS[sc]||[0,0])[1]>0?[[192,206]]:tdEscada(sc,ex,ey);
+  tdMove(larissa,tdRota(larissa,P).concat([[ex,ey]]),50,()=>{wOff(larissa);larissa.wait=0;});
+}
 
 /* ---------- chapter 6: the trap ---------- */
 function tdReserva(){
