@@ -14566,12 +14566,28 @@ function ligaNeto(o){
       {t:'Fechar o armário',fn:()=>{}}]}]);
   };
 }
-/* The hat talks: every 5 real minutes of play while it is worn (hatT counts only in 'play'; the line waits for a calm
-   moment, see autoTick). Two lines of gossip, then a secret it is about to tell when some magic shuts it up.
+/* The hat talks: every 5 real minutes of play while it is worn (hatT counts only in 'play'; the line waits for the
+   right moment, see hatTick). Two lines of gossip, then a secret it is about to tell when some magic shuts it up.
    flags.hatC / flags.hatM: the next gossip / secret (they go round). A line with an ok() waits until the player knows
    enough of the story for it not to spoil anything (the Liga, who "E. M." is, the end of Tadeo's arc). */
 const HAT_EVERY=300,HW_='CHAPÉU DA LIGA';
 let hatT=0;
+/* (v5.29) the moment of the talk: when the 5 minutes are up the hat no longer cuts in at once. It speaks on arriving at the next
+   place (through a door or a staircase), or when the player has stood still for 3 seconds with nobody near (the adventure
+   friend does not count): then it first leans over and looks to both sides, and walking away makes it give up until the next stop. */
+const HAT_PARADO=3,HAT_OLHA=1.8,HAT_PERTO=64;
+let hatSc=null,hatChegou=9,hatCalma=0,hatQuieto=0,hatPos='';
+const hatSozinho=()=>scene!=='sala101'&&!objects.some(o=>o.sprite&&o!==buddy&&o!==player&&Math.hypot((o.x??o.cx)-player.x,(o.y??o.base)-player.y)<HAT_PERTO); // (Sala 101: classmates at the desks all around)
+function hatTick(dt,calm){ // true: it spoke now
+  if(scene!==hatSc){hatChegou=hatSc===null?9:0;hatSc=scene;hatCalma=0;hatQuieto=0;}else hatChegou+=dt;
+  if(!flags.chapeu||hatT<HAT_EVERY||!calm||abord||notaFila.length||tdOc||(typeof NOITE!=='undefined'&&NOITE)){hatCalma=0;hatQuieto=0;return false;}
+  hatCalma+=dt;
+  const p=scene+Math.round(player.x)+','+Math.round(player.y);
+  if(p!==hatPos||player.moving||!hatSozinho()){hatPos=p;hatQuieto=0;}else hatQuieto+=dt;
+  if(!(hatChegou<4&&hatCalma>=.5)&&hatQuieto<HAT_PARADO+HAT_OLHA)return false;
+  hatT=0;hatQuieto=0;hatSpeak();return true;
+}
+const hatOlho=()=>hatQuieto>HAT_PARADO?Math.min(1,(hatQuieto-HAT_PARADO)/HAT_OLHA):0; // 0: not looking round
 const HAT_FOFOCA=[
   ['Psst. A Dona Tati sabe de cor o nome de todos os calouros desde o primeiro dia. Todos.','Ela só finge que confere a foto do crachá. Gosta de ver a cara de alívio de quem chega atrasado.'],
   ['O Prof. Kiko jura que a sala que não está lá é lenda de veterano.','Hehe. Ele procurou por ela três anos seguidos, quando era aluno. Nunca achou. Até hoje fica emburrado quando alguém pergunta.'],
@@ -14684,6 +14700,11 @@ function hatCanvas(view,mirror){
 // (v4.68) the PixelLab head is smaller than the paper one: the hat sits higher, its brim on the hair (not on the eyes)
 function hatDy(){return hiOn()&&!aulaPapelOn()&&!pfOn('player')?1:0;} // (v4.72) lower: the brim just above the eyes, like a real hat (was -3)
 function drawHat(px,top,dir){
+  const ol=hatOlho();
+  if(ol&&state==='play'){ // (v5.29) it leans to one side, then to the other, looking round before the secret
+    const esq=ol<.5,c=hatCanvas('side',esq),k=esq?-1:1,x=Math.round(px)-15,y=Math.round(top)-20;
+    for(const [y0,h,d] of [[0,7,2],[7,7,1],[14,c.height-14,0]])fctx.drawImage(c,0,y0,c.width,h,x+k*d,y+y0,c.width,h);
+    return;}
   const view=dir==='up'?'back':dir==='down'?'front':'side';
   fctx.drawImage(hatCanvas(view,dir==='left'),Math.round(px)-15,Math.round(top)-20);
 }
@@ -15840,8 +15861,8 @@ function autoTick(dt){
   if(state!=='end')saveT+=dt;
   if((state==='play'||state==='dialog'||state==='quiz')&&flags.chapeu)hatT+=dt; // real time of play (not paused)
   const calm=state==='play'&&!fade&&!dialog&&!tdCut&&scene!=='salaSim'&&scene!=='simGlic';
+  if(hatTick(dt,calm))return;
   if(!calm)return;
-  if(hatT>=HAT_EVERY&&flags.chapeu){hatT=0;return hatSpeak();}
   if(saveT>=SAVE_EVERY){saveT=0;saveGame();}
 }
 function drawSaveFlash(){
