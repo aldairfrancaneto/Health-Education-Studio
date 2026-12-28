@@ -12666,7 +12666,7 @@ let tdLarEspera=null;
 // she comes back once she could have reached the old lab, seen the empty table and run to where the player is
 // (she runs both ways, in a hurry: [up, back] in seconds; with the walk out and in she is back ~30 s after leaving)
 const TD_LAR=[12,14];
-const tdLarReady=()=>flags.td===4&&!flags.tdAdia&&!!flags.tdFurto&&!!flags.tdLarSai&&!tdWhere(larissa)&&!tdMoving(larissa)&&!!TD_POS[scene]&&!/^sala(Sim|Corredor)|simGlic/.test(scene)&&tdClock>=tdLarUp+TD_LAR[1];
+const tdLarReady=()=>flags.td===4&&!flags.tdAdia&&!!flags.tdFurto&&!!flags.tdLarSai&&!tdWhere(larissa)&&!tdMoving(larissa)&&!!TD_POS[scene]&&!/^sala(Sim|Corredor|Prof)|simGlic/.test(scene)&&!REC.on&&!entfOn()&&tdClock>=tdLarUp+TD_LAR[1]; // (v5.29) never in the teachers' room nor during the hand-in and the recovery: the sheets opening and closing cut her scene in half
 function tdLarissaVem(walked){
   const sc=scene;
   if(!walked){larissaMove(sc,Math.max(20,player.x-80),Math.min(SW1-20,player.x+80),player.y);
@@ -12961,7 +12961,7 @@ const TD_Q=[
   {k:'bilhetes',q:'E os bilhetes assinados T.?',novo:true,ok:()=>!!flags.trBil&&Object.keys(flags.trBil).length>0,a:[ // (v3.05)
     'Meus. Lápis número 2, a mesma letra do meu caderno.',
     'Eu queria que você soubesse que alguém estava olhando. E queria ver se você ia desconfiar de mim.',
-    'Você desconfiou do Tiago, da Dona Tati, até de fantasma... Menos de mim. Isso foi o que mais me irritou.']},
+    'Você desconfiou do Seu Antônio, da Dona Tati, do Bruno, até dos fantasmas... Menos de mim. Isso foi o que mais me irritou.']},
   {k:'folhas',q:'E as minhas folhas da glicólise?',novo:true,a:[ // (the four days: the confession; not in an old save)
     '...As folhas. Achei que você nunca ia perguntar.',
     'Na sexta, no fim da tarde, eu passei pela sala do Malvar e ouvi ele dizer à Larissa que alguém do 1º ano, da Sala 101, ia receber o convite este ano.',
@@ -13516,7 +13516,7 @@ const cinco101=()=>!!flags&&Object.keys(P101_PREMIO).every(k=>!!flags[k]||(typeo
      &&!LUPA_FORA.has(scene)&&!LUPA_FORA.has(name)&&name!=='salaDiretor'&&scene!=='salaDiretor'){
     relCena={volta:[name,x,y,dir,label],dira:dira,dSc:null,dx:dirA.x,dy:dirA.y,dDir:dirA.dir};ghBub.length=0;
     for(const k in SCENES)if(SCENES[k].includes(dirA))relCena.dSc=k;
-    dira=null;diraPlace('salaDiretor',192,94,'down');
+    dira=null;diraPlace('salaDiretor',178,152,'right'); // (v5.29) she waits on the rug, in the middle of the room
     onArrive=relComeca;
     return g0.call(this,'salaDiretor',W-30,124,'left','SALA DA DIRETORA');
   }
@@ -13529,7 +13529,7 @@ function relComeca(){
   for(let i=0;i<10;i++)lupaFxPart(player.x,player.y-12);
   say([{t:'Ao passar pela porta, você ouve um tique-taque baixinho, que parece andar para trás... e aparece na sala da diretora.'}],()=>{
     state='tdcut';
-    tdMove(dirA,[[player.x-24,player.y]],34,()=>{dirA.dir=faceTo(dirA,player);player.dir=faceTo(player,dirA);relFala();});});
+    tdMove(player,[[280,124],[280,152],[206,152]],52,()=>{dirA.dir='right';player.dir='left';player.moving=false;relFala();});}); // (v5.29) the player walks up to her: the whole scene in the middle of the picture, not against the door
 }
 const relResta=()=>{const u=flags.relUso;return 3-(u&&u.d===diaN()?u.n:0);};
 const relPrazo=()=>!flags.graded&&!flags.timeUp;
@@ -13559,8 +13559,8 @@ function relFala(){
     {who:me(),t:ob+', diretora!'},
     {who:D,t:'Agora pode seguir o seu caminho. A porta leva você aonde você ia.'}],()=>{
       state='tdcut';relFx=null;updatePauseExtra();
-      tdMove(dirA,[[192,94]],34,()=>{
-        const C=relCena;dirA.dir='down';
+      tdMove(player,[[280,152],[280,124],[340,124]],60,()=>{
+        const C=relCena;
         if(C.dira){dira=C.dira;if(C.dSc&&C.dSc!=='salaDiretor')diraPlace(C.dSc,C.dx,C.dy,C.dDir);}else diraReset();relCena=null;updatePauseExtra();
         state='play';goScene(...C.volta);});});
 }
@@ -15265,13 +15265,13 @@ function invFlEntregue(n){const ent=flags.entregue;return !!flags.graded||(Array
 function invFolhasN(){const T=[];for(let n=1;n<=QUIZ_N;n++)if(provas[n])T.push(n);if(provas.b)T.push('b'); // (v4.70) the ones handed in first, then the ones still with the player
   return T.filter(invFlEntregue).concat(T.filter(n=>!invFlEntregue(n)));}
 function invFolhasMonta(){ // (v4.70) short list in two groups: number, enzyme, the letter marked and one sign
-  const G=$('invGrade'),L=invFolhasN(),cv_=flags.camVisto||{},abre=invVolta==='play';G.textContent='';
+  const G=$('invGrade'),L=invFolhasN(),cv_=flags.camVisto||{},corr=!!flags.graded,abre=invVolta==='play';G.textContent='';
   G.classList.add('so-folhas');G.parentNode.classList.add('folhas');
   $('invTit').textContent='FOLHAS DA GLICÓLISE';
   const box=document.createElement('div');box.className='inv-folhas';let grupo=null;
   L.forEach((n,i)=>{const a=provas[n],q=qOf(n),ent=invFlEntregue(n);
-    if(grupo!==ent){grupo=ent;const h=document.createElement('p');h.className='inv-gr';h.textContent=ent?'ENTREGUES AOS PROFESSORES':'COM VOCÊ';box.appendChild(h);}
-    const nome=n==='b'?'Questão bônus':q.enz.replace(/\s*\([^)]*\)\s*$/,''),cf=cv_[n]?(a.ok?['ok','✓','certa']:['err','✗','errada']):['nc','–','não conferida'];
+    if(grupo!==ent){grupo=ent;const h=document.createElement('p');h.className='inv-gr';h.textContent=corr?'CORRIGIDAS PELOS PROFESSORES':ent?'ENTREGUES AOS PROFESSORES':'COM VOCÊ';box.appendChild(h);}
+    const nome=n==='b'?'Questão bônus':q.enz.replace(/\s*\([^)]*\)\s*$/,''),cf=corr||cv_[n]?(a.ok?['ok','✓','certa']:['err','✗','errada']):['nc','–','não conferida'];
     const b=document.createElement('button');b.type='button';b.className='inv-fl'+(i===invFl.sel?' sel':'');
     b.title=(n==='b'?'Questão bônus':'Reação '+n+': '+q.enz)+' · você marcou '+LETTERS[a.sel]+' · '+cf[2];
     b.innerHTML='<span class="nu'+(n==='b'?' bn">★':'">'+n)+'</span><span class="nm"></span><span class="lt">'+LETTERS[a.sel]+'</span><span class="st '+cf[0]+'">'+cf[1]+'</span>';
@@ -15295,9 +15295,10 @@ function invFolhaAbre(){const sel=invFl.sel,n=invFolhasN()[sel];if(n==null||invV
   $('invTit').textContent='INVENTÁRIO';m0();
   if(!invFolhasN().length)return;
   const G=$('invGrade'),va=G.querySelector('.inv-vazio');if(va)va.remove();
-  const it=document.createElement('div');it.className='inv-item clica';it.title='Ver as folhas da glicólise que você respondeu';
+  const it=document.createElement('div');it.className='inv-item clica';it.title=flags.graded?'Ver as folhas da glicólise corrigidas pelos professores':'Ver as folhas da glicólise que você respondeu';
   const ic=document.createElement('div');ic.className='inv-ic';const sv=document.querySelector('#slot-folhas svg');if(sv)ic.appendChild(sv.cloneNode(true));
-  const nm=document.createElement('span');nm.className='inv-nome';nm.textContent='Folhas respondidas';it.appendChild(ic);it.appendChild(nm);
+  const nm=document.createElement('span');nm.className='inv-nome';nm.textContent=flags.graded?'Folhas corrigidas':'Folhas respondidas';
+  if(flags.graded){const b=document.createElement('b');b.textContent='✓';ic.appendChild(b);} it.appendChild(ic);it.appendChild(nm);
   it.addEventListener('click',e=>{e.stopPropagation();invFl={sel:0};invMonta();});G.insertBefore(it,G.firstChild);
   const fo=G.querySelectorAll('.inv-item');fo.forEach(x=>{if(x!==it&&x.querySelector('.inv-nome')&&x.querySelector('.inv-nome').textContent==='Folhas')x.remove();}); // the loose sheets are in the list
 };}
@@ -21700,10 +21701,11 @@ function noite2Monta(depois){
   buddy.sc='andar2';buddy.x=12;buddy.y=116;buddy.dir='right';buddy.trail=[];buddy.wait=null;amLast.sc='andar2';amLast.x=player.x;amLast.y=player.y;
   NOITE.porta=[386,bP.y+36];
   // the wet footprints on the ground floor, from the corridor to the player's restroom
-  const pe=[];for(let y=78;y<168;y+=12)pe.push([305+(pe.length%2?3:-3),y]);for(let x=315;x<398;x+=10)pe.push([x,172+(pe.length%2?3:-3)]); // (v5.06) out of the storeroom, round the stairs
-  {let x=402,y=184;while(y<NOITE.porta[1]-6){pe.push([x+(pe.length%2?3:-3),y]);y+=12;}for(let x2=398;x2>NOITE.porta[0]+2;x2-=10)pe.push([x2,NOITE.porta[1]+(pe.length%2?3:-3)]);}
+  const pe=[];for(let y=78;y<144;y+=12)pe.push([305+(pe.length%2?3:-3),y]);for(let x=315;x<410;x+=10)pe.push([x,148+(pe.length%2?3:-3)]); // (v5.06) out of the storeroom, round the stairs (v5.29: between the stairs and the bench, not through it)
+  {let x=414,y=158;while(y<NOITE.porta[1]-6){pe.push([x+(pe.length%2?3:-3),y]);y+=12;}for(let x2=410;x2>NOITE.porta[0]+2;x2-=10)pe.push([x2,NOITE.porta[1]+(pe.length%2?3:-3)]);}
   const pegEsc=()=>false; /* (v4.91) the footprints are on the ground floor from the start of the round (before: only after Harden, and a drawing kept empty hid them) */
-  SCENES.terreo.push({id:'n2_pegadas',name:'',deco:true,noShadow:true,cx:400,top:0,base:-1,zone:{x:-99,y:-99,w:0,h:0},key:()=>pegEsc()?'0':'1',draw:()=>{if(pegEsc())return;for(const [x,y] of pe){r(x-1,y,3,2,'rgba(140,180,220,.6)');px(x,y-1,'rgba(170,210,240,.55)');}}});
+  for(const [id_,base_,pe_] of [['n2_pegadas',-1,pe.filter(p=>p[1]<262)],['n2_pegadas2',263,pe.filter(p=>p[1]>=262)]]) // (v5.29) along the purple runner, not under it; the last steps, to the door, over it
+  SCENES.terreo.push({id:id_,name:'',deco:true,noShadow:true,cx:400,top:base_,base:base_,zone:{x:-99,y:-99,w:0,h:0},key:()=>pegEsc()?'0':'1',draw:()=>{if(pegEsc())return;for(const [x,y] of pe_){r(x-1,y,3,2,'rgba(140,180,220,.6)');px(x,y-1,'rgba(170,210,240,.55)');}}});
   {const pa=[];for(let k=0;k<6;k++)pa.push([240-k*9+(k%2?3:-3),164+k*8]); // (v5.06) inside the storeroom: from the bucket to the way out
     SCENES.salaAlx.push({id:'n2_pegAlx',name:'',deco:true,noShadow:true,cx:0,top:0,base:-1,zone:{x:-99,y:-99,w:0,h:0},key:()=>'1',draw:()=>{for(const [x,y] of pa){r(x-1,y,3,2,'rgba(140,180,220,.6)');px(x,y-1,'rgba(170,210,240,.55)');}}});}
   // Arsenato, Malvar's black cat: in the dark only the eyes show
@@ -21759,7 +21761,7 @@ function n2MalTira(){const N=NOITE;if(!N||!N.malvar)return;const M=N.malvar;
   for(const sc in SCENES){const L=SCENES[sc];for(const o of [M,N2_CAST]){const i=L.indexOf(o);if(i>=0)L.splice(i,1);}}
   tdMovers=tdMovers.filter(m=>m.o!==M);N.malvar=null;N.malSc=null;N.cast=null;}
 function n2Rota(o,P){ // (each leg by the floor's own path search: nobody walks over a table)
-  const R=[];let cx=o.x,cy=o.y;for(const [x,y] of P){let Q=null;try{const ox=o.x,oy=o.y;o.x=cx;o.y=cy;Q=findPath(o,x,y);o.x=ox;o.y=oy;}catch(_){}
+  const R=[];let cx=o.x,cy=o.y;for(const [x,y] of P){let Q=null;try{const ox=o.x,oy=o.y,px_=player.x;o.x=cx;o.y=cy;if(o!==player)player.x=-9999;try{Q=findPath(o,x,y);}finally{if(o!==player)player.x=px_;}o.x=ox;o.y=oy;}catch(_){} // (v5.29) the player standing at the end does not close the way
     if(Q&&Q.length)for(const q of Q)R.push(q);else R.push([x,y]);cx=x;cy=y;}return R;}
 function n2Mal(P,v,fim){const M=NOITE&&NOITE.malvar;if(!M){if(fim)fim();return;}if(NOITE.malSc===scene)P=n2Rota(M,P);tdMove(M,P,v||N2_V,()=>{syncW(M);M.zone={x:-99,y:-99,w:0,h:0};M.solid={x:-99,y:-99,w:0,h:0};if(fim)fim();});}
 // hidden: the two of them are not drawn (under the table, inside the stall)
@@ -21768,6 +21770,9 @@ function n2Banner(t){banner={text:t,t:2.8};}
 // seen: Malvar very close, facing them, in the light of the candles
 function n2Visto(){
   const N=NOITE,M=N&&N.malvar;if(!M||N.malSc!==scene||N.semEu||N.pego)return false;
+  if(/^(a2_esc|a1_fuga)$/.test(N.fase)){ // (v5.29) no slipping past him: half a second in the light in front of him, or right by him, is enough
+    const dx=player.x-M.x,dy=player.y-M.y,d=Math.hypot(dx,dy),f={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[M.dir]||[0,1];
+    N.naLuz=d<=(N.fase==='a2_esc'?90:50)&&(d<40||(dx*f[0]+dy*f[1])/d>.2)?(N.naLuz||0)+(N.dt||0):0;if(N.naLuz>.5)return true;}
   for(const q of [player,buddy]){if(q===buddy&&buddy.sc!==scene)continue;
     const dx=q.x-M.x,dy=q.y-M.y,d=Math.hypot(dx,dy);if(d>34)continue;if(d<15)return true;
     const f={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[M.dir]||[0,1];if((dx*f[0]+dy*f[1])/d>.2)return true;}
@@ -21791,7 +21796,7 @@ function n2Passa(name,a,P){ // (v4.31) down a staircase: the screen goes dark, t
       player.x=x;player.y=y;player.dir=dir||'down';player.moving=false;buddy.sc=name;amigoBehind();amLast.sc=name;amLast.x=x;amLast.y=y;n2Hora(P.hora);},
     depois:()=>{state='tdcut';tdCut=true;}});
 }
-function n2Livre(fase,txt){const N=NOITE;N.fase=fase;N.livre=true;state='play';tdCut=false;if(txt)n2Banner(txt);}
+function n2Livre(fase,txt){const N=NOITE;if(N.fase!==fase){N.fugaT=0;N.fugaC=0;N.naLuz=0;}N.fase=fase;N.livre=true;state='play';tdCut=false;if(txt)n2Banner(txt);}
 /* --- 2nd floor --- */
 function noite2(){
   const A=nAmigoW(),EU=me();
@@ -21827,7 +21832,7 @@ function n2Mesa(o){
     nSeq([
       {f:[{t:'Vocês se enfiam embaixo da mesa comprida e prendem a respiração.'}]},
       {fn:()=>{if(!NOITE.malvar)return;tdMovers=tdMovers.filter(m=>m.o!==NOITE.malvar);}},
-      {m:[[o.cx+lado,112],[o.cx+lado,128]]},{fn:()=>{NOITE.malvar.dir='down';}},{w:.6},
+      {m:[[o.cx+lado,112],[o.cx+lado,128]],v:Math.max(N2_V,M?Math.hypot(M.x-o.cx-lado,M.y-112)/6:0)},{fn:()=>{NOITE.malvar.dir='down';}},{w:.6},
       {f:[{t:'Os passos param bem ao lado da mesa. A luz das velas atravessa as frestas do tampo.'},
         {who:A,t:'(baixinho) A... a... atch...'},{t:amigoNome()+' tapa o nariz com as duas mãos. O espirro não sai.'},
         {who:MW,t:'Hum...'}]},
@@ -22019,7 +22024,7 @@ function noite2Tick(dt){
   const M=N.malvar;if(M){const d={up:[0,-15],down:[0,17],left:[-18,0],right:[18,0]}[M.dir]||[0,15] /* (v4.30) a little further from him */,tx=M.x+d[0],ty=M.y+d[1]+1;
     if(!N.cast)N.cast={x:tx,y:ty};const k=Math.min(1,dt*5);N.cast.x+=(tx-N.cast.x)*k;N.cast.y+=(ty-N.cast.y)*k;}
   const G=N.gato;if(G&&G.on){const dx=G.tx-G.x,dy=G.ty-G.y,d=Math.hypot(dx,dy);G.moving=d>.5;if(G.moving){const s=Math.min(d,90*dt);G.x+=dx/d*s;G.y+=dy/d*s;G.anim=(G.anim||0)+dt*8;if(Math.abs(dx)>.5)G.face=dx<0?-1:1;}}
-  if(n2Visto())return n2Pego();
+  N.dt=state==='play'?dt:0;if(n2Visto())return n2Pego();
   // arriving somewhere new
   if(scene!==N.ultSc){if(state==='fade'||diaTelaOn)return;N.ultSc=scene; // (only once the screen has faded in)
     if(N.visitados)N.visitados.add(scene);
@@ -22034,10 +22039,13 @@ function noite2Tick(dt){
   if(state!=='play')return;
   if(N.fase==='a2'&&scene==='andar2'&&!N.a2.luz&&player.x>150)return n2A2Luz();
   if(N.fase==='a1'&&scene==='andar1'&&!N.a1.passos){N.a1.t+=dt;if(player.x<520||(N.a1.t>5&&Math.hypot(player.x-572,player.y-94)>60))return n2A1Passos();} // (only once they have walked away from the stairs)
+  if((N.fase==='a2_esc'||N.fase==='a1_fuga')&&M&&N.malSc===scene){ // (v5.29) whoever does not hide is hunted, faster and faster: going round him in circles does not work
+    N.fugaT=(N.fugaT||0)+dt;N.fugaC=(N.fugaC||0)-dt;const T0=N.fase==='a2_esc'?14:20;
+    if(N.fugaT>T0&&N.fugaC<=0){N.fugaC=1;n2Mal([[player.x,player.y]],Math.min(90,N2_V+3+(N.fugaT-T0)*3));}}
   if(N.fase==='a1_fuga'&&scene==='andar1'){
     if(!N.a1.range&&player.y>232){N.a1.range=true;try{tone(90,.18,'sawtooth',.03);}catch(_){}
       say([{t:'Créeec! Uma tábua do assoalho range alto sob os seus pés.'},{who:MW,t:'Hum? Quem anda por aí?'}]);return;}
-    if(M&&N.malSc==='andar1'&&!tdMoving(M)){N.a1.caca=(N.a1.caca||0)-dt;if(N.a1.caca<=0){N.a1.caca=1;n2Mal([[player.x,player.y]],N2_V+3);}}} // (he heard something: he comes looking)
+    if(M&&N.malSc==='andar1'&&!tdMoving(M)&&!(N.fugaT>20)){N.a1.caca=(N.a1.caca||0)-dt;if(N.a1.caca<=0){N.a1.caca=1;n2Mal([[player.x,player.y]],N2_V+3);}}} // (he heard something: he comes looking)
   if((N.fase==='a1_cab'||N.fase==='t_cab')&&M&&N.malSc===scene&&!tdMoving(M)){N.caca=(N.caca||0)-dt;if(N.caca<=0){N.caca=1;n2Mal([[player.x,player.y]],N2_V+3);}}
 }
 
@@ -22995,7 +23003,7 @@ function gmRota(){
     {sc:'salaAlx',at:[192,198],k:'porta',sai:[192,224],vai:'terreo',ent:[322,86],para:'a porta'},
     {sc:'terreo',at:[352,72],k:'porta',sai:[352,50],vai:'andar1',ent:[352,136],para:'a escada'},
     {sc:'andar1',at:[X0+12,by],k:'porta',sai:[X0-12,by],vai:B,ent:[bw-58,124],para:'a porta do banheiro'},
-    {sc:B,at:f?[318,186]:[112,92],k:'pista',p:'cera'},
+    {sc:B,at:f?[240,186]:[62,100],k:'pista',p:'cera'},
     {sc:B,at:[bw-30,124],k:'porta',sai:[bw+8,124],vai:'andar1',ent:[X0+30,by],para:'a porta'},
     {sc:'andar1',at:[518,78],k:'porta',sai:[518,58],vai:'sala103',ent:[192,166],para:'a porta da Sala 103'},
     {sc:'sala103',at:[136,100],k:'pista',p:'fio'},
@@ -23020,6 +23028,13 @@ const GM={mia:0,mov:0};
 function gmAmigo(t){return buddy&&buddy.sc===scene&&!buddy.wait&&typeof amigoNome==='function'?[{who:String(amigoNome()||'').toUpperCase(),t}]:[];}
 function gmAvanca(){flags.tdGatoE=gmEtapa()+1;GM.mia=1.5;updatePauseExtra();}
 function gmOlha(){cat.path=[];cat.moving=false;cat.mode='stare';cat.face=player.x<cat.x?-1:1;}
+function gmCaminho([x,y]){ // (v5.29) the way round the furniture; from a spot inside something (a door's edge), first the nearest free floor
+  const px_=player.x;player.x=-9999; // (the player standing on the spot does not close the way)
+  try{if(catGo(x,y))return;
+    for(let q=4;q<=40;q+=4)for(let a=0;a<16;a++){const x1=Math.round(cat.x+Math.cos(a*Math.PI/8)*q),y1=Math.round(cat.y+Math.sin(a*Math.PI/8)*q);
+      if(walkBlocked(x1,y1,cat,true))continue;const ox=cat.x,oy=cat.y;cat.x=x1;cat.y=y1;const ok=catGo(x,y);cat.x=ox;cat.y=oy;if(ok){cat.path.unshift([x1,y1]);return;}}
+  }finally{player.x=px_;}
+}
 function gmTick(dt){
   const R=gmRota(),i=Math.min(gmEtapa(),R.length-1),N=R[i];
   if(cat.slide){ // through a door / up the stairs: he fades out, then waits on the other side
@@ -23036,8 +23051,7 @@ function gmTick(dt){
   if(N.k==='inicio'){gmOlha();if(dP<160)mia(4.5);return;}
   if(dA>4){ // on his way: he walks only while the player comes along
     if(N.k!=='pista'&&dP>96){gmOlha();mia(4);return;}
-    if(!cat.path.length&&(GM.mov-=dt)<=0){GM.mov=.6;catGo(N.at[0],N.at[1]);}
-    if(!cat.path.length&&GM.mov>0)cat.path=[[N.at[0],N.at[1]]]; // (no way found: straight there)
+    if(!cat.path.length&&(GM.mov-=dt)<=0){GM.mov=.6;gmCaminho(N.at);} // (v5.29) always by the floor, never straight through the furniture
     gatoPasso(34,dt);
     return;}
   gmOlha();
@@ -23088,9 +23102,10 @@ gmPista('salaAlx','gmEspelho','Espelho rachado',156,136,(x,y)=>{ // a hand mirro
   ()=>[{t:'No chão, ao lado da estante, um espelho de mão rachado. Falta um caco num dos cantos.'}]
     .concat(gmAmigo('Alguém quebrou um pedaço e levou. Para que alguém ia querer um caco de espelho?')),
   ()=>[{t:'Um espelho de mão rachado, largado no chão. Falta um caco num dos cantos.'}]);
-gmPista('salaBanMandar1','gmCeraM','Gotas de cera',94,74,(x,y)=>gmCera(x,y),()=>gmCeraL(),()=>[{t:'Gotas de cera verde, já duras, no chão.'}]);
-gmPista('salaBanFandar1','gmCeraF','Gotas de cera',290,182,(x,y)=>gmCera(x,y),()=>gmCeraL(),()=>[{t:'Gotas de cera verde, já duras, no chão.'}]);
-function gmCera(x,y){for(const [dx,dy,w] of [[0,0,2],[4,2,2],[-3,3,1],[2,5,1],[7,-1,1]]){r(x+dx,y+dy,w+1,2,'#3f8a4a');px(x+dx,y+dy,'#7fd08a');}}
+gmPista('salaBanMandar1','gmCeraM','Gotas de cera',27,76,(x,y)=>gmCera(x,y),()=>gmCeraL(),()=>[{t:'Gotas de cera verde, já duras, no chão.'}]);
+gmPista('salaBanFandar1','gmCeraF','Gotas de cera',262,180,(x,y)=>gmCera(x,y),()=>gmCeraL(),()=>[{t:'Gotas de cera verde, já duras, no chão.'}]);
+function gmCera(x,y){ // (v5.29) bigger drops with a dark edge, off the rugs, easy to see on the chequered floor
+  for(const [dx,dy,w,h] of [[-1,-1,4,3],[5,2,3,2],[-5,3,3,2],[1,5,3,2],[6,-3,2,2]]){r(x+dx-1,y+dy,w+2,h,'#14401f');r(x+dx,y+dy-1,w,h+2,'#14401f');r(x+dx,y+dy,w,h,'#3fae55');px(x+dx,y+dy,'#b6f5bd');}}
 function gmCeraL(){return [{t:'Embaixo da pia, gotas de cera verde, já duras, no chão.'}]
   .concat(gmAmigo('Cera verde... Alguém andou com uma vela acesa até aqui.'));}
 gmPista('sala103','gmFio','Fio dourado',150,98,(x,y)=>{ // a twisted gold thread
