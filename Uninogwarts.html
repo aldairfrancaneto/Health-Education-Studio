@@ -1301,6 +1301,8 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 #quadro .qb-qd #qb-ap-img{position:absolute;width:10%;image-rendering:pixelated;pointer-events:none;z-index:4}
 #quadro .el{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;color:#2a2a35;line-height:1;font-family:var(--f-body)}
 #quadro .cab{font-family:var(--f-display);font-size:1cqw;letter-spacing:.05em;color:#3a3a48;justify-content:flex-start}
+#quadro .passo{font-size:1.75cqw;line-height:1.05;justify-content:flex-start;text-align:left;color:#7a4a08} /* (v5.29) the next step, always in sight */
+#quadro .passo[hidden]{display:none}
 #quadro .placa{font-size:2.1cqw;flex-direction:column}
 #quadro .placa small{display:block;font-size:.7em;color:#5a5a6a;margin-top:.3cqw}
 #quadro .dtit{font-size:2.3cqw;justify-content:flex-start;padding-left:.6cqw;font-weight:400}
@@ -11816,7 +11818,7 @@ const CEL={ // n: the magnet's text; s: short name on the badge; d: right destin
 let ORD=Object.keys(CEL),st=null,raf=0,timers=[]; // st.pos[cell] = slot index inside its destination
 const later=(ms,fn)=>{timers.push(setTimeout(fn,ms));};
 const LINHA={
-  abre:['Hmpf, mais um aluno. Sou o Seu Apagador. O Caio deixou este exercício pela metade, e eu já ia apagar tudo. Leve cada ímã para a estrada certa: o que essa célula precisa fabricar agora?','ok'],
+  abre:['Hmpf, mais um aluno. Sou o Seu Apagador. Cada célula usa a glicose-6-fosfato para fabricar uma coisa. Escolha uma célula e depois a caixa do que ela precisa.','ok'],
   certo:{hem:'Certo. Contra o estresse oxidativo, a hemácia precisa de NADPH para refazer a glutationa.',
     adi:'Está bem, acertou. Para fabricar ácidos graxos, o adipócito gasta muito NADPH.',
     adr:'Hum. Correto: os hormônios esteroides também são construídos com NADPH.',
@@ -11825,7 +11827,7 @@ const LINHA={
   erro:{N:{A:'ATP? Esta célula precisa construir ou se proteger, não correr!',R:'Ribose-5-fosfato serve para fazer DNA. Esta célula não está se dividindo.'},
     R:{A:'ATP para a medula óssea? Ela quer construir DNA, não correr maratona!',N:'Quase! NADPH também sai da via das pentoses, mas, para se dividir, falta o açúcar do DNA.'},
     A:{N:'Músculo em plena corrida não quer construir nada: quer energia!',R:'Músculo em plena corrida não quer construir nada: quer energia!'}},
-  abre2:['Hmpf, você de novo. Então o Caio pediu ajuda, é? Pois bem: leve cada ímã para a estrada certa. O que essa célula precisa fabricar agora?','ok'],
+  abre2:['Hmpf, você de novo. Então o Caio pediu ajuda, é? Pois bem: cada célula usa a glicose-6-fosfato para fabricar uma coisa. Escolha uma célula e depois a caixa do que ela precisa.','ok'],
   fim:['Pronto, quadro completo. E agora? Ah, sim: agora eu posso apagar tudo. Brincadeira! Vá mostrar ao Caio.','feliz']};
 
 /* ---------- layout (in the 320 x 200 picture) ---------- */
@@ -11842,6 +11844,7 @@ html+='<div class="el placa" style="'+pct(PLACA.x,PLACA.y,PLACA.w,PLACA.h)+'"><d
 html+='<div class="el estrada" style="'+pct(220,95,80,9)+';justify-content:flex-start">via das pentoses</div>'+
       '<div class="el estrada" style="'+pct(118,118,54,9)+';justify-content:flex-start">via das pentoses</div>'+
       '<div class="el estrada" style="'+pct(262,118,44,9)+';justify-content:flex-end">glicólise</div>';
+html+='<div class="el passo" id="qb-passo" aria-live="polite" style="'+pct(118,41.6,188,10.6)+'"></div>'; // (v5.29) the next step
 html+='<div class="imas" id="qb-imas"></div>';
 html+='<div class="fb" id="qb-fb" hidden lang="pt-BR" style="'+pct(16,58,90,118)+'"><b>O QUE VOCÊ APRENDEU</b>A via das pentoses-fosfato entrega NADPH, para proteger e construir, e ribose-5-fosfato, para os nucleotídeos. Quando a célula precisa de energia, a glicose-6-fosfato segue pela glicólise.</div>';
 html+='<div class="bal" id="qb-bal" style="left:'+(52/W*100)+'%;top:'+(11/H*100)+'%;width:'+(254/W*100)+'%"><b>SEU APAGADOR</b><span id="qb-balT"></span></div>';
@@ -11904,6 +11907,7 @@ function desenhaBadges(){
     b.innerHTML='<img alt=""><span></span>';b.firstChild.src=ICOURL[k];b.lastChild.textContent=CEL[k].s;$q('qb-ui').appendChild(b);}}
 function ui(){desenhaImas();desenhaBadges();
   for(const k in DEST){const e=$q('qb-d'+k);e.classList.toggle('pode',sel!==null);e.classList.toggle('kb',cur.t==='dest'&&cur.id===k);}
+  {const p=$q('qb-passo'),tx=sel===null?'1. Escolha uma célula.':'2. '+CEL[ORD[sel]].n+': do que ela precisa? Escolha NADPH, ribose-5-fosfato ou ATP.';p.hidden=!!st.ok;if(p.textContent!==tx)p.textContent=tx;}
   $q('qb-bOk').hidden=!st.ok;$q('qb-bSai').hidden=st.ok;
   for(const id of ['qb-bSai','qb-bOk'])$q(id).classList.toggle('qb-kb',cur.t==='btn'&&cur.id===id);}
 let sel=null; // the magnet chosen, waiting for its road
