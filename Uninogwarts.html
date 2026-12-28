@@ -12108,7 +12108,7 @@ function apagadorConversa(){
       {who:W_,t:'Este exercício é do Caio. Ele começou a encruzilhada da glicose-6-fosfato e largou tudo pela metade.'},
       {who:W_,t:c>=2?'Pelo visto, você já fechou o quadro. Hmpf. Ficou bom, confesso.':'Pode olhar à vontade, mas não mexa nos meus ímãs sem a autorização do dono.'}]);}
   let L;
-  if(c===2)L=[['Quadro completo. Só não apaguei porque o Caio ainda precisa ver. Vá mostrar a ele, na Sala 101.','ok']];
+  if(c===2)L=[[miniOnde({alvo:'caio',t:'Quadro completo. Só não apaguei porque o Caio ainda precisa ver. Vá mostrar a ele, na Sala 101.'}),'ok']]; // (v5.32) where Caio is now, as in the diary
   else if(c>=3)L=[['Deixei os ímãs onde você os colocou. Ficou bonito, confesso. Mas não conte a ninguém.','feliz'],
     ['Agora, todo aluno que passa aqui aprende a encruzilhada. Hmpf. Virei professor.','ok'],
     ['NADPH para proteger e construir, ribose para o DNA, ATP para correr. Decorei de tanto olhar.','feliz']];
