@@ -26,6 +26,16 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-28 — Notebook Windows — versão 5.29
+- Caçada das pistas do Tadeo: o amigo de aventura raciocina a cada pista e diz o próximo lugar (TD_AMIGO). Nova ordem: Bruno, Dona Tati, Arsenato/tapeçaria, Tadeo e só no fim a Larissa (tdConta). Saíram TD_CONTA, TD_PEDE, TD_LEMBRA, tdDito, tdPend e tdContou; tdVez agora olha o que foi achado. O diário mostra "(pistas: n de 5)". Jogos salvos no meio continuam sem perder pistas.
+- Duelo com o Tadeo: segunda parte contra o Lorde Cianeto (ld*), música da vitória bem baixinha e conversa final em 15 caixas. O amigo só volta às cores normais quando o duelo inteiro acaba.
+- Cena depois dos créditos nova (posCreditos): o vulto de fumaça roxa vem buscar o Tadeo; as falas esperam o jogador (pcAvanca: ENTER, A ou toque).
+- Créditos: a diretora entre os professores, as 18 músicas na trilha sonora, subida mais lenta (16,5 s por tela), Marina e Seu Antônio com desenho.
+- Larissa: sem "Agora não", vai andando até a biblioteca, plano mais curto, sem as iscas. Diário: o passo novo vira a última fala da conversa ("Você anota no diário...").
+- Velas da Sala 204 com cera verde; as do laboratório antigo continuam claras. Sala da diretora: as magias do relógio e da roupa acompanham as falas. Seu Apagador explica os dois passos. Chapéu da Liga fala ao chegar num lugar ou com o jogador parado.
+- Ronda do Malvar sem drible, pegadas fora do tapete, Arsenato contorna os móveis, cera visível, folhas corrigidas no inventário, Larissa fora da sala dos professores.
+- PC Linux: trazer estas mudanças para os fontes.
+
 ### 2026-12-26 — Notebook Windows — versão 5.28
 - A Grande Corrida: nas telas dos desafios, em notebooks pequenos (10 a 12 polegadas) e tablets deitados, a folha usa a largura toda, com sílabas maiores e as falas do trio lado a lado. Só CSS (#corrida, janelas de 960 a 1400 de largura e 441 ou mais de altura); celular e telas maiores não mudam.
 - PC Linux: trazer esta mudança para os fontes.
