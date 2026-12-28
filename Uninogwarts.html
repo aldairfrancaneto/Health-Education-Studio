@@ -12674,7 +12674,7 @@ function tdLarissaVem(walked){
     larissa.x=Math.max(20,Math.min(SCENE_W[sc]-20,player.x+(player.x>SCENE_W[sc]-60?-24:24)));larissa.y=player.y;syncW(larissa);}
   larissa.wait=30;larissa.dir=faceTo(larissa,player);
   player.dir=faceTo(player,larissa);setMood('larissa','worried',20);
-  music.duck(MUS_DRAMA); // drama: the music drops with the news, back once the player names Tadeo
+  musEst.furto=true;music.duck(.35); // (v5.31) the news of the theft has its own track, until the player joins the hunt
   say([...(flags.tdTarefa===2?[{who:me(),t:'Larissa! A reserva do simulador está renovada.'}]:[]),
     {who:LW,t:nome1()+'! O Livro dos Convites sumiu! Subi para acender as velas e o lugar dele estava vazio. Vim correndo te contar.'},
     {who:LW,t:'Só o Bruno subiu. Cruzei com ele na escada, com um livro grosso debaixo do braço.'},
@@ -12683,12 +12683,12 @@ function tdLarissaVem(walked){
     {t:'A Larissa examina o selo de cera contra a luz.'},
     {who:LW,t:'...Isto aqui é marca de pressão. E tem um resto de cera verde, que não é a do selo. Alguém copiou o seu selo.'},
     {who:LW,t:'Quem segurou o seu convite?'},
-    {who:me(),t:'...O Tadeo.',run:()=>{setMood('player','worried',4);music.duck(tdMusicBase());}},
+    {who:me(),t:'...O Tadeo.',run:()=>{setMood('player','worried',4);}},
     {who:LW,t:'O monitor do 2º andar. Hoje, no fim do dia, o fundador abre o livro na reunião. (Ela baixa a voz.) Se ele não estiver lá, o Bruno é expulso.'},
     {who:LW,t:'Precisamos de provas. E o Bruno estava perto da parede quando tudo aconteceu. Ele está no térreo, arrasado.'},
     {who:LW,t:'Você me ajuda a descobrir quem levou o livro?',choices:tdInvCh()}]);
 }
-const tdInvCh=()=>[{t:'Ajudo. Vamos limpar o nome do Bruno',oferta:1,auto:1,fn:()=>{flags.tdAdia=false;flags.td=5;tdC().selo=true;larissa.wait=4;updatePauseExtra();
+const tdInvCh=()=>[{t:'Ajudo. Vamos limpar o nome do Bruno',oferta:1,auto:1,fn:()=>{musEst.furto=false;music.duck(tdMusicBase());flags.tdAdia=false;flags.td=5;tdC().selo=true;larissa.wait=4;updatePauseExtra();
     say([{who:LW,t:'Obrigada. Comecem pelo Bruno: perguntem o que ele viu ou ouviu perto da parede.'},{who:LW,t:'Quando tiverem as provas, venham me contar. Eu fico no 2º andar, em frente à biblioteca.'},{who:heW(),t:'Deixa com a gente!'}],tdLarVai);}}]; // (v5.29) no "not now": the player always accepts
 // (v5.29) and she does go there: out by the door or the stairs, round the furniture (tdSync brings her to the 2nd floor when she could be there)
 function tdLarVai(){
@@ -12908,14 +12908,14 @@ function tdOcStart(){
         {t:'As letras brilham... e somem, uma a uma.',run:()=>{setMood('tadeo','angry',30);sfx.ink();
           for(let i=0;i<12;i++)tdPart({x:268+Math.random()*12,y:104+Math.random()*4,vy:-6-Math.random()*8,life:.9+Math.random()*.6,age:-i*.09,c:i%3?'#f2c94c':'#fff27a',k:'dot'});}},
         {who:TW_,t:'Não. Não, não, não. Eu estou aqui dentro!',run:()=>{tdShake=.22;tone(95,.12,'triangle',.06);tdDust(274,124,6);}}, // a fist on the table
-        {who:me(),t:'Tadeo, para!'}],()=>{state='tdcut';music.duck(.06); // (v4.14) very low through the whole confrontation
+        {who:me(),t:'Tadeo, para!'}],()=>{state='tdcut';music.duck(.35); // (v5.31) low, but heard, through the whole confrontation
         tdOc.esc=false;tdMove(player,[[120,150],[170,140]],40,()=>{player.dir='right';T.dir='left';
           say([{who:TW_,t:'...Você. Claro que era você.',run:()=>setMood('tadeo','smug',30)},
             ...(flags.tdIscas&&flags.tdIscas.tinta&&flags.tdIscas.sala?[ // (v5.05) the baits, remembered
               {who:TW_,t:'A tinta que só obedece aqui dentro. A sala vazia, sem ninguém para voltar. Que coincidência, não? Duas mentiras bem servidas, numa bandeja de prata.'},
               {who:TW_,t:'Parabéns, '+gen('calouro','caloura')+'. Você mente quase tão bem quanto eu. Quase.'}]:[]),
             {who:TW_,t:'Vai, pergunte. Agora não faz mais diferença.'}],tdAsk);});});};
-  const esconde=()=>say([{t:'Você e '+amigoNome()+' se escondem atrás da bancada antiga, cada um numa ponta, e esperam.',run:()=>{music.duck(.05);player.x=52;player.y=150;player.dir='right';tdOc.amHide=true;tdOc.esc=true;}}],tadeoVem);
+  const esconde=()=>say([{t:'Você e '+amigoNome()+' se escondem atrás da bancada antiga, cada um numa ponta, e esperam.',run:()=>{music.duck(.4);player.x=52;player.y=150;player.dir='right';tdOc.amHide=true;tdOc.esc=true;}}],tadeoVem);
   const ready=Math.max(tdArrive('larissa','salaOculta'),tdArrive('gabriel','salaOculta'));
   if(tdClock>=ready){SCENES.salaOculta.push(L,G);
     say([{t:'O laboratório antigo está em silêncio. Atrás da estante, a ponta do jaleco da Larissa e o capuz do Gabriel: os dois já estão escondidos.'}],esconde);}
@@ -14721,7 +14721,8 @@ function drawTopHat(x,y,dir){
    Changing zone cross-fades; coming back, the zone's track resumes where it stopped.
    The MP3s live in the folder next to the game; without them the game simply runs silent. */
 const MUSIC_DIRS=['Músicas dos jogos/',''];
-const TRACKS={lab:'Laboratory of the Archmage (MP3).mp3',cour:'Courtyard of Enchantment.mp3',
+const TRACKS={clin:'Clinical Reasoning (MP3).mp3',foc:'Arcane Focus - Calm Version.mp3',dna:'Double Helix Beat.mp3',retro:'Retro Doctor Quest.mp3',pix:'Pixel Health Arcade.mp3',ign:'Ignite the Spark - Energetic Version.mp3',duv1:'Duel of Arcana -  V1.mp3',acute:'Acute Flare-Up (MP3).mp3',chron:'Chronic Progression (MP3).mp3',pip:'Pipipi Popopo (Instrumental Rock).mp3',apo:'Apoptosis Cascade (MP3).mp3',
+  lab:'Laboratory of the Archmage (MP3).mp3',cour:'Courtyard of Enchantment.mp3',
   alc:'Alchemy & Arcana Academy (MP3).mp3',whim:'Whimsical Courtyard Echoes.mp3',
   duel:'Duel of Arcana - V2.mp3', // the finale's duel (looped)
   whisp:'Whispers in the Dark (MP3).mp3',spec:'Spectral Apparition.mp3', // (v4.46) the night round (Wednesday night), on all three floors
@@ -14729,11 +14730,35 @@ const TRACKS={lab:'Laboratory of the Archmage (MP3).mp3',cour:'Courtyard of Ench
   feast:'Feast of Alchemy (MP3).mp3', // (v4.99) the dinner in the Salão Nobre (night 1)
   aow:'Academy Overworld Theme (MP3).mp3',arc:'Arcade Rock Groove (Instrumental).mp3',gal:'Galactic Armor Theme (Instrumental).mp3',blade:'Blade of Destiny (Instrumental).mp3',star:'Starlight Metal Knight (Instrumental).mp3',dun:'Dimly Lit Dungeon Lab (MP3).mp3'}; // (v3.41) aow: only in the simulator (salaSim, simGlic); dun: the old lab and its candle corridors
 // (v4.98) the recordings do not have the same loudness (up to 5 dB apart): each one is lowered to the level of the quietest (Spectral Apparition, -21.9 dB)
-const TRACK_DB={lab:-19.3,cour:-21,alc:-18.8,whim:-20,duel:-18.4,whisp:-17.4,spec:-21.9,flash:-17.6,aow:-19.7,arc:-18.9,gal:-16.1,blade:-15.8,star:-17.1,dun:-16.9,feast:-17.7};
+const TRACK_DB={acute:-21.2,apo:-20.1,chron:-20.1,clin:-16.5,dna:-17.5,duv1:-17.4,foc:-17.4,ign:-17.1,pip:-18.1,pix:-19.7,retro:-19.9,lab:-19.3,cour:-21,alc:-18.8,whim:-20,duel:-18.4,whisp:-17.4,spec:-21.9,flash:-17.6,aow:-19.7,arc:-18.9,gal:-16.1,blade:-15.8,star:-17.1,dun:-16.9,feast:-17.7};
 const trackGain=k=>k in TRACK_DB?Math.pow(10,(-21.9-TRACK_DB[k])/20):1;
-const PLAYLISTS={terreo:['lab','cour'],andar1:['alc','whim'],andar2:['whim','lab'],oculta:['dun'],sim:['aow','arc'],simVia:['aow','arc'],simReg:['gal','arc'],simLiga:['blade','aow'],ronda:['whisp','spec']}; // (v4.46) ronda: one playlist for the whole round, it goes on across the floors // (v3.41) Academy Overworld Theme only in the simulator, alone
+const PLAYLISTS={titulo:['alc'],foco:['foc'],prova:['clin'],dna:['dna'],missao:['retro'],mini:['pix'],raio:['duv1'],furto:['acute'],pistas:['chron'],gato:['pip'],trama:['apo'],terreo:['cour'],andar1:['whim'],andar2:['lab'],oculta:['dun'],sim:['aow','arc'],simVia:['aow','arc'],simReg:['gal','arc'],simLiga:['blade','aow'],ronda:['whisp','spec']}; // (v4.46) ronda: one playlist for the whole round, it goes on across the floors // (v3.41) Academy Overworld Theme only in the simulator, alone
 const MUSIC_ZONE={salaOculta:'oculta',salaCorredor:'oculta',salaCorredor2:'oculta',salaSim:'sim',simGlic:'sim'}; // (the music only: SCENE_ZONE still says they are on the 2nd floor)
 const SCENE_ZONE={terreo:'terreo',salaLab:'terreo',andar1:'andar1',sala101:'andar1',sala103:'andar1',andar2:'andar2',sala201:'andar2',sala204:'andar2',salaOculta:'andar2',salaCorredor:'andar2',salaCorredor2:'andar2',salaSim:'terreo',simGlic:'terreo'};
+/* (v5.31) the director: from the moment of the game to its playlist (class, exam, quest, minigame, the clue hunt...).
+   Everything here is plain HTML audio, with no Phaser. music.tick asks musZona at every frame; the duels, the dinner,
+   the race and the credits still bring their own track (music.special) and the director stays out. */
+const RESPIRO=10,CALMA=new Set(['terreo','andar1','andar2','foco','dna']); // seconds of silence between repeats, only while exploring
+const musEst={missao:false,furto:false,reuniao:false},MUS_REUNIAO=.35;
+const MUS_CONC=/^(quiz|review|laudo|manual|byte|prancheta|quadro|dz|segredo|emp)$/;
+function musZona(b){ // b: the playlist of the place
+  if(!startTime)return (state==='boot'||state==='intro')&&!document.documentElement.classList.contains('recarregando')?'titulo':b;
+  if(!b||NOITE||flags.finale||saidaOn||/^sim|^ronda/.test(b))return b;
+  if(state==='duelo')return 'raio';
+  if(b==='oculta')return b;
+  if(/^(caca|gulosa|traca)$/.test(state))return 'mini';
+  if(/^(byte|prancheta|quadro)$/.test(state))return 'missao';
+  if(state==='quiz'||state==='review')return 'prova';
+  if(adCena)return scene==='salaLab'?'dna':'foco';
+  const td=flags.td||0;
+  if(td===4&&musEst.furto)return 'furto';
+  if(td===5)return (flags.tdGato===1||flags.tdGato===2)&&!tdC().esconderijo?'gato':'pistas';
+  if(td===6)return 'trama';
+  if(musEst.missao)return 'missao';
+  return scene==='salaBib'?'foco':scene==='salaLab'?'dna':b;
+}
+// screens to read and think on, and the classes: half the volume
+const musConc=()=>startTime&&!NOITE&&!flags.finale&&!saidaOn&&(MUS_CONC.test(state)||adCena)?.5:1;
 const music=(()=>{
   // iPhone and iPad ignore the volume of an <audio> (always 100%): there the track goes through a gain node of the game's sound
   const volFixo=(()=>{try{const a=new Audio();a.volume=.5;return a.volume!==.5;}catch(e){return false;}})();
@@ -14741,10 +14766,10 @@ const music=(()=>{
   const liga=a=>{if(!volFixo||a._g||!ac)return;
     try{const g=ac.createGain();g.gain.value=a._v||0;ac.createMediaElementSource(a).connect(g);g.connect(ac.destination);a._g=g;}catch(e){}};
   const setV=(a,v)=>{if(!volFixo){a.volume=v;return;}a._v=v;liga(a);if(a._g)a._g.gain.value=v;};
-  const FADE=.8; // seconds for a full fade
-  let veio=null,els={},dir=0,cur=null,vol=volLido.m,zone=null,duck=1,fast=0,held=false,segue=null; // segue (v4.85): the track and second to go on from after a reload // held (v4.40): the pause menu stops the track where it is; duck: multiplies the volume (dramatic moments)
-  const pos={terreo:0,andar1:0,andar2:0,oculta:0,sim:0,simVia:0,simReg:0,simLiga:0,ronda:0}; // current track of each playlist
-  const level=()=>muted?0:vol*duck*trackGain(cur);
+  const FADE=2.5; // seconds for a full fade
+  let base=null,resp=0,seg=0,conc=1,veio=null,els={},dir=0,cur=null,vol=volLido.m,zone=null,duck=1,fast=0,held=false,segue=null; // segue (v4.85): the track and second to go on from after a reload // held (v4.40): the pause menu stops the track where it is; duck: multiplies the volume (dramatic moments)
+  const pos={titulo:0,foco:0,prova:0,dna:0,missao:0,mini:0,raio:0,furto:0,pistas:0,gato:0,trama:0,terreo:0,andar1:0,andar2:0,oculta:0,sim:0,simVia:0,simReg:0,simLiga:0,ronda:0}; // current track of each playlist
+  const level=()=>muted?0:vol*duck*conc*trackGain(cur);
   const track=z=>PLAYLISTS[z][pos[z]];
   function el(k){
     if(els[k])return els[k];
@@ -14758,7 +14783,7 @@ const music=(()=>{
     a.addEventListener('ended',()=>{ // next track of its playlist (fades in from silence)
       if(cur!==k||!zone)return; // a track shared by two floors only moves the playlist of the floor playing it
       if(track(zone)===k)pos[zone]=(pos[zone]+1)%PLAYLISTS[zone].length; // (in the simulator the track may still be the last activity's: then this one's list starts)
-      el(k).currentTime=0;cur=null;play(track(zone));preloadNext();
+      el(k).currentTime=0;cur=null;if(zone==='missao'){musEst.missao=false;if(musZona(base)!=='missao')return;}if(CALMA.has(zone)){resp=RESPIRO;return;}play(track(zone));preloadNext();
     });
     return els[k]=a;
   }
@@ -14767,21 +14792,31 @@ const music=(()=>{
     cur=k;if(segue&&k in segue){try{el(k).currentTime=segue[k];}catch(e){}delete segue[k];}if(held)return; // (v5.00) each track takes its own point back: a wrong track asked first no longer spends the note of the right one // (v4.40) paused: it starts when the menu closes
     try{const p=el(k).play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
   }
+  function dirige(dt){
+    if(!startTime&&!base){if(musZona(null)==='titulo'&&zone!=='titulo'){zone='titulo';play('alc');}return;}
+    if(zone===null)return; // a track of its own (duels, dinner, race, credits)
+    if(resp>0&&(resp-=dt)<=0){resp=0;if(!cur)play(track(zone));}
+    const z=musZona(base);if(z===zone){seg=0;return;}
+    if(/^sim/.test(base||''))return; // (the simulator has its own rule)
+    if(z!=='furto'&&(state==='dialog'||zone==='prova'&&!/^(mini|raio)$/.test(z)&&(seg+=dt)<4))return; // never in the middle of a talk
+    seg=0;resp=0;zone=z;play(track(z));
+  }
   function preloadNext(){ // the next track of this zone and the current one of the other zone
-    for(const z in PLAYLISTS){if((z==='oculta'||/^sim/.test(z)||z==='ronda')&&zone!==z)continue; // (the old lab's track only loads when the player gets there)
+    for(const z in PLAYLISTS){if(!/^(terreo|andar\d)$/.test(z)&&zone!==z)continue; // (the old lab's track only loads when the player gets there)
       el(z===zone?PLAYLISTS[z][(pos[z]+1)%PLAYLISTS[z].length]:track(z));}
   }
   return {
-    scene(name){const z0=zone;zone=(typeof NOITE!=='undefined'&&NOITE&&NOITE.n===4)?'ronda':MUSIC_ZONE[name]||SCENE_ZONE[name];
-      if(name==='simGlic'&&typeof rideSt!=='undefined'&&rideSt){const m=rideSt.mode;zone=m==='reg'?'simReg':m==='desafio'?'simLiga':'simVia';} /* (v5.18) Percorrer a via (trilho, emp), Regular a via, the Liga's challenge */if(!PLAYLISTS[zone])zone='terreo';
+    scene(name){if(saidaOn&&!flags.finale)return;const z0=zone;zone=(typeof NOITE!=='undefined'&&NOITE&&NOITE.n===4)?'ronda':MUSIC_ZONE[name]||SCENE_ZONE[name];
+      if(name==='simGlic'&&typeof rideSt!=='undefined'&&rideSt){const m=rideSt.mode;zone=m==='reg'?'simReg':m==='desafio'?'simLiga':'simVia';} /* (v5.18) Percorrer a via (trilho, emp), Regular a via, the Liga's challenge */if(!PLAYLISTS[zone])zone='terreo';base=zone;
+      if(!/^sim|^ronda/.test(zone)){const z=musZona(zone);if(z0&&state==='dialog'&&z0!=='titulo'&&PLAYLISTS[z0]&&!/^(sim|ronda|oculta)/.test(z0)&&z!=='oculta')zone=z0;else zone=z;if(zone===z0&&resp>0){veio=null;return;}}resp=0;
       // from one activity of the simulator to another (or its menu) the track is never cut: it plays to its end, then comes the new place's list (veio: the same after a reload)
       const sim=z=>/^sim/.test(z||''),fica=sim(zone)&&(cur?sim(z0):Object.keys(PLAYLISTS).some(z=>sim(z)&&PLAYLISTS[z].includes(veio)));if(!fica)play(track(zone));else{if(!cur)play(veio);el(track(zone));}veio=null;preloadNext();},
-    stop(){cur=null;},
+    stop(){cur=null;zone=null;base=null;resp=0;musEst.missao=musEst.furto=musEst.reuniao=false;},
     agora(){const a=cur&&els[cur],ts={};for(const k in els){const t=els[k].currentTime;if(t>0)ts[k]=t;}return {cur,t:a?a.currentTime:0,pos:Object.assign({},pos),ts};}, // (v4.85) for the reload; (v5.00) ts: the point of every track already played, not only the one playing
     continua(s){if(!s)return;try{for(const z in s.pos)if(z in pos)pos[z]=s.pos[z];}catch(e){}segue={};try{for(const k in s.ts||{})if(k in TRACKS)segue[k]=+s.ts[k]||0;}catch(e){}if(s.cur)segue[s.cur]=+s.t||0;veio=s.cur||null;},
     acorda(){if(held||!cur||!els[cur]||!els[cur].paused)return;try{const p=els[cur].play();if(p&&p.catch)p.catch(()=>{});}catch(e){}},
-    special(k,fim){zone=null;duck=1;fast=1.2;const a=el(k);a.loop=!fim;a.onended=fim||null;try{a.currentTime=0;}catch(e){}cur=null;play(k);}, // a track of its own, looping (not part of a floor playlist)
-    duck(f){if(f!==duck){duck=f;fast=1.2;}}, // quick drop/return of the volume
+    special(k,fim){zone=null;resp=0;duck=1;fast=1.2;const a=el(k);a.loop=!fim;a.onended=fim||null;try{a.currentTime=0;}catch(e){}cur=null;play(k);}, // a track of its own, looping (not part of a floor playlist)
+    duck(f){if(f===1&&saidaOn&&!flags.finale)f=musEst.reuniao?MUS_REUNIAO:LD_MUS.v;if(f!==duck){duck=f;fast=1.2;}}, // quick drop/return of the volume
     ducking(){return duck;},
     hold(b){held=!!b;
       if(held){for(const k in els)try{els[k].pause();}catch(e){}}
@@ -14789,6 +14824,7 @@ const music=(()=>{
     tick(dt){
       if(held)return;
       if(fast>0)fast-=dt;
+      {const c=musConc();if(conc!==c)conc=c<conc?Math.max(c,conc-dt*.5):Math.min(c,conc+dt*.5);}dirige(dt);
       for(const k in els){
         const a=els[k],to=k===cur?level():0,step=dt/(fast>0?.35:FADE)*Math.max(vol,.05);
         liga(a);const v=getV(a);
@@ -15881,7 +15917,7 @@ function saidaFinal(){ // the story ended away from the old lab (the arc came fi
   saidaNoite();
 }
 function saidaNoite(){
-  state='tdcut';music.duck(.4);
+  state='tdcut';if(music.agora().cur!==LD_MUS.k)music.special(LD_MUS.k);musEst.reuniao=true;music.duck(MUS_REUNIAO);
   const T_=$('transFinal');T_.textContent='';T_.hidden=false;void T_.offsetWidth;T_.classList.add('on');
   const p=document.createElement('p');p.textContent='No fim do dia...';T_.appendChild(p);
   setTimeout(()=>p.classList.add('on'),2700);
@@ -16382,7 +16418,7 @@ function posCreditos(c,then){
   box.style.cssText='position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;background:#07060b;opacity:0;transition:opacity 1.2s';
   cv_.width=W*S;cv_.height=H*S;cv_.style.cssText='image-rendering:pixelated;border:2px solid #1d1612;box-shadow:0 0 40px rgba(0,0,0,.8)';
   cap.style.cssText='margin:0;max-width:86vw;text-align:center;font-family:VT323,monospace;font-size:clamp(18px,3.4vh,30px);line-height:1.2;color:#efe3c8;min-height:3.6em;opacity:0;transition:opacity .45s';
-  box.append(cv_,cap);c.appendChild(box);requestAnimationFrame(()=>{box.style.opacity='1';});music.duck(0);
+  box.append(cv_,cap);c.appendChild(box);requestAnimationFrame(()=>{box.style.opacity='1';});music.special('dun');music.duck(.4);setTimeout(()=>music.duck(0),22000);
   const x=cv_.getContext('2d'),[esc,e]=mk(W*S,H*S);
   const room=document.createElement('canvas');room.width=W;room.height=H;const rc=room.getContext('2d'); // the room with its furniture, without people
   rc.drawImage(bgLeve(bgS204),0,0); // (v4.39) it may already be a picture
@@ -16470,7 +16506,7 @@ espiral(true,env,r_,x);fumaca(false);{const m=t>32.4&&t<48.8?sm(t,32.4,33.2):0;i
       for(let i=0;i<14;i++){const u=(A*.23+i*.37)%1,bx=W/2-52+(i*41%104),by=196-u*120;if(by<94||bx<W/2-50||bx>W/2+50){x.globalAlpha=fr*(1-u);x.fillStyle=i%3?'#2ee6a0':'#c9ffe6';x.fillRect(Math.round(bx)*S,Math.round(by+dy)*S,S*(i%3?1:2),S*(i%3?1:2));}}x.globalAlpha=1;}
     const vd=sm(t,10,10.8)*(1-sm(t,13.2,14.4));if(vd>0){x.save();x.globalCompositeOperation='lighter';cor(PX(322),PY(76),34*z,'30,230,150',.42*vd);x.restore();}
     if(t<PC_DUR)return requestAnimationFrame(frame);
-    pcAvanca=null;box.style.opacity='0';setTimeout(()=>{box.remove();music.duck(duck0);then();},1200);
+    pcAvanca=null;box.style.opacity='0';setTimeout(()=>{box.remove();music.stop();then();},1200);
   })(performance.now());
 }
 $('btn-carta').addEventListener('click',e=>{e.stopPropagation();agSegue();});
@@ -18115,7 +18151,7 @@ function netoReg(fim){ // (v4.63) telling Prof. Neto about the regulation
    the last step is done. Each step has a target (alvo): a student's key or an object's id. They talk at the desk, in the
    room, or at lunch (miniFala). Points only at the hand-in, to a person. The third-party panels are in TAREFAS. */
 const mq=k=>flags['m_'+k]|0;
-function mqSet(k,v){flags['m_'+k]=v;updatePauseExtra();}
+function mqSet(k,v){flags['m_'+k]=v;musEst.missao=v>0&&v<MINI[k].passos.length;updatePauseExtra();}
 const miniAluno=o=>{if(typeof o.key==='string')return o.key;const m=/^carteira(\d+)$/.exec(o.id||'');return m&&SEATED[m[1]]&&!recessOut(m[1])?SEATED[m[1]][0]:null;};
 const miniPronto=()=>!!flags.cracha&&!!flags.saiu101;
 const miniFeita=k=>mq(k)>=MINI[k].passos.length;
@@ -23563,7 +23599,7 @@ const crHora=()=>'21h0'+Math.max(0,Math.min(9,Math.floor((CR_TEMPO-(flags.corrid
 Object.assign(TRACKS,{corA:'Chrome Hero Groove (Instrumental).mp3',corB:'Crimson Card Knight (Instrumental).mp3',corC:'Metal Hero Action (Instrumental).mp3'});
 Object.assign(TRACK_DB,{corA:-17.1,corB:-16.3,corC:-16.5});
 // the three tracks of the race, one after the other: each plays to its end, then the next (C.m: which one, kept through the reloads)
-function crMusica(){const C=flags.corrida,K=['corA','corB','corC'],k=K[C&&C.m||0];try{if(music.agora().cur!==k)music.special(k,()=>{if(music.agora().cur!==k||!flags.corrida)return;flags.corrida.m=(K.indexOf(k)+1)%3;crMusica();});music.duck(NOITE&&NOITE.podio?.15:.45);}catch(_){}}
+function crMusica(){const C=flags.corrida,K=['ign','corA','corB','corC'],k=K[C&&C.m||0];try{if(music.agora().cur!==k)music.special(k,()=>{if(music.agora().cur!==k||!flags.corrida)return;flags.corrida.m=(K.indexOf(k)+1)%4||1;crMusica();});music.duck(NOITE&&NOITE.podio?.15:.45);}catch(_){}}
 {const s0=music.scene;music.scene=function(){if(crOn())return;return s0.apply(music,arguments);};} // (the race has its own track on every floor)
 
 /* ---- the people of the race ---- */

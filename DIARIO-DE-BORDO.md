@@ -26,6 +26,14 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-28 — Notebook Windows — próxima versão (5.31), ainda não publicada
+- Trilha por momento do jogo, com 11 músicas da pasta que ainda não tocavam. Tudo é áudio HTML, no módulo `music`: nada depende do Phaser nem mexe nele.
+- Peças novas, logo antes de `const music=`: `musZona` (diz a música do momento), `musEst`, `musConc`, `RESPIRO` e `MUS_REUNIAO`. Dentro do módulo: `dirige(dt)`, chamado por `music.tick`, e os campos `base`, `resp`, `seg` e `conc`. Mudaram também `TRACKS`, `TRACK_DB`, `PLAYLISTS`, `pos`, `FADE` (2,5 s), `preloadNext`, `scene`, `stop`, `special` e `duck`.
+- Cada andar tem uma música só. Entre as repetições há 10 s de silêncio, apenas na exploração. Conversa comum não troca de música. Aulas, perguntas e telas de leitura tocam na metade do volume.
+- Fora do módulo: `tdLarissaVem` e `tdInvCh` (furto do livro), a emboscada (35% a 40%), `saidaNoite` (a reunião da Liga com Feast of Alchemy a 35%), `posCreditos` (22 s do tema do Tadeo, depois silêncio até o fim), `mqSet` e `crMusica` (a corrida começa com Ignite the Spark).
+- Não mudaram: os dois duelos com Flash Duel e o silêncio entre eles, jantar, ronda, simulador, duelo dos professores e créditos.
+- PC Linux: trazer estas mudanças para os fontes.
+
 ### 2026-12-28 — Notebook Windows — versão 5.30
 - Duelo com o Tadeo, primeira parte: o diário volta a brilhar na mão do jogador e não fica mais transparente (em tdDuelDraw, um comentário no meio da linha engolia o código do brilho).
 - PC Linux: trazer esta mudança para os fontes.
