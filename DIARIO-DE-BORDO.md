@@ -32,6 +32,7 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 - Depois da resposta certa, a reação aparece no sítio (`drawEfx`, `EFX_T`) e só então a molécula se transforma (`NUV_K`). O submarino passa livre pelas enzimas, e o túnel fica trancado até as 10 reações (`drawComporta`). Bolhas na frente e atrás do submarino (`drawBolhas`).
 - Só esta fase ficou mais longa: `EMP_D`, `EMP_W` e `TUN_X` são dela, e `SCENE_W.simGlic` agora depende do modo. O trilho, Acelerar/Frear e a Liga continuam com `glicX` e `GLIC_W`. O cenário dela é desenhado na hora, sem tela gravada: com 4282 px, passaria do limite de alguns celulares.
 - Menu das moléculas: o teclado chega aos botões VOLTAR e CONFIRMAR (seta para baixo; `emp.pe`).
+- Texto de ajuda da fase do submarino atualizado, no teclado e no toque (`AJ_TXT.via2`).
 - Quem já tinha jogado a fase vê uma vez as duas falas novas do simulador (`flags.empSitio`, no lugar de `flags.empTun`).
 - PC Linux: trazer estas mudanças para os fontes.
 
