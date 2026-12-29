@@ -26,7 +26,7 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
-### 2026-12-29 — Notebook Windows — próxima versão (5.33), ainda não publicada
+### 2026-12-29 — Notebook Windows — versão 5.33
 - Nome padronizado em todo o jogo: frutose-1,6-bisfosfato (antes, "bifosfato" em alguns lugares).
 - Percorrer a via, fase 2 (submarino), refeita. Enzimas desenhadas como fitas, com o triplo da distância entre elas, cada uma com a sua garra (`GARRA`, `pInteira`) e em profundidades diferentes (`sitX`, `SIT_Y`, `SIT_L`). A caixa da molécula precisa encaixar no sítio ativo para abrir o menu (`empEncaixa`, `abertura`) e solta em qualquer direção.
 - Depois da resposta certa, a reação aparece no sítio (`drawEfx`, `EFX_T`) e só então a molécula se transforma (`NUV_K`). O submarino passa livre pelas enzimas, e o túnel fica trancado até as 10 reações (`drawComporta`). Bolhas na frente e atrás do submarino (`drawBolhas`).
@@ -37,6 +37,10 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 - Submarino, toque e mouse: a caixa encaixada agora sai do sítio ativo ao tocar em outro ponto ou ao ser arrastada; tocar na caixa sem arrastar abre a escolha (`empNoSitio`, `tGo.en`, `tDrag.cx`).
 - Duelo do Lorde Cianeto: a última rodada (três acertos seguidos) tem agora as mesmas duas nuvens verdes da primeira sobre a barra (`D.nv` em `ldTick` e `ldDraw`, com `lv!==1`).
 - Quem já tinha jogado a fase vê uma vez as duas falas novas do simulador (`flags.empSitio`, no lugar de `flags.empTun`).
+- Formatos de tela, tela em pé (mais alta que larga; `peOn`, classe `pe` no `body`). A cena ocupa a tela, a câmera acompanha o jogador (no submarino, `peCam`) e o rodapé com autoria e versão fica sempre visível. Nos simuladores e nos duelos, a cena fica em cima e um painel próprio embaixo, com os botões (no duelo, "AGORA!"). A tela deitada do computador e do tablet continua igual.
+- Submarino em pé: a cena tem 640 de altura em vez de 224, só enquanto a fase dura. Por isso `H`, `AL`, `TUN_Y0` e `TUN_Y1` deixaram de ser constantes, e `SIT_Y`, `ENZ_Y` e `SUB_DY` mudam de valor: tudo é trocado em `alSet`, chamada por `alTroca` no começo de `render`. Girar a tela no meio da fase mantém o submarino na mesma enzima.
+- Folhas e atividades em pé e no celular deitado: classes `fo` (em pé), `fd` (celular deitado) e `ob` (atividades desenhadas), funções `foOn` e `foDe`. O meio da folha rola, e título e botões ficam parados. Quadro da galactose, prancheta, Byte e Seu Apagador têm arrumação própria em cada formato. Nada de setas marrons para baixo: o Aldair não gosta.
+- Ainda no formato antigo: abertura, pausa, bolsa e diário, e a tela das sílabas de A Grande Corrida. Vão ser decididos nas próximas versões.
 - PC Linux: trazer estas mudanças para os fontes.
 
 ### 2026-12-28 — Notebook Windows — versão 5.32
