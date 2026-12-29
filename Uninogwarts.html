@@ -5196,7 +5196,7 @@ function profScript(o,dt){
 function profStep(o,dt){if(o.script)profScript(o,dt);else if(o.sat)o.moving=false;else updateWalker(o,dt);profDuvida(o);}
 // (v3.95) going round the class: when they stop by a student, now and then, a question being answered
 const PROF_DUVIDAS={aldair:['Isso! A hexocinase gasta ATP para prender a glicose na célula.','Quase: a PFK-1 é o principal ponto de controle.','Boa pergunta! Releia a reação 6 com calma.','Ótimo raciocínio. Agora, e o saldo de ATP?'],
-  heloisa:['Calma, vamos por partes: primeiro a fase preparatória.','Isso mesmo! A aldolase quebra a frutose-1,6-bifosfato em duas trioses.','Olhe o cartaz da reação 2 na parede: ajuda.','Muito bem! Quem regenera o NAD+ na hemácia?']};
+  heloisa:['Calma, vamos por partes: primeiro a fase preparatória.','Isso mesmo! A aldolase quebra a frutose-1,6-bisfosfato em duas trioses.','Olhe o cartaz da reação 2 na parede: ajuda.','Muito bem! Quem regenera o NAD+ na hemácia?']};
 function profDuvida(o){
   const parado=!o.moving&&!o.sat&&!o.script&&o.wait>1.5;
   if(parado&&!o._duv){o._duv=true;if(scene==='sala101'&&!flags.seated&&Math.random()<.45){const L=PROF_DUVIDAS[o===aldair?'aldair':'heloisa'];try{balao(o,L[(Math.random()*L.length)|0],.2,'sala101');}catch(_){}}}
@@ -9307,7 +9307,7 @@ const GLIC_ENZ=['','Hexocinase','Fosfo-hexose-isomerase','Fosfofrutocinase-1','A
   'Gliceraldeído-3-fosfato-desidrogenase','Fosfoglicerato-cinase','Fosfoglicerato-mutase','Enolase','Piruvato-cinase'];
 // molecule names broken into narrow lines: each label stays on its own line between two reactions and never
 // reaches into the enzyme's stretch (substrate | enzyme | product, 64 px from label to enzyme)
-const GLIC_MOL=['GLICOSE','GLICOSE-\n6-FOSFATO','FRUTOSE-\n6-FOSFATO','FRUTOSE-\n1,6-BIFOSFATO','DI-HIDROXI-\nACETONA-\nFOSFATO +\nGLICERAL-\nDEÍDO-3-\nFOSFATO',
+const GLIC_MOL=['GLICOSE','GLICOSE-\n6-FOSFATO','FRUTOSE-\n6-FOSFATO','FRUTOSE-\n1,6-BISFOSFATO','DI-HIDROXI-\nACETONA-\nFOSFATO +\nGLICERAL-\nDEÍDO-3-\nFOSFATO',
   '2 GLICERAL-\nDEÍDO-3-\nFOSFATO','2 (1,3-BIFOS-\nFOGLICERATO)','2 (3-FOSFO-\nGLICERATO)','2 (2-FOSFO-\nGLICERATO)','2 FOSFOENOL-\nPIRUVATO','2 PIRUVATO'];
 const molTxt=m=>m.replace(/-\n/g,'-').replace(/\n/g,' '); // the name in one line, for messages
 // label box of a molecule, its bottom edge at y 100
@@ -9588,10 +9588,10 @@ function glicVer(n){
 // one question per reaction; the first option is the right one, shown shuffled
 const GLIC_Q={
   1:['Além da glicose, o que a hexocinase consome?',['Um ATP, com Mg²⁺','Um ADP, com Mg²⁺','Um NAD⁺, com K⁺','Um GTP, com K⁺']],
-  2:['O que a fosfo-hexose-isomerase forma a partir da glicose-6-fosfato?',['Frutose-6-fosfato','Glicose-1-fosfato','Frutose-1,6-bifosfato','Frutose-1-fosfato']],
+  2:['O que a fosfo-hexose-isomerase forma a partir da glicose-6-fosfato?',['Frutose-6-fosfato','Glicose-1-fosfato','Frutose-1,6-bisfosfato','Frutose-1-fosfato']],
   3:['Qual é o ΔG\'° da reação 3, segundo o cartaz?',['−14,2 kJ/mol','+14,2 kJ/mol','−31,4 kJ/mol','+1,7 kJ/mol']],
   4:['Quantos carbonos tem cada produto da aldolase?',['Três carbonos cada um','Seis carbonos cada um','Dois e quatro carbonos','Um e cinco carbonos']],
-  5:['Que molécula a triose-fosfato-isomerase converte em gliceraldeído-3-fosfato?',['Di-hidroxiacetona-fosfato','Frutose-1,6-bifosfato','1,3-bifosfoglicerato','Fosfoenolpiruvato']],
+  5:['Que molécula a triose-fosfato-isomerase converte em gliceraldeído-3-fosfato?',['Di-hidroxiacetona-fosfato','Frutose-1,6-bisfosfato','1,3-bifosfoglicerato','Fosfoenolpiruvato']],
   6:['Qual coenzima é reduzida na reação 6?',['NAD⁺, que vira NADH + H⁺','FAD, que vira FADH₂','NADP⁺, que vira NADPH','ADP, que vira ATP']],
   7:['O que a fosfoglicerato-cinase forma além do 3-fosfoglicerato?',['Um ATP, a partir de ADP','Um NADH, a partir de NAD⁺','Um ADP, a partir de ATP','Um GTP, a partir de GDP']],
   8:['O que a fosfoglicerato-mutase faz?',['Leva o fosfato do carbono 3 ao 2','Leva o fosfato do carbono 2 ao 3','Retira o fosfato e forma ATP','Retira uma molécula de água']],
@@ -10315,8 +10315,8 @@ const EMP_TRI={ // the groups on each carbon of a triose: =O above, P/OH/CH3 bel
   pir:{n:'PIRUVATO',c:[['COO⁻'],['=O'],['CH₃']]}};
 const EMP_ETAPA=[['ring6',[]],['ring6',[6]],['ring5',[6]],['ring5',[1,6]],['tri','dhap','g3p'],['tri','g3p','g3p'],['tri','bpg','bpg'],
   ['tri','pg3','pg3'],['tri','pg2','pg2'],['tri','pep','pep'],['tri','pir','pir']];
-const EMP_CURTO=['GLICOSE','GLICOSE-6-FOSFATO','FRUTOSE-6-FOSFATO','FRUTOSE-1,6-BIFOSFATO','DHAP + G3P','2 G3P','2 (1,3-BPG)','2 (3-PG)','2 (2-PG)','2 PEP','2 PIRUVATO'];
-const EMP_NOME=['Glicose','Glicose-6-fosfato','Frutose-6-fosfato','Frutose-1,6-bifosfato','Di-hidroxiacetona-fosfato e gliceraldeído-3-fosfato',
+const EMP_CURTO=['GLICOSE','GLICOSE-6-FOSFATO','FRUTOSE-6-FOSFATO','FRUTOSE-1,6-BISFOSFATO','DHAP + G3P','2 G3P','2 (1,3-BPG)','2 (3-PG)','2 (2-PG)','2 PEP','2 PIRUVATO'];
+const EMP_NOME=['Glicose','Glicose-6-fosfato','Frutose-6-fosfato','Frutose-1,6-bisfosfato','Di-hidroxiacetona-fosfato e gliceraldeído-3-fosfato',
   '2 gliceraldeído-3-fosfato','2 (1,3-bifosfoglicerato)','2 (3-fosfoglicerato)','2 (2-fosfoglicerato)','2 fosfoenolpiruvato','2 piruvato'];
 const EMP_FX=['','gastou 1 ATP','','gastou 1 ATP','a hexose se partiu em duas trioses','a DHAP virou gliceraldeído-3-fosfato','formou 2 NADH',
   'formou 2 ATP','o fosfato mudou de carbono','saiu água','formou 2 ATP'];
@@ -17420,7 +17420,7 @@ function t2BanRoom(kind,sc,floor){
     peca({id:id+'_planta1',name:'Samambaia',cx:350,top:176,base:206,solid:{x:342,y:198,w:16,h:8}},T3_PLANTAB_IMG,1,1,22,30,339,176,falaPlanta);
   }else{
     add({id:id+'_penteadeira',name:'Penteadeira',cx:103,top:4,base:70,solid:{x:79,y:60,w:48,h:10},draw:()=>{if(!t3Pronta(T3_PENTE_IMG))return; // (v5.10) bigger, against the north wall
-        t3S={ax:103,ay:70,k:1.3};t3D(T3_PENTE_IMG,11,5,44,51,81,19);t3S=null;},act:()=>say(['Uma penteadeira antiga, com o espelho em arco pontudo. Em cima, um vidrinho de perfume verde.','Preso no canto do espelho, um bilhete: "Lembrete: frutose-1,6-bifosfato cai na prova!"'].map(t=>({t})))});
+        t3S={ax:103,ay:70,k:1.3};t3D(T3_PENTE_IMG,11,5,44,51,81,19);t3S=null;},act:()=>say(['Uma penteadeira antiga, com o espelho em arco pontudo. Em cima, um vidrinho de perfume verde.','Preso no canto do espelho, um bilhete: "Lembrete: frutose-1,6-bisfosfato cai na prova!"'].map(t=>({t})))});
     peca({id:id+'_pufe',name:'Pufe de veludo',cx:103,top:72,base:92,solid:{x:95,y:84,w:16,h:8}},T3_PUFE_IMG,0,0,24,20,91,72,['Um pufe de veludo verde, macio demais. Quem senta aqui esquece da aula.']);
     peca({id:id+'_lixo',name:'Lixeira',cx:141,top:50,base:70,solid:{x:135,y:64,w:12,h:6}},T3_LIXEIRA_IMG,1,1,12,20,135,50,falaLixo); // (v5.13) against the north wall, right of the dressing table
     add({id:id+'_toalhas',name:'Armário de toalhas',cx:552,top:19,base:70,solid:{x:538,y:58,w:28,h:12},draw:()=>{if(!t3Pronta(T3_TOALHAS_IMG))return;t3S={ax:566,ay:70,k:1.3};t3D(T3_TOALHAS_IMG,5,6,22,39,544,31);t3S=null;}, // (v5.12) in the NE corner, against the north and east walls, 30% bigger (like the dressing table)

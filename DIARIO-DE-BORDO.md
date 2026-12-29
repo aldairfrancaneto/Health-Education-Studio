@@ -26,6 +26,10 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-29 — Notebook Windows — próxima versão (5.33), ainda não publicada
+- Nome padronizado em todo o jogo: frutose-1,6-bisfosfato (antes, "bifosfato" em alguns lugares).
+- PC Linux: trazer estas mudanças para os fontes.
+
 ### 2026-12-28 — Notebook Windows — versão 5.32
 - Padrão novo em todo o jogo: primeiro escolher, depois CONFIRMAR, também no toque. Vale para a pergunta do Percorrer a via (falas com `conf:true` começam com `dialog.ch=-1`), Acelerar/Frear a via e Liga (`R.esc`, `R.confRc` em `drawRegTray`), Dona Traça, Seu Byte, Dona Prancheta, quadro do Seu Apagador e fichas do bilhete anônimo (`sg.esc`). Ficaram de fora os duelos, o manual e as sílabas da corrida.
 - Dona Gulosa: cada lanche cai uma vez só (`st.indo`), e o jogador sempre escolhe o próximo.
