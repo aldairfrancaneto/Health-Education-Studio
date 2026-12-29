@@ -33,6 +33,8 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 - Só esta fase ficou mais longa: `EMP_D`, `EMP_W` e `TUN_X` são dela, e `SCENE_W.simGlic` agora depende do modo. O trilho, Acelerar/Frear e a Liga continuam com `glicX` e `GLIC_W`. O cenário dela é desenhado na hora, sem tela gravada: com 4282 px, passaria do limite de alguns celulares.
 - Menu das moléculas: o teclado chega aos botões VOLTAR e CONFIRMAR (seta para baixo; `emp.pe`).
 - Texto de ajuda da fase do submarino atualizado, no teclado e no toque (`AJ_TXT.via2`).
+- Submarino, tela deitada: a câmera se aproxima perto da enzima que brilha e se afasta na viagem (`empZoom`, `EMP_ZM`). A ampliação é feita na montagem do quadro pelo Phaser (`Motor.zoom`, em `Motor.compor` e `apresentar`): só a cena cresce; placar e avisos ficam na camada marcada `fixo`. `tWorld` já desconta o zoom.
+- Submarino, toque e mouse: a caixa encaixada agora sai do sítio ativo ao tocar em outro ponto ou ao ser arrastada; tocar na caixa sem arrastar abre a escolha (`empNoSitio`, `tGo.en`, `tDrag.cx`).
 - Quem já tinha jogado a fase vê uma vez as duas falas novas do simulador (`flags.empSitio`, no lugar de `flags.empTun`).
 - PC Linux: trazer estas mudanças para os fontes.
 

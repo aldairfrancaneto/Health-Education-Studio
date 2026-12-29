@@ -2540,12 +2540,17 @@ window.Motor=(function(){
     iN=0;rN=0;prof=0;
     let atE=null;
     if(B.atN){if(B.atC.__ver!=null)B.atC.__ver++;atE=texDe(B.atlas);if(atE){atE.fixo=true;filtro(atE,false);}}
+    const zm=B.zm;let k_=0;
     for(const it of B.fila){
+      const iA=iN,rA=rN,zoo=zm&&k_++<B.nz;
       if(it.t==='a'){if(atE)poe(atE,frameDe(atE,0,it.i*B.atH,B.atW,B.atH),0,0,it.sw/B.atW,it.sh/B.atH,0,1,0,false);}
       else if(it.t==='v'){const t=it.tela;if(it.novo&&t.c2.__ver!=null)t.c2.__ver++;const e=texDe(t.c);if(!e)continue;e.fixo=true;
         poe(e,'__BASE',it.bx,it.by,1,1,0,1,0,false).setCrop(0,0,it.bw,it.bh);}
       else if(it.t==='r'){const o=ret();o.setPosition(it.x,it.y);o.setSize(it.w,it.h);o.setFillStyle(it.c,it.a);o.setBlendMode(it.bl);}
       else{const o=poe(it.e,it.fr,it.x,it.y,it.kx,it.ky,it.rot,it.a,it.bl,it.suave);if(it.fx||it.fy)o.setFlip(it.fx,it.fy);}
+      if(zoo){ // (v5.33) the submarine phase comes closer at the enzymes
+        for(let i=iA;i<iN;i++){const o=IMGS[i];o.setPosition((o.x-zm.x)*zm.z,(o.y-zm.y)*zm.z);o.setScale(o.scaleX*zm.z,o.scaleY*zm.z);}
+        for(let i=rA;i<rN;i++){const o=RECTS[i];o.setPosition((o.x-zm.x)*zm.z,(o.y-zm.y)*zm.z);o.setSize(o.width*zm.z,o.height*zm.z);}}
     }
     for(let i=iN;i<IMGS.length;i++)if(IMGS[i].visible)IMGS[i].setVisible(false);
     for(let i=rN;i<RECTS.length;i++)if(RECTS[i].visible)RECTS[i].setVisible(false);
@@ -2565,7 +2570,8 @@ window.Motor=(function(){
     atlasComeca(B,W,H,1+splits.length);
     camada(B,base,bx,by,sw,sh);
     gravar(textos,B,sw,sh);
-    for(const sp of splits){gravar(sp.fn,B,sw,sh);const c2=vigiar(sp.L.getContext('2d'));if(!c2.__vazio)camada(B,sp.L,0,0,sw,sh);}
+    B.nz=1e9;for(const sp of splits){if(sp.fixo)B.nz=Math.min(B.nz,B.fila.length);gravar(sp.fn,B,sw,sh);const c2=vigiar(sp.L.getContext('2d'));if(!c2.__vazio)camada(B,sp.L,0,0,sw,sh);}
+    B.zm=M.zoom&&M.zoom.z>1.001?{z:M.zoom.z,x:M.zoom.x*sw/W,y:M.zoom.y*sh/H}:null;
     pend=B;
     faxina();
   };
@@ -9754,6 +9760,17 @@ function drawTunnels(front){
 function pxWrapBal(s_,max){const n=pxWrap(s_,max).length;if(n<2)return pxWrap(s_,max);let lo=1,hi=max;while(lo<hi){const m=(lo+hi)>>1;if(pxWrap(s_,m).length<=n)hi=m;else lo=m+1;}return pxWrap(s_,lo);}
 function pxWrap(s_,max){const out=[];let cur='';for(const w of s_.split(' ')){const t=cur?cur+' '+w:w;if(pxW(t)>max&&cur){out.push(cur);cur=w;}else cur=t;}if(cur)out.push(cur);return out;}
 function hudRow(s_,y,bg,line,col){const w=pxW(s_)+10,x=camX+Math.round((W-w)/2);r(x,y,w,10,bg);r(x,y,w,1,line);pxText(s_,x+5,y+3,col);}
+// (v5.33) the camera of the submarine: the whole width on the way, closer when the box is near the glowing enzyme.
+// Only the scene grows: the score and the notices keep their size. Returns true while it is closer
+const EMP_ZM={z:1,x:0,y:0,cx:0,cy:0,t:0};
+function empZoom(){const Z=EMP_ZM;if(!empOn()||!rideSt||(typeof peOn==='function'&&peOn())){Z.z=1;Z.x=Z.y=0;Z.t=0;if(window.Motor)Motor.zoom=null;return false;}
+  const R=rideSt,now=performance.now()/1000,n=R.stage+(R.cloud&&R.cloud.swap?0:1),sx=subMeio(),sy=subCasco()+30;let k=0,ax=sx,ay=sy,alvo=1;
+  if(n<=10&&!R.boom){const c=SIT_L[n]==='C',d=Math.max(Math.abs(sitX(n)-sx),Math.abs(sitY(n)+16-sy)*.8);k=Math.max(0,Math.min(1,(170-d)/110));k=k*k*(3-2*k);
+    ax+=k*(sitX(n)+(enzX(n)-sitX(n))*.47+(c?14:0)-ax);ay+=k*(sitY(n)+(c?51:27)-ay);alvo=1+k*(c?.24:.36);}
+  if(!Z.t||Math.abs(ax-Z.cx)>300){Z.cx=ax;Z.cy=ay;Z.z=Z.t?Z.z:1;}
+  const f=1-Math.exp(-Math.min(.1,now-(Z.t||now))*4.5);Z.t=now;Z.z+=(alvo-Z.z)*f;Z.cx+=(ax-Z.cx)*f*1.4;Z.cy+=(ay-Z.cy)*f*1.4;
+  const w=W/Z.z,h=H/Z.z;Z.x=Math.max(0,Math.min(W-w,Z.cx-camX-w/2));Z.y=Math.max(0,Math.min(212-h>0?212-h:0,Z.cy-h/2));if(H-h<Z.y)Z.y=H-h;
+  if(Z.z<1.002){Motor.zoom=null;return false;}Motor.zoom=Z;return true;}
 function drawRideHud(){
   g=fctx;if(!rideSt)return;
   if(rideSt.mode==='trilho')hudRow('PERCORRER A VIA · REAÇÕES COMPLETAS: '+viaFeitas()+' DE 10',1,'#0b1220','#5fb4f0','#efe3c8');
@@ -15310,7 +15327,7 @@ cvTela.addEventListener('mousemove',e=>{if(!inSim())return;const i=simHit(e);if(
 const viaPtr=e=>{const t=e.pointerType||lastPtr;return t==='touch'||t==='mouse'||t==='pen';}; // (v4.73) the mouse walks like the finger (pointerdown)
 cvTela.addEventListener('click',e=>{if(!inSim()&&viaPtr(e))return;if(state==='tdDuel'){unlockAudio();tdDuelHit();return;}if(inSim()){const i=simHit(e);if(i>=0){simSel=i;unlockAudio();simSelect();}return;}if(regOn()){if(!tapped(e)&&regMonta()){unlockAudio();regClick(e);}return;}if(tapped(e))return;unlockAudio();if(state==='play')interact();});
 let tGo=null,tDrag=null; // tGo: where the player is walking to {x,y,o,sc}; tDrag: the finger still on the screen
-function tWorld(e){const b=cvTela.getBoundingClientRect();return{x:camX+(e.clientX-b.left)/b.width*W,y:camY+(e.clientY-b.top)/b.height*H};}
+function tWorld(e){const b=cvTela.getBoundingClientRect();const m=window.Motor&&Motor.zoom||{z:1,x:0,y:0};return{x:camX+m.x+(e.clientX-b.left)/b.width*W/m.z,y:camY+m.y+(e.clientY-b.top)/b.height*H/m.z};}
 const inRc=(p,r_,m=0)=>r_&&p.x>=r_.x-m&&p.x<=r_.x+r_.w+m&&p.y>=r_.y-m&&p.y<=r_.y+r_.h+m;
 // (v4.81) the side-wall doors: a tall place to talk to it (the whole height of the doorway) at a wall thing
 const ladoPorta=o=>o.wall&&o.zone&&o.zone.h>=48&&o.zone.w<=30;
@@ -15338,7 +15355,7 @@ function tClampY(y,x){ // keep the target on the floor (in the new areas it goes
 }
 // the player walks in a straight line; something in the way: he stops, and the finger shows another way
 function tSetGoal(p,o){
-  let x=p.x,y=tClampY(p.y,p.x);
+  let x=p.x,y=empOn()?p.y:tClampY(p.y,p.x);
   // (v4.81) the candle corridors: a tap near one end goes through its archway (to the middle of the doorway and on)
   if(!o&&isCor()){if(p.x<COR_HW+44){x=-60;y=COR_MID;}else if(p.x>CW-COR_HW-44){x=CW+60;y=COR_MID;}}
   if(o){const z=o.zone,m=Math.min(4,z.w/3,z.h/3); // the nearest spot inside the place where one talks to it
@@ -15346,6 +15363,8 @@ function tSetGoal(p,o){
     if(ladoPorta(o)){x=z.x+z.w/2;y=Math.max(z.y+m,Math.min(z.y+z.h-m,o.oy??(z.y+z.h/2)));}} // (v4.81) a side door: its middle
   tGo={x,y,o,sc:scene,still:0,lx:player.x,ly:player.y};
 }
+// (v5.33) a tap on the glowing enzyme, or on its site, takes the box there; with the box already there, any tap takes it out
+function empNoSitio(p){const R=rideSt,n=R.stage+1;return n<=10&&!R.enc&&((Math.abs(p.x-sitX(n))<66&&Math.abs(p.y-sitY(n)-28)<44)||(Math.abs(p.x-enzX(n))<50&&Math.abs(p.y-ENZ_Y[n])<42));}
 cvTela.addEventListener('pointerdown',e=>{
   if(e.pointerType!=='touch'&&e.pointerType!=='pen'&&!(e.pointerType==='mouse'&&e.button===0))return; // (v4.73) the mouse's left button too
   touchOn=e.pointerType!=='mouse';unlockAudio();e.preventDefault();
@@ -15355,22 +15374,24 @@ cvTela.addEventListener('pointerdown',e=>{
   if(aulaAssento)return; // (v3.31)
   if(aulaEspera()){const p_=tWorld(e),st=aulaSentaNoPonto(p_.x,p_.y)||aulaSentaPerto(p_.x,p_.y+10,22);if(st){if(aulaSentaEncostado()===st||Math.hypot(st.x-player.x,st.y-player.y)<60){aulaSentar(st);return;}tSetGoal({x:st.x,y:st.y+8},null);return;}}
   if(regOn()){if(regMonta())regClick(e);return;} // (v3.07)
-  if(empOn()&&empNaPorta()){const p_=tWorld(e);if(Math.abs(p_.x-subMeio())<CX_W/2+3&&p_.y>subTopo(rideSt)&&p_.y<subBase(rideSt)+16){empEnter();return;}} // (v3.15)
+  if(empOn()&&empNaPorta()){const p_=tWorld(e);if(Math.abs(p_.x-subMeio())<CX_W/2+3&&p_.y>subTopo(rideSt)&&p_.y<subBase(rideSt)+16){tGo=null;tDrag={id:e.pointerId,cx:true,x0:e.clientX,y0:e.clientY,dx:subMeio()-p_.x,dy:subCasco()-p_.y};return;}} // (v3.15) (v5.33) a tap on the box opens the choice (when the finger goes up); dragging it takes it out of the site
   if(scene==='simGlic'&&rideSt&&rideSt.mode==='desafio')return;
   const p=tWorld(e),near=nearest();
   // the "ENTER · NAME" label over the player, or the player himself: talk to whoever is next to him
   if(near&&inRc(p,tLabel,2)){tGo=null;interact();return;} // (v5.17) the label is over the thing now; a tap next to the player walks (it used to talk)
   const o=tObjAt(p);
   if(o&&o===near){tGo=null;interact();return;}
-  tSetGoal(p,o);tDrag={id:e.pointerId,o:!!o,x0:p.x,y0:p.y};
+  tSetGoal(p,o);if(empOn())tGo.en=empNoSitio(p);tDrag={id:e.pointerId,o:!!o,x0:p.x,y0:p.y};
 });
 cvTela.addEventListener('pointermove',e=>{
   if(!tDrag||e.pointerId!==tDrag.id||state!=='play')return;
   const p=tWorld(e);
+  if(tDrag.cx){if(Math.hypot(e.clientX-tDrag.x0,e.clientY-tDrag.y0)<10)return;tDrag.cx=false;}
+  if(empOn()&&tDrag.dx!=null){p.x+=tDrag.dx;p.y+=tDrag.dy;}
   if(tDrag.o){if(Math.hypot(p.x-tDrag.x0,p.y-tDrag.y0)<12)return;tDrag.o=false;} // a slide after touching a thing: just walk
   tSetGoal(p,null);
 });
-['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,e=>{if(tDrag&&e.pointerId===tDrag.id)tDrag=null;}));
+['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,e=>{if(tDrag&&e.pointerId===tDrag.id){const cx=tDrag.cx&&ev==='pointerup'&&state==='play';tDrag=null;if(cx&&empOn())empEnter();}}));
 // called by update(): the joystick of the finger. Returns the direction to walk this frame (or null)
 function touchSteer(dt){
   if(!tGo)return null;
@@ -15382,9 +15403,9 @@ function touchSteer(dt){
       inspected.add(o.id);sfx.blip();o.act();return null;}}
   if(empOn()){ // (v4.73) the submarine: the finger points where the submarine itself goes (its middle), not the hidden player
     const R=rideSt,n_=R.stage+1,sx=subMeio(),sy=R.stage>=10?(subTopo(R)+subBase(R))/2:subCasco(), // (v5.33) a tap on the enzyme (or its site) takes the box to the site
-      en=n_<=10&&((Math.abs(tGo.x-sitX(n_))<66&&Math.abs(tGo.y-sitY(n_)-28)<44)||(Math.abs(tGo.x-enzX(n_))<50&&Math.abs(tGo.y-ENZ_Y[n_])<42)),dx=(en?sitX(n_):tGo.x)-sx,dy=(en?sitY(n_)-14:tGo.y)-sy;
+      en=n_<=10&&!!tGo.en,dx=(en?sitX(n_):tGo.x)-sx,dy=(en?sitY(n_)-14:tGo.y)-sy;
     if(Math.abs(dx)<1.5&&Math.abs(dy)<1.5){if(!tDrag)tGo=null;return null;}
-    const sd=R.subDy||0;if(Math.abs(player.x-tGo.lx)<.3&&Math.abs(sd-(tGo.ld||0))<.3){tGo.still+=dt;if(tGo.still>.35){tGo=null;return null;}}else tGo.still=0;
+    const sd=R.subDy||0;if(Math.abs(player.x-tGo.lx)<.3&&Math.abs(sd-(tGo.ld||0))<.3&&!(R.enc&&performance.now()/1000-R.enc.t<.8)){tGo.still+=dt;if(tGo.still>.35){tGo=null;return null;}}else tGo.still=0;
     tGo.lx=player.x;tGo.ld=sd;
     return{vx:Math.abs(dx)<1.5?0:Math.sign(dx),vy:Math.abs(dy)<1.5?0:Math.sign(dy),d:Math.abs(dx),dy:Math.abs(dy)};}
   const dx=tGo.x-player.x,dy=scene==='simGlic'?0:tGo.y-player.y,d=Math.hypot(dx,dy);
@@ -15885,6 +15906,7 @@ function drawPortaSulFrente(){
 // (v5.17) hiding behind the old bench (the trap in the old lab): half seen, so it looks like hiding
 const escAlfa=am=>!tdOc||scene!=='salaOculta'?1:(am?tdOc.amHide&&!tdOc.amFree&&!tdOc.amClaro:tdOc.esc)?.5:1; // (v5.29) amClaro: the duel is over, the friend back in full colour
 function render(t){
+  if(window.Motor&&Motor.zoom&&(scene!=='simGlic'||!empOn())){Motor.zoom=null;EMP_ZM.t=0;EMP_ZM.z=1;} // left the submarine while it was closer
   fctx=fctx0;g=fctx;splits=[];
   let [fx_,fy_]=camFocus();{const c_=typeof regCam==='function'?regCam():null;if(c_!=null)fx_=c_;} // (v3.07) the regulation rides
   camX=Math.max(viaCam0(),Math.min(SCENE_W[scene]-W,Math.round(fx_-W/2)));
@@ -15974,7 +15996,7 @@ function render(t){
   if(!topV)drawPortaSulFrente(); // (v3.77) the door in the bottom wall covers whoever stands right behind it
   if(isCor()){drawSpiders(t);drawCorDark();}
   if(sim)drawSimMenu(t);
-  if(ride){drawGlicGaps();drawTunnels(false);drawRide(t);drawTunnels(true);drawRideHud();}
+  if(ride){drawGlicGaps();drawTunnels(false);drawRide(t);drawTunnels(true);if(empZoom()){splitHere(()=>{});splits[splits.length-1].fixo=true;}drawRideHud();}
   // quest markers
   const bob=Math.round(Math.sin(t*5)*1.5);
   for(const o of objects){
