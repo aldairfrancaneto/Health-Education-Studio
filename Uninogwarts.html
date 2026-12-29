@@ -24620,7 +24620,7 @@ function corridaDiario(){const C=flags.corrida;
 /* ===== the second half of the duel: LORDE CIANETO =====
    Tadeo has lost his wand and the notebook has given his other name away. The smoke comes out of his own body, he puts on the
    hood of the race's dark figure, and the duel goes on: Larissa and Gabriel keep fighting, the player keeps the same timing bar.
-   1: a cloud drifts over the bar. 2: three figures, three markers, only the real one's marker is steady.
+   1 and 3: clouds drift over the bar. 2: three figures, three markers, only the real one's marker is steady.
    3: three hits in a row while the golden zone jumps about. A miss repeats only that round. ===== */
 const LD_LV=[{dur:3.4,sp:1.05,z:.085},{dur:3.6,sp:.9,z:.08},{dur:2.8,sp:1.15,z:.08}];
 const LD_DS=[{T:[112,150],L:[272,140],G:[282,184]},{T:[112,150],L:[262,132],G:[270,188]},{T:[112,150],L:[214,116],G:[224,152]}];
@@ -24684,7 +24684,7 @@ function ldTick(dt){
   }
   else if(D.ph==='queda'&&D.t>=1.5&&!tdBusy()){D.ph='diario';D.t=0;D.c=0;D.z0=.5;for(const o of [T,...(O.LF||[])]){o.vp='grita';}setMood('player','worried',4);tone(180,.25,'sawtooth',.03);}
   else if(D.ph==='diario'){const f=q=>{const u=q%2;return u<1?u:2-u;},s=LD_LV[D.lv].sp;D.p=f(D.t*s);
-    if(D.lv===1)D.pf=[f(D.t*s*1.13+.7),f(D.t*s*.88+1.35)];if(D.lv===0)D.nv=[[.5+Math.sin(D.t*1.15+1.9)*.27,.2],[.5+Math.sin(D.t*.8-1.2)*.43,.11]];}
+    if(D.lv===1)D.pf=[f(D.t*s*1.13+.7),f(D.t*s*.88+1.35)];if(D.lv!==1)D.nv=[[.5+Math.sin(D.t*1.15+1.9)*.27,.2],[.5+Math.sin(D.t*.8-1.2)*.43,.11]];}
   else if(D.ph==='abalo'){
     if(D.t>=.8&&!D.rec){D.rec=true;T.vp='para';if(D.lv===0)tdRecover(0);}
     if(D.t>=2&&!D.back&&!T.hop){D.back=true;ldLugares(D.lv+1);}
@@ -24817,7 +24817,7 @@ function ldDraw(t){
     const marca=(p,x,y)=>r(Math.round(bx+p*bw)-1+x,by-9+y,3,15,'#ffffff');
     if(lv===1)D.pf&&D.pf.forEach((p,i)=>marca(p,Math.round(Math.sin(t*47+i*2)*2),Math.round(Math.cos(t*39+i)*1.6)));
     marca(D.p,0,0);
-    if(lv===0&&D.nv)for(const [k,[m,w]] of D.nv.entries()){ // a solid heart, so that nothing shows through, and loose puffs of every size around it
+    if(lv!==1&&D.nv)for(const [k,[m,w]] of D.nv.entries()){ // a solid heart, so that nothing shows through, and loose puffs of every size around it
       const N=Math.round(w*bw/2.6),ct=bx+m*bw,h=(i,z)=>{const v=Math.sin(i*z+k*5.1)*43758.5453;return v-Math.floor(v);},dentro=x=>x>bx-3&&x<bx+bw+3,P=[];
       for(let i=0;i<=N;i++){const e=i===0||i===N?3:0,x=Math.round(ct+(i/N*2-1)*(w*bw-8));if(!dentro(x))continue;pxEllipse(x,by-2,8-e,9-e,'#0b8f5c');
         P.push([x+Math.round(h(i,12.9)*4-2),Math.round(by-2+(h(i,31.7)-.5)*7+Math.sin(t*2.6+i*1.9)*1.6),Math.round(4+h(i,78.2)*5+Math.sin(t*2+i*2.3)*.8),i]);
