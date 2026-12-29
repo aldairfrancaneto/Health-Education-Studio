@@ -28,6 +28,11 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ### 2026-12-29 — Notebook Windows — próxima versão (5.33), ainda não publicada
 - Nome padronizado em todo o jogo: frutose-1,6-bisfosfato (antes, "bifosfato" em alguns lugares).
+- Percorrer a via, fase 2 (submarino), refeita. Enzimas desenhadas como fitas, com o triplo da distância entre elas, cada uma com a sua garra (`GARRA`, `pInteira`) e em profundidades diferentes (`sitX`, `SIT_Y`, `SIT_L`). A caixa da molécula precisa encaixar no sítio ativo para abrir o menu (`empEncaixa`, `abertura`) e solta em qualquer direção.
+- Depois da resposta certa, a reação aparece no sítio (`drawEfx`, `EFX_T`) e só então a molécula se transforma (`NUV_K`). O submarino passa livre pelas enzimas, e o túnel fica trancado até as 10 reações (`drawComporta`). Bolhas na frente e atrás do submarino (`drawBolhas`).
+- Só esta fase ficou mais longa: `EMP_D`, `EMP_W` e `TUN_X` são dela, e `SCENE_W.simGlic` agora depende do modo. O trilho, Acelerar/Frear e a Liga continuam com `glicX` e `GLIC_W`. O cenário dela é desenhado na hora, sem tela gravada: com 4282 px, passaria do limite de alguns celulares.
+- Menu das moléculas: o teclado chega aos botões VOLTAR e CONFIRMAR (seta para baixo; `emp.pe`).
+- Quem já tinha jogado a fase vê uma vez as duas falas novas do simulador (`flags.empSitio`, no lugar de `flags.empTun`).
 - PC Linux: trazer estas mudanças para os fontes.
 
 ### 2026-12-28 — Notebook Windows — versão 5.32
