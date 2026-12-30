@@ -2022,7 +2022,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
     <button class="mbtn primary" id="poster-close" type="button">FECHAR</button>
   </div>
   <div class="modal-body" id="poster-body">
-    <img id="poster-img" alt="Figura da glicólise: fase preparatória, reações 1 a 5 (hexocinase, fosfo-hexose-isomerase, fosfofrutocinase-1, aldolase, triosefosfato-isomerase), e fase de pagamento, reações 6 a 10 (gliceraldeído-3-fosfato-desidrogenase, fosfoglicerato-cinase, fosfoglicerato-mutase, enolase, piruvato-cinase)" src="uninogwarts-glicolise.jpg">
+    <img id="poster-img" alt="Figura da glicólise: fase preparatória, reações 1 a 5 (hexocinase, fosfo-hexose-isomerase, fosfofrutocinase-1, aldolase, triose-fosfato-isomerase), e fase de pagamento, reações 6 a 10 (gliceraldeído-3-fosfato-desidrogenase, fosfoglicerato-cinase, fosfoglicerato-mutase, enolase, piruvato-cinase)" src="uninogwarts-glicolise.jpg">
   </div>
 </div>
 
@@ -7523,7 +7523,7 @@ function interact(){
 const keys=new Set();
 const posterEl=$('poster'),posterBody=$('poster-body');
 const POSTER_MAIN={src:null,title:'CARTAZ · GLICÓLISE: AS 10 REAÇÕES',alt:''};
-// posters drawn by the author (originals in "Imagens do Jogo glicólise"), optimised JPEGs uninogwarts-glicolise.jpg and
+// posters drawn from scratch for the game (sources in "cartazes-fonte"), optimised JPEGs uninogwarts-glicolise.jpg and
 // uninogwarts-reacao-01..10.jpg, uploaded one by one next to Uninogwarts.html (they load only when a poster is opened, so the game stays light)
 const REACTION_IMG={
   1:{src:'uninogwarts-reacao-01.jpg',title:'CARTAZ · REAÇÃO 1: HEXOCINASE',alt:'Reação 1 da glicólise: a hexocinase fosforila a glicose em glicose-6-fosfato, gastando um ATP, com Mg2+ (delta G = -16,7 kJ/mol).'},
@@ -7533,7 +7533,7 @@ const REACTION_IMG={
   6:{src:'uninogwarts-reacao-06.jpg',title:'CARTAZ · REAÇÃO 6: GLICERALDEÍDO-3-FOSFATO-DESIDROGENASE',alt:'Reação 6 da glicólise: a gliceraldeído-3-fosfato-desidrogenase oxida o gliceraldeído-3-fosfato com fosfato inorgânico, formando 1,3-bisfosfoglicerato e NADH (delta G = 6,3 kJ/mol).'},
   7:{src:'uninogwarts-reacao-07.jpg',title:'CARTAZ · REAÇÃO 7: FOSFOGLICERATO-CINASE',tall:true,alt:'Reação 7 da glicólise: a fosfoglicerato-cinase transfere um fosfato do 1,3-bisfosfoglicerato para o ADP, formando 3-fosfoglicerato e ATP, com Mg2+ (delta G = -18,5 kJ/mol).'},
   8:{src:'uninogwarts-reacao-08.jpg',title:'CARTAZ · REAÇÃO 8: FOSFOGLICERATO-MUTASE',tall:false,alt:'Reação 8 da glicólise: a fosfoglicerato-mutase converte 3-fosfoglicerato em 2-fosfoglicerato, com Mg2+ (delta G = 4,4 kJ/mol).'},
-  9:{src:'uninogwarts-reacao-09.jpg',title:'CARTAZ · REAÇÃO 9: ENOLASE',tall:false,alt:'Reação 9 da glicólise: a enolase desidrata o 2-fosfoglicerato em fosfoenolpiruvato, liberando água (delta G = 7,5 kJ/mol).'},
+  9:{src:'uninogwarts-reacao-09.jpg',title:'CARTAZ · REAÇÃO 9: ENOLASE',tall:false,alt:'Reação 9 da glicólise: a enolase desidrata o 2-fosfoglicerato em fosfoenolpiruvato, liberando água, com Mg2+ (delta G = 7,5 kJ/mol).'},
   10:{src:'uninogwarts-reacao-10.jpg',title:'CARTAZ · REAÇÃO 10: PIRUVATO-CINASE',tall:true,alt:'Reação 10 da glicólise: a piruvato-cinase transfere o fosfato do fosfoenolpiruvato para o ADP, formando piruvato e ATP, com Mg2+ e K+ (delta G = -31,4 kJ/mol).'},
   2:{src:'uninogwarts-reacao-02.jpg',title:'CARTAZ · REAÇÃO 2: FOSFO-HEXOSE-ISOMERASE',alt:'Reação 2 da glicólise: a fosfo-hexose-isomerase converte glicose-6-fosfato em frutose-6-fosfato, com Mg2+ (delta G = 1,7 kJ/mol).'}
 };
