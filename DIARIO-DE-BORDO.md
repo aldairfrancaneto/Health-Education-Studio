@@ -26,6 +26,12 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-30 — Notebook Windows — versão 5.38
+- 94 móveis que só tinham uma frase de enfeite (carteiras, mesas, bancos, sofás, poltronas) ficaram sem placa e sem diálogo; tocar neles só faz andar. Lista em `MOVEL_MUDO`, regra em `movelMudo(o)`, usada em `nearest()` e `tObjAt()`. Os textos continuam no código.
+- Eles voltam a responder quando têm função: folhas em cima, colega sentado, entrega na 101, passo de missão, desafio para rever, Manual de Hemoterapia, ronda noturna e corrida. Móveis com dica de matéria e peças de atividades não estão na lista.
+- Cuidado: atividade nova num desses móveis precisa de marca de missão (`markKind`) ou de uma linha em `movelMudo`; senão ele fica mudo.
+- PC Linux: trazer estas mudanças para os fontes (`uninogwarts-phaser/`) antes de construir.
+
 ### 2026-12-30 — Notebook Windows — versão 5.37
 - Relógio de bolso: o botão VOLTAR O TEMPO DESTA FOLHA ficava escondido embaixo da fala do amigo (ou da lupa), mesmo quando a ajuda tinha sido usada em outra folha. `relRender` agora esconde a fala quando o botão aparece; ela volta quando a folha fica em branco.
 - O relógio agora tem tela própria no inventário (`invFl.rel`, `relVolta`): escolher a folha e apertar VOLTAR O TEMPO; a folha já abre em branco. Mostra os usos que restam no dia.
