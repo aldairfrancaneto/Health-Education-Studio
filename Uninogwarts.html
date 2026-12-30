@@ -3030,6 +3030,7 @@ function volGuarda(){
 function unlockAudio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
   else if(ac.state!=='running'){try{ac.resume();}catch(e){}}
   try{music.acorda();}catch(e){}} // (v4.85) after the game's own reload the first press wakes the sound
+window.acordaMusica=()=>{try{music.acorda();}catch(e){}};
 function tone(f,d,type='square',v=.035,when=0){
   if(muted||!ac||fxVol<=0)return;
   v*=fxVol;
@@ -15348,7 +15349,7 @@ const music=(()=>{
     try{const p=el(k).play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
   }
   function dirige(dt){
-    if(!startTime&&!base){if(musZona(null)==='titulo'&&zone!=='titulo'){zone='titulo';play('alc');}return;}
+    if(!startTime&&!base){if(musZona(null)==='titulo'&&zone!=='titulo'){if(!window.cargaFeita)el('alc');else{zone='titulo';play('alc');}}return;} // the first music waits for the screen after the loading bar (until then it only loads)
     if(zone===null)return; // a track of its own (duels, dinner, race, credits)
     if(resp>0&&(resp-=dt)<=0){resp=0;if(!cur)play(track(zone));}
     const z=musZona(base);if(z===zone){seg=0;return;}
@@ -25393,7 +25394,7 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
     return true;
   };
   var pronto = false;
-  function mostrarTitulo(){ carregando.style.display = 'none'; telaControles.style.display = 'none'; titulo.style.display = ''; pronto = true; try{ titulo.focus(); }catch(e){} }
+  function mostrarTitulo(){ window.cargaFeita = true; carregando.style.display = 'none'; telaControles.style.display = 'none'; titulo.style.display = ''; pronto = true; try{ titulo.focus(); }catch(e){} }
   /* (v4.72) the controls screen comes right after the loading: keyboard, touch and controller; the player
      confirms (click, ENTER, space or A) before the title screen. It left the Options of the main menu. */
   var telaControles = document.getElementById('telaControles'), ctlPronto = false;
@@ -25406,6 +25407,7 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
       l[1].forEach(function(t){ var li = document.createElement('li'); li.textContent = t; u.appendChild(li); }); p.appendChild(u); a.appendChild(p); });
   }
   function mostrarControles(){
+    window.cargaFeita = true; // the opening music starts here
     carregando.style.display = 'none'; titulo.style.display = 'none';
     montarAjuda(document.getElementById('tcAjuda'));
     telaControles.style.display = ''; ctlPronto = false;
@@ -25415,6 +25417,7 @@ window.Motor.iniciar(cvTela,cv,loop); // Phaser runs the frames from here on
   function controlesOk(){
     if (!ctlPronto || telaControles.style.display === 'none') return;
     ctlPronto = false;
+    if (window.acordaMusica) window.acordaMusica(); // (iPhone and iPad: a sound the browser held back starts with this press)
     bipLoad(660, 0, .08, 'square', .05); bipLoad(990, .07, .14, 'square', .05);
     mostrarTitulo();
   }
