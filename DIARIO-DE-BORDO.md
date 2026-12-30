@@ -26,7 +26,7 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
-### 2026-12-29 — Notebook Windows — ainda não publicada (depois da 5.34)
+### 2026-12-29 — Notebook Windows — versão 5.35
 - Os 11 cartazes da glicólise foram redesenhados do zero (não usar mais os antigos). Mesmos nomes de arquivo: `uninogwarts-reacao-01..10.jpg` e `uninogwarts-glicolise.jpg`. Os desenhos de origem estão em `cartazes-fonte/`.
 - Descrição da reação 9 (`REACTION_IMG`) agora cita o Mg2+.
 - Nome corrigido no jogo todo: 1,3-bifosfoglicerato agora é **1,3-bisfosfoglicerato** (`GLIC_MOL`, `GLIC_Q`, `EMP_NOME`, `EMP_UNO`, `CX_N`, `REACTION_IMG`).
