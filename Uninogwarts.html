@@ -59,6 +59,34 @@
 body:has(#corrida:not([hidden])) :is(#btnPausa,#btnInv,#btnAjuda){background:var(--cr-noite,#1f1535);color:#e8bf3f;border-color:#e8bf3f}
 #corrida .cr-apr{background:#176b52;border-color:#6fdcae}#corrida .cr-apr .cr-vp{color:#b8f5d8}#corrida .cr-apr p{font-size:clamp(20px,2.8vw,28px)}
 @media (prefers-reduced-motion:reduce){#corrida .cr-casa.erro{animation:none}}
+/* A GRANDE CORRIDA on an upright screen: the question at the top, the trio in the middle, the pieces (and then the clue) in a panel at the bottom, near the thumb */
+body.pe #corrida{padding:56px 0 14px}
+body.pe #corrida .cr-folha{width:100%;min-height:100%;margin:0 auto;gap:0}
+body.pe #corrida .cr-n,body.pe #corrida .cr-para{margin:0 auto 10px;padding:0 14px;max-width:680px}
+body.pe #corrida .cr-n{font-size:clamp(14px,2.6vw,22px)}
+body.pe #corrida .cr-para{font-size:clamp(17px,min(5vw,2.7vh),30px)}
+body.pe #corrida .cr-q{margin:auto auto 0;padding:0 14px;max-width:700px;font-size:clamp(22px,min(7.2vw,3.4vh),46px);line-height:1.08}
+body.pe #corrida .cr-casas{margin:clamp(10px,2vh,40px) 14px auto;gap:12px 20px}
+body.pe #corrida .cr-pal{gap:4px;flex-wrap:nowrap}
+body.pe #corrida .cr-casa{min-width:0;width:min(66px,calc((100vw - 28px)/9 - 4px));height:clamp(36px,5.4vh,70px);font-size:clamp(16px,2.8vw,26px);padding:2px 0 0}
+body.pe #corrida.sil .cr-pal{flex-wrap:wrap;justify-content:center;gap:6px}
+body.pe #corrida.sil .cr-casa{min-width:0;width:min(100px,calc((100vw - 28px)/5 - 6px))}
+body.pe #corrida .cr-pecas{max-width:640px;min-height:0;margin:0 auto;gap:10px 7px}
+body.pe #corrida .cr-peca{min-width:clamp(54px,11vw,88px);height:clamp(42px,6.4vh,84px);font-size:clamp(18px,3vw,27px)}
+body.pe #corrida.sil .cr-peca{min-width:0;width:min(116px,calc((100vw - 28px)/5 - 7px));padding:2px 0 0}
+body.pe #corrida .cr-dica{font-size:clamp(17px,min(5vw,2.4vh),26px)}
+body.pe #corrida .cr-folha>.cr-vez:last-child{order:3;margin:0 auto 12px;padding:0 14px;width:100%;max-width:700px;box-sizing:border-box}
+body.pe #corrida .cr-folha>.cr-vez:not(:last-child){order:4;background:var(--cr-noite2);border-top:3px solid var(--cr-ouro);padding:14px 12px}
+body.pe #corrida .cr-pe,body.pe #corrida .cr-aj{align-self:end}
+body.pe #corrida .cr-aj p{font-size:clamp(17px,min(5vw,2.5vh),27px);padding:7px 10px}
+body.pe #corrida .cr-pe .mbtn{background:var(--cr-noite)!important}
+body.pe #corrida .cr-pe .mbtn,body.pe #corrida .cr-verso .mbtn{font-size:clamp(12px,2vw,16px);padding:clamp(10px,1.7vh,17px) 18px clamp(8px,1.5vh,15px)}
+body.pe #corrida .cr-verso{width:100%;max-width:700px;margin:0 auto;box-sizing:border-box;gap:clamp(6px,1.2vh,14px);padding:clamp(8px,1.6vh,20px) 14px}
+body.pe #corrida .cr-vp{font-size:clamp(11px,1.9vw,15px)}
+body.pe #corrida .cr-verso p{font-size:clamp(20px,min(6.4vw,2.9vh),38px)}
+body.pe #corrida .cr-apr p{font-size:clamp(18px,min(5.4vw,2.6vh),32px);line-height:1.08}
+@media (min-width:700px){body.pe #corrida .cr-q{font-size:clamp(34px,min(5.6vw,4.2vh),50px)}body.pe #corrida .cr-n,body.pe #corrida .cr-para{margin-bottom:16px}body.pe #corrida .cr-n{margin-top:12px}}
+@media (max-height:720px){body.pe #corrida{padding-top:50px;padding-bottom:9px}body.pe #corrida .cr-n,body.pe #corrida .cr-para{margin-bottom:5px}body.pe #corrida .cr-casas{gap:7px 16px}body.pe #corrida .cr-aj{gap:3px}body.pe #corrida .cr-aj p{padding:3px 8px;line-height:1.02}body.pe #corrida .cr-folha>.cr-vez:last-child{margin-bottom:8px}body.pe #corrida .cr-folha>.cr-vez:not(:last-child){padding:9px 10px}body.pe #corrida .cr-pecas{gap:7px}}
 @media (max-height:560px){
   #crRelogio{left:8px;transform:none;top:6px}
   #corrida{padding:16px 8px;background-size:120px 8px,120px 8px,auto}
@@ -1488,6 +1516,8 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 .rc-dica{max-width:calc(var(--u)*210);font-family:var(--f-lapis,"Patrick Hand",cursive);font-size:calc(var(--u)*6.4);line-height:1.25;color:#f3e6c8;text-shadow:1px 2px 0 rgba(0,0,0,.45);text-align:left}
 .rc-dica b{display:block;font-family:var(--f-display);font-weight:400;font-size:calc(var(--u)*3.4);letter-spacing:.06em;color:#f2c53d;margin-bottom:calc(var(--u)*1.6)}
 #diaTela .rc-dica{position:relative;z-index:2;margin-top:calc(var(--u)*4)}
+/* upright screens: the tip clear of the frame's border, in a size that can be read */
+@media (max-aspect-ratio:10/11){#diaTela .rc-dica,#rcPrev:not(.sim) .rc-dica{margin-top:26px;max-width:min(92%,640px);font-size:clamp(19px,min(5vw,2.5vh),29px)}#diaTela .rc-dica b,#rcPrev:not(.sim) .rc-dica b{font-size:clamp(11px,2.2vw,16px);margin-bottom:8px}}
 .rc-carga{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.8);min-height:calc(var(--u)*10)}
 .rc-carga-t{font-family:var(--f-lapis,"Patrick Hand",cursive);font-size:calc(var(--u)*5.6);color:#d8ccb0}
 .rc-carga-t i{font-style:normal;animation:rcPonto 1.2s infinite}.rc-carga-t i:nth-child(2){animation-delay:.2s}.rc-carga-t i:nth-child(3){animation-delay:.4s}
@@ -24814,11 +24844,12 @@ const CR_PAINEL=(()=>{
   function fecha(){if(!P||!P.feito||P.apr)return;const i=P.i;esconde();state='play';if(i===1)crViaEntra();}
   function esconde(){if(P)P.ger++;if(root)root.hidden=true;keys.clear();}
   function anda(dx,dy){ // the arrows go to the piece they point at
-    if(P.area==='a'){if(dy<0||dx){P.area='p';P.cur=acha(P.cur,1);}return ui();}
+    const cima=peOn()?-1:1; // upright: the help button is above the pieces
+    if(P.area==='a'){if(dy*cima<0||dx){P.area='p';P.cur=acha(P.cur,1);}return ui();}
     const B=[...E('cr-pecas').children],a=B[P.cur].getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;let m=-1,md=1e9;
     B.forEach((b,j)=>{if(j===P.cur||!livre(j))return;const q=b.getBoundingClientRect(),x=q.left+q.width/2-ax,y=q.top+q.height/2-ay,f=x*dx+y*dy,l=Math.abs(x*dy)+Math.abs(y*dx);if(f<4||(dx&&l>a.height*.6))return;const d=f+l*2;if(d<md){md=d;m=j;}});
     if(m<0&&dx)m=acha(P.cur+dx,dx);
-    if(m<0&&dy>0){if(!E('cr-ajuda').disabled)P.area='a';}else if(m>=0)P.cur=m;
+    if(m<0&&dy*cima>0){if(!E('cr-ajuda').disabled)P.area='a';}else if(m>=0)P.cur=m;
     try{sfx.blip();}catch(_){}ui();}
   function tecla(e){
     const c=e.code,en=c==='Enter'||c==='NumpadEnter'||c==='Space';if(!P)return;
