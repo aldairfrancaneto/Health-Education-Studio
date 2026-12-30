@@ -26,9 +26,12 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
-### 2026-12-30 — Notebook Windows — ainda não publicada (depois da 5.36)
+### 2026-12-30 — Notebook Windows — versão 5.37
 - Relógio de bolso: o botão VOLTAR O TEMPO DESTA FOLHA ficava escondido embaixo da fala do amigo (ou da lupa), mesmo quando a ajuda tinha sido usada em outra folha. `relRender` agora esconde a fala quando o botão aparece; ela volta quando a folha fica em branco.
-- PC Linux: levar esta mudança aos fontes (`uninogwarts-phaser/`) antes de construir.
+- O relógio agora tem tela própria no inventário (`invFl.rel`, `relVolta`): escolher a folha e apertar VOLTAR O TEMPO; a folha já abre em branco. Mostra os usos que restam no dia.
+- Com mouse ou toque, CONFIRMAR não descontava o uso do relógio e DEIXAR PARA DEPOIS perdia a resposta antiga: `quiz-ok` e `quiz-back` agora chamam sempre a versão atual de `quizEnter` e `closeQuiz`.
+- O papagaio Doutor ganhou retrato ao lado das falas (`DOUTOR`, desenhado no próprio código), com o bico abrindo enquanto fala.
+- PC Linux: levar estas mudanças aos fontes (`uninogwarts-phaser/`) antes de construir.
 
 ### 2026-12-30 — Notebook Windows — versão 5.36
 - Virar o aparelho no meio do jogo: ao passar de em pé para deitado, a altura do cenário em pé ficava presa e cortava a sala. O `fit()` agora desfaz tudo o que é do modo em pé; a letra da caixa de fala e o tamanho dos cartazes são recalculados na virada.

@@ -926,6 +926,8 @@ body:not(.kb) .caca-grid div.cur{outline:none}
 .inv-item.clica{cursor:pointer}.inv-item.clica .inv-ic{border-color:#f2d27a;box-shadow:0 0 0 2px rgba(242,210,122,.25)}.inv-item.clica:hover .inv-ic,.inv-item.clica.sel .inv-ic{background:#4d3826}
 .inv-painel.folhas{width:min(94vw,540px)} /* (v4.70) the list of the sheets: wide panel, short lines in two groups */
 .inv-grade.so-folhas{display:block}
+.inv-rel{color:#efe3c8;font-size:14px;line-height:1.3;text-align:center;margin:0 0 12px} /* (v5.37) the pocket watch's own screen */
+.inv-folhas.rel .inv-fl{scroll-margin-bottom:76px}.inv-relpe{position:sticky;bottom:-16px;background:#2a1f18;padding:10px 0 6px;margin-top:4px}.inv-relpe .inv-relok{display:block;margin:0 auto;font-family:var(--f-display);font-size:13px;padding:10px 18px;border:2px solid #d9a441;border-radius:6px;background:#d9a441;color:#1d1612;cursor:pointer}.inv-relpe .inv-relok[disabled]{background:none;border-color:#5a4430;color:#8f7f63;cursor:default}
 .inv-folhas{display:flex;flex-direction:column;gap:3px}
 .inv-gr{font-family:var(--f-display);font-size:10px;letter-spacing:.08em;color:#c9b994;margin:12px 2px 4px;padding-bottom:5px;border-bottom:1px solid #5a4430}.inv-gr:first-child{margin-top:0}
 .inv-fl{display:grid;grid-template-columns:24px minmax(0,1fr) 20px 18px;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:6px 10px;border:2px solid transparent;border-radius:6px;background:#3a2a1f;color:#efe3c8;font-size:14px;line-height:1.2;text-align:left;font-family:inherit;cursor:pointer}
@@ -1999,7 +2001,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 5.36 &middot; Última atualização: 30 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 5.37 &middot; Última atualização: 30 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -7845,8 +7847,8 @@ function profsWaitLines(who){
   return [{who,t:'Já está com as 10 folhas? Muito bem, '+nome1()+'!'},
     {who,t:'Mas só vamos recolher a lição a partir das 9h30: agora a manhã é para tirar as dúvidas da turma. Volte aqui às 9h30.'}];
 }
-$('quiz-ok').addEventListener('click',quizEnter);
-$('quiz-back').addEventListener('click',closeQuiz);
+$('quiz-ok').addEventListener('click',()=>quizEnter()); // (v5.37) always the current one: with the mouse or a finger the turn of the watch was not counted
+$('quiz-back').addEventListener('click',()=>closeQuiz()); // (v5.37) idem: the old answer was lost
 
 /* ---------- word search (optional extra: Camila, the biochemistry monitor, left it on the lab side table) ----------
    10x10 grid, made at random once per game; words go right, down or diagonally and may be marked from either
@@ -15494,11 +15496,11 @@ function onKey(e){
   if(state==='inv'){e.preventDefault&&e.preventDefault();if(e.repeat&&!/^(Arrow|Key[WS]$)/.test(e.code))return;const en=e.code==='Enter'||e.code==='NumpadEnter'; // (v4.37) the inventory
     if(invFl){const n=invFolhasN().length;if(e.code==='Escape'||e.code==='Backspace'){invFl=null;invMonta();return;}
       if(/^(ArrowUp|KeyW|ArrowLeft|KeyA)$/.test(e.code)){invFl.sel=(invFl.sel+n)%(n+1);invMonta();return;}if(/^(ArrowDown|KeyS|ArrowRight|KeyD)$/.test(e.code)){invFl.sel=(invFl.sel+1)%(n+1);invMonta();return;} // (v4.84) one more line: "← VOLTAR"
-      if(en){if(invFl.sel>=n){invFl=null;invMonta();return;}invFolhaAbre();return;}if(e.code==='KeyI')invFecha();return;}
+      if(en){if(invFl.sel>=n){invFl=null;invMonta();return;}if(invFl.rel)relVolta();else invFolhaAbre();return;}if(e.code==='KeyI')invFecha();return;}
     const IT=[...$('invGrade').querySelectorAll('.inv-item')],dv={ArrowLeft:-1,KeyA:-1,ArrowRight:1,KeyD:1}[e.code],dh={ArrowUp:-1,KeyW:-1,ArrowDown:1,KeyS:1}[e.code]; // (v4.84) the arrows (or the d-pad) walk the icons
     if((dv||dh)&&IT.length){const cols=Math.max(1,IT.filter(x=>x.offsetTop===IT[0].offsetTop).length),i=Math.max(0,Math.min(IT.length-1,invSel+(dv||dh*cols)));
       if(i!==invSel){invSel=i;invMarca();try{sfx.blip();}catch(_){}}return;}
-    if(en){const it=IT[invSel];if(it&&it.classList.contains('clica')){invFl={sel:0};invMonta();}else if(!IT.length)invFecha();return;}
+    if(en){const it=IT[invSel];if(it&&it.classList.contains('clica'))it.click();else if(!IT.length)invFecha();return;}
     if(e.code==='Escape'||e.code==='KeyI')invFecha();return;}
   if(e.code==='KeyI'&&!e.repeat&&(state==='play')){invAbre();return;}
   if(state==='finale'&&pcAvanca){if((e.code==='Enter'||e.code==='NumpadEnter')&&!e.repeat){e.preventDefault&&e.preventDefault();pcAvanca();}return;} // the scene after the credits
@@ -15952,8 +15954,10 @@ function invFolhasN(){const T=[];for(let n=1;n<=QUIZ_N;n++)if(provas[n])T.push(n
 function invFolhasMonta(){ // (v4.70) short list in two groups: number, enzyme, the letter marked and one sign
   const G=$('invGrade'),L=invFolhasN(),cv_=flags.camVisto||{},corr=!!flags.graded,abre=invVolta==='play';G.textContent='';
   G.classList.add('so-folhas');G.parentNode.classList.add('folhas');
-  $('invTit').textContent='FOLHAS DA GLICÓLISE';
-  const box=document.createElement('div');box.className='inv-folhas';let grupo=null;
+  const rel=!!invFl.rel; // (v5.37) opened by the pocket watch: choose the sheet, then VOLTAR O TEMPO
+  $('invTit').textContent=rel?'RELÓGIO DE BOLSO':'FOLHAS DA GLICÓLISE';
+  if(rel){const p=document.createElement('p');p.className='inv-rel';p.textContent='Escolha a folha que você quer refazer · '+relResta()+' de 3 usos hoje';G.appendChild(p);}
+  const box=document.createElement('div');box.className='inv-folhas'+(rel?' rel':'');let grupo=null;
   L.forEach((n,i)=>{const a=provas[n],q=qOf(n),ent=invFlEntregue(n);
     if(grupo!==ent){grupo=ent;const h=document.createElement('p');h.className='inv-gr';h.textContent=corr?'CORRIGIDAS PELOS PROFESSORES':ent?'ENTREGUES AOS PROFESSORES':'COM VOCÊ';box.appendChild(h);}
     const nome=n==='b'?'Questão bônus':q.enz.replace(/\s*\([^)]*\)\s*$/,''),cf=corr||cv_[n]?(a.ok?['ok','✓','certa']:['err','✗','errada']):['nc','–','não conferida'];
@@ -15961,15 +15965,17 @@ function invFolhasMonta(){ // (v4.70) short list in two groups: number, enzyme, 
     b.title=(n==='b'?'Questão bônus':'Reação '+n+': '+q.enz)+' · você marcou '+LETTERS[a.sel]+' · '+cf[2];
     b.innerHTML='<span class="nu'+(n==='b'?' bn">★':'">'+n)+'</span><span class="nm"></span><span class="lt">'+LETTERS[a.sel]+'</span><span class="st '+cf[0]+'">'+cf[1]+'</span>';
     b.querySelector('.nm').textContent=nome;
-    if(!abre)b.disabled=true;else b.addEventListener('click',e=>{e.stopPropagation();invFl.sel=i;invFolhaAbre();});
+    if(!abre)b.disabled=true;else b.addEventListener('click',e=>{e.stopPropagation();invFl.sel=i;if(rel){try{sfx.blip();}catch(_){}invMonta();}else invFolhaAbre();});
     box.appendChild(b);});
   G.appendChild(box);
   const lg=document.createElement('p');lg.className='inv-leg';lg.innerHTML='Letra: a que você marcou · <span class="ok">✓</span> certa · <span class="err">✗</span> errada · <span class="nc">–</span> não conferida';G.appendChild(lg);
+  if(rel){const pe=document.createElement('div'),b=document.createElement('button');pe.className='inv-relpe';b.type='button';b.className='inv-relok';b.textContent='VOLTAR O TEMPO';
+    b.disabled=!abre||relResta()<1||!(invFl.sel>=0&&invFl.sel<L.length);b.addEventListener('click',e=>{e.stopPropagation();relVolta();});pe.appendChild(b);G.appendChild(pe);}
   const v=document.createElement('button');v.type='button';v.className='inv-volta volta-min'+(invFl.sel>=L.length?' sel':'');v.textContent='← Voltar';v.addEventListener('click',e=>{e.stopPropagation();invFl=null;invMonta();});G.appendChild(v);
   const s=box.querySelector('.sel');if(s)s.scrollIntoView({block:'nearest'});
 }
 function invFolhaAbre(){const sel=invFl.sel,n=invFolhasN()[sel];if(n==null||invVolta!=='play')return;invFl=null;invFecha();openQuiz(n);quiz.inv=sel+1;renderQuiz();}
-{const c0=closeQuiz;closeQuiz=function(...a){const v=quiz&&quiz.inv;c0.apply(this,a);if(v&&state==='play'){invAbre();invFl={sel:v-1};invMonta();}};} // back to the list in the bag
+{const c0=closeQuiz;closeQuiz=function(...a){const v=quiz&&quiz.inv,rl=quiz&&quiz.relTela;c0.apply(this,a);if(v&&state==='play'){invAbre();invFl=rl&&relPrazo()?{sel:-1,rel:true}:{sel:v-1};invMonta();}};} // back to the list in the bag
 {const m0=invMonta;invMonta=function(){
   if(invFl){const f=$('invInfo');if(f)f.textContent='';return invFolhasMonta();}
   try{m1();}finally{invMarca();
@@ -22938,10 +22944,15 @@ try{trEnvInstala();}catch(_){} // (v4.14)
         if(flags.jalecoPego)T.push({t:flags.alost===3?'Mexer nas fichas e no jaleco':'Mexer no jaleco e nas minhas coisas',fn:()=>{lkPula=true;try{a0.call(lk);}finally{lkPula=false;}}});
         if(T.length>1)return say([{t:'Seu armário. Tem mais de uma coisa aqui. Com o que você quer mexer?',choices:T.concat([{t:'Fechar o armário',fn:()=>{}}])}]);}
       return a0.apply(this,arguments);};}}
-/* (v5.20) the pocket watch in the bag: it opens the list of the answered sheets, to pick the one to turn back */
+/* (v5.20) the pocket watch in the bag: it opens the list of the answered sheets, to pick the one to turn back
+   ((v5.37) its own screen: choose, then VOLTAR O TEMPO, and the sheet opens already blank; past the deadline, the plain list) */
+function relVolta(){
+  if(!invFl||!invFl.rel)return;const n=invFolhasN()[invFl.sel];
+  if(n==null||relResta()<1||invVolta!=='play'){try{sfx.bump();}catch(_){}return;}
+  invFolhaAbre();if(!quiz||quiz.n!==n)return;quiz.relTela=true;quiz.relArm=true;relUsar();}
 {const im=invMonta;invMonta=function(){const r=im.apply(this,arguments);
   try{if(!invFl&&flags.relogio&&invFolhasN().length){const sl=$('slot-relogio'),it=[...$('invGrade').querySelectorAll('.inv-item')].find(x=>x.title===sl.title);
-    if(it){it.classList.add('clica');it.addEventListener('click',e=>{e.stopPropagation();invFl={sel:0};invMonta();});}}}catch(_){}
+    if(it){it.classList.add('clica');it.addEventListener('click',e=>{e.stopPropagation();invFl=relPrazo()?{sel:-1,rel:true}:{sel:0};invMonta();});}}}catch(_){}
   return r;};}
 /* (v5.20) the wizard's robe also lives in locker 42 */
 {const lk=SCENES.terreo.find(o=>o.id==='locker42');
@@ -23156,6 +23167,17 @@ ligaResult=function(){
     const L=dialog&&dialog.lines[dialog.i],md=(L&&L.ap)||'base',fala=!!L&&dialog.shown<L.t.length&&Math.floor(performance.now()/140)%2===0;
     const im=IM[md==='base'?(fala?'fala':'base'):md]||IM.base;
     const x=cv_.getContext('2d');x.clearRect(0,0,64,64);x.imageSmoothingEnabled=false;if(im.complete)x.drawImage(im,0,0);};}
+
+/* (v5.37) Doutor, the director's parrot: his face beside his lines (the colours of the bird on the perch); the beak opens while he speaks */
+{const rq0=retratoQuem,rd0=retratoDesenha,G_=[".......................",".......................","........kkkkkk.........","......kkbbbbbbkk.......",".....kBbbbbbbbbbk......","....kGBBbbbbbbbbbk.....","....kGGBBbbbbbbllk.....","...kgGGGllllwwwlkkkk...","...kgGGGGlywwwwwknnnk..","...kgGGGGyywweewknnnnk.","...kgGGGGyywweewknnnnmk","...kggGGGyyywwwyknnnmmk","...kggGGGGyyyyyykmmmmmk","...kdgGGGGGyyyyGksskmmk","...kdgGGGGGGGGGGGkkkkk.","...kdggGGGGGGGGGGk.....","..kddggGGGGGGGGGGk.....","..kddgggGGGGGGGGGgk....",".kdrrdggGGGGGGGGGgk....",".kdrrrdggGGGGGGGGGgk...","kddgrrdggGGGGGGGGGgk...","kddggddgggGGGGGGGGgk...","kddgggddgggGGGGGGGggk.."],
+  FALA={"13":"...kdgGGGGGyyyyGkttkmmk","14":"...kdgGGGGGGGGGGkttkkk.","15":"...kdggGGGGGGGGGkssk...","16":"..kddggGGGGGGGGGGkk...."},PISCA={"8":"...kgGGGGlyyyyyyknnnk..","9":"...kgGGGGyyyyyyyknnnnk.","10":"...kgGGGGyykkkkyknnnnmk"},
+  C_={k:'#10140c',b:'#5aa0e0',B:'#3a7fd0',G:'#5b9b35',g:'#47802b',d:'#2f6128',l:'#a9c740',y:'#f2c94c',w:'#f4f0dc',e:'#1d1612',n:'#c4bcb2',m:'#958d85',s:'#6a625c',t:'#c0566a',r:'#c0392b'};
+  retratoQuem=function(tag){return tag==='DOUTOR'?{doutor:true}:rq0(tag);};
+  retratoDesenha=function(){const cv_=$('dlg-face');if(!cv_)return;
+    if(!(retrato&&retrato.doutor))return rd0();
+    if(cv_.width!==23){cv_.width=23;cv_.height=23;}
+    const L=dialog&&dialog.lines[dialog.i],n=performance.now(),fala=!!L&&dialog.shown<L.t.length&&Math.floor(n/140)%2===0,pisca=n%3400<140,x=cv_.getContext('2d');x.clearRect(0,0,23,23);
+    G_.forEach((l,y)=>{l=fala&&FALA[y]||pisca&&PISCA[y]||l;for(let i=0;i<23;i++)if(l[i]!=='.'){x.fillStyle=C_[l[i]];x.fillRect(i,y,1,1);}});};}
 
 // (v4.72) Tadeo's film cut on the 2nd floor (064): the camera stays between the two while they talk
 {const c0=camFocus;camFocus=function(){
