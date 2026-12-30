@@ -14225,7 +14225,7 @@ function relUsar(){
 }
 function relRender(){
   const btn=$('quiz-rel-btn'),box=$('quiz-amigo');if(!btn||!box)return;
-  const pode=relPode();btn.hidden=!pode;if(pode)$('quiz-amigo-btn').hidden=true;
+  const pode=relPode();btn.hidden=!pode;if(pode){$('quiz-amigo-btn').hidden=true;$('quiz-amigo-fala').hidden=true;} // (v5.37) the words of the friend or of the magnifier (even left from another sheet) covered the button
   btn.textContent=quiz&&quiz.relArm?'⏱ GIRAR A COROA? APERTE DE NOVO':'⏱ VOLTAR O TEMPO DESTA FOLHA ('+relResta()+' DE 3 HOJE)';
   btn.classList.toggle('kb',!!quiz&&quiz.foco==='quiz-rel-btn'&&pode);
   if(pode&&box.hidden)box.hidden=false;
