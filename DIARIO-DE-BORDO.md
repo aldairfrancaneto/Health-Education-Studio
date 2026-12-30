@@ -29,6 +29,7 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 ### 2026-12-29 — Notebook Windows — ainda não publicada (depois da 5.33)
 - A Grande Corrida com a tela em pé: a pergunta em cima, a ajuda do trio no meio e as peças num painel embaixo, onde depois abre a próxima pista (regras `body.pe #corrida`). Em pé, a seta para cima leva ao botão de ajuda (`anda`, em `CR_PAINEL`). Deitado e no computador, nada mudou.
 - Tela de título em pé: a dica "Você sabia?" não fica mais atrás da moldura e tem letra maior (`.rc-dica`).
+- Retoques em pé: letra maior em "Toque na tela ou aperte uma tecla para continuar" (`.rc-cont`, `.dt-c`); botão "Entendi, estou pronto!" numa linha só (`.tc-pronto`); título da pergunta das moléculas com espaço entre as linhas (`body.pe #emp .mt`).
 - PC Linux: levar estas mudanças aos fontes (`uninogwarts-phaser/`) antes de construir.
 
 ### 2026-12-29 — Notebook Windows — versão 5.33

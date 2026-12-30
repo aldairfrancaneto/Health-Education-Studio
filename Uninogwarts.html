@@ -1437,7 +1437,7 @@ body[data-sb="2"] #peSim .mapa{flex:1 1 0;height:auto;min-height:60px;margin:0}
 #peSim .mapa s{width:26px;height:13px;transform:translate(-50%,-240%)}#peSim .mapa s::after{content:'';position:absolute;left:8px;top:-7px;width:6px;height:5px;background:#f2c94c;border:2px solid #1d1612;border-bottom:0}#peSim .mapa s[hidden]{display:none}
 #peSim .mapa.l s{width:28px;height:13px;transform:translate(-50%,-215%)}
 </style><style>
-body.pe .emp-nome{font-family:var(--f-body);font-size:clamp(15px,4vw,24px);line-height:1.05}body.pe .emp-op{padding:6px 3px}body.pe:has(#emp:not([hidden])) #peTit{display:none!important}
+body.pe .emp-nome{font-family:var(--f-body);font-size:clamp(15px,4vw,24px);line-height:1.05}body.pe .emp-op{padding:6px 3px}body.pe:has(#emp:not([hidden])) #peTit{display:none!important}body.pe #emp .modal-bar{padding-right:104px;min-height:40px}body.pe #emp .mt{font-size:clamp(10px,calc((100vw - 134px)/23),15px);line-height:1.6}
 #peSim .fino{position:relative;flex:1 1 0;background:linear-gradient(#1f3f56,#1b2f3b);border:2px solid #4a6f98;border-radius:6px;overflow:hidden}
 #peSim .fino u{position:absolute;bottom:0;height:5px;background:#a83c4c}#peSim .fino u.f2{background:#3a9a5a}
 #peSim .fino i{position:absolute;top:60%;transform:translate(-50%,-50%);font-style:normal;font-family:var(--f-display);font-size:clamp(8px,2.1vw,15px);width:2.6em;height:2.6em;display:grid;place-items:center;border-radius:50%;background:#33485a;color:#c9d6e2;border:2px solid #5f7c97;box-sizing:border-box}
@@ -1517,7 +1517,8 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 .rc-dica b{display:block;font-family:var(--f-display);font-weight:400;font-size:calc(var(--u)*3.4);letter-spacing:.06em;color:#f2c53d;margin-bottom:calc(var(--u)*1.6)}
 #diaTela .rc-dica{position:relative;z-index:2;margin-top:calc(var(--u)*4)}
 /* upright screens: the tip clear of the frame's border, in a size that can be read */
-@media (max-aspect-ratio:10/11){#diaTela .rc-dica,#rcPrev:not(.sim) .rc-dica{margin-top:26px;max-width:min(92%,640px);font-size:clamp(19px,min(5vw,2.5vh),29px)}#diaTela .rc-dica b,#rcPrev:not(.sim) .rc-dica b{font-size:clamp(11px,2.2vw,16px);margin-bottom:8px}}
+@media (max-aspect-ratio:10/11){#diaTela .rc-dica,#rcPrev:not(.sim) .rc-dica{margin-top:26px;max-width:min(92%,640px);font-size:clamp(19px,min(5vw,2.5vh),29px)}#diaTela .rc-dica b,#rcPrev:not(.sim) .rc-dica b{font-size:clamp(11px,2.2vw,16px);margin-bottom:8px}
+  #diaTela .dt-c,#rcPrev:not(.sim) .rc-cont{font-size:clamp(15px,4.4vw,26px);line-height:1.2;text-wrap:balance}#rcPrev:not(.sim) .rc-carga{min-height:clamp(18px,5.3vw,32px)}}
 .rc-carga{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.8);min-height:calc(var(--u)*10)}
 .rc-carga-t{font-family:var(--f-lapis,"Patrick Hand",cursive);font-size:calc(var(--u)*5.6);color:#d8ccb0}
 .rc-carga-t i{font-style:normal;animation:rcPonto 1.2s infinite}.rc-carga-t i:nth-child(2){animation-delay:.2s}.rc-carga-t i:nth-child(3){animation-delay:.4s}
@@ -1597,6 +1598,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 .mbtn.primary,#gulosa .gl-btn.pri,#traca .tr-btn.tr-pri,#manual .tr-btn.tr-pri,#byte .by-btn.by-pri,#prancheta .pc-btn.pc-pri,#quadro .qb-btn.qb-pri,#galeria .tr-btn.tr-pri,.tc-pronto{
   background:#d9a441!important;color:#1a1606!important;border:2px solid #a8862a!important;box-shadow:0 4px 0 #a8862a!important;border-radius:0!important}
 .tc-pronto{font-size:clamp(14px,1.7vw,18px)!important}
+@media (max-width:480px){.tc-pronto{font-size:min(14px,calc((100vw - 78px)/24))!important;letter-spacing:0;padding-inline:12px;white-space:nowrap;text-align:center}} /* the whole line on one row */
 #gulosa .gl-foot .gl-btn{flex:1 1 0!important;min-width:0!important;white-space:normal!important} /* (v4.88) the two share the panel: never wider than it (tablets) */
 @media (max-width:1100px),(max-height:700px){.mbtn,#gulosa .gl-foot .gl-btn,#traca .tr-btn,#manual .tr-btn,#byte .by-btn,#prancheta .pc-btn,#quadro .qb-btn,#galeria .tr-btn,.btn.alt{letter-spacing:0!important}}
 .mbtn:active,#gulosa .gl-foot .gl-btn:active,.tr-btn:active,.by-btn:active,.pc-btn:active,.qb-btn:active,.tc-pronto:active{transform:translateY(2px);box-shadow:0 2px 0 #0d0806!important}
