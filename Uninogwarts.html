@@ -2674,14 +2674,15 @@ window.Motor=(function(){
     iN=0;rN=0;prof=0;
     let atE=null;
     if(B.atN){if(B.atC.__ver!=null)B.atC.__ver++;atE=texDe(B.atlas);if(atE){atE.fixo=true;filtro(atE,false);}}
-    const zm=B.zm;let k_=0;
+    const zm=B.zm,fk=B.fk;let k_=0;
     for(const it of B.fila){
-      const iA=iN,rA=rN,zoo=zm&&k_++<B.nz;
+      const iA=iN,rA=rN,ordem=k_++,zoo=zm&&ordem<B.nz;
       if(it.t==='a'){if(atE)poe(atE,frameDe(atE,0,it.i*B.atH,B.atW,B.atH),0,0,it.sw/B.atW,it.sh/B.atH,0,1,0,false);}
       else if(it.t==='v'){const t=it.tela;if(it.novo&&t.c2.__ver!=null)t.c2.__ver++;const e=texDe(t.c);if(!e)continue;e.fixo=true;
         poe(e,'__BASE',it.bx,it.by,1,1,0,1,0,false).setCrop(0,0,it.bw,it.bh);}
       else if(it.t==='r'){const o=ret();o.setPosition(it.x,it.y);o.setSize(it.w,it.h);o.setFillStyle(it.c,it.a);o.setBlendMode(it.bl);}
       else{const o=poe(it.e,it.fr,it.x,it.y,it.kx,it.ky,it.rot,it.a,it.bl,it.suave);if(it.fx||it.fy)o.setFlip(it.fx,it.fy);}
+      if(fk&&ordem>=B.nz){for(let i=iA;i<iN;i++){const o=IMGS[i];o.setPosition(o.x*fk,o.y*fk);o.setScale(o.scaleX*fk,o.scaleY*fk);}for(let i=rA;i<rN;i++){const o=RECTS[i];o.setPosition(o.x*fk,o.y*fk);o.setSize(o.width*fk,o.height*fk);}}
       if(zoo){ // (v5.33) the submarine phase comes closer at the enzymes
         for(let i=iA;i<iN;i++){const o=IMGS[i];o.setPosition((o.x-zm.x)*zm.z,(o.y-zm.y)*zm.z);o.setScale(o.scaleX*zm.z,o.scaleY*zm.z);}
         for(let i=rA;i<rN;i++){const o=RECTS[i];o.setPosition((o.x-zm.x)*zm.z,(o.y-zm.y)*zm.z);o.setSize(o.width*zm.z,o.height*zm.z);}}
@@ -2706,6 +2707,7 @@ window.Motor=(function(){
     gravar(textos,B,sw,sh);
     B.nz=1e9;for(const sp of splits){if(sp.fixo)B.nz=Math.min(B.nz,B.fila.length);gravar(sp.fn,B,sw,sh);const c2=vigiar(sp.L.getContext('2d'));if(!c2.__vazio)camada(B,sp.L,0,0,sw,sh);}
     B.zm=M.zoom&&M.zoom.z>1.001?{z:M.zoom.z,x:M.zoom.x*sw/W,y:M.zoom.y*sh/H}:null;
+    B.fk=M.fixoK||0;
     pend=B;
     faxina();
   };
@@ -2714,7 +2716,7 @@ window.Motor=(function(){
 </script>
 <script>
 (()=>{
-const W=384,SW1=704,FW=1440;let H=224,AL=0;/* (v5.33) AL: the submarine phase on an upright screen has a taller scene (640), only while it lasts: see alSet */ // screen size; the 1st floor is wider and scrolls; FW: the candle corridors
+const SW1=704,FW=1440,LGW=504,LGH=294;let W=384,H=224,AL=0;/* (v5.36) AL 2: the submarine phase on its side: a wider scene (LGW x LGH), so the camera can move away on the way *//* (v5.33) AL: the submarine phase on an upright screen has a taller scene (640), only while it lasts: see alSet */ // screen size; the 1st floor is wider and scrolls; FW: the candle corridors
 const $=id=>document.getElementById(id);
 const cvTela=$('game'); // the page canvas: Phaser (WebGL) shows the picture there; mouse and touch are read on it
 const cv=document.createElement('canvas'); // only its size is used: the screen in pixels (the game's 384x224 times a whole zoom)
@@ -9619,7 +9621,7 @@ const GLIC_PANO={c:null};
 {const im=new Image();im.onload=()=>{GLIC_PANO.im=im;const h=212,w=Math.round(im.width*h/im.height),[c,cx_]=mk(w,h);
   cx_.imageSmoothingEnabled=true;cx_.imageSmoothingQuality='high';cx_.drawImage(im,0,0,w,h);GLIC_PANO.c=c;};
   im.src='uninogwarts-panorama-citoplasma.jpg';} // (v3.10) a lighter copy of "Panorama do Citoplasma em Corte Transversal.png" (1272×424)
-function panoAlto(){const G=GLIC_PANO,im=G.im;if(!im)return null;if(!G.a){const w=Math.round(im.width*640/im.height),[c,x]=mk(w,640);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,0,0,w,640);G.a=c;}return G.a;}
+function panoAlto(){const G=GLIC_PANO,im=G.im;if(!im)return null;if(AL===2){if(!G.b){const w=Math.round(im.width*LGH/im.height),[c,x]=mk(w,LGH);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,0,0,w,LGH);G.b=c;}return G.b;}if(!G.a){const w=Math.round(im.width*640/im.height),[c,x]=mk(w,640);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,0,0,w,640);G.a=c;}return G.a;}
 function drawGlicPano(){
   const sub=empOn(),c=(AL&&panoAlto())||GLIC_PANO.c||(sub?bgCito:null);if(!c){fctx.drawImage(bgCito,0,0);return;}
   const c0=viaCam0(),f=Math.max(0,Math.min(1,(c.width-W)/((sub?EMP_W:GLIC_W)-c0-W)));fctx.drawImage(c,Math.round(camX-(camX-c0)*f),camY);
@@ -9638,7 +9640,7 @@ let rideDone=false;
 const viaLonge=()=>!!rideSt&&(rideSt.mode==='reg'||rideSt.mode==='desafio'),viaIni=()=>rideSt&&rideSt.mode==='emp'?158:24+(viaLonge()?VIA_D:0),viaCam0=()=>scene==='simGlic'&&viaLonge()?VIA_D:0; // where each ride starts, and the camera's left end
 const [bgLarg,bgLargctx]=mk(44,H); // the station of the start, drawn where the ride begins
 // (v5.33) the submarine phase is longer than the other rides; its scene is drawn as it goes (never baked: too wide for phones)
-const EMP_D=384,EMP_W=4282;
+const EMP_DS=[384,384,576];let EMP_D=384,EMP_W=4282; // (v5.36) from one enzyme to the next; on its side (AL 2), half as far again
 SCENES.simGlic=[];Object.defineProperty(SCENE_W,'simGlic',{enumerable:true,get:()=>rideSt&&rideSt.mode==='emp'?EMP_W:GLIC_W});TORCHES.simGlic=[];STAIRS.simGlic=[];
 // (v3.23) the simulator's plates are a little see-through (the letters stay solid: they are drawn afterwards)
 const PLATE_A=.55; // (v3.24: more see-through, as asked)
@@ -10076,16 +10078,16 @@ function drawTunnels(front){
 function pxWrapBal(s_,max){const n=pxWrap(s_,max).length;if(n<2)return pxWrap(s_,max);let lo=1,hi=max;while(lo<hi){const m=(lo+hi)>>1;if(pxWrap(s_,m).length<=n)hi=m;else lo=m+1;}return pxWrap(s_,lo);}
 function pxWrap(s_,max){const out=[];let cur='';for(const w of s_.split(' ')){const t=cur?cur+' '+w:w;if(pxW(t)>max&&cur){out.push(cur);cur=w;}else cur=t;}if(cur)out.push(cur);return out;}
 function hudRow(s_,y,bg,line,col){const w=pxW(s_)+10,x=camX+Math.round((W-w)/2);r(x,y,w,10,bg);r(x,y,w,1,line);pxText(s_,x+5,y+3,col);}
-// (v5.33) the camera of the submarine: the whole width on the way, closer when the box is near the glowing enzyme.
+// (v5.33) the camera of the submarine: the whole width on the way ((v5.36) a wider scene: farther than the other rides), closer when the box is near the glowing enzyme.
 // Only the scene grows: the score and the notices keep their size. Returns true while it is closer
 const EMP_ZM={z:1,x:0,y:0,cx:0,cy:0,t:0};
 function empZoom(){const Z=EMP_ZM;if(!empOn()||!rideSt||(typeof peOn==='function'&&peOn())){Z.z=1;Z.x=Z.y=0;Z.t=0;if(window.Motor)Motor.zoom=null;return false;}
   const R=rideSt,now=performance.now()/1000,n=R.stage+(R.cloud&&R.cloud.swap?0:1),sx=subMeio(),sy=subCasco()+30;let k=0,ax=sx,ay=sy,alvo=1;
   if(n<=10&&!R.boom){const c=SIT_L[n]==='C',d=Math.max(Math.abs(sitX(n)-sx),Math.abs(sitY(n)+16-sy)*.8);k=Math.max(0,Math.min(1,(170-d)/110));k=k*k*(3-2*k);
-    ax+=k*(sitX(n)+(enzX(n)-sitX(n))*.47+(c?14:0)-ax);ay+=k*(sitY(n)+(c?51:27)-ay);alvo=1+k*(c?.24:.36);}
+    ax+=k*(sitX(n)+(enzX(n)-sitX(n))*.47+(c?14:0)-ax);ay+=k*(sitY(n)+(c?51:27)-ay);alvo=1+k*(LGW/384*(c?1.24:1.36)-1);}
   if(!Z.t||Math.abs(ax-Z.cx)>300){Z.cx=ax;Z.cy=ay;Z.z=Z.t?Z.z:1;}
   const f=1-Math.exp(-Math.min(.1,now-(Z.t||now))*4.5);Z.t=now;Z.z+=(alvo-Z.z)*f;Z.cx+=(ax-Z.cx)*f*1.4;Z.cy+=(ay-Z.cy)*f*1.4;
-  const w=W/Z.z,h=H/Z.z;Z.x=Math.max(0,Math.min(W-w,Z.cx-camX-w/2));Z.y=Math.max(0,Math.min(212-h>0?212-h:0,Z.cy-h/2));if(H-h<Z.y)Z.y=H-h;
+  const w=W/Z.z,h=H/Z.z;Z.x=Math.max(0,Math.min(W-w,Z.cx-camX-w/2));Z.y=Math.max(0,Math.min(Math.max(0,H-h),Z.cy-h/2));if(H-h<Z.y)Z.y=H-h;
   if(Z.z<1.002){Motor.zoom=null;return false;}Motor.zoom=Z;return true;}
 function drawRideHud(){if(typeof peOn==='function'&&peOn())return;
   g=fctx;if(!rideSt)return;
@@ -10711,7 +10713,7 @@ const empOn=()=>scene==='simGlic'&&!!rideSt&&rideSt.mode==='emp';
 const EMP_ROPE=26,EMP_CW=32,empCartX=()=>Math.round(player.x)-EMP_ROPE-EMP_CW; // the cart's left edge
 // (v5.33) the active site of each enzyme: centre x, top of the box in it, and the side the box comes in by
 // (D: the enzyme is on the right; E: on the left; C: below)
-const SIT_YY=[[0,113,80,102,82,122,80,78,110,82,118],[0,190,400,230,470,260,150,430,220,470,280]],sitX=n=>257+(n-1)*EMP_D,SIT_L=' DCDCEDCECD',SIT_Y=SIT_YY[0].slice(),sitY=n=>SIT_Y[n],
+const SIT_YY=[[0,113,80,102,82,122,80,78,110,82,118],[0,190,400,230,470,260,150,430,220,470,280],[0,160,92,140,96,178,104,90,158,96,172]],sitX=n=>257+(n-1)*EMP_D,SIT_L=' DCDCEDCECD',SIT_Y=SIT_YY[0].slice(),sitY=n=>SIT_Y[n],
   enzX=n=>sitX(n)+(SIT_L[n]==='D'?95:SIT_L[n]==='E'?-95:0); // the middle of the enzyme
 const ENZ_Y=SIT_Y.map((y,n)=>n?y+(SIT_L[n]==='C'?92:20):0); // its depth
 const empLim=()=>{const R=rideSt,n=R.stage+1;return n>10?1e9:sitX(n)+EMP_ROPE+EMP_CW/2;}; // the player's x with the box in the site of enzyme n
@@ -11053,15 +11055,18 @@ function empBoom(s,hx,hy,my){
    pipe is opaque: what enters it disappears. The phase ends when the whole submarine is inside. */
 const CX_W=110,CX_H=56,CX_T=19,CX_Y=-18; // the box under the submarine: one size for every name
 const CX_N=['GLICOSE','GLICOSE-6-FOSFATO','FRUTOSE-6-FOSFATO','FRUTOSE-1,6-BISFOSFATO','DI-HIDROXIACETONA-FOSFATO\n+ GLICERALDEÍDO-3-FOSFATO','2 GLICERALDEÍDO-3-FOSFATO','2 (1,3-BISFOSFOGLICERATO)','2 (3-FOSFOGLICERATO)','2 (2-FOSFOGLICERATO)','2 FOSFOENOLPIRUVATO','2 PIRUVATO'].map(x=>x.split('\n'));
-const TUN_X=4108,SUB_DY=[-94,1];let TUN_Y0=78,TUN_Y1=TUN_Y0+114;
+const SUB_DY=[-94,1];let TUN_X=4108,TUN_Y0=78,TUN_Y1=TUN_Y0+114;
 // (v5.33) an upright screen: the water of the submarine phase is 640 px deep instead of 224 (the enzymes, the tunnel and the canvases follow);
 // turning the phone in the middle of the ride keeps the submarine at the same enzyme
-function alSet(q){const R=rideSt,n=R?R.stage+1:0,y0=n>10?TUN_Y0:SIT_Y[n]||0;AL=q;H=q?640:224;
-  SIT_YY[q].forEach((y,i)=>{SIT_Y[i]=y;ENZ_Y[i]=i?y+(SIT_L[i]==='C'?92:20):0;});TUN_Y0=q?270:78;TUN_Y1=TUN_Y0+114;SUB_DY[1]=q?414:1;
+function alSet(q){const R=rideSt,n=R?R.stage+1:0,y0=n>10?TUN_Y0:SIT_Y[n]||0;AL=q;H=q===2?LGH:q?640:224;W=q===2?LGW:384;
+  EMP_D=EMP_DS[q];EMP_W=4282+9*(EMP_D-384);TUN_X=4108+9*(EMP_D-384);if(frame.width!==W)frame.width=W;
+  SIT_YY[q].forEach((y,i)=>{SIT_Y[i]=y;ENZ_Y[i]=i?y+(SIT_L[i]==='C'?92:20):0;});TUN_Y0=q===2?110:q?270:78;TUN_Y1=TUN_Y0+114;SUB_DY[1]=q===2?71:q?414:1;
   if(q&&scr.height<H+T2_EXT)scr.height=H+T2_EXT;frame.height=H;
-  if(R&&R.mode==='emp'){if(R.al!=null&&R.al!==q){R.subDy=Math.max(SUB_DY[0],Math.min(SUB_DY[1],(R.subDy||0)+(n>10?TUN_Y0:SIT_Y[n])-y0));}R.al=q;}
+  if(R&&R.mode==='emp'){if(R.al!=null&&R.al!==q){R.subDy=Math.max(SUB_DY[0],Math.min(SUB_DY[1],(R.subDy||0)+(n>10?TUN_Y0:SIT_Y[n])-y0));
+      const d0=EMP_DS[R.al],vai=x=>{const s=x-EMP_ROPE-EMP_CW/2-257;return s<=0?x:x+Math.min(s/d0,9)*(EMP_D-d0);}; // the same place between the same two enzymes
+      player.x=vai(player.x);for(const o of [R.cloud,R.boom])if(o&&o.px!=null)o.px=vai(o.px);tGo=null;tDrag=null;EMP_ZM.t=0;}R.al=q;}
   peCx=null;fit();}
-function alTroca(){const q=peOn()&&empOn()?1:0;if(q!==AL)alSet(q);else if(q&&rideSt.al==null)rideSt.al=q;else if(empOn()&&rideSt.al==null)rideSt.al=q;}
+function alTroca(){if(AL===2){W=LGW;H=LGH;}const q=empOn()?peOn()?1:2:0;if(q!==AL)alSet(q);else if(q&&rideSt.al==null)rideSt.al=q;else if(empOn()&&rideSt.al==null)rideSt.al=q;}
 const subTopo=R=>RIDE_Y+CX_Y+Math.round(R.subDy||0)-36,subBase=R=>RIDE_Y+CX_Y+Math.round(R.subDy||0)+CX_H+2; // periscope to the screen's bottom (with its float)
 const subCabe=R=>subTopo(R)>=TUN_Y0+2&&subBase(R)<=TUN_Y1-1;
 const subFrente=()=>Math.round(player.x)-EMP_ROPE-EMP_CW/2+CX_W/2+1,subCauda=()=>Math.round(player.x)-EMP_ROPE-EMP_CW/2-CX_W/2-1;
@@ -16181,7 +16186,7 @@ function shadow(cx,base,w){
 }
 // high-resolution figures (the cat, the PixelLab avatars) are drawn on the screen canvas; what stands in front of them goes on a layer above
 const HI_LAYERS=[[topL,topctx],mk(W,H),mk(W,H)];let splits=[]; // (v4.27) each layer the size of the screen (was the whole floor: 1440 x 544), drawn in world coordinates through a translation
-function splitHere(fn){if(splits.length>=HI_LAYERS.length)HI_LAYERS.push(mk(W,H));const L=HI_LAYERS[splits.length];if(L[0].height!==H)L[0].height=H;Motor.vigiar(L[1]);splits.push({fn,L:L[0]});fctx=L[1];fctx.setTransform(1,0,0,1,-camX,-camY);g=fctx;fctx.clearRect(camX,camY,W,H);}
+function splitHere(fn){if(splits.length>=HI_LAYERS.length)HI_LAYERS.push(mk(W,H));const L=HI_LAYERS[splits.length];{const w=AL===2?LGW:W,h=AL===2?LGH:H;if(L[0].height!==h)L[0].height=h;if(L[0].width!==w)L[0].width=w;}Motor.vigiar(L[1]);splits.push({fn,L:L[0]});fctx=L[1];fctx.setTransform(1,0,0,1,-camX,-camY);g=fctx;fctx.clearRect(camX,camY,W,H);}
 // (v4.20) paper figures drawn on the screen canvas at another size (the students at the dinner): scaled about the feet
 let hiQ=[];function hiFlush(){const q=hiQ;hiQ=[];splitHere(c=>{for(const f of q)f(c);});g=fctx;}
 function paperHi(c,s,spr,X,Y,k){const cv_=spr.c,ox=cv_._ox||0,oy=cv_._oy||0,S=s*k,gx=X+(spr.x-ox-X)*k,gy=(Y+1)+(spr.y-oy-(Y+1))*k;
@@ -16322,7 +16327,7 @@ function render(t){
   if(!topV)drawPortaSulFrente(); // (v3.77) the door in the bottom wall covers whoever stands right behind it
   if(isCor()){drawSpiders(t);drawCorDark();}
   if(sim)drawSimMenu(t);
-  if(ride){drawGlicGaps();drawTunnels(false);drawRide(t);drawTunnels(true);if(empZoom()){splitHere(()=>{});splits[splits.length-1].fixo=true;}drawRideHud();}
+  if(ride){drawGlicGaps();drawTunnels(false);drawRide(t);drawTunnels(true);if(empZoom()||AL===2){splitHere(()=>{});splits[splits.length-1].fixo=true;}if(AL===2){W=384;H=224;}drawRideHud();} // (v5.36) the score and the notices: at the usual size, over the wider scene (Motor.fixoK)
   // quest markers
   const bob=Math.round(Math.sin(t*5)*1.5);
   for(const o of objects){
@@ -16370,7 +16375,7 @@ function render(t){
   {const a=tdCorteNegro();if(a>0){fctx.fillStyle='rgba(13,8,6,'+Math.min(1,a)+')';fctx.fillRect(camX,camY,W,H);}} // (v4.72) Tadeo's film cut
   {const sh=tdShake>0?[Math.round(Math.random()*2-1),Math.round(Math.random()*2-1)]:[0,0]; // the old lab shakes (the duel)
   // Phaser puts the frame together (see the compositor): the visible part of the floor, the texts, then each layer
-  Motor.compor(frame,sh[0],sh[1],W,H,c=>{const c0=ctx;ctx=c;try{if(isCor())drawCorText();drawNameTagText();}finally{ctx=c0;}},splits);}
+  if(AL===2){W=LGW;H=LGH;}Motor.fixoK=AL===2?LGW/384:0;Motor.compor(frame,sh[0],sh[1],W,H,c=>{const c0=ctx;ctx=c;try{if(isCor())drawCorText();drawNameTagText();}finally{ctx=c0;}},splits);}
   fctx=fctx0;g=fctx;
 }
 
