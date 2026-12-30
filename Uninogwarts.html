@@ -23505,13 +23505,8 @@ const retFeito=k=>!!(flags.retMad&&flags.retMad[k]);
 const RET_M=(()=>{
 const css=document.createElement('style');css.textContent=`
 #galeria{padding:6px;align-items:center;justify-content:center}
-#galeria .gm-palco{container-type:inline-size;position:relative;aspect-ratio:16/9;width:min(98vw,calc((100vh - 24px)*16/9));overflow:hidden;
-  background:radial-gradient(circle at 2% 18%,rgba(255,190,90,.30),transparent 16%),radial-gradient(circle at 35% 18%,rgba(255,190,90,.26),transparent 16%),
-  radial-gradient(ellipse at 22% 45%,rgba(255,200,120,.10),transparent 42%),
-  linear-gradient(to top,#1e120a 0,#2e1c10 1.2cqw,#3a2414 1.4cqw,#3a2414 12cqw,#5a3d24 12cqw,#6e4c2e 12.6cqw,#2a1a10 12.6cqw,#2a1a10 13.2cqw,transparent 13.2cqw), /* (v4.91) the dark wood below, as in the corridors */
-  repeating-linear-gradient(90deg,transparent 0 9cqw,rgba(0,0,0,.35) 9cqw 9.3cqw) 0 100%/100% 12cqw no-repeat, /* the wood's panels */
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Crect width='48' height='24' fill='%23625e5a'/%3E%3Crect x='1' y='1' width='22' height='10' fill='%236c6864'/%3E%3Crect x='25' y='1' width='22' height='10' fill='%23676360'/%3E%3Crect x='13' y='13' width='22' height='10' fill='%236a6662'/%3E%3Crect x='-11' y='13' width='22' height='10' fill='%23646059'/%3E%3Crect x='37' y='13' width='22' height='10' fill='%23646059'/%3E%3C/svg%3E") 0 0/12cqw 6cqw,#625e5a; /* the grey stone of the corridors' walls, at night */
-  border:3px solid #0d0806;box-shadow:inset 0 0 6cqw rgba(0,0,0,.85)}
+#galeria .gm-palco{container-type:inline-size;position:relative;aspect-ratio:16/9;width:min(98vw,calc((100vh - 24px)*16/9));overflow:hidden;background:#1a120c;
+  border:3px solid #0d0806}
 #galeria .gm-vela{position:absolute;top:13%;width:1.4cqw;height:4cqw;background:#f4e3c8;box-shadow:0 .4cqw 0 #a8862a}
 #galeria .gm-vela::before{content:"";position:absolute;left:.25cqw;top:-1.6cqw;width:.9cqw;height:1.4cqw;background:#ffd35a;border-radius:50% 50% 40% 40%;box-shadow:0 0 1.6cqw .6cqw rgba(255,190,80,.55);animation:gmChama .5s steps(2) infinite}
 @keyframes gmChama{50%{transform:translateY(-.15cqw) scaleY(1.15);background:#fff1a8}}
@@ -23539,9 +23534,7 @@ const css=document.createElement('style');css.textContent=`
 /* the upright screen: portrait on top, the balloon below it, the question on its own card, the buttons at the foot (sizes: cabe) */
 body.fo #galeria{padding:0;align-items:stretch}
 body.fo #galeria .gm-palco{--n:clamp(11px,min(2.9vw,1.5vh),19px);width:100%;height:100%;aspect-ratio:auto;border:0;box-sizing:border-box;display:flex;flex-direction:column;overflow-y:auto;padding:54px 14px 14px;gap:calc(var(--t,18px)*.8)}
-#galeria #gm-fundo{display:none}
-body.fo #galeria #gm-fundo{display:block;position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated}
-body.fo #galeria .gm-palco{background:#1a120c}
+#galeria #gm-fundo{display:block;position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated}
 body.fo #galeria .gm-vela{top:64px;width:9px;height:26px;left:5%!important}body.fo #galeria .gm-vela+.gm-vela{left:auto!important;right:5%}
 body.fo #galeria .gm-vela::before{left:1px;top:-11px;width:7px;height:10px;box-shadow:0 0 14px 6px rgba(255,190,80,.5)}
 body.fo #galeria .gm-quadros,body.fo #galeria .gm-bal,body.fo #galeria .gm-cartao,body.fo #galeria .gm-pe{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;flex:none}
@@ -23591,7 +23584,7 @@ function anima(){if(!st)return;const t=performance.now();
   st.raf=requestAnimationFrame(anima);}
 /* upright: the biggest letters and portrait with which the question, its longest line and the buttons fit; the same sizes for the whole visit */
 function cabe(){if(!st)return;const P=root.firstElementChild,B=$g('gm-bal'),C=$g('gm-cartao'),A=$g('gm-alts'),sp=$g('gm-txt'),fo=foOn();
-  for(const k of ['--q','--t'])P.style.removeProperty(k);P.classList.remove('gm-curto');B.style.minHeight='';st.minB=0;if(!fo)return;
+  for(const k of ['--q','--t'])P.style.removeProperty(k);P.classList.remove('gm-curto');B.style.minHeight='';st.minB=0;if(!fo)return fundo();
   const D=st.D,n=D.quem.length,ch=C.hidden,ant=sp.textContent,velhas=[...A.childNodes],pq=$g('gm-perg').textContent,L=[D.intro[D.intro.length-1][1],D.dica[1]];
   C.hidden=false;$g('gm-perg').textContent=D.perg;A.replaceChildren(...D.alt.map(x=>{const b=document.createElement('button');b.className='gm-alt';b.textContent=x;return b;}));
   const w=P.clientWidth,h=P.clientHeight;
@@ -23599,16 +23592,17 @@ function cabe(){if(!st)return;const P=root.firstElementChild,B=$g('gm-bal'),C=$g
     let m=0;for(const x of L){sp.textContent=x;m=Math.max(m,B.offsetHeight);}st.minB=m;B.style.minHeight=m+'px';
     const q=Math.floor(q1-Math.max(0,P.scrollHeight-P.clientHeight)/1.08);P.style.setProperty('--q',Math.max(q0,q)+'px');if(q>=q0){ok=1;break;}}}
   sp.textContent=ant;$g('gm-perg').textContent=pq;A.replaceChildren(...velhas);C.hidden=ch;altura();fundo();}
-/* upright: the wall and the floor of the very corridor where the portrait hangs, at night (stones, golden rail, wood panels, floor) */
-function fundo(){const c=$g('gm-fundo'),P=root.firstElementChild,O=RET_ONDE[st.k],w=P.clientWidth,h=P.clientHeight,e=Math.max(3,Math.round(w/92)),
+/* the wall and the floor of the very corridor where the portrait hangs, at night (stones, golden rail, wood panels, floor) */
+function fundo(){const c=$g('gm-fundo'),P=root.firstElementChild,O=RET_ONDE[st.k],w=P.clientWidth,h=P.clientHeight,fo=foOn(),e=fo?Math.max(3,Math.round(w/92)):Math.max(2,w/230),
     im=bgLeve({terreo:bgT2,andar1:bg1T2,andar2:bg2T2}[O.sc]),x0={terreo:592,andar1:112,andar2:144}[O.sc],piso=O.sc==='terreo'?T3_PISO_CIMENTO:T3_PISO_CARVALHO; // x0: 48 px of wall with no candle on it
-  c.width=Math.ceil(w/e);c.height=Math.ceil(h/e);const q=c.getContext('2d'),LW=c.width,LH=c.height,yf=Math.round(($g('gm-bal').getBoundingClientRect().top-P.getBoundingClientRect().top+(st.minB||0))/e)+3; // the wood panels start right below the balloon
+  c.width=Math.ceil(w/e);c.height=Math.ceil(h/e);const q=c.getContext('2d'),LW=c.width,LH=c.height,yf=!fo?Math.round(w*.43/e):Math.round(($g('gm-bal').getBoundingClientRect().top-P.getBoundingClientRect().top+(st.minB||0))/e)+3; // the wood panels start right below the balloon (on its side: below the portrait's plate)
   for(let x=0;x<LW;x+=48){for(let y=yf-16;y>-16;y-=16)q.drawImage(im,x0,15,48,16,x,y,48,16);q.drawImage(im,x0,31,48,19,x,yf,48,19);}
   t3Preenche(q,piso,0,yf+19,LW,Math.max(0,LH-yf-19),(yf+19)%48);
   q.drawImage(im,x0,0,48,4,0,0,LW,4);
   q.fillStyle='rgba(20,10,8,.52)';q.fillRect(0,0,LW,LH);
   const luz=(x,y,r,a)=>{const G=q.createRadialGradient(x,y,1,x,y,r);G.addColorStop(0,'rgba(255,190,96,'+a+')');G.addColorStop(1,'rgba(255,170,80,0)');q.fillStyle=G;q.fillRect(0,0,LW,LH);};
-  luz(LW*.06,64/e,LW*.42,.34);luz(LW*.94,64/e,LW*.42,.34);luz(LW/2,yf*.45,LW*.5,.12);}
+  if(fo){luz(LW*.06,64/e,LW*.42,.34);luz(LW*.94,64/e,LW*.42,.34);luz(LW/2,yf*.45,LW*.5,.12);}
+  else{luz(LW*.019,LH*.12,LW*.17,.36);luz(LW*.351,LH*.12,LW*.17,.36);luz(LW*.185,LH*.42,LW*.24,.14);}}
 function altura(){const B=$g('gm-bal');if(!st||!foOn()){B.style.minHeight='';return;}const sp=$g('gm-txt'),a=sp.textContent; // the balloon opens at the size of the whole line
   B.style.minHeight='';sp.textContent=st.txt||a;const h=B.offsetHeight;sp.textContent=a;B.style.minHeight=Math.max(st.minB||0,h)+'px';}
 addEventListener('resize',()=>{if(st)cabe();});
