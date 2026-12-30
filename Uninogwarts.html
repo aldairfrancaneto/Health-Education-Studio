@@ -2786,7 +2786,10 @@ const peOn=()=>innerHeight>innerWidth*1.1;let peV=W,peZ=1,peCx=null,peCy=0;const
 const peVisor=document.createElement('div');peVisor.id='peVisor';cvTela.parentNode.insertBefore(peVisor,cvTela);peVisor.appendChild(cvTela);
 {const fit0=fit;fit=function(){
   document.body.classList.toggle('pe',peOn());document.body.classList.toggle('pe2',peOn()&&PE_M===2);
-  if(!peOn()){peVisor.style.cssText='';cvTela.style.removeProperty('width');cvTela.style.transform='';return fit0();}
+  if(!peOn()){ // turned on its side: nothing of the upright layout stays
+    peVisor.style.cssText='';for(const p of ['width','height','transform','transform-origin'])cvTela.style.removeProperty(p);
+    for(const k of ['ro','sim','due','sb'])delete document.body.dataset[k];cvTela._s=0;peV=W;peZ=1;peCx=null;peOff=0;
+    const d=document.getElementById('peDue');if(d)d.hidden=true;return fit0();}
   fit0();
   const b=stage.getBoundingClientRect(),cheio=typeof scene!=='undefined'&&scene==='simGlic';
   const sm=typeof scene!=='undefined'?simQuer():0,ro=typeof scene!=='undefined'?roQuer():0;document.body.dataset.ro=ro||'';document.body.dataset.sim=sm||'';const alt=sm?(rideSt.mode==='emp'?206:184):H;const s_=ro===2?Math.min(b.width/190,b.height*.8/H):ro===3?Math.min(b.width/150,b.height*.86/H):sm===1?(rideSt.mode==='emp'?Math.min(b.width/216,b.height*.5/alt):b.height*.56/alt):sm===2?b.width/W:sm===3?b.height*.735/184:cheio?b.width/W:Math.max(b.width/W,b.height*(PE_M===2?1:.68)/H);peV=Math.min(W,b.width/s_);
@@ -2885,7 +2888,7 @@ setInterval(()=>{let p=document.getElementById('peSim');const on=simQuer();if(!o
   const k=[R.ti,R.esc,R.en,JSON.stringify(R.pick)].join();if(p._k===k)return;p._k=k;
   p.innerHTML='<div class="t"><b>'+R.sc.nome+'</b><span>'+peMin(R.sc.q)+'</span></div><div class="e">'+REG_EN.map((n,i)=>{const fx=(R.fixo&&R.fixo[n]||[]).map(z=>z[0]),q=fx.concat(R.pick[n]);return '<button data-i="'+i+'" class="'+(R.ti===i?'on':'')+'"><b>'+ENZ_NAME[rgK(n)].replace(/FRUTOCINASE/i,'FRUTO&shy;CINASE')+'</b><span class="n">'+[0,1].map(j=>'<i class="'+(q[j]?'c':'')+(j<fx.length?' x':'')+'">'+(q[j]?MOL_BTN[q[j]]:'vazio')+'</i>').join('')+'</span></button>';}).join('')+'</div><div class="a"><button data-i="3" class="l '+(R.ti===3?'on':'')+'">LARGAR</button><button data-ok="1" class="ok" '+(R.esc?'':'disabled')+'>CONFIRMAR</button></div>';},80);
 let peOff=0;(function peLoop(){requestAnimationFrame(peLoop);if(!peOn()||!cvTela._s)return;try{if(document.body.dataset.sim!==String(simQuer()||''))fit();let q=camFocus?camFocus():[player.x];if(String(roQuer()||'')!==(document.body.dataset.ro||''))fit();if(simQuer()&&rideSt.mode==='reg'&&rideSt.fase==='monta'){const G_=tunGeo(rideSt.en,1);q=[(G_.x0+G_.x1)/2];}else if(simQuer()&&rideSt.mode==='emp'){const n=rideSt.stage+1,x=subMeio();let a=0;if(n<=10){const d=Math.abs(sitX(n)-x),k=Math.max(0,Math.min(1,(190-d)/120));a=k*(sitX(n)+(enzX(n)-sitX(n))*.47-x);}q=[x+a+(n>10?20:0)];}if(roQuer()===3){const M=NOITE.malvar,al=M&&NOITE.malSc===scene&&Math.abs(M.x-player.x)<230?Math.sign(M.x-player.x)*38:0;roOff+=(al-roOff)*.06;q=[q[0]+roOff];}if(String(dueQ()||'')!==(document.body.dataset.due||''))fit();if(dueQ()){dueCam();dueBar();return;}{const p_=document.getElementById('peDue');if(p_&&!p_.hidden){p_.hidden=true;cvTela.style.transform='';}}if(peAl()){peCam();return;}peOff=Math.max(0,Math.min(W-peV,q[0]-camX-peV/2));cvTela.style.transform='translateX('+(-peOff*cvTela._s).toFixed(1)+'px)';}catch(_){}})();
-addEventListener('resize',()=>fit());setTimeout(()=>fit(),0);fit0i();function fit0i(){try{fit();}catch(_){}}
+addEventListener('resize',()=>{fit();requestAnimationFrame(()=>{if(dialog&&!$('dialog').hidden){letraCabe($('dlg-text'));renderDialog();}});});setTimeout(()=>fit(),0);fit0i();function fit0i(){try{fit();}catch(_){}}
 /* (v4.80) GRAPHICS: normal (at most 1152 x 672, as many frames as the screen) or light (the same 1152 x 672, the characters keep their detail; only 30 frames a
    second). "Automático" (the default) picks light on a weak graphics chip (by its name, or if the game runs under 40
    frames a second in its first 15 s of play). Chosen in the pause menu's Options; kept in this browser. */
@@ -7574,7 +7577,7 @@ function fitPosterImg(){
   img.style.width=Math.floor(img.naturalWidth*k)+'px';img.style.height=Math.floor(img.naturalHeight*k)+'px';
 }
 $('poster-img').addEventListener('load',fitPosterImg);
-addEventListener('resize',fitPosterImg);
+addEventListener('resize',()=>{fitPosterImg();requestAnimationFrame(fitPosterImg);});
 function closePoster(){posterEl.hidden=true;state='play';keys.clear();
   if(scene==='simGlic'&&rideSt&&rideSt.pend){const n=rideSt.pend;rideSt.pend=0;rideSt.toast=null;if(!glicVisto(n))glicPergunta(n);}}
 function togglePosterZoom(){

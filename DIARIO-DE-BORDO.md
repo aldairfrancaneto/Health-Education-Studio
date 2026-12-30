@@ -26,6 +26,10 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-30 — Notebook Windows — ainda não publicada (depois da 5.35)
+- Virar o aparelho no meio do jogo: ao passar de em pé para deitado, a altura do cenário em pé ficava presa e cortava a sala. O `fit()` agora desfaz tudo o que é do modo em pé; a letra da caixa de fala e o tamanho dos cartazes são recalculados na virada.
+- PC Linux: levar estas mudanças aos fontes (`uninogwarts-phaser/`) antes de construir.
+
 ### 2026-12-29 — Notebook Windows — versão 5.35
 - Os 11 cartazes da glicólise foram redesenhados do zero (não usar mais os antigos). Mesmos nomes de arquivo: `uninogwarts-reacao-01..10.jpg` e `uninogwarts-glicolise.jpg`. Os desenhos de origem estão em `cartazes-fonte/`.
 - Descrição da reação 9 (`REACTION_IMG`) agora cita o Mg2+.
