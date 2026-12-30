@@ -7530,8 +7530,8 @@ const REACTION_IMG={
   3:{src:'uninogwarts-reacao-03.jpg',title:'CARTAZ · REAÇÃO 3: FOSFOFRUTOCINASE-1 (PFK-1)',alt:'Reação 3 da glicólise: a fosfofrutocinase-1 fosforila a frutose-6-fosfato em frutose-1,6-bisfosfato, gastando um ATP, com Mg2+ (delta G = -14,2 kJ/mol).'},
   4:{src:'uninogwarts-reacao-04.jpg',title:'CARTAZ · REAÇÃO 4: ALDOLASE',alt:'Reação 4 da glicólise: a aldolase cliva a frutose-1,6-bisfosfato em di-hidroxiacetona-fosfato e gliceraldeído-3-fosfato (delta G = 23,8 kJ/mol).'},
   5:{src:'uninogwarts-reacao-05.jpg',title:'CARTAZ · REAÇÃO 5: TRIOSE-FOSFATO-ISOMERASE',alt:'Reação 5 da glicólise: a triose-fosfato-isomerase converte di-hidroxiacetona-fosfato em gliceraldeído-3-fosfato (delta G = 7,5 kJ/mol).'},
-  6:{src:'uninogwarts-reacao-06.jpg',title:'CARTAZ · REAÇÃO 6: GLICERALDEÍDO-3-FOSFATO-DESIDROGENASE',alt:'Reação 6 da glicólise: a gliceraldeído-3-fosfato-desidrogenase oxida o gliceraldeído-3-fosfato com fosfato inorgânico, formando 1,3-bifosfoglicerato e NADH (delta G = 6,3 kJ/mol).'},
-  7:{src:'uninogwarts-reacao-07.jpg',title:'CARTAZ · REAÇÃO 7: FOSFOGLICERATO-CINASE',tall:true,alt:'Reação 7 da glicólise: a fosfoglicerato-cinase transfere um fosfato do 1,3-bifosfoglicerato para o ADP, formando 3-fosfoglicerato e ATP, com Mg2+ (delta G = -18,5 kJ/mol).'},
+  6:{src:'uninogwarts-reacao-06.jpg',title:'CARTAZ · REAÇÃO 6: GLICERALDEÍDO-3-FOSFATO-DESIDROGENASE',alt:'Reação 6 da glicólise: a gliceraldeído-3-fosfato-desidrogenase oxida o gliceraldeído-3-fosfato com fosfato inorgânico, formando 1,3-bisfosfoglicerato e NADH (delta G = 6,3 kJ/mol).'},
+  7:{src:'uninogwarts-reacao-07.jpg',title:'CARTAZ · REAÇÃO 7: FOSFOGLICERATO-CINASE',tall:true,alt:'Reação 7 da glicólise: a fosfoglicerato-cinase transfere um fosfato do 1,3-bisfosfoglicerato para o ADP, formando 3-fosfoglicerato e ATP, com Mg2+ (delta G = -18,5 kJ/mol).'},
   8:{src:'uninogwarts-reacao-08.jpg',title:'CARTAZ · REAÇÃO 8: FOSFOGLICERATO-MUTASE',tall:false,alt:'Reação 8 da glicólise: a fosfoglicerato-mutase converte 3-fosfoglicerato em 2-fosfoglicerato, com Mg2+ (delta G = 4,4 kJ/mol).'},
   9:{src:'uninogwarts-reacao-09.jpg',title:'CARTAZ · REAÇÃO 9: ENOLASE',tall:false,alt:'Reação 9 da glicólise: a enolase desidrata o 2-fosfoglicerato em fosfoenolpiruvato, liberando água (delta G = 7,5 kJ/mol).'},
   10:{src:'uninogwarts-reacao-10.jpg',title:'CARTAZ · REAÇÃO 10: PIRUVATO-CINASE',tall:true,alt:'Reação 10 da glicólise: a piruvato-cinase transfere o fosfato do fosfoenolpiruvato para o ADP, formando piruvato e ATP, com Mg2+ e K+ (delta G = -31,4 kJ/mol).'},
@@ -9627,7 +9627,7 @@ const GLIC_ENZ=['','Hexocinase','Fosfo-hexose-isomerase','Fosfofrutocinase-1','A
 // molecule names broken into narrow lines: each label stays on its own line between two reactions and never
 // reaches into the enzyme's stretch (substrate | enzyme | product, 64 px from label to enzyme)
 const GLIC_MOL=['GLICOSE','GLICOSE-\n6-FOSFATO','FRUTOSE-\n6-FOSFATO','FRUTOSE-\n1,6-BISFOSFATO','DI-HIDROXI-\nACETONA-\nFOSFATO +\nGLICERAL-\nDEÍDO-3-\nFOSFATO',
-  '2 GLICERAL-\nDEÍDO-3-\nFOSFATO','2 (1,3-BIFOS-\nFOGLICERATO)','2 (3-FOSFO-\nGLICERATO)','2 (2-FOSFO-\nGLICERATO)','2 FOSFOENOL-\nPIRUVATO','2 PIRUVATO'];
+  '2 GLICERAL-\nDEÍDO-3-\nFOSFATO','2 (1,3-BISFOS-\nFOGLICERATO)','2 (3-FOSFO-\nGLICERATO)','2 (2-FOSFO-\nGLICERATO)','2 FOSFOENOL-\nPIRUVATO','2 PIRUVATO'];
 const molTxt=m=>m.replace(/-\n/g,'-').replace(/\n/g,' '); // the name in one line, for messages
 // label box of a molecule, its bottom edge at y 100
 function molBox(m){const L=m.split('\n'),w=Math.max(...L.map(pxW))+6,h=L.length*8+2;return {L,w,h,y:100-h};}
@@ -9912,7 +9912,7 @@ const GLIC_Q={
   2:['O que a fosfo-hexose-isomerase forma a partir da glicose-6-fosfato?',['Frutose-6-fosfato','Glicose-1-fosfato','Frutose-1,6-bisfosfato','Frutose-1-fosfato']],
   3:['Qual é o ΔG\'° da reação 3, segundo o cartaz?',['−14,2 kJ/mol','+14,2 kJ/mol','−31,4 kJ/mol','+1,7 kJ/mol']],
   4:['Quantos carbonos tem cada produto da aldolase?',['Três carbonos cada um','Seis carbonos cada um','Dois e quatro carbonos','Um e cinco carbonos']],
-  5:['Que molécula a triose-fosfato-isomerase converte em gliceraldeído-3-fosfato?',['Di-hidroxiacetona-fosfato','Frutose-1,6-bisfosfato','1,3-bifosfoglicerato','Fosfoenolpiruvato']],
+  5:['Que molécula a triose-fosfato-isomerase converte em gliceraldeído-3-fosfato?',['Di-hidroxiacetona-fosfato','Frutose-1,6-bisfosfato','1,3-bisfosfoglicerato','Fosfoenolpiruvato']],
   6:['Qual coenzima é reduzida na reação 6?',['NAD⁺, que vira NADH + H⁺','FAD, que vira FADH₂','NADP⁺, que vira NADPH','ADP, que vira ATP']],
   7:['O que a fosfoglicerato-cinase forma além do 3-fosfoglicerato?',['Um ATP, a partir de ADP','Um NADH, a partir de NAD⁺','Um ADP, a partir de ATP','Um GTP, a partir de GDP']],
   8:['O que a fosfoglicerato-mutase faz?',['Leva o fosfato do carbono 3 ao 2','Leva o fosfato do carbono 2 ao 3','Retira o fosfato e forma ATP','Retira uma molécula de água']],
@@ -10650,13 +10650,13 @@ const EMP_ETAPA=[['ring6',[]],['ring6',[6]],['ring5',[6]],['ring5',[1,6]],['tri'
   ['tri','pg3','pg3'],['tri','pg2','pg2'],['tri','pep','pep'],['tri','pir','pir']];
 const EMP_CURTO=['GLICOSE','GLICOSE-6-FOSFATO','FRUTOSE-6-FOSFATO','FRUTOSE-1,6-BISFOSFATO','DHAP + G3P','2 G3P','2 (1,3-BPG)','2 (3-PG)','2 (2-PG)','2 PEP','2 PIRUVATO'];
 const EMP_NOME=['Glicose','Glicose-6-fosfato','Frutose-6-fosfato','Frutose-1,6-bisfosfato','Di-hidroxiacetona-fosfato e gliceraldeído-3-fosfato',
-  '2 gliceraldeído-3-fosfato','2 (1,3-bifosfoglicerato)','2 (3-fosfoglicerato)','2 (2-fosfoglicerato)','2 fosfoenolpiruvato','2 piruvato'];
+  '2 gliceraldeído-3-fosfato','2 (1,3-bisfosfoglicerato)','2 (3-fosfoglicerato)','2 (2-fosfoglicerato)','2 fosfoenolpiruvato','2 piruvato'];
 const EMP_FX=['','gastou 1 ATP','','gastou 1 ATP','a hexose se partiu em duas trioses','a DHAP virou gliceraldeído-3-fosfato','formou 2 NADH',
   'formou 2 ATP','o fosfato mudou de carbono','saiu água','formou 2 ATP'];
 EMP_FX[5]='a DHAP virou a segunda molécula de gliceraldeído-3-fosfato'; // (v4.07)
 // (v4.07) reaction 5: only the DHAP is the substrate of the triose-phosphate isomerase (the GAP from the aldolase goes straight on
 // to reaction 6), so its sheet offers single trioses ('u:' keys) and the right one is ONE glyceraldehyde-3-phosphate
-const EMP_UNO={g3p:'Gliceraldeído-3-fosfato',dhap:'Di-hidroxiacetona-fosfato',bpg:'1,3-bifosfoglicerato',pg3:'3-fosfoglicerato'};
+const EMP_UNO={g3p:'Gliceraldeído-3-fosfato',dhap:'Di-hidroxiacetona-fosfato',bpg:'1,3-bisfosfoglicerato',pg3:'3-fosfoglicerato'};
 const empNome=k=>typeof k==='string'?EMP_UNO[k.slice(2)]:EMP_NOME[k];
 function empSVG(i,col){
   const m=typeof i==='string'?['tri1',i.slice(2)]:EMP_ETAPA[i];col=col||'#5fb4f0';
@@ -11049,7 +11049,7 @@ function empBoom(s,hx,hy,my){
    above the submarine's usual height, so the player raises (or lowers) the submarine until it fits, and goes in. The
    pipe is opaque: what enters it disappears. The phase ends when the whole submarine is inside. */
 const CX_W=110,CX_H=56,CX_T=19,CX_Y=-18; // the box under the submarine: one size for every name
-const CX_N=['GLICOSE','GLICOSE-6-FOSFATO','FRUTOSE-6-FOSFATO','FRUTOSE-1,6-BISFOSFATO','DI-HIDROXIACETONA-FOSFATO\n+ GLICERALDEÍDO-3-FOSFATO','2 GLICERALDEÍDO-3-FOSFATO','2 (1,3-BIFOSFOGLICERATO)','2 (3-FOSFOGLICERATO)','2 (2-FOSFOGLICERATO)','2 FOSFOENOLPIRUVATO','2 PIRUVATO'].map(x=>x.split('\n'));
+const CX_N=['GLICOSE','GLICOSE-6-FOSFATO','FRUTOSE-6-FOSFATO','FRUTOSE-1,6-BISFOSFATO','DI-HIDROXIACETONA-FOSFATO\n+ GLICERALDEÍDO-3-FOSFATO','2 GLICERALDEÍDO-3-FOSFATO','2 (1,3-BISFOSFOGLICERATO)','2 (3-FOSFOGLICERATO)','2 (2-FOSFOGLICERATO)','2 FOSFOENOLPIRUVATO','2 PIRUVATO'].map(x=>x.split('\n'));
 const TUN_X=4108,SUB_DY=[-94,1];let TUN_Y0=78,TUN_Y1=TUN_Y0+114;
 // (v5.33) an upright screen: the water of the submarine phase is 640 px deep instead of 224 (the enzymes, the tunnel and the canvases follow);
 // turning the phone in the middle of the ride keeps the submarine at the same enzyme
