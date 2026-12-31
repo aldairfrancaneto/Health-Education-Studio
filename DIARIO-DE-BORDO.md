@@ -26,6 +26,13 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-31 — Notebook Windows — versão 5.39
+- Vinheta do AFN Studio na abertura: carregamento, vinheta (cerca de 3,5 s, com som), COMO JOGAR, título. Entra sozinha e não pode ser pulada. Desenho em `#telaAfn`; movimento e som em `vinheta(seguir)`, chamada quando a barra chega a 100%. Não aparece quando o jogo recarrega sozinho (troca de dia).
+- A música de abertura continua começando só em COMO JOGAR, agora depois da vinheta.
+- Menu principal: NOVO JOGO, CONTINUAR e OPÇÕES não deixam mais o texto sair das caixas, mesmo em janela baixa, celular e com nome comprido.
+- Menu principal e COMO JOGAR cabem inteiros na tela, sem barra de rolagem. O CSS está no bloco "(v5.39)", só para `#telaMenu` e `#telaControles`.
+- PC Linux: trazer estas mudanças para os fontes (`uninogwarts-phaser/`) antes de construir.
+
 ### 2026-12-30 — Notebook Windows — versão 5.38
 - 94 móveis que só tinham uma frase de enfeite (carteiras, mesas, bancos, sofás, poltronas) ficaram sem placa e sem diálogo; tocar neles só faz andar. Lista em `MOVEL_MUDO`, regra em `movelMudo(o)`, usada em `nearest()` e `tObjAt()`. Os textos continuam no código.
 - Eles voltam a responder quando têm função: folhas em cima, colega sentado, entrega na 101, passo de missão, desafio para rever, Manual de Hemoterapia, ronda noturna e corrida. Móveis com dica de matéria e peças de atividades não estão na lista.
