@@ -2038,7 +2038,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 5.39 &middot; Última atualização: 31 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 5.40 &middot; Última atualização: 31 de dezembro de 2026</span>
   </div>
 </footer>
 <script>
@@ -6796,6 +6796,14 @@ function janPlace(){ // puts him (and the cart, and the sign while he mops) in h
 }
 function janReset(){Object.assign(jan,{spot:0,sc:'terreo',x:216,y:126,dir:'left',anim:0,moving:false,path:[],to:-1,leaving:false,last:null,side:1,wait:0,away:0,from:'terreo'});janPlace();}
 function janArrive(){const s_=JAN_SPOTS[jan.to];Object.assign(jan,{spot:jan.to,to:-1,path:[],leaving:false,x:s_.x,y:s_.y,dir:'left',moving:false,side:1});janPlace();}
+// (v5.40) the save keeps where he is: the spot he cleans (or the one he is walking to) and for how long; a new day starts at the secretary's again
+const janGuarda=()=>({dia:flags.dia,i:janCleaning()?jan.spot:jan.to,de:jan.spot,t:janCleaning()?Math.round(jan.last||0):0});
+function janVolta(z){
+  if(!z||z.dia!==flags.dia||!JAN_SPOTS[z.i])return;
+  const perto=i=>{const s_=JAN_SPOTS[i];return s_.sc===scene&&Math.abs(s_.x-player.x)<48&&Math.abs(s_.y-player.y)<30;};
+  let i=z.i;if(i!==z.de&&perto(i)&&JAN_SPOTS[z.de])i=z.de; // saved on his way, with the player standing at the next spot: he is still at the one before
+  jan.sc=JAN_SPOTS[i].sc;jan.to=i;janArrive();jan.last=Math.max(0,Math.min(JAN_EVERY,+z.t||0));
+}
 const janRoute=(x0,x1,y1)=>[[x0,JAN_LANE[jan.sc]],[x1,JAN_LANE[jan.sc]],[x1,y1]];
 function janSwitch(){ // takes the stairs: appears on the other floor (walking from its stairs if the player is there)
   const from=jan.sc,s_=JAN_SPOTS[jan.to];jan.sc=s_.sc;jan.leaving=false;
@@ -16472,7 +16480,7 @@ const missPct=got=>Math.floor(100*SCORE_RULES.filter(r_=>got.has(r_.k)).length/S
 function saveData(){ // everything a save holds (also used to rebuild the world at a new day or after the bench)
   return {v:1,at:Date.now(),jogador,avatar,pele,amigo:amigoAv,scene,player:{x:Math.round(player.x),y:Math.round(player.y),dir:player.dir},
     gameMin,flags,inspected:[...inspected],provas,caca:caca?{grid:caca.grid,found:caca.found}:null,
-    score,scoreGot:[...scoreGot],dk:[...diaryKnown],df:[...diaryFam],ended:!!endTime};
+    score,scoreGot:[...scoreGot],dk:[...diaryKnown],df:[...diaryFam],ended:!!endTime,zel:typeof jan!=='undefined'?janGuarda():null};
 }
 /* (v4.84) moments when the game is NEVER saved (a save there would load into a scene that cannot start again):
    - the classes of the professors: from 10 game minutes before the class of the day until it is over (the class waits
@@ -16530,6 +16538,7 @@ function loadGame(d,opt){ // opt.quiet: a new day or the bench (the world rebuil
   scene=SCENES[d.scene]&&d.scene!=='salaSim'&&d.scene!=='simGlic'?d.scene:'terreo';objects=SCENES[scene];
   tdLoad();
   Object.assign(player,{x:d.player.x,y:d.player.y,dir:d.player.dir||'down',moving:false,anim:0});
+  if(!d.marco||d.marco.k==='passeio')try{janVolta(d.zel);}catch(e){console.error(e);} // (v5.40) Seu Antônio goes on from where he was
   if(isCor()){const k=corOpen();for(let i=0;i<=10;i++){corLit[i]=k>=i?1:0;corSwing[i]=9;}music.duck(.12);}
   endTime=d.ended&&!(flags.graded&&flags.pass)?performance.now():0;saveT=0; // a game saved after a passing grade: the clock runs again
   $('intro').hidden=true;startTime=performance.now();state='play';music.scene(scene);preloadPosters();
@@ -20426,7 +20435,7 @@ addEventListener('keydown',e=>{if(!diaTelaOn)return;e.preventDefault();e.stopImm
 // the world at game minute gm (minutes since 07h30), rebuilt from the story as a saved game is loaded;
 // novoDia: by the entrance, at the start of a new day
 function diaMundo(gm,novoDia){
-  const d=JSON.parse(JSON.stringify(saveData()));d.gameMin=gm;d.ended=false;
+  const d=JSON.parse(JSON.stringify(saveData()));d.gameMin=gm;d.ended=false;delete d.zel;
   if(novoDia){const I=diaIni(flags.dia);d.scene=I.sc;d.player={x:I.x,y:I.y,dir:I.dir};}
   const dono=$('te-dono').textContent;
   loadGame(d,{quiet:true});

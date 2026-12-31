@@ -26,6 +26,12 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2026-12-31 — Notebook Windows — versão 5.40
+- Seu Antônio: o jogo salvo agora guarda onde ele está (campo `zel` em `saveData`, funções `janGuarda` e `janVolta`). Ao carregar, ele continua no mesmo lugar e com o mesmo tempo de limpeza; se estava andando, já aparece no destino. Antes, voltava sempre ao térreo.
+- Um novo dia continua começando com ele no corredor da secretaria (`diaMundo` descarta `zel`). Jogos salvos antigos abrem normalmente.
+- O sorteio dos lugares não mudou: ele ainda favorece o térreo, que tem 3 dos 7 pontos.
+- PC Linux: trazer estas mudanças para os fontes (`uninogwarts-phaser/`) antes de construir.
+
 ### 2026-12-31 — Notebook Windows — versão 5.39
 - Vinheta do AFN Studio na abertura: carregamento, vinheta (cerca de 3,5 s, com som), COMO JOGAR, título. Entra sozinha e não pode ser pulada. Desenho em `#telaAfn`; movimento e som em `vinheta(seguir)`, chamada quando a barra chega a 100%. Não aparece quando o jogo recarrega sozinho (troca de dia).
 - A música de abertura continua começando só em COMO JOGAR, agora depois da vinheta.
