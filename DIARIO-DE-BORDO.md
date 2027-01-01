@@ -26,6 +26,14 @@ Observação sobre o PC Linux: lá o jogo é montado a partir de arquivos-fonte 
 
 ## Entradas (a mais nova primeiro)
 
+### 2027-01-01 — Claude (nuvem) — sem mudança de versão
+- Google Analytics instalado nas 28 páginas do site (ID `G-WFNMK3K3MQ`). Cada página ganhou só uma linha antes de `</head>`: `<script src="analytics.js" defer></script>`.
+- Arquivo novo `analytics.js`: guarda o ID e o aviso de cookies (Recusar / Aceitar). Para mudar o texto ou o ID, mexer só nele. O Analytics só carrega depois que o visitante aceita, e só no endereço publicado: teste local não conta visita nem mostra o aviso.
+- `index.html`: link COOKIES no rodapé, para o visitante rever a escolha.
+- O jogo em si não mudou. O repositório `krebs` também não: ele só redireciona para o jogo, onde a visita já é contada.
+- **PC Linux:** trazer a linha do `analytics.js` para os fontes (`uninogwarts-phaser/`) antes de construir, senão o próximo `Uninogwarts.html` deixa de ser contado.
+- **Todos:** página nova no site precisa dessa mesma linha. Não mexer em `googlea2511b9cd486d858.html`, que é a verificação do Google.
+
 ### 2026-12-31 — Notebook Windows — versão 5.40
 - Seu Antônio: o jogo salvo agora guarda onde ele está (campo `zel` em `saveData`, funções `janGuarda` e `janVolta`). Ao carregar, ele continua no mesmo lugar e com o mesmo tempo de limpeza; se estava andando, já aparece no destino. Antes, voltava sempre ao térreo.
 - Um novo dia continua começando com ele no corredor da secretaria (`diaMundo` descarta `zel`). Jogos salvos antigos abrem normalmente.
