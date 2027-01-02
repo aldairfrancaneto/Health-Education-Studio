@@ -2039,7 +2039,7 @@ html.recarregando #telaRecarga[hidden]{display:block;opacity:1}
 <footer class="site-footer">
   <div class="site-footer-linha">
     <span>Desenvolvido por <strong>Prof. Dr. Aldair de França Neto</strong></span>
-    <span class="site-footer-verso">Versão 5.40 &middot; Última atualização: 31 de dezembro de 2026</span>
+    <span class="site-footer-verso">Versão 5.41 &middot; Última atualização: 1º de janeiro de 2027</span>
   </div>
 </footer>
 <script>
@@ -9693,7 +9693,7 @@ const GLIC_PANO={c:null};
 function panoAlto(){const G=GLIC_PANO,im=G.im;if(!im)return null;if(AL===2){if(!G.b){const w=Math.round(im.width*LGH/im.height),[c,x]=mk(w,LGH);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,0,0,w,LGH);G.b=c;}return G.b;}if(!G.a){const w=Math.round(im.width*640/im.height),[c,x]=mk(w,640);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,0,0,w,640);G.a=c;}return G.a;}
 function drawGlicPano(){
   const sub=empOn(),c=(AL&&panoAlto())||GLIC_PANO.c||(sub?bgCito:null);if(!c){fctx.drawImage(bgCito,0,0);return;}
-  const c0=viaCam0(),f=Math.max(0,Math.min(1,(c.width-W)/((sub?EMP_W:GLIC_W)-c0-W)));fctx.drawImage(c,Math.round(camX-(camX-c0)*f),camY);
+  const c0=viaCam0(),f=Math.max(0,Math.min(1,(c.width-W)/((sub?EMP_W:trOn()?VM_W:GLIC_W)-c0-W)));fctx.drawImage(c,Math.round(camX-(camX-c0)*f),camY);
 }
 const glicX=n=>80+VIA_D+(n-1)*128; // left edge of the poster of reaction n (128 px apart)
 const GLIC_ENZ=['','Hexocinase','Fosfo-hexose-isomerase','Fosfofrutocinase-1','Aldolase','Triose-fosfato-isomerase',
@@ -9710,7 +9710,7 @@ const viaLonge=()=>!!rideSt&&(rideSt.mode==='reg'||rideSt.mode==='desafio'),viaI
 const [bgLarg,bgLargctx]=mk(44,H); // the station of the start, drawn where the ride begins
 // (v5.33) the submarine phase is longer than the other rides; its scene is drawn as it goes (never baked: too wide for phones)
 const EMP_DS=[384,384,576];let EMP_D=384,EMP_W=4282; // (v5.36) from one enzyme to the next; on its side (AL 2), half as far again
-SCENES.simGlic=[];Object.defineProperty(SCENE_W,'simGlic',{enumerable:true,get:()=>rideSt&&rideSt.mode==='emp'?EMP_W:GLIC_W});TORCHES.simGlic=[];STAIRS.simGlic=[];
+SCENES.simGlic=[];Object.defineProperty(SCENE_W,'simGlic',{enumerable:true,get:()=>rideSt&&rideSt.mode==='emp'?EMP_W:rideSt&&rideSt.mode==='trilho'?VM_W:GLIC_W});TORCHES.simGlic=[];STAIRS.simGlic=[];
 // (v3.23) the simulator's plates are a little see-through (the letters stay solid: they are drawn afterwards)
 const PLATE_A=.55; // (v3.24: more see-through, as asked)
 function plateR(x,y,w,h,c){const a=g.globalAlpha;g.globalAlpha=a*PLATE_A;g.fillStyle=c;g.fillRect(x,y,w,h);g.globalAlpha=a;}
@@ -9790,13 +9790,85 @@ function buildBgGlic(){
   g=fctx;
 }
 objects=SCENES.simGlic;
+/* "Percorrer a via", phase 1, as a roller coaster: a world of its own (the regulation rides keep theirs), the posters far apart,
+   each on a flat platform at its own height, and a different run of hills between one and the next.
+   The player's y never changes (posters, touch and collisions work as before): only what is drawn follows the rail. */
+const VM_D=365,VM_X1=220,vmX=n=>VM_X1+(n-1)*VM_D,VM_W=vmX(10)+398;
+const VM_H=[0,0,28,6,0,30,12,38,0,30,8]; // height of the platform of each reaction
+// between two platforms: [how far along (0 to 1), height] of each crest and valley
+const VM_MORROS=[null,[[.45,84]],[[.3,-10],[.65,44]],[[.25,28],[.5,4],[.75,28]],[[.3,-16],[.72,66]],[[.55,90]],
+  [[.28,38],[.5,24],[.75,58]],[[.3,60],[.74,-16]],[[.4,66],[.74,16]],[[.25,-4],[.5,28],[.75,-2]]];
+const VM_P=(()=>{const P=[[0,0],[50,0],[118,30],[190,0]];
+  for(let n=1;n<=10;n++){const a=vmX(n)-28,b=vmX(n)+108,h=VM_H[n];P.push([a,h],[b,h]);
+    if(n<10)for(const [u,y] of VM_MORROS[n])P.push([b+u*(vmX(n+1)-28-b),y]);
+    else P.push([b+100,54],[b+200,0],[VM_W+40,0]);}
+  return P;})();
+const VM_ALT=(()=>{const A=new Float32Array(VM_W+41);let i=0;for(let x=0;x<A.length;x++){while(i<VM_P.length-2&&x>VM_P[i+1][0])i++;
+  const [x0,h0]=VM_P[i],[x1,h1]=VM_P[i+1],u=Math.max(0,Math.min(1,(x-x0)/((x1-x0)||1)));A[x]=h0+(h1-h0)*(1-Math.cos(u*Math.PI))/2;}return A;})();
+function viaH(x){x=Math.max(0,Math.min(VM_W+39,x));const i=Math.floor(x);return VM_ALT[i]+(VM_ALT[i+1]-VM_ALT[i])*(x-i);}
+const trOn=()=>scene==='simGlic'&&!!rideSt&&rideSt.mode==='trilho',viaAlt=()=>trOn()?Math.round(viaH(player.x)):0;
+// the pace: slow up the hills, fast down them, easing off before the poster that is still closed
+function viaVel(d,dt){const R=rideSt,x=player.x;if(!d){R.vel=60;return 60;}
+  const i=(viaH(x+6*d)-viaH(x-6*d))/12;let v=i>0?140/(1+1.1*i):140*(1-.75*i);
+  R.vel=(R.vel||60)+(v-(R.vel||60))*Math.min(1,dt*3.5);
+  return d>0?Math.min(R.vel,45+Math.max(0,glicLim()-x)*2.5):R.vel;}
+let bgVM=null;
+function buildBgVM(){
+  if(bgVM)return;const [c_,x_]=mk(VM_W,H);bgVM=c_;const g0=g;g=x_;
+  for(let n=1;n<=10;n++){const x=vmX(n)-29,A=n<=5; // the phase of the pathway, over each poster
+    plateR(x,20,86,1,A?'#a12a22':'#3f8a4c');plateR(x,21,86,20,A?'#5a2230':'#1f4a33');plateR(x,41,86,1,A?'#3a1820':'#123020');
+    pxText(A?'FASE PREPARATÓRIA':'FASE DE PAGAMENTO',x+43,25,'#f2c94c','center');pxText(A?'GASTA 2 ATP':'FORMA 4 ATP E 2 NADH',x+43,33,'#efe3c8','center');
+    pxText('REAÇÃO '+n,vmX(n)+14,POSTER_DY+3-VM_H[n],'#ffffff','center');}
+  const ry=RIDE_Y+3,yR=x=>Math.round(ry-viaH(x));
+  GLIC_MOL.forEach((m,i)=>{const cx=i?vmX(i)+78:28,hp=i?VM_H[i]:0,{L,w,h,y:y0}=molBox(m),y=y0-hp,last=i===10,bx=Math.max(2,Math.round(cx-w/2));
+    r(cx,y+h,1,yR(cx)-y-h,'#4a5055');
+    plateR(bx,y,w,1,last?'#5aa865':i?'#5fb4f0':'#ef6a5c');plateR(bx,y+1,w,h-1,last?'#1f4a33':i?'#2b4a6f':'#5a2230');
+    L.forEach((l,k)=>pxText(l,bx+w/2,y+3+k*8,'#ffffff','center'));if(i&&i<10)pxText('→',cx,150-hp,'#f2c94c','center');});
+  for(let x=20;x<VM_W;x+=36){const y0=yR(x)+12,y1=yR(Math.min(VM_W-1,x+36))+12; // the trestle: legs, beams and crosses down to the floor
+    if(y0<212){r(x,y0,3,212-y0,'#2c3236');r(x,y0,1,212-y0,'#4a5258');}
+    if(x+36<VM_W)for(let y=210;y-26>Math.min(y0,y1);y-=30){const t=Math.max(y-28,Math.min(y0,y1)+2);if(y>Math.max(y0,y1)+4)r(x+3,y-29,33,1,'#3a4248');
+      if(t>y0-6&&t>y1-6){pxLine(x+2,y,x+36,t,'#2c3236');pxLine(x+2,t,x+36,y,'#2c3236');}}}
+  let arco=0;for(let x=0;x<VM_W;x++){const y=yR(x),e=Math.abs(yR(Math.min(VM_W-1,x+1))-y),q=Math.max(0,e-1); // the rail follows the hills, one column at a time
+    arco+=Math.hypot(1,viaH(x+1)-viaH(x));const d=arco%8;
+    r(x,y+6,1,6+q,'#3d454b');px(x,y+6,'#5d676e');r(x,y+11+q,1,1,'#262b2f');if(d<1)px(x,y+9,'#7b868d');
+    if(d<6){r(x,y+3,1,3+q,'#6b4a2a');px(x,y+3,'#8a6238');}
+    r(x,y,1,1+q,'#eef3f6');r(x,y+1+q,1,1,'#b9c2c8');r(x,y+2+q,1,1,d>=2&&d<4?'#3a3f43':'#6d757b');}
+  const F0=VM_W-40,F1=VM_W-6;for(const x of [F0,F1]){r(x,ry-50,3,52,'#c99a3c');r(x,ry-50,1,52,'#f2c94c');r(x-1,ry,5,2,'#6b4a2a');} // the finish, as before
+  r(F0-2,ry-54,F1-F0+7,4,'#8a5d14');for(let i=0;i<(F1-F0+7)/3;i++)for(let k=0;k<2;k++)r(F0-2+i*3,ry-54+k*2,3,2,(i+k)%2?'#1d1612':'#ffffff');
+  r(F0+4,ry-48,F1-F0-5,11,'#a12a22');r(F0+4,ry-48,F1-F0-5,1,'#d0453a');r(F0+4,ry-38,F1-F0-5,1,'#5a1a1a');pxText('CHEGADA',(F0+F1+3)/2,ry-46,'#ffffff','center');
+  for(let i=0;i<4;i++){px(F0+6+i*7,ry-36,'#a12a22');px(F0+7+i*7,ry-35,'#a12a22');}
+  r(0,212,VM_W,12,'#0e0e0e');r(0,212,VM_W,1,'#3a3a3a');g=g0;
+}
+// the yellow car, leaning with the rail: both wheels on it, the whole car turned on the screen canvas
+const vmCar={};
+function vmCarro(d,sp){const k=d+'|'+sp;if(vmCar[k])return vmCar[k];const [c_,x_]=mk(48,50),g0=g,X=24,Y=44,top=Y-12,DR=17.5,DH=26;g=x_;
+  const domeH=dx=>Math.round(DH*Math.pow(Math.max(0,1-Math.pow(Math.abs(dx)/DR,4)),.25));
+  for(let dx=-17;dx<=17;dx++){const hh=domeH(dx);if(hh<1)continue;g.globalAlpha=.18;r(X+dx,top-hh,1,hh,'#b8e6ff');g.globalAlpha=.9;r(X+dx,top-hh,1,1,'#e8f8ff');if(Math.abs(dx)>=16)r(X+dx,top-hh,1,hh,'#cfeeff');g.globalAlpha=1;}
+  g.globalAlpha=.7;for(let i=0;i<7;i++)px(X-13*d,top-20+i,'#ffffff');for(let i=0;i<4;i++)px(X-12*d+i*d,top-23-(i>1?1:0),'#ffffff');g.globalAlpha=1;
+  r(X-18,top-1,36,1,'#8a6d1f');r(X-18,top,36,10,'#1d1612');r(X-17,top+1,34,8,'#f2c94c');r(X-17,top+1,34,2,'#ffe58a');r(X-17,top+7,34,2,'#b8901f');r(X-15,top+4,30,1,'#1d1612');
+  r(d>0?X+17:X-21,top+2,4,7,'#1d1612');r(d>0?X+17:X-20,top+3,3,5,'#e0b032');px(d>0?X+19:X-19,top+4,'#fff6c8');
+  r(X-11,top+9,22,2,'#2c3236');for(const wx of [X-8,X+8]){pxEllipse(wx,Y,3,3,'#b9c2c8');pxEllipse(wx,Y,2,2,'#2c3236');px(wx,Y,'#e9ece6');if(sp){px(wx-1,Y,'#9aa2a9');px(wx+1,Y,'#9aa2a9');}else{px(wx,Y-1,'#9aa2a9');px(wx,Y+1,'#9aa2a9');}}
+  g=g0;c_.domeH=domeH;return vmCar[k]=c_;}
+function drawMontanha(t){
+  const X=player.x,face=player.dir==='left'?'left':'right',d=face==='right'?1:-1,ya=viaH(X-8),yb=viaH(X+8),ang=Math.atan2(ya-yb,16),cy=RIDE_Y-(ya+yb)/2;
+  const bob=player.moving&&Math.floor(t*12)%2?.5:0,two=typeof amigoAv!=='undefined'&&!!amigoAv,riders=[],K=N1_ESCALA,seat=-10;
+  const rider=(as,x)=>{const d_=drawAs;drawAs=as;try{const c=personSprite('player',lookCoat(as)?'coat':'shirt',face,0,blinkAt(t,as==='eu'?0:1.7),17);riders.push({c:c.c,x});}finally{drawAs=d_;}};
+  if(two)rider('amigo',-7*d);rider('eu',two?6*d:0);
+  const car=vmCarro(d,Math.floor(X/3)%2);
+  splitHere(c=>{const s=cv.width/W;c.save();c.translate((X-camX)*s,(cy-bob-camY)*s);c.rotate(ang);c.imageSmoothingEnabled=false;
+    c.save();c.beginPath();c.moveTo(-17*s,-4*s);for(let dx=-17;dx<=17;dx++)c.lineTo(dx*s,(-12-car.domeH(dx)+1)*s);c.lineTo(17*s,-4*s);c.closePath();c.clip(); // inside the glass only
+    for(const q of riders)paperHi(c,s,{c:q.c,x:camX+q.x-8,y:camY+seat-17},camX+q.x,camY+seat-1,K);c.restore();
+    c.drawImage(car,-24*s,-44*s,48*s,50*s);c.restore();});
+  g=fctx;
+}
 // the reaction posters exist only in "Percorrer a via" (the questions come from them); the regulation rides
 // show the enzymes instead (mountains for 1, 3 and 10, a name plate for the others)
 const GLIC_POSTERS=[];
 function glicPosters(on){const L=SCENES.simGlic;L.length=0;if(on)L.push(...GLIC_POSTERS);}
-for(let n=1;n<=10;n++){const x=glicX(n);
-  add({id:'glic'+n,name:'Reação '+n+': '+GLIC_ENZ[n],wall:true,cx:x+14,top:12+POSTER_DY,
-    zone:{x:x-2,y:RIDE_Y-20,w:32,h:30},draw:()=>{g.save();g.translate(0,POSTER_DY);drawReactionPoster(x,n);g.restore();},act:()=>{glicVer(n);openPoster(n);}});}
+for(let n=1;n<=10;n++){const x=vmX(n),dy=POSTER_DY-VM_H[n];
+  add({id:'glic'+n,name:'Reação '+n+': '+GLIC_ENZ[n],wall:true,cx:x+14,top:12+dy,
+    zone:{x:x-2,y:RIDE_Y-20,w:32,h:30},draw:()=>{g.save();g.translate(0,dy);drawReactionPoster(8,n);g.restore();},
+    sprite(){if(!this._sp){const q=bake(this.draw,{x:0,y:0,w:60,h:H});this._sp={c:q.c,x:q.x+x-8,y:q.y};}return this._sp;},act:()=>{glicVer(n);openPoster(n);}});}
 GLIC_POSTERS.push(...SCENES.simGlic);
 objects=SCENES.terreo;
 /* (v4.72) "Regular a via", phases 1 and 2: each rider wears a round diving helmet, a glass bowl upside down over
@@ -9854,8 +9926,8 @@ function drawTurbina(X,top,d,t){
   q(22,top,3,11,'#1d1612');q(23,top+1,1,9,on?'#ffb347':'#a8643a');
 }
 function drawRide(t){
-  g=fctx;
-  const X=Math.round(player.x),Y=Math.round(player.y),mv=player.moving,bob=mv&&Math.floor(t*12)%2?1:0;
+  g=fctx;if(trOn()&&!rideSt.fall)return drawMontanha(t);
+  const X=Math.round(player.x),Y=Math.round(player.y)-viaAlt(),mv=player.moving,bob=mv&&Math.floor(t*12)%2?1:0;
   const face=player.dir==='left'?'left':'right',d=face==='right'?1:-1;
   // under a low (inhibited) tunnel ceiling the rider sinks into the car; the car body hides the rest
   let need=0;if(rideSt&&rideSt.tun){const now=performance.now()/1000;for(const n of [1,3,10]){const G_=tunGeo(n,tunShown(n,now));
@@ -9945,7 +10017,7 @@ function viaCompleta(){return !!(flags&&flags.viaOk&&flags.via2Ok);} // (v4.62) 
 const viaFeitas=()=>{let k=0;for(let n=1;n<=10;n++)if(flags.glicOk&&flags.glicOk[n])k++;return k;};
 function startVia(){
   if(flags.viaOk){flags.glicOk={};flags.glicVistos={};} // replaying: the rail breaks again
-  rideSt={mode:'trilho',sc:VIA_SC,tun:null,inT:0,toast:null};glicPosters(true);
+  rideSt={mode:'trilho',sc:VIA_SC,tun:null,inT:0,toast:null};glicPosters(true);buildBgVM();
   const first=!flags.viaTut;flags.viaTut=true;
   const go=()=>{rideDone=false;goScene('simGlic',viaIni(),RIDE_Y,'right',VIA_SC.nome);};
   if(!first)return go();
@@ -10007,16 +10079,16 @@ function glicPergunta(n){
     }}})).concat([{t:'↩ Voltar ao cartaz',cls:'volta',ja:true,fn:()=>{rideSt.pend=n;rideSt.blk=n;openPoster(n);}}])}]);
 }
 // how far right the car can go: up to the first gap not yet filled
-function glicLim(){for(let n=1;n<=10;n++)if(!glicVisto(n))return glicX(n)+14;return 1e9;}
+function glicLim(){for(let n=1;n<=10;n++)if(!glicVisto(n))return vmX(n)+14;return 1e9;}
 function drawGlicGaps(){
   if(!rideSt||rideSt.mode!=='trilho')return;g=fctx;
-  const now=performance.now()/1000,ry=RIDE_Y+3;let next=0;
+  const now=performance.now()/1000;let next=0;
   for(let n=1;n<=10;n++){
     const rv=rideSt.rev&&rideSt.rev.n===n?rideSt.rev:null,seen=glicVisto(n);
     const p=!seen?0:rv?(rv.t==null?0:Math.min(1,(now-rv.t)/.6)):1;
     if(p>=1)continue;
     if(!seen&&!next)next=n;
-    const cx=glicX(n)+78,gx=cx+4,gw=18,left=Math.round(gw*p);
+    const cx=vmX(n)+78,ry=RIDE_Y+3-VM_H[n],gx=cx+4,gw=18,left=Math.round(gw*p);
     // the missing piece of rail
     r(gx+left,ry-1,gw-left,8,'#161616');
     if(left>0){r(gx,ry,left,2,'#f2c94c');r(gx,ry+1,left,1,'#c99a3c');}
@@ -10024,7 +10096,7 @@ function drawGlicGaps(){
     if(n===next&&Math.floor(now*3)%2)for(let x=gx+left+1;x<gx+gw-1;x+=3)px(x,ry,'#f2c94c');
     // the product, still unknown
     if(p<.5){
-      const {w,h,y}=molBox(GLIC_MOL[n]),bx=Math.round(cx-w/2),hot=n===next;
+      const {w,h,y:y0}=molBox(GLIC_MOL[n]),y=y0-VM_H[n],bx=Math.round(cx-w/2),hot=n===next;
       r(bx-1,y-1,w+2,h+2,'#161616'); // (v3.84) solid: the see-through plate let the name underneath show before the answer
       plateBox(bx-1,y-1,w+2,h+2,'#161616','#2b2b2b',hot&&Math.floor(now*3)%2?'#f2c94c':'#5a5a5a');
       pxText('???',cx,y+h/2-2,hot?'#f2c94c':'#9a9a9a','center');
@@ -11188,14 +11260,14 @@ function viaQuedaTick(){
   if(!F.crack&&s_>=.35){F.crack=1;tone(90,.25,'sawtooth',.06);tone(140,.2,'square',.05,.03);} // ...and breaks
   if(!F.boom&&s_>=1.25){F.boom=1;tone(70,.4,'square',.06);tone(50,.5,'triangle',.06,.05);}
   if(s_<1.9||F.talk)return;F.talk=1;
-  const volta=()=>{const now=performance.now()/1000;R.fall=null;player.x=viaIni();player.dir='right';keys.clear();
+  const volta=()=>{const now=performance.now()/1000;R.fall=null;R.vel=60;player.x=viaIni();player.dir='right';keys.clear();
     R.toast={t:'Resposta errada: o carrinho voltou ao início. Os trechos completos continuam no lugar; releia o cartaz da reação '+F.n+' e responda de novo.',until:now+8};};
   const J=VIA_PIADA[amigoAv]||VIA_PIADA.f,k=flags.viaPiada=(flags.viaPiada||0)+1;
   say([{who:String(amigoNome()).toUpperCase(),t:J[k%J.length]}],volta);
 }
 {const dr2=drawRide;drawRide=function(t){ // the broken rail and the car falling through it
   const R=rideSt,F=R&&R.mode==='trilho'&&R.fall;if(!F)return dr2(t);
-  const s_=performance.now()/1000-F.t0,fa=Math.max(0,s_-.35),dy=Math.round(320*fa*fa),rot=fa*2.2,X=player.x,Y=player.y,ry=RIDE_Y+3;g=fctx;
+  const s_=performance.now()/1000-F.t0,fa=Math.max(0,s_-.35),dy=Math.round(320*fa*fa),rot=fa*2.2,X=player.x,Y=player.y-viaAlt(),ry=RIDE_Y+3-viaAlt();g=fctx;
   if(s_>=.35){r(Math.round(X-16),ry-1,32,9,'#0b0806'); // the hole in the rail, with the broken ends
     for(const ex of [X-17,X+15]){r(Math.round(ex),ry-2,2,3,'#b9c2c8');px(Math.round(ex)+(ex<X?1:0),ry+2,'#7b8186');}
     for(const [ox,sp] of [[-10,1],[3,-1]]){const py=Math.round(ry+fa*fa*260+fa*10),pxx=Math.round(X+ox+sp*fa*14); // the two pieces of rail falling
@@ -11206,6 +11278,8 @@ function viaQuedaTick(){
   if(s_<.4)for(let k=0;k<5;k++)px(Math.round(X-12+Math.random()*24),ry+((Math.random()*3)|0),Math.random()<.5?'#f2c94c':'#efe3c8'); // sparks of the cracking rail
   if(F.boom){const a_=performance.now()/1000-F.t0-1.25;if(a_<1.2)for(let k=0;k<5;k++)pxEllipse(Math.round(X-14+k*7),Math.round(206-a_*10-(k%2)*3),Math.round(3+a_*5),Math.round(2+a_*3),'rgba(150,150,150,'+Math.max(0,.6-a_*.5).toFixed(2)+')');}
 };}
+
+{const dr3=drawRide;drawRide=function(t){dr3(t);if(trOn()){drawBolhas(performance.now()/1000,true);g=fctx;}};} // and the ones in front of the car
 
 /* ---------- (v3.31) the classes wait for the player to sit down ----------
    From 10 game minutes before a class, in its room, the free seats get a "!": empty desks of Sala 101, free seats of
@@ -16212,7 +16286,7 @@ function update(dt){
   if(tv){vx=tv.vx;vy=tv.vy;}
   if(aulaAssento){vx=0;vy=0;} // (v3.31) sitting in class
   if(scene==='simGlic'){if(vy&&empOn())empSobe(vy>0?1:-1,dt,tv?tv.dy:1e9);vy=0;if(rideSt&&rideSt.mode==='desafio')vx=rideDone?0:1;if(rideSt&&rideSt.mode==='reg')vx=rideSt.fase==='corre'&&!rideDone?1:0;if(rideSt&&rideSt.fall)vx=0;}
-  const spd=scene==='simGlic'&&rideSt?(rideSt.mode==='desafio'||rideSt.mode==='reg'?110:SPEED_RIDE)*rideFactor(player.x):SPEED;
+  const spd=trOn()?viaVel(Math.sign(vx),dt):scene==='simGlic'&&rideSt?(rideSt.mode==='desafio'||rideSt.mode==='reg'?110:SPEED_RIDE)*rideFactor(player.x):SPEED;
   if(vx||vy){
     const n=Math.hypot(vx,vy);vx/=n;vy/=n;
     if(Math.abs(vx)>Math.abs(vy))player.dir=vx<0?'left':'right';else player.dir=vy<0?'up':'down';
@@ -16241,7 +16315,7 @@ function update(dt){
   if(empOn())empTick(); // (v3.13)
   if(scene==='simGlic'&&rideSt&&rideSt.fall)viaQuedaTick(); // (v3.14)
   rideTick();
-  if(scene==='simGlic'&&!rideDone&&(empOn()?empNoTunel():player.x>=RIDE_END)&&!(rideSt&&rideSt.crash))rideEnd(); // (v4.72) the submarine: all inside the tunnel
+  if(scene==='simGlic'&&!rideDone&&(empOn()?empNoTunel():player.x>=(trOn()?VM_W-32:RIDE_END))&&!(rideSt&&rideSt.crash))rideEnd(); // (v4.72) the submarine: all inside the tunnel
   checkStairs();
 }
 
@@ -16316,9 +16390,10 @@ function render(t){
   camX=Math.max(viaCam0(),Math.min(SCENE_W[scene]-W,Math.round(fx_-W/2)));
   camY=T2_EXR[scene]?Math.max(0,Math.min(T2_EXT,Math.round(fy_-154))):0; // the new area: the camera goes down with the player
   fctx0.setTransform(1,0,0,1,-camX,-camY);fctx0.clearRect(camX,camY,W,H);
-  if(scene==='simGlic')drawGlicPano(); // (v3.09) the panorama under the track layer
-  if(!empOn())fctx.drawImage(bgLeve({terreo:bgT2,andar1:bg1T2,andar2:bg2T2,sala101:bgS,sala103:bgS3,sala201:bgS201,sala204:bgS204,salaLab:bgLab,salaOculta:bgOc,salaCorredor:BG_COR[0][0],salaCorredor2:BG_COR[1][0],salaSim:bgSim,simGlic:bgGlic,salaBib:bgBib,salaAud:bgAud,salaAlx:bgAlx,salaSec:bgSec}[scene]||T2_BG[scene]),0,0); // (v4.39) bgLeve
-  if(scene==='simGlic'&&!empOn()){fctx.drawImage(bgLeve(bgRail),0,0);fctx.drawImage(bgLarg,viaCam0(),0);} // (v4.68) the rail (not under the submarine)
+  if(scene==='simGlic'){drawGlicPano();if(trOn()){drawBolhas(performance.now()/1000);g=fctx;}} // the submarine's bubbles in phase 1 too
+  // (v3.09) the panorama under the track layer
+  if(!empOn())fctx.drawImage(bgLeve({terreo:bgT2,andar1:bg1T2,andar2:bg2T2,sala101:bgS,sala103:bgS3,sala201:bgS201,sala204:bgS204,salaLab:bgLab,salaOculta:bgOc,salaCorredor:BG_COR[0][0],salaCorredor2:BG_COR[1][0],salaSim:bgSim,simGlic:trOn()&&bgVM?bgVM:bgGlic,salaBib:bgBib,salaAud:bgAud,salaAlx:bgAlx,salaSec:bgSec}[scene]||T2_BG[scene]),0,0); // (v4.39) bgLeve
+  if(scene==='simGlic'&&!empOn()){if(!trOn())fctx.drawImage(bgLeve(bgRail),0,0);fctx.drawImage(bgLarg,viaCam0(),0);} // (v4.68) the rail (not under the submarine)
   drawPortaInterna();
   if(scene==='terreo')drawClock();
   drawJanitorFloor();
